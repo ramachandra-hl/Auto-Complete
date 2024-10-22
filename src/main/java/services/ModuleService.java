@@ -67,10 +67,7 @@ public class ModuleService {
     public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourName, Map<String, String> token) throws IOException, ParseException {
         String orderProfileType = "HOMELANE";
         Response MaterialColorCarcasResponse = getMaterialColor("cabinet", "10001", carcassCode, orderProfileType);
-        System.out.println("rama chandra");
-        System.out.println(MaterialColorCarcasResponse.asPrettyString());
         List<Map<String, Object>> carcasColourDetailsList = MaterialColorCarcasResponse.jsonPath().getList("data.getColour");
-        System.out.println(carcasColourDetailsList);
         Map<String, String> carcasMap = new HashMap<>();
 
         Map<String, Map<String, Object>> map2 = new HashMap<>();
@@ -89,8 +86,6 @@ public class ModuleService {
         carcasMap.put("carcassColourName", carcassColourName);
         carcasMap.put("carcassMaterialId", carcassMaterialId);
         carcasMap.put("moduleObjectId", moduleObjectId);
-
-        System.out.println(carcasMap);
 
 
         Response applyCarcasMaterialResponse = applyCarcasMaterial(projectId, floorId, roomId, uid, carcasMap, token);
@@ -214,20 +209,22 @@ public class ModuleService {
         }
     }
 
-    public Response addInternalAccesories(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String width, String depth, String height, String moduleObjectId, String wardrobeInternalId, String unitentryId, String internalName, Map<String, String> token) {
-        Response accessoriesRes = getAccDetails(wardrobeInternalId, categoryId, subCategoryId, width, depth, height);
-        String internalCode = "";
+    public Response addInternalAccesories(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String width, String depth, String height, String moduleObjectId,String internalId, String wardrobeInternalId, String unitentryId, String internalCode, Map<String, String> token) {
+        Response accessoriesRes = getAccDetails(internalId, categoryId, subCategoryId, width, depth, height);
         List<Map<String, Object>> accessoriesData = accessoriesRes.jsonPath().getList("data");
         System.out.println(accessoriesData);
+        boolean flag =false;
+        String internalName = "";
         for (Map<String, Object> item : accessoriesData) {
 
-            String code = (String) item.get("name");
-            System.out.println(internalName + "  " + code);
-            if (code.equals(internalName)) {
-                internalCode = (String) item.get("code");
+            String code = (String) item.get("code");
+            System.out.println(internalCode + "  " + code);
+            if (code.equals(internalCode)) {
+                flag=true;
+                internalName =(String) item.get("name");
             }
         }
-        if (!internalCode.isEmpty()) {
+        if (flag) {
             String payload = "{\n" + "	\"code\": \"" + internalCode + "\",\n" + "	\"name\": \"" + internalName + "\",\n"
                     + "	\"distanceFromTop\": 241,\n" + "	\"xoffset\": 18.5,\n" + "	\"yoffset\": 1823,\n"
                     + "	\"zoffset\": 28\n" + "}";

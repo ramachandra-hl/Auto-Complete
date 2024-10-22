@@ -53,6 +53,13 @@ public class RoomAndWallCreationTest extends Index {
         moduleData.put("height", height);
         UpdateJsons.updatePayload(moduleData, modulePayloadPath);
 
+        // internal Data
+        String internalId = roomDetails.get("internalId");
+        String section = roomDetails.get("section");
+        String accessaryCode = roomDetails.get("accessoryCode");
+        String wardrobeInternalId = "";
+
+
         // Delete existing rooms and walls
         ReporterInfo("Deleting existing rooms and walls for projectID: " + projectID + ", floorID: " + floorID);
         roomService.deleteAllRoomsAndWalls(projectID, floorID, token);
@@ -101,27 +108,30 @@ public class RoomAndWallCreationTest extends Index {
         }
 
         // Apply Shutters
-        if (!shutterCoreCode.isEmpty()  && !shutterFinishCode.isEmpty()  && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
-            Response shutterResponse = moduleService.applyShutter(projectID, floorID, roomId, zoneId,categoryId,subCategoryId,moduleId, shutterCoreCode, shutterFinishCode, shutterCategory, moduleObjectId, shutterObjectId, shutterColourCode, token);
+        if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
+            Response shutterResponse = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, shutterCoreCode, shutterFinishCode, shutterCategory, moduleObjectId, shutterObjectId, shutterColourCode, token);
             Assert.assertEquals(shutterResponse.getStatusCode(), 200, "Expected status code 200 for applyShutter");
             ReporterPass("Shutter applied successfully.");
         }
 
         // Handle additional fields for Wardrobe furniture type
-        if (roomDetails.get("CategoryID").equals("10003")) {
-            ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
-            String internalId = "13503";
-            String section = "MID";
-            String dimension = width + " X " + depth + " X " + height;
+        if (categoryId.equals("10003")) {
+            if (internalId.isEmpty() && section.isEmpty()) {
+                ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
 
-            Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
-            Assert.assertEquals(internalResponse.getStatusCode(), 200, "Expected status code 200 for addInternalComponent");
-            ReporterPass("Internal component added successfully.");
+                String dimension = width + " X " + depth + " X " + height;
 
-            String accessoryName = "Removable Shelf-HW";
-            Response internAccessResponse = moduleService.addInternalAccesories(projectID, floorID, roomId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), width, depth, height, moduleObjectId, internalId, zoneId, accessoryName, token);
-            Assert.assertEquals(internAccessResponse.getStatusCode(), 200, "Expected status code 200 for addInternalAccessories");
-            ReporterPass("Internal accessories added successfully.");
+                Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
+                Assert.assertEquals(internalResponse.getStatusCode(), 200, "Expected status code 200 for addInternalComponent");
+                ReporterPass("Internal component added successfully.");
+                wardrobeInternalId = getWardrobeInternalId(internalResponse, internalId);
+            }
+
+            if (accessaryCode.isEmpty()) {
+                Response internAccessResponse = moduleService.addInternalAccesories(projectID, floorID, roomId, categoryId, subCategoryId, width, depth, height, moduleObjectId, internalId, wardrobeInternalId, zoneId, accessaryCode, token);
+                Assert.assertEquals(internAccessResponse.getStatusCode(), 200, "Expected status code 200 for addInternalAccessories");
+                ReporterPass("Internal accessories added successfully.");
+            }
         }
     }
 
@@ -139,5 +149,21 @@ public class RoomAndWallCreationTest extends Index {
             data[i] = details.get(i);
         }
         return data;
+    }
+
+    public String getWardrobeInternalId(Response response, String internalId) {
+        String wardrobeInternalId = "";
+        List<Map<String, Object>> miqModules = response.jsonPath().getList("miqModules");
+        for (Map<String, Object> miqModule : miqModules) {
+            List<Map<String, String>> wardrobeInternals = (List<Map<String, String>>) miqModule.get("wardrobeInternals");
+            for (Map<String, String> wardrobeInternal : wardrobeInternals) {
+                String internals = String.valueOf(wardrobeInternal.get("internalId"));
+                if (internals.equals(internalId)) {
+                    wardrobeInternalId = wardrobeInternal.get("objectId");
+                    System.out.println(wardrobeInternal.get("objectId"));
+                }
+            }
+        }
+        return wardrobeInternalId;
     }
 }
