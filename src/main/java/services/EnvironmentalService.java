@@ -1,0 +1,204 @@
+package services;
+
+import io.restassured.response.Response;
+import org.json.simple.JSONObject;
+import org.testng.Assert;
+import org.apache.commons.io.FileUtils;
+import utility.PropertiesReader;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static configurator.ApiService.invokeGetRequestWithHeaders;
+import static configurator.ApiService.invokePostRequest;
+import static utility.PropertiesReader.baseURl;
+
+public class EnvironmentalService {
+
+    static String folderName ;
+    public EnvironmentalService() {
+        createFolder();
+    }
+
+    Response response;
+
+    public Response downloadCutlist(String projectId, Map<String, String> token) {
+        response = invokeGetRequestWithHeaders(baseURl + "/d2m/validation/cutlist/" + projectId, token);
+        Assert.assertEquals(200, response.statusCode());
+        byte[] fileContent = response.asByteArray();
+        saveFile("cutlist", "csv", fileContent);
+        System.out.println("Cutlist successfully downloaded");
+        return response;
+    }
+
+    public Response downloadPricePayLoad(String projectId, Map<String, String> token) {
+        response = invokeGetRequestWithHeaders(baseURl + "/scripts/d2m/payload/" + projectId, token);
+        Assert.assertEquals(200, response.statusCode());
+        byte[] fileContent = response.asByteArray();
+        saveFile("price_load", "json", fileContent);
+        System.out.println("Price Payload successfully downloaded");
+        return response;
+    }
+
+    public Response downloadBOQ(String projectId, Map<String, String> token) {
+        response = invokePostRequest(baseURl + "/api/v1.0/customer/customerId/order/orderId/quote/" + projectId + "/d2m/bom/sap", token);
+        Assert.assertEquals(200, response.statusCode());
+        Map<String, Object> data = response.jsonPath().getMap("data");
+
+        for (Map.Entry<String, Object> entry : data.entrySet()) {
+            String key = entry.getKey();
+            Object value = entry.getValue();
+            if (value instanceof Object) {
+                byte[] byteArray = convertJsonObjectToBytes(new JSONObject((Map) value));
+                saveFile(key, "csv", byteArray);
+            }
+        }
+        System.out.println("BOQ successfully downloaded");
+        return response;
+    }
+
+    public Response downloadDetailedPrice(String projectId, Map<String, String> token) {
+        response = invokeGetRequestWithHeaders(baseURl + "/d2m/validation/detailed-price/" + projectId, token);
+        Assert.assertEquals(200, response.statusCode());
+        byte[] fileContent = response.asByteArray();
+        saveFile("detailed_price", "csv", fileContent);
+        System.out.println("Detailed Price successfully downloaded");
+        return response;
+    }
+
+    public Response downloadBasicPrice(String projectId, Map<String, String> token) {
+        response = invokeGetRequestWithHeaders(baseURl + "/d2m/validation/price/" + projectId, token);
+        Assert.assertEquals(200, response.statusCode());
+        byte[] fileContent = response.asByteArray();
+        saveFile("Basic_price", "csv", fileContent);
+        System.out.println("Basic Price successfully downloaded");
+        return response;
+    }
+
+    public Response downloadPackageList(String projectId, Map<String, String> token) {
+        response = invokeGetRequestWithHeaders(baseURl + "/d2m/validation/packing-list/" + projectId, token);
+        Assert.assertEquals(200, response.statusCode());
+        byte[] fileContent = response.asByteArray();
+        saveFile("package_list", "csv", fileContent);
+        System.out.println("Package List successfully downloaded");
+        return response;
+    }
+
+    public Response downloadEdgeBandReport(String projectId, Map<String, String> token) {
+        response = invokeGetRequestWithHeaders(baseURl + "/d2m/validation/edge-band/" + projectId, token);
+        Assert.assertEquals(200, response.statusCode());
+        byte[] fileContent = response.asByteArray();
+        saveFile("edge_band", "csv", fileContent);
+        System.out.println("Edge Band Report successfully downloaded");
+        return response;
+    }
+
+    public Response downloadByType(String type, String projectId, Map<String, String> token) {
+        switch (type.toLowerCase()) {
+            case "cutlist":
+                return downloadCutlist(projectId, token);
+            case "pricepayload":
+                return downloadPricePayLoad(projectId, token);
+            case "boq":
+                return downloadBOQ(projectId, token);
+            case "detailedprice":
+                return downloadDetailedPrice(projectId, token);
+            case "basicprice":
+                return downloadBasicPrice(projectId, token);
+            case "packagelist":
+                return downloadPackageList(projectId, token);
+            case "edgebandreport":
+                return downloadEdgeBandReport(projectId, token);
+            default:
+                throw new IllegalArgumentException("Invalid download type: " + type);
+        }
+    }
+
+    public List<Response> downloadByType(List<String> types, String projectId, Map<String, String> token) {
+        List<Response> responses = new ArrayList<>();
+        for (String type : types) {
+            try {
+                Response response = downloadByType(type, projectId, token);
+                responses.add(response);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: Invalid download type - " + type);
+            }
+        }
+        return responses;
+    }
+
+    public void saveFile(String fileName, String extension, byte[] fileContent) {
+        File downloadFile = new File(folderName+"/" + fileName + "." + extension);
+        try {
+            FileUtils.writeByteArrayToFile(downloadFile, fileContent);
+            System.out.println(extension.toUpperCase() + " file saved at: " + downloadFile.getAbsolutePath());
+        } catch (IOException e) {
+            System.out.println("Error saving " + extension + " file: " + e.getMessage());
+        }
+    }
+
+    private List<byte[]> extractMultipleFiles(Response response) {
+        List<byte[]> files = new ArrayList<>();
+        files.add(response.asByteArray());
+        return files;
+    }
+
+    public static void deleteAllFiles(String directoryPath) {
+        Path directory = Paths.get(directoryPath);
+
+        if (!Files.exists(directory)) {
+            System.out.println("Directory does not exist: " + directoryPath);
+            return;
+        }
+
+        // Walk through the directory and delete files
+        try {
+            DirectoryStream<Path> directoryStream = Files.newDirectoryStream(directory);
+            for (Path path : directoryStream) {
+                if (Files.isRegularFile(path)) {
+                    Files.delete(path);
+                    System.out.println("Deleted file: " + path.getFileName());
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error deleting files: " + e.getMessage());
+        }
+    }
+
+    public static byte[] convertJsonObjectToBytes(JSONObject jsonObject) {
+        return jsonObject.toString().getBytes(StandardCharsets.UTF_8);
+    }
+
+
+    public static void createFolder() {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
+        Date date = new Date();
+        String todayTime = simpleDateFormat.format(date);
+         folderName = "environmetalFiles/" + PropertiesReader.projectID + todayTime;
+        File folder = new File(folderName);
+
+        // Create the folder if it doesn't exist
+        if (!folder.exists()) {
+            if (folder.mkdir()) {
+                System.out.println("Folder '" + folderName + "' created successfully.");
+            } else {
+                System.out.println("Failed to create folder '" + folderName + "'.");
+            }
+        } else {
+            System.out.println("Folder '" + folderName + "' already exists.");
+        }
+
+    }
+
+
+}

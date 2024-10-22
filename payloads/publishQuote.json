@@ -1,0 +1,5350 @@
+{
+	"id": "5f642b7d-ce8a-43f3-b38c-8b909d80e93f",
+	"name": "Untitled Floor 1",
+	"layoutImage": {
+		"uuid": "1a60a6df-d770-48ad-8b00-b39d902d3781",
+		"imageUrl": "https://d1a9er7t5ytmcq.cloudfront.net/screenshots/0db2a0db-e304-4459-b3d6-3d961cb816c4/5f642b7d-ce8a-43f3-b38c-8b909d80e93f/Floor%20Planner.png",
+		"name": "screenshots/0db2a0db-e304-4459-b3d6-3d961cb816c4/5f642b7d-ce8a-43f3-b38c-8b909d80e93f/Floor Planner.png",
+		"imageName": "1a60a6df-d770-48ad-8b00-b39d902d3781",
+		"measurementType": "WITHOUT_MEASUREMENT",
+		"automationType": "AUTO"
+	},
+	"className": "GraphLinksModel",
+	"fpImage": "{\"fpImage\":\"\"}",
+	"fpScale": null,
+	"modelData": {
+		"units": "mm",
+		"unitsAbbreviation": "mm",
+		"unitsConversionFactor": "20",
+		"gridSize": "15.239999512320015",
+		"wallThickness": "100",
+		"preferences": {
+			"showWallGuidelines": true,
+			"showWallLengths": true,
+			"showWallAngles": false,
+			"showOnlySmallWallAngles": false,
+			"showGrid": true,
+			"gridSnap": false,
+			"showRoomName": false,
+			"isGuidedDragging": true
+		}
+	},
+	"commentNodes": [],
+	"floorWalls": {
+		"73b7f1a46e313f828f68f7f4e3191995": {
+			"objectId": "5fc68bdd-d8f9-424d-afdd-1cb718cd6cee",
+			"key": "73b7f1a46e313f828f68f7f4e3191995",
+			"category": "WallGroup",
+			"url": "https://ddnb1aopd6qzc.cloudfront.net/floorplanner/Marker.jpg",
+			"length": 22260.0,
+			"width": 0.0,
+			"height": 0.0,
+			"location": null,
+			"rotationAngle": null,
+			"caption": "wall A",
+			"marker": null,
+			"roomId": null,
+			"modelDisplayName": null,
+			"modelUrl": null,
+			"modelMaxWidth": 0.0,
+			"modelMinWidth": 0.0,
+			"startPoint": {
+				"className": "go.Point",
+				"x": -66403.484,
+				"y": -68114.914
+			},
+			"endPoint": {
+				"className": "go.Point",
+				"x": -44040.8,
+				"y": -68114.914
+			},
+			"thickness": 100,
+			"isGroup": true,
+			"smpt1": {
+				"className": "go.Point",
+				"x": -66353.484,
+				"y": -68064.914
+			},
+			"smpt2": {
+				"className": "go.Point",
+				"x": -66453.484,
+				"y": -68164.914
+			},
+			"empt1": {
+				"className": "go.Point",
+				"x": -44090.8,
+				"y": -68064.914
+			},
+			"empt2": {
+				"className": "go.Point",
+				"x": -43990.8,
+				"y": -68164.914
+			},
+			"name": null,
+			"wallSegments": [
+				"DEFAULT"
+			],
+			"wallDecorData": null,
+			"wallPattern": "NO_PATTERN",
+			"wallTileData": null,
+			"wallType": "BRICK",
+			"isDivider": false,
+			"wallHeight": 3000,
+			"innerWallEntities": {
+				"doors": {},
+				"windows": {}
+			},
+			"sectionQuoteDataList": null,
+			"modelAvailable": false
+		},
+		"cd02dc58679ed8e92b0b51327e585186": {
+			"objectId": "0539a490-51d9-4684-8a8e-72684ef16655",
+			"key": "cd02dc58679ed8e92b0b51327e585186",
+			"category": "WallGroup",
+			"url": "https://ddnb1aopd6qzc.cloudfront.net/floorplanner/Marker.jpg",
+			"length": 28760.0,
+			"width": 0.0,
+			"height": 0.0,
+			"location": null,
+			"rotationAngle": null,
+			"caption": "wall B",
+			"marker": null,
+			"roomId": null,
+			"modelDisplayName": null,
+			"modelUrl": null,
+			"modelMaxWidth": 0.0,
+			"modelMinWidth": 0.0,
+			"startPoint": {
+				"className": "go.Point",
+				"x": -44040.8,
+				"y": -68114.914
+			},
+			"endPoint": {
+				"className": "go.Point",
+				"x": -44040.8,
+				"y": -39248.797
+			},
+			"thickness": 100,
+			"isGroup": true,
+			"smpt1": {
+				"className": "go.Point",
+				"x": -44090.8,
+				"y": -68064.914
+			},
+			"smpt2": {
+				"className": "go.Point",
+				"x": -43990.8,
+				"y": -68164.914
+			},
+			"empt1": {
+				"className": "go.Point",
+				"x": -44090.8,
+				"y": -39298.797
+			},
+			"empt2": {
+				"className": "go.Point",
+				"x": -43990.8,
+				"y": -39198.797
+			},
+			"name": null,
+			"wallSegments": [
+				"DEFAULT"
+			],
+			"wallDecorData": null,
+			"wallPattern": "NO_PATTERN",
+			"wallTileData": null,
+			"wallType": "BRICK",
+			"isDivider": false,
+			"wallHeight": 3000,
+			"innerWallEntities": {
+				"doors": {},
+				"windows": {}
+			},
+			"sectionQuoteDataList": null,
+			"modelAvailable": false
+		},
+		"898588be8daa96c74197b40fe71db083": {
+			"objectId": "120530b0-25cc-40ab-b759-57bf5072e6a0",
+			"key": "898588be8daa96c74197b40fe71db083",
+			"category": "WallGroup",
+			"url": "https://ddnb1aopd6qzc.cloudfront.net/floorplanner/Marker.jpg",
+			"length": 22260.0,
+			"width": 0.0,
+			"height": 0.0,
+			"location": null,
+			"rotationAngle": null,
+			"caption": "wall C",
+			"marker": null,
+			"roomId": null,
+			"modelDisplayName": null,
+			"modelUrl": null,
+			"modelMaxWidth": 0.0,
+			"modelMinWidth": 0.0,
+			"startPoint": {
+				"className": "go.Point",
+				"x": -44040.8,
+				"y": -39248.797
+			},
+			"endPoint": {
+				"className": "go.Point",
+				"x": -66403.484,
+				"y": -39248.797
+			},
+			"thickness": 100,
+			"isGroup": true,
+			"smpt1": {
+				"className": "go.Point",
+				"x": -44090.8,
+				"y": -39298.797
+			},
+			"smpt2": {
+				"className": "go.Point",
+				"x": -43990.8,
+				"y": -39198.797
+			},
+			"empt1": {
+				"className": "go.Point",
+				"x": -66353.484,
+				"y": -39298.797
+			},
+			"empt2": {
+				"className": "go.Point",
+				"x": -66453.484,
+				"y": -39198.797
+			},
+			"name": null,
+			"wallSegments": [
+				"DEFAULT"
+			],
+			"wallDecorData": null,
+			"wallPattern": "NO_PATTERN",
+			"wallTileData": null,
+			"wallType": "BRICK",
+			"isDivider": false,
+			"wallHeight": 3000,
+			"innerWallEntities": {
+				"doors": {},
+				"windows": {}
+			},
+			"sectionQuoteDataList": null,
+			"modelAvailable": false
+		},
+		"5009f6439aa859fcf47a4ec29ba0aa36": {
+			"objectId": "845d4093-39c1-4bb4-bf20-96141fab8321",
+			"key": "5009f6439aa859fcf47a4ec29ba0aa36",
+			"category": "WallGroup",
+			"url": "https://ddnb1aopd6qzc.cloudfront.net/floorplanner/Marker.jpg",
+			"length": 28760.0,
+			"width": 0.0,
+			"height": 0.0,
+			"location": null,
+			"rotationAngle": null,
+			"caption": "wall D",
+			"marker": null,
+			"roomId": null,
+			"modelDisplayName": null,
+			"modelUrl": null,
+			"modelMaxWidth": 0.0,
+			"modelMinWidth": 0.0,
+			"startPoint": {
+				"className": "go.Point",
+				"x": -66403.484,
+				"y": -39248.797
+			},
+			"endPoint": {
+				"className": "go.Point",
+				"x": -66403.484,
+				"y": -68114.914
+			},
+			"thickness": 100,
+			"isGroup": true,
+			"smpt1": {
+				"className": "go.Point",
+				"x": -66353.484,
+				"y": -39298.797
+			},
+			"smpt2": {
+				"className": "go.Point",
+				"x": -66453.484,
+				"y": -39198.797
+			},
+			"empt1": {
+				"className": "go.Point",
+				"x": -66353.484,
+				"y": -68064.914
+			},
+			"empt2": {
+				"className": "go.Point",
+				"x": -66453.484,
+				"y": -68164.914
+			},
+			"name": null,
+			"wallSegments": [
+				"DEFAULT"
+			],
+			"wallDecorData": null,
+			"wallPattern": "NO_PATTERN",
+			"wallTileData": null,
+			"wallType": "BRICK",
+			"isDivider": false,
+			"wallHeight": 3000,
+			"innerWallEntities": {
+				"doors": {},
+				"windows": {}
+			},
+			"sectionQuoteDataList": null,
+			"modelAvailable": false
+		}
+	},
+	"createdOn": "2024-09-18T19:12:19.275+00:00",
+	"canvasRotationAngle": 0.0,
+	"floorPrice": 0.0,
+	"projectId": "0db2a0db-e304-4459-b3d6-3d961cb816c4",
+	"nucleusDbVersion": 10001,
+	"rooms": [
+		{
+			"id": "26ea64331e15abebe0671fc2f684aa62",
+			"name": "Bedroom",
+			"roomType": "Bedroom",
+			"layoutImage": null,
+			"sceneImages": [],
+			"roomImage": {
+				"roomTopViewImage": null,
+				"roomFloorPlanImage": null,
+				"perspectiveImageList": [],
+				"rayTracingImageList": [],
+				"manualScreenshots": null,
+				"customImages": null,
+				"roomTopViewDimensionsImage": null,
+				"lightingViewImage": null,
+				"elevationPlanImageData": null,
+				"elevationImageDataList": [],
+				"countertopImage": null,
+				"flooringImageData": null,
+				"falseCeilingData": {
+					"reflectedFalseCeilingView": null,
+					"crossSectionFalseCeilingView": null,
+					"falseCeilingView": null,
+					"falseCeilingOverview": null,
+					"paintFalseCeilingView": null,
+					"falseCeilingLightingView": null,
+					"falseCeilingElectricalLoopingView": null,
+					"falseCeilingElectricalView": null
+				},
+				"zoneGroupData": [],
+				"roomModules": null,
+				"roomWallpaperPaint2ddData": [],
+				"customWoodWorkView": null
+			},
+			"perspectiveImages": null,
+			"designStage": null,
+			"vaastuDirection": null,
+			"roomUpdatedTimestamp": 0,
+			"materialImageTimestamp": 0,
+			"roomDefaults": {
+				"qualityPreset": "AUTO",
+				"materialData": [
+					{
+						"productType": "Hinged",
+						"categoryId": "10003",
+						"subCategoryId": "10001",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Sliding-Inset",
+						"categoryId": "10003",
+						"subCategoryId": "10003",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Sliding-Overlay",
+						"categoryId": "10003",
+						"subCategoryId": "10005",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10013",
+							"name": "Mirror",
+							"materialId": "78fa35c7-f95f-4919-afaf-d3d9134ab0d3",
+							"colourCode": "10013",
+							"colourName": "Silver",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/d44158de-8496-48c0-b8fa-4878ce0636b1",
+							"type": "Mirror",
+							"isMirror": true,
+							"families": [
+								"10004",
+								"10005",
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10022",
+								"10035",
+								"10036",
+								"10038",
+								"10040",
+								"10041",
+								"10042",
+								"10043",
+								"10044",
+								"10046",
+								"10047",
+								"10048",
+								"10051",
+								"10054"
+							]
+						}
+					},
+					{
+						"productType": "Floor-to-Ceiling",
+						"categoryId": "10003",
+						"subCategoryId": "10038",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10001",
+							"name": "Night Black",
+							"materialId": "56ce4e1d-ed86-485e-85ed-75a8c0e14aaf",
+							"colourCode": "10001",
+							"colourName": "Night Black",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ce82134b-f496-421e-8492-6d99db94cc19",
+							"type": "Profi Lacquered Glass",
+							"isMirror": false,
+							"families": [
+								"10020"
+							]
+						}
+					},
+					{
+						"productType": "Slide and Fold",
+						"categoryId": "10003",
+						"subCategoryId": "10004",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10013",
+							"name": "Mirror",
+							"materialId": "78fa35c7-f95f-4919-afaf-d3d9134ab0d3",
+							"colourCode": "10013",
+							"colourName": "Silver",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/d44158de-8496-48c0-b8fa-4878ce0636b1",
+							"type": "Mirror",
+							"isMirror": true,
+							"families": [
+								"10004",
+								"10005",
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10022",
+								"10035",
+								"10036",
+								"10038",
+								"10040",
+								"10041",
+								"10042",
+								"10043",
+								"10044",
+								"10046",
+								"10047",
+								"10048",
+								"10051",
+								"10054"
+							]
+						}
+					},
+					{
+						"productType": "Versa Floor-to-Ceiling",
+						"categoryId": "10003",
+						"subCategoryId": "10100",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10001",
+							"name": "Night Black",
+							"materialId": "56ce4e1d-ed86-485e-85ed-75a8c0e14aaf",
+							"colourCode": "10001",
+							"colourName": "Night Black",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ce82134b-f496-421e-8492-6d99db94cc19",
+							"type": "Profi Lacquered Glass",
+							"isMirror": false,
+							"families": [
+								"10020"
+							]
+						}
+					},
+					{
+						"productType": "Versa Hinge Wardrobe",
+						"categoryId": "10003",
+						"subCategoryId": "10077",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10013",
+							"name": "Mirror",
+							"materialId": "78fa35c7-f95f-4919-afaf-d3d9134ab0d3",
+							"colourCode": "10013",
+							"colourName": "Silver",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/d44158de-8496-48c0-b8fa-4878ce0636b1",
+							"type": "Mirror",
+							"isMirror": true,
+							"families": [
+								"10004",
+								"10005",
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10022",
+								"10035",
+								"10036",
+								"10038",
+								"10040",
+								"10041",
+								"10042",
+								"10043",
+								"10044",
+								"10046",
+								"10047",
+								"10048",
+								"10051",
+								"10054"
+							]
+						}
+					},
+					{
+						"productType": "Flex Composite Floor-to-Ceiling",
+						"categoryId": "10003",
+						"subCategoryId": "10101",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10145",
+							"name": "Flex Ar Wild Pink-MB",
+							"materialId": "5028e08c-496d-4aa9-86af-d897e53166b5",
+							"colourCode": "10145",
+							"colourName": "Wild Pink",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/65ec85df-a554-417d-8762-cd0ae5dd85f5",
+							"type": "Flex Armadio Lacquered Glass",
+							"isMirror": false,
+							"families": [
+								"10020",
+								"10052"
+							]
+						}
+					},
+					{
+						"productType": "Bar Unit",
+						"categoryId": "10005",
+						"subCategoryId": "10025",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Entertainment Unit",
+						"categoryId": "10005",
+						"subCategoryId": "10026",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Foyer Unit",
+						"categoryId": "10005",
+						"subCategoryId": "10027",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Suspended Vanity Unit",
+						"categoryId": "10005",
+						"subCategoryId": "10032",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10071",
+							"name": "BWP Ply",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Pooja Unit",
+						"categoryId": "10005",
+						"subCategoryId": "10028",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Floor Standing Vanity Unit",
+						"categoryId": "10005",
+						"subCategoryId": "10033",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10071",
+							"name": "BWP Ply",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Crockery Unit",
+						"categoryId": "10005",
+						"subCategoryId": "10037",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Room Divider",
+						"categoryId": "10005",
+						"subCategoryId": "10042",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10141",
+							"name": "Normal Fluted glass",
+							"materialId": "c405f226-1e97-410b-be25-aede4924bb0d",
+							"colourCode": "10141",
+							"colourName": "Normal Fluted glass",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/76ee0037-4de4-4337-98bd-7b1b1d7a465e",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10004",
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047"
+							]
+						}
+					},
+					{
+						"productType": "Study Unit",
+						"categoryId": "10005",
+						"subCategoryId": "10029",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Frame and Shutter",
+						"categoryId": "10006",
+						"subCategoryId": "10014",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Box Loft",
+						"categoryId": "10006",
+						"subCategoryId": "10013",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Wall Mirror",
+						"categoryId": "10007",
+						"subCategoryId": "10017",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Book Shelf",
+						"categoryId": "10007",
+						"subCategoryId": "10019",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Bedside Table",
+						"categoryId": "10007",
+						"subCategoryId": "10018",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Chest of Drawer",
+						"categoryId": "10007",
+						"subCategoryId": "10020",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "HL-Juniors",
+						"categoryId": "10007",
+						"subCategoryId": "10075",
+						"carcass": {
+							"code": "10032",
+							"name": "Postlam PB-Junior",
+							"materialId": "c272f5df-d330-471f-8b84-4fcaccc357f1",
+							"colourCode": "12211",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/d455f15a-201d-422f-8053-dec51943a0a1",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10160",
+							"name": "Postlam PB-Junior",
+							"materialId": "846d777d-bc26-4c49-89cc-2783dc27015e",
+							"colourCode": "10876",
+							"colourName": "Creamy White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/71adcdf3-b866-488e-9056-1c4f7fdd3256",
+							"finishCode": "10039-10105",
+							"finishName": "HL Juniors Solid Suede"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Window Seating",
+						"categoryId": "10007",
+						"subCategoryId": "10022",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Wall Panelling",
+						"categoryId": "10007",
+						"subCategoryId": "10024",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "Wall Decor",
+						"categoryId": "10007",
+						"subCategoryId": "10021",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10075",
+							"name": "Hydrogaurd Plus HDF",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": "10073",
+							"name": "Clear",
+							"materialId": "1b79755b-738a-410a-952c-6f16fe8ab350",
+							"colourCode": "10073",
+							"colourName": "Clear",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/ec4096ae-e200-4bca-83de-ee3372955ac7",
+							"type": "Glass",
+							"isMirror": false,
+							"families": [
+								"10006",
+								"10011",
+								"10014",
+								"10016",
+								"10017",
+								"10038",
+								"10046",
+								"10047",
+								"10056"
+							]
+						}
+					},
+					{
+						"productType": "F-Hinged Wardrobe",
+						"categoryId": "10014",
+						"subCategoryId": "10104",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10071",
+							"name": "BWP Ply",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": null,
+							"name": null,
+							"materialId": null,
+							"colourCode": null,
+							"colourName": null,
+							"colourImage": null,
+							"type": null,
+							"isMirror": null,
+							"families": null
+						}
+					},
+					{
+						"productType": "F-Sliding-Inset Wardrobe",
+						"categoryId": "10014",
+						"subCategoryId": "10105",
+						"carcass": {
+							"code": "10002",
+							"name": "Prelam BWR Ply",
+							"materialId": "7d338652-4628-419c-b18c-f49b74ec335a",
+							"colourCode": "10002",
+							"colourName": "Frosty White",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/62b5766a-07d8-4f39-a250-7b0a26951557.jpg",
+							"type": "CABINET"
+						},
+						"shutter": {
+							"code": "10071",
+							"name": "BWP Ply",
+							"materialId": "6a16589b-0459-4361-901c-3842b192290d",
+							"colourCode": "12361",
+							"colourName": "Claret Red",
+							"colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/a43aa2d3-8c31-4cda-94c8-8d5f548f78dc",
+							"finishCode": "10004-10144",
+							"finishName": "Laminate Solid Soft Touch"
+						},
+						"glassMaterial": {
+							"code": null,
+							"name": null,
+							"materialId": null,
+							"colourCode": null,
+							"colourName": null,
+							"colourImage": null,
+							"type": null,
+							"isMirror": null,
+							"families": null
+						}
+					}
+				],
+				"defaultHandles": [
+					{
+						"categoryId": "10007",
+						"subCategoryId": "10019",
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Book Shelf",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10007",
+						"subCategoryId": "10018",
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Bedside Table",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10007",
+						"subCategoryId": "10020",
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Chest of Drawer",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10007",
+						"subCategoryId": "10075",
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "HL-Juniors",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10269,
+							"name": "Tunes_KN 12505_White",
+							"image": "/images/handles/Tunes_KN%2012505_White.jpg",
+							"finish": "White",
+							"pitch": 16.0,
+							"size": 30.0,
+							"budgetType": "Value"
+						}
+					},
+					{
+						"categoryId": "10007",
+						"subCategoryId": "10022",
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Window Seating",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10007",
+						"subCategoryId": "10021",
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Wall Decor",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10007",
+						"subCategoryId": "10024",
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Wall Panelling",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10069,
+							"name": "HETTICH_9211116_Brushed Stainless steel_32mm",
+							"image": "/images/handles/HETTICH_9211116_Brushed%20Stainless%20steel_32mm.jpg",
+							"finish": "Brushed Stainless steel",
+							"pitch": 32.0,
+							"size": 42.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10007",
+						"subCategoryId": "10023",
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Partition System",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10069,
+							"name": "HETTICH_9211116_Brushed Stainless steel_32mm",
+							"image": "/images/handles/HETTICH_9211116_Brushed%20Stainless%20steel_32mm.jpg",
+							"finish": "Brushed Stainless steel",
+							"pitch": 32.0,
+							"size": 42.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10007",
+						"subCategoryId": "10017",
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Wall Mirror",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10080,
+							"name": "BDT_SH-510-224 AT_Antique_224mm",
+							"image": "/images/handles/BDT_SH-510-224%20AT_Antique_224mm.jpg",
+							"finish": "Antique",
+							"pitch": 224.0,
+							"size": 305.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"subCategoryId": "10084",
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Elemental Inset",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10016,
+							"name": "EBCO_SH 3012-14-AL-CU_Aluminium Copper_448mm",
+							"image": "/images/handles/EBCO_SH%203012-14-AL-CU_Aluminium%20Copper_448mm.jpg",
+							"finish": "Aluminium Copper",
+							"pitch": 448.0,
+							"size": 456.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"subCategoryId": "10083",
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Elemental Hinged",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"subCategoryId": "10077",
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Versa Hinge Wardrobe",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"subCategoryId": "10001",
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Hinged",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"subCategoryId": "10100",
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Versa Floor-to-Ceiling",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10069,
+							"name": "HETTICH_9211116_Brushed Stainless steel_32mm",
+							"image": "/images/handles/HETTICH_9211116_Brushed%20Stainless%20steel_32mm.jpg",
+							"finish": "Brushed Stainless steel",
+							"pitch": 32.0,
+							"size": 42.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"subCategoryId": "10004",
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Slide and Fold",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"subCategoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Sliding-Inset",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10016,
+							"name": "EBCO_SH 3012-14-AL-CU_Aluminium Copper_448mm",
+							"image": "/images/handles/EBCO_SH%203012-14-AL-CU_Aluminium%20Copper_448mm.jpg",
+							"finish": "Aluminium Copper",
+							"pitch": 448.0,
+							"size": 456.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"subCategoryId": "10005",
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Sliding-Overlay",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10016,
+							"name": "EBCO_SH 3012-14-AL-CU_Aluminium Copper_448mm",
+							"image": "/images/handles/EBCO_SH%203012-14-AL-CU_Aluminium%20Copper_448mm.jpg",
+							"finish": "Aluminium Copper",
+							"pitch": 448.0,
+							"size": 456.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"subCategoryId": "10038",
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Floor-to-Ceiling",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10069,
+							"name": "HETTICH_9211116_Brushed Stainless steel_32mm",
+							"image": "/images/handles/HETTICH_9211116_Brushed%20Stainless%20steel_32mm.jpg",
+							"finish": "Brushed Stainless steel",
+							"pitch": 32.0,
+							"size": 42.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10014",
+						"subCategoryId": "10105",
+						"categoryName": "Storio",
+						"subCategoryName": "F-Sliding-Inset Wardrobe",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10016,
+							"name": "EBCO_SH 3012-14-AL-CU_Aluminium Copper_448mm",
+							"image": "/images/handles/EBCO_SH%203012-14-AL-CU_Aluminium%20Copper_448mm.jpg",
+							"finish": "Aluminium Copper",
+							"pitch": 448.0,
+							"size": 456.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10014",
+						"subCategoryId": "10104",
+						"categoryName": "Storio",
+						"subCategoryName": "F-Hinged Wardrobe",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10006",
+						"subCategoryId": "10013",
+						"categoryName": "Loft",
+						"subCategoryName": "Box Loft",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10006",
+						"subCategoryId": "10014",
+						"categoryName": "Loft",
+						"subCategoryName": "Frame and Shutter",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10091",
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Shelf",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10080,
+							"name": "BDT_SH-510-224 AT_Antique_224mm",
+							"image": "/images/handles/BDT_SH-510-224%20AT_Antique_224mm.jpg",
+							"finish": "Antique",
+							"pitch": 224.0,
+							"size": 305.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10090",
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Beds",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10080,
+							"name": "BDT_SH-510-224 AT_Antique_224mm",
+							"image": "/images/handles/BDT_SH-510-224%20AT_Antique_224mm.jpg",
+							"finish": "Antique",
+							"pitch": 224.0,
+							"size": 305.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10092",
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Storio M series",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10086",
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Foyer Unit",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10064",
+						"categoryName": "Storage",
+						"subCategoryName": "Fusion -M- Series",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10085",
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Entertainment",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10029",
+						"categoryName": "Storage",
+						"subCategoryName": "Study Unit",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10088",
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Study Unit",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10033",
+						"categoryName": "Storage",
+						"subCategoryName": "Floor Standing Vanity Unit",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10087",
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Puja Unit ",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10032",
+						"categoryName": "Storage",
+						"subCategoryName": "Suspended Vanity Unit",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10026",
+						"categoryName": "Storage",
+						"subCategoryName": "Entertainment Unit",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10025",
+						"categoryName": "Storage",
+						"subCategoryName": "Bar Unit",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10028",
+						"categoryName": "Storage",
+						"subCategoryName": "Pooja Unit",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					},
+					{
+						"categoryId": "10005",
+						"subCategoryId": "10027",
+						"categoryName": "Storage",
+						"subCategoryName": "Foyer Unit",
+						"handleType": "SHUTTER",
+						"partType": null,
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						}
+					}
+				]
+			},
+			"roomSkirtingNew": null,
+			"roomSkirting": null,
+			"roomAccessories": [],
+			"isSuggested": 0,
+			"suggestedRoomType": "null",
+			"fixture": {
+				"roomFixtures": {
+					"beams": {},
+					"columns": {},
+					"raisedPlatforms": {},
+					"sprinklers": {},
+					"bayWindows": {},
+					"sunkenEntitys": {},
+					"cutouts": {},
+					"spaces": {}
+				},
+				"wallParts": {
+					"outletDuctHashMap": {},
+					"wallniches": {},
+					"wallskirtings": {},
+					"cornices": {}
+				}
+			},
+			"walls": [],
+			"savedProducts": null,
+			"zoneGroupList": [],
+			"roomSettings": {
+				"golaProfileData": {
+					"profileType": "REGULAR",
+					"profileMaterial": null
+				},
+				"softClose": [
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10019",
+						"subCategoryName": "Book Shelf",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10018",
+						"subCategoryName": "Bedside Table",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10020",
+						"subCategoryName": "Chest of Drawer",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10075",
+						"subCategoryName": "HL-Juniors",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10022",
+						"subCategoryName": "Window Seating",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10021",
+						"subCategoryName": "Wall Decor",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10076",
+						"subCategoryName": "Modular Beds",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10024",
+						"subCategoryName": "Wall Panelling",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10023",
+						"subCategoryName": "Partition System",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10007",
+						"categoryName": "Miscelleneous",
+						"subCategoryId": "10017",
+						"subCategoryName": "Wall Mirror",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10013",
+						"categoryName": "D-Storage",
+						"subCategoryId": "10080",
+						"subCategoryName": "D-Vanity",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10013",
+						"categoryName": "D-Storage",
+						"subCategoryId": "10071",
+						"subCategoryName": "D-Pooja Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10013",
+						"categoryName": "D-Storage",
+						"subCategoryId": "10070",
+						"subCategoryName": "D-Study Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10013",
+						"categoryName": "D-Storage",
+						"subCategoryId": "10072",
+						"subCategoryName": "D-Shelf",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10013",
+						"categoryName": "D-Storage",
+						"subCategoryId": "10068",
+						"subCategoryName": "D-Foyer Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10013",
+						"categoryName": "D-Storage",
+						"subCategoryId": "10079",
+						"subCategoryName": "D-Beds",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10013",
+						"categoryName": "D-Storage",
+						"subCategoryId": "10078",
+						"subCategoryName": "D-Storio M series",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10013",
+						"categoryName": "D-Storage",
+						"subCategoryId": "10069",
+						"subCategoryName": "D-Entertainment",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10012",
+						"categoryName": "D-Wardrobe",
+						"subCategoryId": "10074",
+						"subCategoryName": "D-Sliding-Inset",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10012",
+						"categoryName": "D-Wardrobe",
+						"subCategoryId": "10098",
+						"subCategoryName": "D-Floor To Ceiling",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10012",
+						"categoryName": "D-Wardrobe",
+						"subCategoryId": "10067",
+						"subCategoryName": "D-Hinged",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10012",
+						"categoryName": "D-Wardrobe",
+						"subCategoryId": "10102",
+						"subCategoryName": "D-Flex Composite Floor-to-Ceiling",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10084",
+						"subCategoryName": "Elemental Inset",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10083",
+						"subCategoryName": "Elemental Hinged",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10094",
+						"subCategoryName": "O Series Hinged Wardrobe",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10099",
+						"subCategoryName": "Elemental Floor to Ceiling",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10077",
+						"subCategoryName": "Versa Hinge Wardrobe",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10101",
+						"subCategoryName": "Flex Composite Floor-to-Ceiling",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10001",
+						"subCategoryName": "Hinged",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10100",
+						"subCategoryName": "Versa Floor-to-Ceiling",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10004",
+						"subCategoryName": "Slide and Fold",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10103",
+						"subCategoryName": "Elemental Flex Composite Floor-to-Ceiling",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10003",
+						"subCategoryName": "Sliding-Inset",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10005",
+						"subCategoryName": "Sliding-Overlay",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10038",
+						"subCategoryName": "Floor-to-Ceiling",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10014",
+						"categoryName": "Storio",
+						"subCategoryId": "10105",
+						"subCategoryName": "F-Sliding-Inset Wardrobe",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10014",
+						"categoryName": "Storio",
+						"subCategoryId": "10104",
+						"subCategoryName": "F-Hinged Wardrobe",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10006",
+						"categoryName": "Loft",
+						"subCategoryId": "10095",
+						"subCategoryName": "O Series Frame and Shutter",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10006",
+						"categoryName": "Loft",
+						"subCategoryId": "10013",
+						"subCategoryName": "Box Loft",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10006",
+						"categoryName": "Loft",
+						"subCategoryId": "10014",
+						"subCategoryName": "Frame and Shutter",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10091",
+						"subCategoryName": "Elemental Shelf",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10090",
+						"subCategoryName": "Elemental Beds",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10092",
+						"subCategoryName": "Elemental Storio M series",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10086",
+						"subCategoryName": "Elemental Foyer Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10064",
+						"subCategoryName": "Fusion -M- Series",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10085",
+						"subCategoryName": "Elemental Entertainment",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10029",
+						"subCategoryName": "Study Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10088",
+						"subCategoryName": "Elemental Study Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10033",
+						"subCategoryName": "Floor Standing Vanity Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10087",
+						"subCategoryName": "Elemental Puja Unit ",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10032",
+						"subCategoryName": "Suspended Vanity Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10026",
+						"subCategoryName": "Entertainment Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10025",
+						"subCategoryName": "Bar Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10028",
+						"subCategoryName": "Pooja Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					},
+					{
+						"categoryId": "10005",
+						"categoryName": "Storage",
+						"subCategoryId": "10027",
+						"subCategoryName": "Foyer Unit",
+						"enabled": true,
+						"verticalType": null,
+						"hingeMake": "Tyrox",
+						"telescopicMake": "Tyrox",
+						"hingeMakeData": [
+							{
+								"hwType": "Blind",
+								"make": "Hettich",
+								"softClose": true
+							},
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "L Corner",
+								"make": "Tyrox",
+								"softClose": true
+							}
+						],
+						"telescopicMakeData": [
+							{
+								"hwType": "Regular",
+								"make": "Tyrox",
+								"softClose": true
+							},
+							{
+								"hwType": "Push to Open",
+								"make": "Hafele",
+								"softClose": true
+							}
+						]
+					}
+				],
+				"showMeasurementHelper": true,
+				"bloomStrength": 0.5,
+				"exposure": 0.5,
+				"hideAllLoftModules": false,
+				"thickness": 100,
+				"height": 3000,
+				"loftSize": null,
+				"timeOfDay": "",
+				"lights": [],
+				"wallLights": [],
+				"cameraPosition": {
+					"x": 0.0,
+					"y": 0.0,
+					"z": 0.0
+				},
+				"handles": [
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10007,
+						"subCategoryId": 10019,
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Book Shelf",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10007,
+						"subCategoryId": 10018,
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Bedside Table",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10007,
+						"subCategoryId": 10020,
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Chest of Drawer",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10269,
+							"name": "Tunes_KN 12505_White",
+							"image": "/images/handles/Tunes_KN%2012505_White.jpg",
+							"finish": "White",
+							"pitch": 16.0,
+							"size": 30.0,
+							"budgetType": "Value"
+						},
+						"partType": null,
+						"categoryId": 10007,
+						"subCategoryId": 10075,
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "HL-Juniors",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10007,
+						"subCategoryId": 10022,
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Window Seating",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10007,
+						"subCategoryId": 10021,
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Wall Decor",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10069,
+							"name": "HETTICH_9211116_Brushed Stainless steel_32mm",
+							"image": "/images/handles/HETTICH_9211116_Brushed%20Stainless%20steel_32mm.jpg",
+							"finish": "Brushed Stainless steel",
+							"pitch": 32.0,
+							"size": 42.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10007,
+						"subCategoryId": 10024,
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Wall Panelling",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10069,
+							"name": "HETTICH_9211116_Brushed Stainless steel_32mm",
+							"image": "/images/handles/HETTICH_9211116_Brushed%20Stainless%20steel_32mm.jpg",
+							"finish": "Brushed Stainless steel",
+							"pitch": 32.0,
+							"size": 42.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10007,
+						"subCategoryId": 10023,
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Partition System",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10080,
+							"name": "BDT_SH-510-224 AT_Antique_224mm",
+							"image": "/images/handles/BDT_SH-510-224%20AT_Antique_224mm.jpg",
+							"finish": "Antique",
+							"pitch": 224.0,
+							"size": 305.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10007,
+						"subCategoryId": 10017,
+						"categoryName": "Miscelleneous",
+						"subCategoryName": "Wall Mirror",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10016,
+							"name": "EBCO_SH 3012-14-AL-CU_Aluminium Copper_448mm",
+							"image": "/images/handles/EBCO_SH%203012-14-AL-CU_Aluminium%20Copper_448mm.jpg",
+							"finish": "Aluminium Copper",
+							"pitch": 448.0,
+							"size": 456.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10003,
+						"subCategoryId": 10084,
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Elemental Inset",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10003,
+						"subCategoryId": 10083,
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Elemental Hinged",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10003,
+						"subCategoryId": 10077,
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Versa Hinge Wardrobe",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10003,
+						"subCategoryId": 10001,
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Hinged",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10069,
+							"name": "HETTICH_9211116_Brushed Stainless steel_32mm",
+							"image": "/images/handles/HETTICH_9211116_Brushed%20Stainless%20steel_32mm.jpg",
+							"finish": "Brushed Stainless steel",
+							"pitch": 32.0,
+							"size": 42.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10003,
+						"subCategoryId": 10100,
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Versa Floor-to-Ceiling",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10003,
+						"subCategoryId": 10004,
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Slide and Fold",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10016,
+							"name": "EBCO_SH 3012-14-AL-CU_Aluminium Copper_448mm",
+							"image": "/images/handles/EBCO_SH%203012-14-AL-CU_Aluminium%20Copper_448mm.jpg",
+							"finish": "Aluminium Copper",
+							"pitch": 448.0,
+							"size": 456.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10003,
+						"subCategoryId": 10003,
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Sliding-Inset",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10016,
+							"name": "EBCO_SH 3012-14-AL-CU_Aluminium Copper_448mm",
+							"image": "/images/handles/EBCO_SH%203012-14-AL-CU_Aluminium%20Copper_448mm.jpg",
+							"finish": "Aluminium Copper",
+							"pitch": 448.0,
+							"size": 456.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10003,
+						"subCategoryId": 10005,
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Sliding-Overlay",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10069,
+							"name": "HETTICH_9211116_Brushed Stainless steel_32mm",
+							"image": "/images/handles/HETTICH_9211116_Brushed%20Stainless%20steel_32mm.jpg",
+							"finish": "Brushed Stainless steel",
+							"pitch": 32.0,
+							"size": 42.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10003,
+						"subCategoryId": 10038,
+						"categoryName": "Wardrobe",
+						"subCategoryName": "Floor-to-Ceiling",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10016,
+							"name": "EBCO_SH 3012-14-AL-CU_Aluminium Copper_448mm",
+							"image": "/images/handles/EBCO_SH%203012-14-AL-CU_Aluminium%20Copper_448mm.jpg",
+							"finish": "Aluminium Copper",
+							"pitch": 448.0,
+							"size": 456.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10014,
+						"subCategoryId": 10105,
+						"categoryName": "Storio",
+						"subCategoryName": "F-Sliding-Inset Wardrobe",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10014,
+						"subCategoryId": 10104,
+						"categoryName": "Storio",
+						"subCategoryName": "F-Hinged Wardrobe",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10006,
+						"subCategoryId": 10013,
+						"categoryName": "Loft",
+						"subCategoryName": "Box Loft",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10006,
+						"subCategoryId": 10014,
+						"categoryName": "Loft",
+						"subCategoryName": "Frame and Shutter",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10080,
+							"name": "BDT_SH-510-224 AT_Antique_224mm",
+							"image": "/images/handles/BDT_SH-510-224%20AT_Antique_224mm.jpg",
+							"finish": "Antique",
+							"pitch": 224.0,
+							"size": 305.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10091,
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Shelf",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10080,
+							"name": "BDT_SH-510-224 AT_Antique_224mm",
+							"image": "/images/handles/BDT_SH-510-224%20AT_Antique_224mm.jpg",
+							"finish": "Antique",
+							"pitch": 224.0,
+							"size": 305.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10090,
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Beds",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10092,
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Storio M series",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10086,
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Foyer Unit",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10064,
+						"categoryName": "Storage",
+						"subCategoryName": "Fusion -M- Series",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10085,
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Entertainment",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10029,
+						"categoryName": "Storage",
+						"subCategoryName": "Study Unit",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10088,
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Study Unit",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10033,
+						"categoryName": "Storage",
+						"subCategoryName": "Floor Standing Vanity Unit",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10087,
+						"categoryName": "Storage",
+						"subCategoryName": "Elemental Puja Unit ",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10032,
+						"categoryName": "Storage",
+						"subCategoryName": "Suspended Vanity Unit",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10026,
+						"categoryName": "Storage",
+						"subCategoryName": "Entertainment Unit",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10025,
+						"categoryName": "Storage",
+						"subCategoryName": "Bar Unit",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10028,
+						"categoryName": "Storage",
+						"subCategoryName": "Pooja Unit",
+						"moduleType": null
+					},
+					{
+						"handleData": {
+							"id": 10260,
+							"name": "Tyrox_CH-15060_160 NB_Nickel Brush_160mm",
+							"image": "/images/handles/Tyrox_CH-15060_160%20NB_Nickel%20Brush_160mm.jpg",
+							"finish": "Nickel Brush",
+							"pitch": 160.0,
+							"size": 168.0,
+							"budgetType": "Comfort"
+						},
+						"partType": null,
+						"categoryId": 10005,
+						"subCategoryId": 10027,
+						"categoryName": "Storage",
+						"subCategoryName": "Foyer Unit",
+						"moduleType": null
+					}
+				],
+				"internalHandles": [
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10084",
+						"subCategoryName": "Elemental Inset",
+						"handle": {
+							"handleId": 10037,
+							"name": "EBCO_DZK1 CP_Chrome Plated_17mm",
+							"finish": "Chrome Plated",
+							"height": 26.0,
+							"pitch": 17.0,
+							"imageUrl": "/images/handles/EBCO_DZK1%20CP_Chrome%20Plated_17mm.jpg"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10083",
+						"subCategoryName": "Elemental Hinged",
+						"handle": {
+							"handleId": 10037,
+							"name": "EBCO_DZK1 CP_Chrome Plated_17mm",
+							"finish": "Chrome Plated",
+							"height": 26.0,
+							"pitch": 17.0,
+							"imageUrl": "/images/handles/EBCO_DZK1%20CP_Chrome%20Plated_17mm.jpg"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10077",
+						"subCategoryName": "Versa Hinge Wardrobe",
+						"handle": {
+							"handleId": 10037,
+							"name": "EBCO_DZK1 CP_Chrome Plated_17mm",
+							"finish": "Chrome Plated",
+							"height": 26.0,
+							"pitch": 17.0,
+							"imageUrl": "/images/handles/EBCO_DZK1%20CP_Chrome%20Plated_17mm.jpg"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10001",
+						"subCategoryName": "Hinged",
+						"handle": {
+							"handleId": 10037,
+							"name": "EBCO_DZK1 CP_Chrome Plated_17mm",
+							"finish": "Chrome Plated",
+							"height": 26.0,
+							"pitch": 17.0,
+							"imageUrl": "/images/handles/EBCO_DZK1%20CP_Chrome%20Plated_17mm.jpg"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10100",
+						"subCategoryName": "Versa Floor-to-Ceiling",
+						"handle": {
+							"handleId": 10037,
+							"name": "EBCO_DZK1 CP_Chrome Plated_17mm",
+							"finish": "Chrome Plated",
+							"height": 26.0,
+							"pitch": 17.0,
+							"imageUrl": "/images/handles/EBCO_DZK1%20CP_Chrome%20Plated_17mm.jpg"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10004",
+						"subCategoryName": "Slide and Fold",
+						"handle": {
+							"handleId": 10037,
+							"name": "EBCO_DZK1 CP_Chrome Plated_17mm",
+							"finish": "Chrome Plated",
+							"height": 26.0,
+							"pitch": 17.0,
+							"imageUrl": "/images/handles/EBCO_DZK1%20CP_Chrome%20Plated_17mm.jpg"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10003",
+						"subCategoryName": "Sliding-Inset",
+						"handle": {
+							"handleId": 10037,
+							"name": "EBCO_DZK1 CP_Chrome Plated_17mm",
+							"finish": "Chrome Plated",
+							"height": 26.0,
+							"pitch": 17.0,
+							"imageUrl": "/images/handles/EBCO_DZK1%20CP_Chrome%20Plated_17mm.jpg"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10005",
+						"subCategoryName": "Sliding-Overlay",
+						"handle": {
+							"handleId": 10037,
+							"name": "EBCO_DZK1 CP_Chrome Plated_17mm",
+							"finish": "Chrome Plated",
+							"height": 26.0,
+							"pitch": 17.0,
+							"imageUrl": "/images/handles/EBCO_DZK1%20CP_Chrome%20Plated_17mm.jpg"
+						}
+					},
+					{
+						"categoryId": "10003",
+						"categoryName": "Wardrobe",
+						"subCategoryId": "10038",
+						"subCategoryName": "Floor-to-Ceiling",
+						"handle": {
+							"handleId": 10037,
+							"name": "EBCO_DZK1 CP_Chrome Plated_17mm",
+							"finish": "Chrome Plated",
+							"height": 26.0,
+							"pitch": 17.0,
+							"imageUrl": "/images/handles/EBCO_DZK1%20CP_Chrome%20Plated_17mm.jpg"
+						}
+					}
+				],
+				"visualData": null,
+				"ctrHeight": 20,
+				"softcloseEnabled": false,
+				"frameAndShutterEnabled": false,
+				"pushToOpenEnabled": false,
+				"existingClosedVisible": true,
+				"golaEnabled": false,
+				"loftEnabled": true,
+				"closedVisible": true,
+				"collisionEnabled": true,
+				"snappingEnabled": false,
+				"profileTypeFromRoomSettings": "REGULAR",
+				"profileMaterialByProfileData": null
+			},
+			"key": "26ea64331e15abebe0671fc2f684aa62",
+			"category": "RoomNode",
+			"boundaryWalls": [
+				{
+					"key": "73b7f1a46e313f828f68f7f4e3191995",
+					"direction": 1,
+					"objectId": null
+				},
+				{
+					"key": "5009f6439aa859fcf47a4ec29ba0aa36",
+					"direction": 1,
+					"objectId": null
+				},
+				{
+					"key": "898588be8daa96c74197b40fe71db083",
+					"direction": 1,
+					"objectId": null
+				},
+				{
+					"key": "cd02dc58679ed8e92b0b51327e585186",
+					"direction": 1,
+					"objectId": null
+				}
+			],
+			"fill": "#FFD6D4",
+			"loc": {
+				"className": null,
+				"x": -3317.6743,
+				"y": -3403.2458
+			},
+			"length": 1438.306,
+			"breadth": 1113.1343,
+			"area": 1601027.8,
+			"isSelected": false,
+			"roomFittings": {
+				"floorTile": null,
+				"counterTop": null,
+				"wallTileData": null,
+				"trueCeilingData": {
+					"ceilingId": "0d73fc4e-23b1-45d2-a1d5-4df01de9e031",
+					"ceilingDecorMap": null
+				}
+			},
+			"falseCeilingData": {
+				"falseCeilingId": null,
+				"projectId": null,
+				"floorId": null,
+				"roomId": null,
+				"fcHorizontalSkuPrice": 0.0,
+				"fcVerticalSkuPrice": 0.0,
+				"fcCoveVerticalSkuPrice": 0.0,
+				"name": "False Ceiling",
+				"groups": {},
+				"fcLength": 0.0,
+				"fcWidth": 0.0,
+				"fcRunningLength": 0.0,
+				"fcCoveRunningLength": 0.0,
+				"genericServiceId": [
+					null,
+					null,
+					null
+				],
+				"copiedFCComponentId": null,
+				"roomType": null
+			},
+			"dqcViolations": [],
+			"sectionPlane": [],
+			"roomShape": "Rect-0",
+			"height": 150.0,
+			"roomPriceTotal": {
+				"looseFurniturePrice": 0.0,
+				"modulesPrice": 0.0,
+				"appliancePrice": 0.0,
+				"servicePrice": 0.0,
+				"pvcSkirtingPrice": 0.0,
+				"roomAccessoryPrice": 0.0,
+				"hardwarePrice": 0.0,
+				"dealerScopePrice": 0.0,
+				"totalPrice": 0.0,
+				"previousTotal": 0.0,
+				"initial": false
+			},
+			"drawingUrl": null,
+			"categoryWise2DD": null,
+			"annotation": "R0",
+			"referenceId": [],
+			"hardware": null,
+			"nucleusDbVersion": 10001,
+			"metaData": {
+				"oldRoomId": "",
+				"action": "NEW"
+			},
+			"roomSelectedForQuote": true,
+			"ignoreErrorsFor2DDrawings": false,
+			"isDoowUp": false,
+			"visualizationRequired": true,
+			"floorId": "5f642b7d-ce8a-43f3-b38c-8b909d80e93f",
+			"familyApplicableFailed": null,
+			"unitEntries": [],
+			"oldId": null,
+			"doowUp": false,
+			"profileTypeOfRoomFromRoomSettings": "REGULAR",
+			"roomVersion": null
+		}
+	],
+	"stoneCountertopList": null
+}
