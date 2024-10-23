@@ -6,7 +6,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import utility.UpdateJsons;
 
-public class TwoDimagesTest extends Index{
+public class TwoDimagesTest extends TestConfig {
 
     @Test
     public void test(){

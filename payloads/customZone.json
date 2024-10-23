@@ -1,1 +1,18 @@
-{"rotation":{"x":0,"y":90,"z":0},"zoneType":"DEFAULT","zoneName":"DEFAULT1729152073064","subCategoryId":"10011","position":{"x":4409.5,"y":0,"z":-2926},"categoryName":"kitchen","categoryId":"10001","subCategoryName":"Floor Standing"}
+{
+  "zoneType": "DEFAULT",
+  "zoneName": "DEFAULT1729656684928",
+  "categoryId": "10003",
+  "subCategoryId": "10001",
+  "categoryName": "Wardrobe",
+  "subCategoryName": "Hinged",
+  "position": {
+    "x": 4843,
+    "y": 0,
+    "z": -2037
+  },
+  "rotation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

@@ -2,6 +2,7 @@ package configurator;
 
 import io.restassured.response.Response;
 import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
 
 import java.io.File;
 import java.util.HashMap;
@@ -17,6 +18,31 @@ public class ApiService {
                 .headers(headers)
                 .contentType("application/json")
                 .body(payload)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+    public static Response invokePostRequest(String url, JSONArray data, Map<String, String> headers) {
+
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(data)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokePostRequest(String url, JSONObject data, Map<String, String> headers) {
+
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(data)
                 .when()
                 .post(url)
                 .then()

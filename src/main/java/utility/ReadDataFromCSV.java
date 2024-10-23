@@ -87,8 +87,7 @@ public class ReadDataFromCSV {
         }
         return dataArray;
     }
-
-    public List<Map<String, String>> readCSVAsListOfMaps(String path) throws IOException {
+    public List<Map<String, String>> readCSVAsListOfMaps() throws IOException {
         List<Map<String, String>> dataList = new ArrayList<>();
 
         try (CSVReader reader = new CSVReader(new FileReader(path))) {
@@ -105,8 +104,8 @@ public class ReadDataFromCSV {
         } catch (IOException | CsvValidationException e) {
             throw new IOException("Error reading CSV file: " + e.getMessage(), e);
         }
-
         return dataList;
     }
+
 }
 

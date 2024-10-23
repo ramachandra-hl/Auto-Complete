@@ -1,5 +1,3 @@
 s.no,Room Type ,Room Name ,Furniture Type,categoryName,CategoryID,subCategoryName,SubCategoryID,ModuleId,width,depth,height,aliasName,CarcassCode,CarcassName,CarcassColourName,ShutterCoreCode,ShutterCoreName,ShutterFinishCode,ShutterFinishName,ShutterCategory,ShutterColourCode,internalId,section,accessoryCode
-1,Bedroom,BedRoom,Fitted Furniture,Storage,10005,Study Unit,10029,10251,450,330,600,,10002,Prelam BWR Ply,Frosty White,10075,Hydrogaurd Plus HDF,10004-10124,Laminate Stone Textured,WOODEN,11134,,,
-2,LivingRoom,LivingRoom,Fitted Furniture,Loft,10006,Box Loft,10013,10385,500,430,700,,10002,Prelam BWR Ply,Frosty White,10075,Hydrogaurd Plus HDF,10004-10124,Laminate Stone Textured,WOODEN,11134,,,
-3,LivingRoom,LivingRoom,Wardrobe,Wardrobe,10003,Hinged,10001,10198,850,560,2100,DEFAULT1729164784380,10002,Prelam BWR Ply,Frosty White,10075,Hydrogaurd Plus HDF,10004-10124,Laminate Stone Textured,WOODEN,11134,13503,MID,10424
-4,Kitchen,kitchen,kitchen,kitchen,10001,Floor Standing,10011,12241,600,560,550,,,,,,,,,,,,,
+1,LivingRoom,LivingRoom,Wardrobe,Wardrobe,10003,Hinged,10001,10198,850,560,2100,DEFAULT1729164784380,10002,Prelam BWR Ply,Frosty White,10075,Hydrogaurd Plus HDF,10004-10124,Laminate Stone Textured,WOODEN,11134,13503,MID,10424
+2,Kitchen,kitchen,kitchen,kitchen,10001,Floor Standing,10011,12241,600,560,550,,,,,,,,,,,,,

@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class RoomWallAndEnvironmentalFileManagementTest extends Index {
+public class RoomWallAndEnvironmentalFileManagementTest extends TestConfig {
 
     @Test
     void createWallRoomAndDownloadEnvironmentalFiles() {

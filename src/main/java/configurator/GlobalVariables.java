@@ -1,6 +1,7 @@
 package configurator;
 
 import com.aventstack.extentreports.ExtentReports;
+import org.openqa.selenium.WebDriver;
 
 import java.util.Properties;
 
@@ -15,4 +16,7 @@ public class GlobalVariables {
 	public static String deviceType = "Desktop";
 	public static int implicitWaitTimeout;
 	public static String executedBy;
+	public static String url;
+	public static String browser;
+	public static WebDriver driver;
 }

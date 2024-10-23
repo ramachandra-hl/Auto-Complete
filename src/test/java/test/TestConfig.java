@@ -6,7 +6,7 @@ import utility.PropertiesReader;
 
 import java.util.Map;
 
-public class Index extends BaseClass {
+public class TestConfig extends BaseClass {
     // Store necessary variables
     String projectID = PropertiesReader.projectID;
     String floorID = PropertiesReader.floorID;

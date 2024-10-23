@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-public class RoomAndWallCreationTest extends Index {
+public class RoomAndWallCreationTest extends TestConfig {
 
     @Test(dataProvider = "DetailsList")
     public void ModuleAdditionWrtInternalsAndAccessories(Map<String, String> roomDetails) throws IOException, ParseException {
@@ -138,8 +138,8 @@ public class RoomAndWallCreationTest extends Index {
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
         String csvPath = "CSVinputs/module1.csv";
-        ReadDataFromCSV csvReader = new ReadDataFromCSV();
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps(csvPath);
+        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
+        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 
         System.out.println(details);
         System.out.println(details.size());

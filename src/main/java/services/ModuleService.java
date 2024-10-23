@@ -1,6 +1,7 @@
 package services;
 
 import io.restassured.response.Response;
+import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 
@@ -37,11 +38,12 @@ public class ModuleService {
     public Response addModule(String projectId, String floorId, String roomId, String zoneID, String moduleID, String fileName, Map<String, String> token) {
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
         Response response1 = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, fileName, token);
-        // System.out.println(response1.body().asPrettyString());
+         System.out.println(response1.body().asPrettyString());
         Assert.assertEquals(200, response1.statusCode());
 
         return response1;
     }
+
 
     public Response deleteModule(String projectId, String floorId, String roomId, String unitEntryID, String fileName, Map<String, String> token) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryID + "/module", fileName, token);
@@ -52,6 +54,12 @@ public class ModuleService {
 
     public Response addCustomZone(String projectId, String floorId, String roomId, String filename, Map<String, String> token) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", filename, token);
+        Assert.assertEquals(200, response.statusCode());
+        return response;
+    }
+
+    public Response addCustomZone(String projectId, String floorId, String roomId, JSONObject data, Map<String, String> token) {
+        response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         Assert.assertEquals(200, response.statusCode());
         return response;
     }

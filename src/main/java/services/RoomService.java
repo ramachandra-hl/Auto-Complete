@@ -4,6 +4,7 @@ import configurator.BaseClass;
 import io.restassured.response.Response;
 import org.apache.logging.log4j.Level;
 import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -47,6 +48,22 @@ public class RoomService {
 
     public Response createRoom(String projectId, String floorId, Map<String, String> token, String fileName) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", fileName, token);
+//        System.out.println(response.body().asPrettyString());
+        Assert.assertEquals(200, response.statusCode());
+        return response;
+    }
+    public Response createWall(String projectId, String floorId, Map<String, String> token, JSONArray data) {
+
+        response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", data, token);
+        System.out.println(response.body().asPrettyString());
+        Assert.assertEquals(200, response.statusCode());
+//
+
+        return response;
+    }
+
+    public Response createRoom(String projectId, String floorId, Map<String, String> token, JSONObject data) {
+        response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", data, token);
 //        System.out.println(response.body().asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         return response;

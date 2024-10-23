@@ -16,11 +16,7 @@ public class UpdateJsons {
         public static void updatePayload(Map<String, String> map, String filename)  {
             JSONObject jsonObject = readJsonFile(filename);
             map.forEach(jsonObject::put);
-            try {
-                writeJsonFile(filename, jsonObject);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+            writeJsonFile(filename, jsonObject);
         }
 
         public static void updatePayload(Map<String, Object> map, String filename, String nestedObjectName) throws IOException, ParseException {
@@ -64,7 +60,7 @@ public class UpdateJsons {
         }
 
         // Writes a JSONObject to a JSON file
-        private static void writeJsonFile(String filepath, JSONObject jsonObject) throws IOException {
+        public static void writeJsonFile(String filepath, JSONObject jsonObject)  {
             try (FileOutputStream outputStream = new FileOutputStream(filepath)) {
                 byte[] strToBytes = jsonObject.toJSONString().getBytes();
                 outputStream.write(strToBytes);
@@ -72,6 +68,14 @@ public class UpdateJsons {
                 System.out.println(e);
             }
         }
+    public static void writeJsonFile(String filepath, JSONArray jsonArray)  {
+        try (FileOutputStream outputStream = new FileOutputStream(filepath)) {
+            byte[] strToBytes = jsonArray.toJSONString().getBytes();
+            outputStream.write(strToBytes);
+        }catch (Exception e){
+            System.out.println(e);
+        }
+    }
 
         public static JSONObject responseToJSONObject(Response response) throws Exception {
             JSONParser parser = new JSONParser();
