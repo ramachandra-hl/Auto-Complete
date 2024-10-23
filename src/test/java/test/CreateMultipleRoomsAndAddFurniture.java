@@ -15,11 +15,11 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-public class CreateMultipleRoomsAndFurniture extends TestConfig {
+public class CreateMultipleRoomsAndAddFurniture extends TestConfig {
 
 
     @Test
-    public void createRoomAndFurniture() throws IOException, InterruptedException, ParseException {
+    public void createRoomAndAddingFurniture() throws IOException, InterruptedException, ParseException {
         String csvPath = "CSVinputs/module1.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
