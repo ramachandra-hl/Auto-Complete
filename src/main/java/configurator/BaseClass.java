@@ -4,6 +4,8 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.slf4j.event.Level;
 import org.testng.ITestContext;
 import org.testng.ITestResult;
@@ -23,6 +25,7 @@ public class BaseClass extends ApiService{
     private static final Logger log = LogManager.getLogger(BaseClass.class);
     public static ExtentTest extentTest;
     protected static HashMap<String, String> testData = new HashMap<>();
+    public static WebDriver webDriver;
     public BaseClass(){
         addToTestData("Configurations/CommonConfig.properties", testData);
     }

@@ -79,7 +79,6 @@ public class CreateMultipleRoomsAndFurniture extends TestConfig {
            JSONObject customZoneData =  Utilities.updatePositionInModule(count, zoneData);
 
 
-
             // Creating wall
             ReporterInfo("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
             Response wallResponse = roomService.createWall(projectID, floorID, token, wall);
@@ -152,7 +151,6 @@ public class CreateMultipleRoomsAndFurniture extends TestConfig {
                     ReporterPass("Internal accessories added successfully.");
                 }
             }
-
         }
     }
 
