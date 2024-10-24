@@ -27,7 +27,6 @@ public class FurnitureAdditionTest extends TestConfig {
         Map<String, String> roomParams = new HashMap<>();
         roomParams.put("roomType", "Livingroom");
         JSONObject room = Utilities.updateRoomDetails(roomParams, wall);
-        int check = 1;
         roomService.deleteAllRoomsAndWalls(projectID, floorID, token);
 
         ReporterInfo("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
@@ -45,7 +44,6 @@ public class FurnitureAdditionTest extends TestConfig {
         System.out.println(roomId);
 
         for (Map<String, String> roomDetails : details) {
-            check++;
             System.out.println(roomDetails);
             String width = roomDetails.get("width");
             String depth = roomDetails.get("depth");
@@ -68,8 +66,8 @@ public class FurnitureAdditionTest extends TestConfig {
 
             // Adding module
             ReporterInfo("Checking module dimensions for module ID: " + moduleId);
-            // boolean dimensionCheck = synapseService.getModuleDimension(categoryId, subCategoryId, moduleId, width, depth, height);
-            // Assert.assertTrue(dimensionCheck, "Module dimensions do not match.");
+             boolean dimensionCheck = synapseService.checkModuleDimension(moduleId, width, depth, height);
+             Assert.assertTrue(dimensionCheck, "Module dimensions do not match.");
             ReporterPass("Module dimensions verified successfully.");
 
             Response moduleResponse = moduleService.addModule(projectID, floorID, roomId, zoneId, moduleId, modulePayloadPath, token);

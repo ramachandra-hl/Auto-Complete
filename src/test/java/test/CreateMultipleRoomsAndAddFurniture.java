@@ -103,10 +103,10 @@ public class CreateMultipleRoomsAndAddFurniture extends TestConfig {
 
             // Adding module
             ReporterInfo("Checking module dimensions for module ID: " + moduleId);
-          //  boolean dimensionCheck = synapseService.getModuleDimension(categoryId, subCategoryId, moduleId, width, depth, height);
-        //    Assert.assertTrue(dimensionCheck, "Module dimensions do not match.");
+            boolean dimensionCheck = synapseService.checkModuleDimension( moduleId, width, depth, height);
+            Assert.assertTrue(dimensionCheck, "Module dimensions do not match.");
             ReporterPass("Module dimensions verified successfully.");
-            Thread.sleep(2000);
+
 
             Response moduleResponse = moduleService.addModule(projectID, floorID, roomId, zoneId, moduleId, modulePayloadPath, token);
             Assert.assertEquals(moduleResponse.getStatusCode(), 200, "Expected status code 200 for addModule");
@@ -142,7 +142,7 @@ public class CreateMultipleRoomsAndAddFurniture extends TestConfig {
                     Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
                     Assert.assertEquals(internalResponse.getStatusCode(), 200, "Expected status code 200 for addInternalComponent");
                     ReporterPass("Internal component added successfully.");
-                    wardrobeInternalId = getWardrobeInternalId(internalResponse, internalId);
+                    wardrobeInternalId = moduleService.getWardrobeInternalId(internalResponse, internalId);
                 }
 
                 if (accessaryCode.isEmpty()) {
@@ -152,21 +152,5 @@ public class CreateMultipleRoomsAndAddFurniture extends TestConfig {
                 }
             }
         }
-    }
-
-    public String getWardrobeInternalId(Response response, String internalId) {
-        String wardrobeInternalId = "";
-        List<Map<String, Object>> miqModules = response.jsonPath().getList("miqModules");
-        for (Map<String, Object> miqModule : miqModules) {
-            List<Map<String, String>> wardrobeInternals = (List<Map<String, String>>) miqModule.get("wardrobeInternals");
-            for (Map<String, String> wardrobeInternal : wardrobeInternals) {
-                String internals = String.valueOf(wardrobeInternal.get("internalId"));
-                if (internals.equals(internalId)) {
-                    wardrobeInternalId = wardrobeInternal.get("objectId");
-                    System.out.println(wardrobeInternal.get("objectId"));
-                }
-            }
-        }
-        return wardrobeInternalId;
     }
 }

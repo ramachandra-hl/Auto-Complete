@@ -9,4 +9,6 @@ public class PropertiesReader extends BaseClass {
     public static String token = testData.get("token");
    public  static String   synapseUrl= testData.get("synapseUrl");
    public static String nucleusUrl = testData.get("nucleusUrl");
+   public static String priceVersion = testData.get("priceVersion");
+   public static  String orderProfileType = testData.get("orderProfileType");
 }

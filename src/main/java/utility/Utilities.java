@@ -13,7 +13,7 @@ import java.util.UUID;
 
 public class Utilities {
 
-    public static String generateUniqueKeyAndID() {
+    public  String generateUniqueKeyAndID() {
         UUID uuid = UUID.randomUUID();
         return uuid.toString().replace("-", "");
     }
@@ -40,7 +40,8 @@ public class Utilities {
             JSONArray wallData = (JSONArray) jsonParser.parse(readerWall);
             wallData.forEach(value -> {
                 JSONObject eachWall = (JSONObject) value;
-                String uniqueKey = generateUniqueKeyAndID();
+                Utilities utilities = new Utilities();
+                String uniqueKey =utilities.generateUniqueKeyAndID();
 
                 eachWall.put("key", uniqueKey);
                 JSONObject endPoint = (JSONObject) eachWall.get("endPoint");
@@ -68,7 +69,8 @@ public class Utilities {
 
     public static JSONObject updateRoomDetails(Map roomDetails, JSONArray walls) throws IOException {
         JSONParser jsonParser = new JSONParser();
-        String uniqueKey = generateUniqueKeyAndID();
+        Utilities utilities = new Utilities();
+        String uniqueKey =utilities.generateUniqueKeyAndID();
         String filePath = "payloads/room.json";
         JSONObject UpdatedRoomData = null;
         try {
@@ -109,7 +111,38 @@ public class Utilities {
 
 
             boundaries.put("x", currentX + position);
+//            boundaries.put("z", currentZ-(position/2));
 
+            // Update customZoneData with values from zoneData
+            for (Map.Entry<String, String> entry : zoneData.entrySet()) {
+                customZoneData.put(entry.getKey(), entry.getValue());
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return customZoneData;
+    }
+
+    public static JSONObject updatePositionInModule( JSONObject customzone, Map<String, String> zoneData)  {
+        JSONObject customZoneData = null;
+        try {
+            customZoneData = customzone;
+            // Update customZoneData with values from zoneData
+            for (Map.Entry<String, String> entry : zoneData.entrySet()) {
+                customZoneData.put(entry.getKey(), entry.getValue());
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return customZoneData;
+    }
+
+    public static JSONObject updatePositionInCustomZone( String filePath, Map<String, String> zoneData)  {
+        JSONParser jsonParser = new JSONParser();
+        JSONObject customZoneData = null;
+        try {
+            FileReader readerRoom = new FileReader(filePath);
+            customZoneData = (JSONObject) jsonParser.parse(readerRoom);
             // Update customZoneData with values from zoneData
             for (Map.Entry<String, String> entry : zoneData.entrySet()) {
                 customZoneData.put(entry.getKey(), entry.getValue());

@@ -30,8 +30,6 @@ public class RoomService {
     public Response getProjectDetails(String projectId, Map<String, String> token) {
 
         response = invokeGetRequest(baseURl + "/api/v1.0/project/" + projectId, token);
-//		System.out.println(baseScUrl + "/api/v1.0/project/" + projectId);
-//		System.out.println(response.body().asPrettyString());
         Assert.assertEquals(response.statusCode(), 200, response.body().asPrettyString());
         return response;
 
@@ -41,36 +39,28 @@ public class RoomService {
 
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", fileName, token);
         Assert.assertEquals(200, response.statusCode());
-//         System.out.println(response.body().asPrettyString());
-
         return response;
     }
 
     public Response createRoom(String projectId, String floorId, Map<String, String> token, String fileName) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", fileName, token);
-//        System.out.println(response.body().asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         return response;
     }
     public Response createWall(String projectId, String floorId, Map<String, String> token, JSONArray data) {
 
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", data, token);
-        System.out.println(response.body().asPrettyString());
         Assert.assertEquals(200, response.statusCode());
-//
-
         return response;
     }
 
     public Response createRoom(String projectId, String floorId, Map<String, String> token, JSONObject data) {
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", data, token);
-//        System.out.println(response.body().asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         return response;
     }
 
     public Response deleteRoom(String projectId, String floorId, String roomId, Map<String, String> token) {
-//        System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId);
         response = invokeDeleteRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId, token);
         Assert.assertEquals(200, response.statusCode());
         return response;
@@ -87,9 +77,7 @@ public class RoomService {
         List<String> roomIds = (List<String>) projectDetails.jsonPath().getList("floors.rooms.id").get(0);
         Set<Object> walllIds = projectDetails.jsonPath().getMap("floors.floorWalls[0]").keySet();
         if (roomIds != null && !roomIds.isEmpty()) {
-//            System.out.println(roomIds);
             for (String roomId : roomIds) {
-//                System.out.println(roomId);
                 Response res1 = deleteRoom(projectId, floorId, roomId, headers);
             }
             JSONArray jsonArray = new JSONArray();
@@ -168,7 +156,6 @@ Map<String, String> payload = new HashMap<>();
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room",
                 jsonFile, token);
         Assert.assertEquals(200, response.statusCode());
-//        System.out.println(response.body().asPrettyString());
         List<Map<String, String>> roomdetails = response.jsonPath().getList("rooms");
         return roomdetails.get(0).get("id");
 

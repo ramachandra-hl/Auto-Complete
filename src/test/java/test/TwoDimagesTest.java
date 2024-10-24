@@ -25,7 +25,6 @@ public class TwoDimagesTest extends TestConfig {
             Response roomRes = roomService.createRoom(projectID, floorID, token, roomPayloadPath);
             Assert.assertEquals(roomRes.getStatusCode(), 200, "Expected status code 200 for createRoom");
             String roomId = (String) UpdateJsons.readJsonFile(roomPayloadPath).get("id");
-//            System.out.println("room" +roomRes.asPrettyString()+"end");
             ReporterPass("Room created successfully with roomId: " + roomId);
 
             // Adding unit entry
@@ -34,10 +33,7 @@ public class TwoDimagesTest extends TestConfig {
             Assert.assertEquals(unitRes.getStatusCode(), 200, "Expected status code 200 for addUnitEntry");
             ReporterPass("Unit entry added successfully");
             String unitId = unitRes.asPrettyString();
-//            System.out.println("unit" +unitId);
-//            System.out.println(unitRes.body().asPrettyString());
           Response rr =   roomService.getProjectDetails(projectID, token);
-//            System.out.println(rr.asPrettyString());
 
             twoDImageService.generate2DImages(projectID,floorID,roomId, token);
 

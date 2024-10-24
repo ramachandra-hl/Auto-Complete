@@ -10,7 +10,6 @@ public class GlobalVariables {
 	public static String baseURL;
 	public static String currentExtentReportDir;
 	public static String baseDir;
-//	public static String executedBy="Sagar Dhal";
 
 	public static ExtentReports extentReports;
 	public static String deviceType = "Desktop";
@@ -19,4 +18,7 @@ public class GlobalVariables {
 	public static String url;
 	public static String browser;
 	public static WebDriver driver;
+	public static String priceVersion;
+	public static String orderProfileType;
+	public static String synapseUrl;
 }

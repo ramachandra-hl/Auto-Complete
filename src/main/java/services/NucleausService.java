@@ -31,10 +31,4 @@ public class NucleausService {
         return response.jsonPath().getString("access_token");
     }
 
-    @Test
-    public void dd(){
-        Response res = getModuleDetailsFromNucleus("10197");
-        System.out.println(res.asPrettyString());
-    }
-
 }
