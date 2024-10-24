@@ -4,8 +4,8 @@ import io.restassured.response.Response;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import services.NucleausService;
 import utility.ReadDataFromCSV;
 import utility.UpdateJsons;
 import utility.Utilities;
@@ -15,31 +15,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static utility.PropertiesReader.synapseUrl;
-
 public class CreateRoomBasedOnType extends TestConfig {
-    private String csvPath = "CSVinputs/data.csv";
-    private ReadDataFromCSV csvReader;
-    private List<Map<String, String>> data;
 
     Map<String, String> listOfRooms = new HashMap<>();
     String roomId = "";
     Map<String, String> roomParams = new HashMap<>();
     Map<String, JSONObject> listOfCustomZonesData = new HashMap<>();
 
-    public CreateRoomBasedOnType() throws IOException {
-        csvReader = new ReadDataFromCSV(csvPath);
-        data = csvReader.readCSVAsListOfMaps();
-    }
+    @Test(dataProvider = "DetailsList")
+    void processMultipleRoomTypes(Map<String, String> roomDetails) throws IOException, ParseException, InterruptedException {
 
-
-    @Test
-    void processMultipleRoomTypes() throws IOException, ParseException, InterruptedException {
-
-
-        roomService.deleteAllRoomsAndWalls(projectID, floorID, token);
-
-        for (Map<String, String> roomDetails : data) {
             String roomType = roomDetails.get("Room Type");
             String roomName = roomDetails.get("Room Name");
             roomParams.put("roomType", roomType);
@@ -74,7 +59,6 @@ public class CreateRoomBasedOnType extends TestConfig {
             moduleData.put("height", height);
 
             //internal data
-
             String internalId = roomDetails.get("internalId");
             String section = roomDetails.get("section");
             String accessaryCode = roomDetails.get("accessoryCode");
@@ -116,7 +100,6 @@ public class CreateRoomBasedOnType extends TestConfig {
 
                         break;
                     default:
-
                         break;
                 }
                 customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
@@ -193,13 +176,24 @@ public class CreateRoomBasedOnType extends TestConfig {
                 }
             }
         }
-    }
 
-    @Test
-    public void dd(){
-        NucleausService nucleausService = new NucleausService();
-        Response res = nucleausService.getModuleDetailsFromNucleus("10197");
-        System.out.println(res.asPrettyString());
+
+
+
+    @DataProvider(name = "DetailsList")
+    public Map[] DataProvider() throws IOException {
+        String csvPath = "CSVinputs/data.csv";
+        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
+        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
+
+        System.out.println(details);
+        System.out.println(details.size());
+
+        Map[] data = new Map[details.size()];
+        for (int i = 0; i < details.size(); i++) {
+            data[i] = details.get(i);
+        }
+        return data;
     }
 }
 
