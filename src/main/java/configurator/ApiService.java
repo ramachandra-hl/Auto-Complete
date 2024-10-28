@@ -14,6 +14,7 @@ public class ApiService {
 
     public static Response invokePostRequestWithFile(String url, String filePath, Map<String, String> headers) {
         File payload = new File(filePath);
+
         return given()
                 .headers(headers)
                 .contentType("application/json")
@@ -237,6 +238,19 @@ public class ApiService {
         HashMap<String, String> headerData = new HashMap<String, String>();
         headerData.put("Authorization", token);
         return headerData;
+    }
+
+    public static Response invokePostRequestWithCookies(String url,Map<String, String> payLoad, Map<String, String> cookies) {
+
+        return given()
+                .cookies(cookies)
+                .contentType("application/json")
+                .body(payLoad)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
     }
 }
 

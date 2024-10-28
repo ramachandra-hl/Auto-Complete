@@ -1,6 +1,10 @@
 package services;
 
 import io.restassured.response.Response;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -12,8 +16,10 @@ import static utility.PropertiesReader.synapseUrl;
 
 
 public class SynapseService {
+    private static final Logger log = LoggerFactory.getLogger(SynapseService.class);
 
     public static Response getMaterialColor(String materialType, String cityId, String materialId) {
+        log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, cityId, materialId);
         String query = "{\"operationName\":\"getColourData\","
                 + "\"variables\": {"
                 + "\"materialType\": \"" + materialType + "\","
@@ -28,12 +34,14 @@ public class SynapseService {
                 + "\"}";
 
         Response response = invokePostRequest(synapseUrl + "/graphql", query);
+        log.info("Received response for material color: Status code {}", response.getStatusCode());
         return response;
     }
 
 
     public static Response getInternalsQuery(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
-
+        log.info("Fetching internals query for moduleId: {}, dimension: {}, applicableSection: {}, categoryId: {}, subcategoryId: {}",
+                moduleId, dimension, applicableSection, categoryId, subcategoryId);
         String payload = "{\"operationName\":\"getInternalsQuery\"," +
                 "\"variables\": {" +
                 "\"moduleId\": " + moduleId + "," +
@@ -46,7 +54,8 @@ public class SynapseService {
                 "getInternals(moduleId: $moduleId, applicableSection: $applicableSection, dimension: $dimension, categoryId: $categoryId, subcategoryId: $subcategoryId) {" +
                 "internalId internalName internalDescription image brand lifestyle height accessories {" +
                 "code name imageUrl minQty maxQty __typename } __typename } }\"}";
-        System.out.println(payload);
+
+        log.debug("Payload for internals query: {}", payload);
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -54,12 +63,15 @@ public class SynapseService {
         }
         Response response = invokePostRequest(synapseUrl+ "/graphql", payload);
         System.out.println(response.getStatusCode());
-
+        log.info("Received response for internals query: Status code {}", response.getStatusCode());
         return  response;
     }
 
     public static Response getAccDetails(String internalId, String categoryId, String subcategoryId, String width, String depth, String height) {
-        // Build the complete URL
+        log.info("Fetching accessory details for internalId: {}, categoryId: {}, subcategoryId: {}, dimensions: {}/{}/{}",
+                internalId, categoryId, subcategoryId, width, depth, height);
+
+                // Build the complete URL
         String url = synapseUrl + "/wardrobe/internal/" + internalId +
                 "/category/" + categoryId +
                 "/subcategory/" + subcategoryId +
@@ -69,10 +81,13 @@ public class SynapseService {
                 "?orderProfileType="+orderProfileType;
 
         // Invoke the GET request
-        return invokeGetRequest(url);
+        Response response = invokeGetRequest(url);
+        log.info("Received response for accessory details: Status code {}", response.getStatusCode());
+        return response;
     }
 
     public boolean checkModuleDimension(String moduleId, String width, String depth, String height){
+        log.info("Checking module dimensions for moduleId: {}", moduleId);
         Response res = invokeGetRequest(synapseUrl+"/modules/"+moduleId+"/dimensions");
         List<Map<String, Object>> dimensions = res.jsonPath().getList("data");
         // Iterate through each dimension map
@@ -87,10 +102,27 @@ public class SynapseService {
                 return true;
             }
         }
+        log.warn("No matching dimensions found for moduleId: {}", moduleId);
         return false;
     }
 
+    public Map<String, String> getModuleDimension(String moduleId){
+        log.info("Fetching module dimensions for moduleId: {}", moduleId);
+        Response res = invokeGetRequest(synapseUrl+"/modules/"+moduleId);
+        String minWidth = res.jsonPath().getString("minWidth");
+        String minDepth = res.jsonPath().getString("minDepth");
+        String minHeight = res.jsonPath().getString("minHeight");
+
+        Map<String, String> dimension = new HashMap<>();
+        dimension.put("width", minWidth);
+        dimension.put("depth", minDepth);
+        dimension.put("height", minHeight);
+        log.info("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, minWidth, minDepth, minHeight);
+        return dimension;
+    }
+
   public static Response getAllShutters(String categoryId, String subCategoryId, String moduleId){
+      log.info("Fetching all shutters for categoryId: {}, subCategoryId: {}, moduleId: {}", categoryId, subCategoryId, moduleId);
       String payload = "{\"operationName\":\"getWardrobeMaterials\"," +
               "\"variables\":{\"cityId\":10001," +
               "\"categoryId\":" + categoryId + "," +
@@ -104,6 +136,7 @@ public class SynapseService {
               "\"query\":\"query getWardrobeMaterials($categoryId: Int!, $subCategoryId: Int!, $moduleId: Int!, $cityId: Int!, $finishId: String, $xpDoowupInHL: Boolean!, $orderProfileType: OrderProfileType!, $priceVersion: Int!) {\\n  getWardrobeMaterial(categoryId: $categoryId, subCategoryId: $subCategoryId, moduleId: $moduleId, cityId: $cityId, finishId: $finishId, xpDoowupInHL: $xpDoowupInHL, orderProfileType: $orderProfileType, priceVersion: $priceVersion) {\\n    woodenMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    frameMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    visibleSideMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    multiPartShutterMaterials {\\n      shutterFinishCode\\n      shutterFinishName\\n      shutterCoreName\\n      shutterCoreCode\\n      minWidth\\n      maxWidth\\n      minHeight\\n      maxHeight\\n      __typename\\n    }\\n    glassMaterials {\\n      type\\n      materialId\\n      isMirror\\n      __typename\\n    }\\n    __typename\\n  }\\n}\\n\"}";
 
       Response response= invokePostRequest(synapseUrl + "/graphql", payload);
-        return response;
+      log.info("Received response for all shutters: Status code {}", response.getStatusCode());
+      return response;
   }
 }

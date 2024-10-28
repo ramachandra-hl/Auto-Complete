@@ -1,9 +1,12 @@
 package services;
 
 import io.restassured.response.Response;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import org.testng.Assert;
+import utility.UpdateJsons;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -17,42 +20,65 @@ import static utility.PropertiesReader.baseURl;
 import static services.SynapseService.*;
 
 public class ModuleService {
+    private static final Logger logger = LogManager.getLogger(ModuleService.class);
     Response response;
 
     public Response addUnitEntry(String projectId, String floorId, String roomId, Map<String, String> token, String fileName) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries", fileName, token);
-        System.out.println(response.body().asPrettyString());
         Assert.assertEquals(200, response.statusCode());
-
+        logger.debug("Response: " + response.body().asPrettyString());
+        logger.info("UnitEntry is successfully added");
         return response;
     }
 
     public Response deleteUnitEntry(String projectId, String floorId, String roomId, String unitEntityId, Map<String, String> token) {
         response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + unitEntityId, token);
-        System.out.println(response.body().asPrettyString());
         Assert.assertEquals(200, response.statusCode());
+        logger.debug("Response: " + response.body().asPrettyString());
+        logger.info("UnitEntry is successfully deleted");
 
         return response;
     }
 
     public Response addModule(String projectId, String floorId, String roomId, String zoneID, String moduleID, String fileName, Map<String, String> token) {
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
-        Response response1 = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, fileName, token);
-        Assert.assertEquals(200, response1.statusCode());
+         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, fileName, token);
+        Assert.assertEquals(200, response.statusCode());
+        logger.debug("Response: " + response.body().asPrettyString());
+        logger.info("Module is successfully added");
+        return response;
+    }
 
-        return response1;
+    public Response addModule(String projectId, String floorId, String roomId, String zoneID, String moduleID,String width, String depth, String height, Map<String, String> token) {
+        Map<String, String> moduleData = new HashMap<>();
+        moduleData.put("width", width);
+        moduleData.put("depth", depth);
+        moduleData.put("height", height);
+        String modulePayloadPath =  "payloads/addModule.json";
+        UpdateJsons.updatePayload(moduleData, modulePayloadPath);
+
+        System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
+        response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
+        Assert.assertEquals(200, response.statusCode());
+        logger.debug("Response: " + response.body().asPrettyString());
+        logger.info("Module with dimensions is successfully added");
+        return response;
     }
 
 
     public Response deleteModule(String projectId, String floorId, String roomId, String unitEntryID, String fileName, Map<String, String> token) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryID + "/module", fileName, token);
         Assert.assertEquals(200, response.statusCode());
+        logger.debug("Response: " + response.body().asPrettyString());
+        logger.info("Module is successfully deleted");
         return response;
     }
 
     public Response addCustomZone(String projectId, String floorId, String roomId, String filename, Map<String, String> token) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", filename, token);
         Assert.assertEquals(200, response.statusCode());
+        logger.debug("Response: " + response.body().asPrettyString());
+        logger.info("Custom zone is successfully added");
         return response;
     }
 
@@ -60,6 +86,8 @@ public class ModuleService {
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
         Assert.assertEquals(200, response.statusCode());
+        logger.debug("Response: " + response.body().asPrettyString());
+        logger.info("Custom zone is successfully added");
         return response;
     }
 
@@ -72,7 +100,6 @@ public class ModuleService {
 
 
     public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourName, Map<String, String> token) throws IOException, ParseException {
-        String orderProfileType = "HOMELANE";
         Response MaterialColorCarcasResponse = getMaterialColor("cabinet", "10001", carcassCode);
         List<Map<String, Object>> carcasColourDetailsList = MaterialColorCarcasResponse.jsonPath().getList("data.getColour");
         Map<String, String> carcasMap = new HashMap<>();
@@ -97,6 +124,7 @@ public class ModuleService {
 
         Response applyCarcasMaterialResponse = applyCarcasMaterial(projectId, floorId, roomId, uid, carcasMap, token);
         System.out.println(applyCarcasMaterialResponse.asPrettyString());
+        Assert.assertEquals(200, applyCarcasMaterialResponse.getStatusCode());
         return applyCarcasMaterialResponse;
     }
 
@@ -125,6 +153,7 @@ public class ModuleService {
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia", payload, token);
         System.out.println(payload);
         System.out.println(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia");
+        Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
 
@@ -151,7 +180,6 @@ public class ModuleService {
             }
         }
         Map<String, Object> shutterMap = new HashMap<>();
-        String orderProfileType = "HOMELANE";
 
         Response MaterialColorShutterResponse = getMaterialColor("shutter", "10001", shutterFinishCode);
 
@@ -173,60 +201,96 @@ public class ModuleService {
 
         System.out.println(shutterMap);
         Response applyShutteraterialResponse = applyShutterMaterial(projectId, floorId, roomId, uid, shutterMap, shutterObjectId, token);
+        Assert.assertEquals(200, applyShutteraterialResponse.getStatusCode());
         return applyShutteraterialResponse;
     }
 
 
-    public Response addInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEtryId, String internalId, String dimension, String section, Map<String, String> token) {
+    public Response addInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
         Response internalDetails = SynapseService.getInternalsQuery(moduleId, section, dimension, categoryId, subCategoryId);
         List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
+
         boolean flag = false;
         for (int intern : internalIds) {
-            System.out.println(intern + internalId);
+            System.out.println("Checking internalId: " + intern + " against: " + internalId);
             if (intern == Integer.parseInt(internalId)) {
                 flag = true;
+                break; // No need to continue if found
             }
         }
+
         if (flag) {
-            String payload = "{\n" + "    \"moduleObjectId\": \"" + moduleObjectId + "\",\n" + "    \"newModuleId\": " + moduleId + ",\n" + "    \"categoryId\": " + categoryId + ",\n" + "    \"subCategoryId\": " + subCategoryId + ",\n" + "    \"isGola\": " + true + ",\n" + "    \"internals\": [\n" + "        {\n" + "            \"internalId\": " + internalId + ",\n" + "            \"section\": \"" + dimension + "\",\n" + "            \"dimension\": \"" + section + "\"\n" + "        }\n" + "    ],\n" + "    \"profileType\": null\n" + "}";
-            System.out.println(payload);
-            response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEtryId + "/replaceModules", payload, token);
+            String payload = "{\n" +
+                    "    \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
+                    "    \"newModuleId\": " + moduleId + ",\n" +
+                    "    \"categoryId\": " + categoryId + ",\n" +
+                    "    \"subCategoryId\": " + subCategoryId + ",\n" +
+                    "    \"isGola\": true,\n" +
+                    "    \"internals\": [\n" +
+                    "        {\n" +
+                    "            \"internalId\": " + internalId + ",\n" +
+                    "            \"section\": \"" + dimension + "\",\n" +
+                    "            \"dimension\": \"" + section + "\"\n" +
+                    "        }\n" +
+                    "    ],\n" +
+                    "    \"profileType\": null\n" +
+                    "}";
+
+            System.out.println("Payload for internal component: " + payload);
+
+            response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEntryId + "/replaceModules", payload, token);
+
             Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
+            logger.info("Internal component successfully added.");
             return response;
         } else {
-            System.out.println("not Applicable");
+            logger.warn("Internal ID not applicable: " + internalId);
             return null;
         }
     }
 
-    public Response addInternalAccesories(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String width, String depth, String height, String moduleObjectId, String internalId, String wardrobeInternalId, String unitentryId, String internalCode, Map<String, String> token) {
+    public Response addInternalAccesories(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String width, String depth, String height, String moduleObjectId, String internalId, String wardrobeInternalId, String unitEntryId, String internalCode, Map<String, String> token) {
         Response accessoriesRes = getAccDetails(internalId, categoryId, subCategoryId, width, depth, height);
         List<Map<String, Object>> accessoriesData = accessoriesRes.jsonPath().getList("data");
-        System.out.println(accessoriesData);
+
+        System.out.println("Accessories data: " + accessoriesData);
+
         boolean flag = false;
         String internalName = "";
         for (Map<String, Object> item : accessoriesData) {
-
             String code = (String) item.get("code");
-            System.out.println(internalCode + "  " + code);
+            System.out.println("Comparing internalCode: " + internalCode + " with code: " + code);
             if (code.equals(internalCode)) {
                 flag = true;
                 internalName = (String) item.get("name");
+                break; // No need to continue if found
             }
         }
+
         if (flag) {
-            String payload = "{\n" + "	\"code\": \"" + internalCode + "\",\n" + "	\"name\": \"" + internalName + "\",\n" + "	\"distanceFromTop\": 241,\n" + "	\"xoffset\": 18.5,\n" + "	\"yoffset\": 1823,\n" + "	\"zoffset\": 28\n" + "}";
-            System.out.println(payload);
-            response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntry/" + unitentryId + "/module/" + moduleObjectId + "/wardrobeInternal/" + wardrobeInternalId + "/wardrobeInternalAccessory", payload, token);
-            System.out.println(response.asPrettyString());
+            String payload = "{\n" +
+                    "    \"code\": \"" + internalCode + "\",\n" +
+                    "    \"name\": \"" + internalName + "\",\n" +
+                    "    \"distanceFromTop\": 241,\n" +
+                    "    \"xoffset\": 18.5,\n" +
+                    "    \"yoffset\": 1823,\n" +
+                    "    \"zoffset\": 28\n" +
+                    "}";
+
+            System.out.println("Payload for internal accessories: " + payload);
+
+            response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntry/" + unitEntryId + "/module/" + moduleObjectId + "/wardrobeInternal/" + wardrobeInternalId + "/wardrobeInternalAccessory", payload, token);
+
+            System.out.println("Response for adding accessories: " + response.asPrettyString());
             Assert.assertEquals(response.getStatusCode(), 200);
+            logger.info("Internal accessories successfully added.");
             return response;
         } else {
-            System.out.println("not applicable");
+            logger.warn("Internal accessory code not applicable: " + internalCode);
             return null;
         }
-
     }
+
 
     public String getWardrobeInternalId(Response response, String internalId) {
         String wardrobeInternalId = "";

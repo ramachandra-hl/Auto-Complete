@@ -12,7 +12,7 @@
   "isSuggested": 0,
   "suggestedRoomType": "null",
   "fill": "#BEFFD3",
-  "key": "d851032a7616392a09ff4ac4b9495ba4",
+  "key": "d851032a7616392a09ff4ac4b9495ba14",
   "walls": [
     {
       "key": "c884395422d822674c195314e6a44db0",
@@ -259,7 +259,7 @@
       "windows": {}
     }
   },
-  "id": "d851032a7616392a09ff4ac4b9495ba4",
+  "id": "d851032a7616392a09ff4ac4b9495ba14",
   "isDoowUp": false,
   "roomShape": "Rect-0"
 }

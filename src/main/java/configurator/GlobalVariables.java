@@ -17,8 +17,4 @@ public class GlobalVariables {
 	public static String executedBy;
 	public static String url;
 	public static String browser;
-	public static WebDriver driver;
-	public static String priceVersion;
-	public static String orderProfileType;
-	public static String synapseUrl;
 }

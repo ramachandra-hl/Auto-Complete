@@ -25,7 +25,6 @@ public class BaseClass extends ApiService{
     private static final Logger log = LogManager.getLogger(BaseClass.class);
     public static ExtentTest extentTest;
     protected static HashMap<String, String> testData = new HashMap<>();
-    public static WebDriver webDriver;
     public BaseClass(){
         addToTestData("Configurations/CommonConfig.properties", testData);
     }
@@ -71,7 +70,7 @@ public class BaseClass extends ApiService{
     }
 
     public void ReporterFail(String str) {
-        ReporterCommon(str, Level.INFO, Status.FAIL);
+        ReporterCommon(str, Level.ERROR, Status.FAIL);
     }
 
     @BeforeSuite

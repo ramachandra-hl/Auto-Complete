@@ -2,6 +2,8 @@ package services;
 
 import io.restassured.response.Response;
 import org.json.simple.JSONObject;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 import org.apache.commons.io.FileUtils;
 import utility.PropertiesReader;
@@ -25,7 +27,9 @@ import static utility.PropertiesReader.baseURl;
 
 public class EnvironmentalService {
 
-    static String folderName ;
+    private static final Logger logger = LogManager.getLogger(EnvironmentalService.class);
+    static String folderName;
+
     public EnvironmentalService() {
         createFolder();
     }
@@ -37,7 +41,7 @@ public class EnvironmentalService {
         Assert.assertEquals(200, response.statusCode());
         byte[] fileContent = response.asByteArray();
         saveFile("cutlist", "csv", fileContent);
-        System.out.println("Cutlist successfully downloaded");
+        logger.info("Cutlist successfully downloaded");
         return response;
     }
 
@@ -46,7 +50,7 @@ public class EnvironmentalService {
         Assert.assertEquals(200, response.statusCode());
         byte[] fileContent = response.asByteArray();
         saveFile("price_load", "json", fileContent);
-        System.out.println("Price Payload successfully downloaded");
+        logger.info("Price Payload successfully downloaded");
         return response;
     }
 
@@ -63,7 +67,7 @@ public class EnvironmentalService {
                 saveFile(key, "csv", byteArray);
             }
         }
-        System.out.println("BOQ successfully downloaded");
+        logger.info("BOQ successfully downloaded");
         return response;
     }
 
@@ -72,7 +76,7 @@ public class EnvironmentalService {
         Assert.assertEquals(200, response.statusCode());
         byte[] fileContent = response.asByteArray();
         saveFile("detailed_price", "csv", fileContent);
-        System.out.println("Detailed Price successfully downloaded");
+        logger.info("Detailed Price successfully downloaded");
         return response;
     }
 
@@ -81,7 +85,7 @@ public class EnvironmentalService {
         Assert.assertEquals(200, response.statusCode());
         byte[] fileContent = response.asByteArray();
         saveFile("Basic_price", "csv", fileContent);
-        System.out.println("Basic Price successfully downloaded");
+        logger.info("Basic Price successfully downloaded");
         return response;
     }
 
@@ -90,7 +94,7 @@ public class EnvironmentalService {
         Assert.assertEquals(200, response.statusCode());
         byte[] fileContent = response.asByteArray();
         saveFile("package_list", "csv", fileContent);
-        System.out.println("Package List successfully downloaded");
+        logger.info("Package List successfully downloaded");
         return response;
     }
 
@@ -99,7 +103,7 @@ public class EnvironmentalService {
         Assert.assertEquals(200, response.statusCode());
         byte[] fileContent = response.asByteArray();
         saveFile("edge_band", "csv", fileContent);
-        System.out.println("Edge Band Report successfully downloaded");
+        logger.info("Edge Band Report successfully downloaded");
         return response;
     }
 
@@ -120,6 +124,7 @@ public class EnvironmentalService {
             case "edgebandreport":
                 return downloadEdgeBandReport(projectId, token);
             default:
+                logger.error("Invalid download type: " + type);
                 throw new IllegalArgumentException("Invalid download type: " + type);
         }
     }
@@ -130,20 +135,21 @@ public class EnvironmentalService {
             try {
                 Response response = downloadByType(type, projectId, token);
                 responses.add(response);
+                logger.info("Downloaded type: " + type);
             } catch (IllegalArgumentException e) {
-                System.out.println("Error: Invalid download type - " + type);
+                logger.error("Error: Invalid download type - " + type);
             }
         }
         return responses;
     }
 
     public void saveFile(String fileName, String extension, byte[] fileContent) {
-        File downloadFile = new File(folderName+"/" + fileName + "." + extension);
+        File downloadFile = new File(folderName + "/" + fileName + "." + extension);
         try {
             FileUtils.writeByteArrayToFile(downloadFile, fileContent);
-            System.out.println(extension.toUpperCase() + " file saved at: " + downloadFile.getAbsolutePath());
+            logger.info(extension.toUpperCase() + " file saved at: " + downloadFile.getAbsolutePath());
         } catch (IOException e) {
-            System.out.println("Error saving " + extension + " file: " + e.getMessage());
+            logger.error("Error saving " + extension + " file: " + e.getMessage());
         }
     }
 
@@ -157,7 +163,7 @@ public class EnvironmentalService {
         Path directory = Paths.get(directoryPath);
 
         if (!Files.exists(directory)) {
-            System.out.println("Directory does not exist: " + directoryPath);
+            logger.warn("Directory does not exist: " + directoryPath);
             return;
         }
 
@@ -167,11 +173,11 @@ public class EnvironmentalService {
             for (Path path : directoryStream) {
                 if (Files.isRegularFile(path)) {
                     Files.delete(path);
-                    System.out.println("Deleted file: " + path.getFileName());
+                    logger.info("Deleted file: " + path.getFileName());
                 }
             }
         } catch (IOException e) {
-            System.err.println("Error deleting files: " + e.getMessage());
+            logger.error("Error deleting files: " + e.getMessage());
         }
     }
 
@@ -179,26 +185,22 @@ public class EnvironmentalService {
         return jsonObject.toString().getBytes(StandardCharsets.UTF_8);
     }
 
-
     public static void createFolder() {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
         Date date = new Date();
         String todayTime = simpleDateFormat.format(date);
-         folderName = "environmetalFiles/" + PropertiesReader.projectID + todayTime;
+        folderName = "environmentalFiles/" + PropertiesReader.projectID + todayTime;
         File folder = new File(folderName);
 
         // Create the folder if it doesn't exist
         if (!folder.exists()) {
             if (folder.mkdir()) {
-                System.out.println("Folder '" + folderName + "' created successfully.");
+                logger.info("Folder '" + folderName + "' created successfully.");
             } else {
-                System.out.println("Failed to create folder '" + folderName + "'.");
+                logger.error("Failed to create folder '" + folderName + "'.");
             }
         } else {
-            System.out.println("Folder '" + folderName + "' already exists.");
+            logger.warn("Folder '" + folderName + "' already exists.");
         }
-
     }
-
-
 }
