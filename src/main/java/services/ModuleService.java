@@ -99,23 +99,28 @@ public class ModuleService {
     }
 
 
-    public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourName, Map<String, String> token) throws IOException, ParseException {
+    public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourId, Map<String, String> token) throws IOException, ParseException {
         Response MaterialColorCarcasResponse = getMaterialColor("cabinet", "10001", carcassCode);
         List<Map<String, Object>> carcasColourDetailsList = MaterialColorCarcasResponse.jsonPath().getList("data.getColour");
         Map<String, String> carcasMap = new HashMap<>();
+        System.out.println(carcasColourDetailsList);
+        String carcassColourName = "";
+        String carcassColourImage ="";
+        String carcassMaterialId = "";
 
-        Map<String, Map<String, Object>> map2 = new HashMap<>();
+
         for (Map<String, Object> map : carcasColourDetailsList) {
-            map2.put((String) map.get("colourName"), map);
+            if (map.get("colourId").toString().equals(carcassColourId)){
+                carcassColourName = map.get("colourName").toString();
+              carcassColourImage=map.get("colourImage").toString();
+              carcassMaterialId = map.get("assetMaterialId").toString();
+            }
         }
-        System.out.println(carcassColourName);
-        String carcassColourCode = (String) map2.get(carcassColourName).get("colourId");
-        String carcassColourImage = (String) map2.get(carcassColourName).get("colourImage");
-        String carcassMaterialId = (String) map2.get(carcassColourName).get("assetMaterialId");
+//
 
         carcasMap.put("carcassCode", carcassCode);
         carcasMap.put("carcassName", carcassName);
-        carcasMap.put("carcassColourCode", carcassColourCode);
+        carcasMap.put("carcassColourCode", carcassColourId);
         carcasMap.put("carcassColourImage", carcassColourImage);
         carcasMap.put("carcassColourName", carcassColourName);
         carcasMap.put("carcassMaterialId", carcassMaterialId);
@@ -136,6 +141,7 @@ public class ModuleService {
         String finishCode = (String) payloadData.get("shutterFinishCode");
         String finishName = (String) payloadData.get("shutterFinishName");
         String shutterColourCode = (String) payloadData.get("shutterColourCode");
+        System.out.println(shutterColourCode);
         String colourNam = (String) payloadData.get("shutterColourName");
         String materialId = (String) payloadData.get("shutterMaterialIdMaterialId");
         for (String sI : shutterObjectId) {
@@ -189,6 +195,7 @@ public class ModuleService {
                 shutterMap.put("shutterColourName", color.get("colourName"));
                 shutterMap.put("shutterColourImage", color.get("colourImage"));
                 shutterMap.put("shutterMaterialIdMaterialId", color.get("assetMaterialId"));
+                shutterMap.put("shutterColourCode", shutterColourCode);
                 break;
             }
         }

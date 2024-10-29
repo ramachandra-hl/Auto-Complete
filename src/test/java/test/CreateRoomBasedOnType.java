@@ -44,7 +44,7 @@ public class CreateRoomBasedOnType extends TestConfig {
         // Extract carcass and shutter details
         String carcassCode = roomDetails.get("CarcassCode");
         String carcassName = roomDetails.get("CarcassName");
-        String carcassColour = roomDetails.get("CarcassColourName");
+        String carcassColour = roomDetails.get("CarcassColourCode");
         String shutterCoreCode = roomDetails.get("ShutterCoreCode");
         String shutterFinishCode = roomDetails.get("ShutterFinishCode");
         String shutterCategory = roomDetails.get("ShutterCategory");
@@ -133,7 +133,8 @@ public class CreateRoomBasedOnType extends TestConfig {
 
         // Handle wardrobe-specific operations
         if (categoryId.equals("10003")) {
-            if (internalId.isEmpty() && section.isEmpty()) {
+            System.out.println(internalId);
+            if (!internalId.isEmpty() && !section.isEmpty()) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
                 String dimension = width + " X " + depth + " X " + height;
                 Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
@@ -145,7 +146,7 @@ public class CreateRoomBasedOnType extends TestConfig {
                 }
             }
 
-            if (accessaryCode.isEmpty()) {
+            if (!accessaryCode.isEmpty()) {
                 Response internAccessResponse = moduleService.addInternalAccesories(projectID, floorID, roomId, categoryId, subCategoryId, width, depth, height, moduleObjectId, internalId, wardrobeInternalId, zoneId, accessaryCode, token);
                 if (internAccessResponse.getStatusCode() == 200) {
                     ReporterPass("Internal accessories added successfully.");
