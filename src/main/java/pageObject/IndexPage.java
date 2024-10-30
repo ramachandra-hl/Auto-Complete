@@ -1,6 +1,5 @@
 package pageObject;
 
-import configurator.BaseClass;
 import configurator.UIBaseClass;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -14,7 +13,7 @@ public class IndexPage extends UIBaseClass {
 
     @FindBy(xpath ="//p[@class='HeaderComponent-module__design_button--qW3DU']")  WebElement skipButton;
 
-    public void click(){
+    public void skipButtonClick(){
         skipButton.click();
     }
 }

@@ -24,7 +24,7 @@ public class IntializeSpaceCraft extends UIBaseClass {
 
         IndexPage indexPage = new IndexPage();
         Thread.sleep(10000);
-        indexPage.click();
+        indexPage.skipButtonClick();
     }
 
     public String getUrlSpaceCraft() {

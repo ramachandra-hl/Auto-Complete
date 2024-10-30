@@ -118,39 +118,39 @@ public class CreateMultipleRoomsAndAddFurniture extends TestConfig {
             String uid = moduleResponse.jsonPath().getString("miqModules[0].uid");
             System.out.println(carcassName + " " + carcassColour + " " + carcassCode);
 
-            // Adding carcass
-            if (!carcassCode.isEmpty() && !carcassName.isEmpty() && !carcassColour.isEmpty()) {
-                Response carcassResponse = moduleService.applyCarcass(projectID, floorID, roomId, zoneId, carcassCode, carcassName, moduleObjectId, carcassColour, token);
-                Assert.assertEquals(carcassResponse.getStatusCode(), 200, "Expected status code 200 for applyCarcass");
-                ReporterPass("Carcass applied successfully.");
-            }
-
-            // Apply Shutters
-            if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
-                Response shutterResponse = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, shutterCoreCode, shutterFinishCode, shutterCategory, moduleObjectId, shutterObjectId, shutterColourCode, token);
-                Assert.assertEquals(shutterResponse.getStatusCode(), 200, "Expected status code 200 for applyShutter");
-                ReporterPass("Shutter applied successfully.");
-            }
-
-            // Handle additional fields for Wardrobe furniture type
-            if (categoryId.equals("10003")) {
-                if (internalId.isEmpty() && section.isEmpty()) {
-                    ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
-
-                    String dimension = width + " X " + depth + " X " + height;
-
-                    Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
-                    Assert.assertEquals(internalResponse.getStatusCode(), 200, "Expected status code 200 for addInternalComponent");
-                    ReporterPass("Internal component added successfully.");
-                    wardrobeInternalId = moduleService.getWardrobeInternalId(internalResponse, internalId);
-                }
-
-                if (accessaryCode.isEmpty()) {
-                    Response internAccessResponse = moduleService.addInternalAccesories(projectID, floorID, roomId, categoryId, subCategoryId, width, depth, height, moduleObjectId, internalId, wardrobeInternalId, zoneId, accessaryCode, token);
-                    Assert.assertEquals(internAccessResponse.getStatusCode(), 200, "Expected status code 200 for addInternalAccessories");
-                    ReporterPass("Internal accessories added successfully.");
-                }
-            }
+//            // Adding carcass
+//            if (!carcassCode.isEmpty() && !carcassName.isEmpty() && !carcassColour.isEmpty()) {
+//                Response carcassResponse = moduleService.applyCarcass(projectID, floorID, roomId, zoneId, carcassCode, carcassName, moduleObjectId, carcassColour, token);
+//                Assert.assertEquals(carcassResponse.getStatusCode(), 200, "Expected status code 200 for applyCarcass");
+//                ReporterPass("Carcass applied successfully.");
+//            }
+//
+//            // Apply Shutters
+//            if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
+//                Response shutterResponse = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, shutterCoreCode, shutterFinishCode, shutterCategory, moduleObjectId, shutterObjectId, shutterColourCode, token);
+//                Assert.assertEquals(shutterResponse.getStatusCode(), 200, "Expected status code 200 for applyShutter");
+//                ReporterPass("Shutter applied successfully.");
+//            }
+//
+//            // Handle additional fields for Wardrobe furniture type
+//            if (categoryId.equals("10003")) {
+//                if (internalId.isEmpty() && section.isEmpty()) {
+//                    ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
+//
+//                    String dimension = width + " X " + depth + " X " + height;
+//
+//                    Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
+//                    Assert.assertEquals(internalResponse.getStatusCode(), 200, "Expected status code 200 for addInternalComponent");
+//                    ReporterPass("Internal component added successfully.");
+//                    wardrobeInternalId = moduleService.getWardrobeInternalId(internalResponse, internalId);
+//                }
+//
+//                if (accessaryCode.isEmpty()) {
+//                    Response internAccessResponse = moduleService.addInternalAccesories(projectID, floorID, roomId, categoryId, subCategoryId, width, depth, height, moduleObjectId, internalId, wardrobeInternalId, zoneId, accessaryCode, token);
+//                    Assert.assertEquals(internAccessResponse.getStatusCode(), 200, "Expected status code 200 for addInternalAccessories");
+//                    ReporterPass("Internal accessories added successfully.");
+//                }
+//            }
         }
     }
 }

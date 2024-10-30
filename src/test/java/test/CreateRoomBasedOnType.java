@@ -15,6 +15,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static utility.Utilities.handleCustomZone;
+import static utility.Utilities.updatePositionInModule;
+
 public class CreateRoomBasedOnType extends TestConfig {
 
     Map<String, String> listOfRooms = new HashMap<>();
@@ -67,7 +70,7 @@ public class CreateRoomBasedOnType extends TestConfig {
         if (listOfRooms.containsKey(roomType)) {
             System.out.println(listOfRooms.get(roomType));
             roomId = listOfRooms.get(roomType);
-            customZoneData = Utilities.updatePositionInModule(listOfCustomZonesData.get(roomType), zoneData);
+            customZoneData = handleCustomZone(roomType,listOfCustomZonesData.get(roomType), zoneData);
         } else {
             handleRoomCreation(roomType, zoneData);
         }
@@ -98,6 +101,7 @@ public class CreateRoomBasedOnType extends TestConfig {
                 ReporterFail("Module dimensions do not match.");
             }
         }
+        String dimension = width + " X " + depth + " X " + height;
 
         // Add module
         Response moduleResponse = moduleService.addModule(projectID, floorID, roomId, zoneId, moduleId, width, depth, height, token);
@@ -123,8 +127,13 @@ public class CreateRoomBasedOnType extends TestConfig {
 
         // Apply shutters if details are provided
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
-            Response shutterResponse = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, shutterCoreCode, shutterFinishCode, shutterCategory, moduleObjectId, shutterObjectId, shutterColourCode, token);
-            if (shutterResponse.getStatusCode() == 200) {
+            Response shutterResponse;
+            if (shutterCategory.equals("WOODEN")) {
+                shutterResponse = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, shutterCoreCode, shutterFinishCode, shutterCategory, moduleObjectId, shutterObjectId, shutterColourCode, token);
+            }else{
+                shutterResponse = moduleService.multiPartShutter(projectID,floorID,roomId,zoneId,categoryId,subCategoryId,dimension,moduleId,moduleObjectId,internalId,shutterCoreCode,shutterFinishCode,shutterColourCode,shutterCategory,token);
+            }
+             if (shutterResponse.getStatusCode() == 200) {
                 ReporterPass("Shutter applied successfully.");
             } else {
                 ReporterFail("Failed to apply shutter. Status code: " + shutterResponse.getStatusCode());
@@ -136,7 +145,6 @@ public class CreateRoomBasedOnType extends TestConfig {
             System.out.println(internalId);
             if (!internalId.isEmpty() && !section.isEmpty()) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
-                String dimension = width + " X " + depth + " X " + height;
                 Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
                 if (internalResponse.getStatusCode() == 200) {
                     ReporterPass("Internal component added successfully.");

@@ -4,8 +4,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Map;
@@ -13,10 +15,11 @@ import java.util.UUID;
 
 public class Utilities {
 
-    public  String generateUniqueKeyAndID() {
+    public String generateUniqueKeyAndID() {
         UUID uuid = UUID.randomUUID();
         return uuid.toString().replace("-", "");
     }
+
     public static void saveMapToJson(String filename, Map<String, Object> dataMap) {
         ObjectMapper objectMapper = new ObjectMapper();
         try {
@@ -41,7 +44,7 @@ public class Utilities {
             wallData.forEach(value -> {
                 JSONObject eachWall = (JSONObject) value;
                 Utilities utilities = new Utilities();
-                String uniqueKey =utilities.generateUniqueKeyAndID();
+                String uniqueKey = utilities.generateUniqueKeyAndID();
 
                 eachWall.put("key", uniqueKey);
                 JSONObject endPoint = (JSONObject) eachWall.get("endPoint");
@@ -70,7 +73,7 @@ public class Utilities {
     public static JSONObject updateRoomDetails(Map roomDetails, JSONArray walls) throws IOException {
         JSONParser jsonParser = new JSONParser();
         Utilities utilities = new Utilities();
-        String uniqueKey =utilities.generateUniqueKeyAndID();
+        String uniqueKey = utilities.generateUniqueKeyAndID();
         String filePath = "payloads/room.json";
         JSONObject UpdatedRoomData = null;
         try {
@@ -97,13 +100,13 @@ public class Utilities {
         return UpdatedRoomData;
     }
 
-    public static JSONObject updatePositionInModule(int position, Map<String, String> zoneData)  {
+    public static JSONObject updatePositionInModule(int position, Map<String, String> zoneData) {
         JSONParser jsonParser = new JSONParser();
         String filePath = "payloads/customZone.json";
         JSONObject customZoneData = null;
         try {
             FileReader readerRoom = new FileReader(filePath);
-             customZoneData = (JSONObject) jsonParser.parse(readerRoom);
+            customZoneData = (JSONObject) jsonParser.parse(readerRoom);
             JSONObject boundaries = (JSONObject) customZoneData.get("position");
             // Safely retrieve and update position values
             long currentX = (long) boundaries.get("x");
@@ -123,7 +126,7 @@ public class Utilities {
         return customZoneData;
     }
 
-    public static JSONObject updatePositionInModule( JSONObject customzone, Map<String, String> zoneData)  {
+    public static JSONObject updatePositionInModule(JSONObject customzone, Map<String, String> zoneData) {
         JSONObject customZoneData = null;
         try {
             customZoneData = customzone;
@@ -137,7 +140,7 @@ public class Utilities {
         return customZoneData;
     }
 
-    public static JSONObject updatePositionInCustomZone( String filePath, Map<String, String> zoneData)  {
+    public static JSONObject updatePositionInCustomZone(String filePath, Map<String, String> zoneData) {
         JSONParser jsonParser = new JSONParser();
         JSONObject customZoneData = null;
         try {
@@ -151,5 +154,94 @@ public class Utilities {
             System.out.println(e);
         }
         return customZoneData;
+    }
+
+    public static JSONObject handleCustomZone(String roomCategory, JSONObject customZoneData, Map<String, String> additionalZoneData) {
+        JSONObject resultingCustomZone = null;
+        switch (roomCategory) {
+            case "Kitchen":
+                resultingCustomZone = updatePositionInModule(roomCategory, customZoneData, additionalZoneData);
+                break;
+            case "LivingRoom":
+                resultingCustomZone = updatePositionInModule(roomCategory, customZoneData, additionalZoneData);
+                break;
+            case "BedRoom":
+                // No operation for Bedroom
+                break;
+            default:
+                // Handle unknown room type if needed
+        }
+        return resultingCustomZone;
+    }
+
+    public static JSONObject updatePositionInModule(String roomCategory, JSONObject customZoneData, Map<String, String> additionalZoneData) {
+        JSONObject currentCustomZoneData = null;
+        try {
+            currentCustomZoneData = customZoneData;
+            JSONObject positionBounds = (JSONObject) currentCustomZoneData.get("position");
+            System.out.println(positionBounds);
+
+            Number currentPositionX = (Number) positionBounds.get("x");
+            Number currentPositionZ = (Number) positionBounds.get("z");
+            double[] targetPositionValues = getTargetValues(roomCategory);
+            double maxBoundaryX = targetPositionValues[0];
+            double maxBoundaryZ = targetPositionValues[1];
+            double minBoundaryX = targetPositionValues[2];
+            double newPositionX = currentPositionX.longValue() + 1500;
+
+            if (newPositionX > maxBoundaryX - 300) {
+                long newPositionZ = currentPositionZ.longValue() + 1500;
+                newPositionX = (minBoundaryX + 300);
+                positionBounds.put("z", newPositionZ);
+            }
+
+            System.out.println(newPositionX);
+            positionBounds.put("x", newPositionX);
+
+            for (Map.Entry<String, String> zoneDataEntry : additionalZoneData.entrySet()) {
+                currentCustomZoneData.put(zoneDataEntry.getKey(), zoneDataEntry.getValue());
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return currentCustomZoneData;
+    }
+
+    public static double[] getTargetValues(String roomCategory) {
+        String wallFilePath = "";
+
+        switch (roomCategory) {
+            case "Kitchen":
+                wallFilePath = "payloads/MultiRoomPayloads/kitchenwall.json";
+                break;
+            case "LivingRoom":
+                wallFilePath = "payloads/MultiRoomPayloads/livingroomwall.json";
+                break;
+            case "BedRoom":
+                wallFilePath = "payloads/MultiRoomPayloads/bedroomWall.json";
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown room type: " + roomCategory);
+        }
+
+        JSONParser jsonParser = new JSONParser();
+        try {
+            FileReader wallFileReader = new FileReader(wallFilePath);
+            JSONArray wallDataArray = (JSONArray) jsonParser.parse(wallFileReader);
+            JSONObject firstWallObject = (JSONObject) wallDataArray.get(0);
+
+            // Retrieve the starting and ending X and Y values
+            double startPointY = ((Number) ((JSONObject) firstWallObject.get("startPoint")).get("y")).doubleValue();
+            double endPointX = ((Number) ((JSONObject) firstWallObject.get("endPoint")).get("x")).doubleValue();
+            double startPointX = ((Number) ((JSONObject) firstWallObject.get("startPoint")).get("x")).doubleValue();
+
+            return new double[]{endPointX, startPointY, startPointX};
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException("Wall data file not found: " + wallFilePath, e);
+        } catch (IOException e) {
+            throw new RuntimeException("Error reading wall data file: " + wallFilePath, e);
+        } catch (ParseException e) {
+            throw new RuntimeException("Error parsing wall data file: " + wallFilePath, e);
+        }
     }
 }

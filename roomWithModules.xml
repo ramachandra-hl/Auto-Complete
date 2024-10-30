@@ -5,7 +5,8 @@
         <classes>
             <class name="test.DeleteRoomsInFloor"/>
             <class name="test.CreateRoomBasedOnType"/>
-            <class name="test.IntializeSpaceCraft"></class>
+            <class name="test.IntializeSpaceCraft">
+            </class>
         </classes>
     </test>
 </suite>

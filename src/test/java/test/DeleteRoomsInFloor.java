@@ -2,6 +2,12 @@ package test;
 
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
+import services.SynapseService;
+
+import java.util.List;
+import java.util.Map;
+
+import static services.SynapseService.*;
 
 public class DeleteRoomsInFloor extends TestConfig {
 

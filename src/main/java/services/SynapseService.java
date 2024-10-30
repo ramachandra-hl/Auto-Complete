@@ -139,4 +139,28 @@ public class SynapseService {
       log.info("Received response for all shutters: Status code {}", response.getStatusCode());
       return response;
   }
+
+
+    public static Response getMultiPartShutter(String moduleId, String dimension,
+                                               String cityId, String categoryId, String subCategoryId) {
+        // Create the JSON payload with dynamic values
+        System.out.println(moduleId + " "+ dimension+" "+cityId+ " "+categoryId+" "+subCategoryId);
+        String payload = "{\"operationName\":\"getMultiPartShutter\"," +
+                "\"variables\":{\"moduleId\":\"" + moduleId + "\"," +
+                "\"applicableSection\":\"\"," +
+                "\"dimension\":\"" + dimension + "\"," +
+                "\"cityId\":\"" + cityId + "\"," +
+                "\"categoryId\":\"" + categoryId + "\"," +
+                "\"subCategoryId\":\"" + subCategoryId + "\"}," +
+                "\"query\":\"query getMultiPartShutter($moduleId: Int!, $applicableSection: String!, $dimension: String, $cityId: Int!, $categoryId: Int, $subCategoryId: Int) {\\n  getMultiPartShutter(moduleId: $moduleId, applicableSection: $applicableSection, dimension: $dimension, cityId: $cityId, categoryId: $categoryId, subCategoryId: $subCategoryId) {\\n    shutterId\\n    name\\n    description\\n    modelId\\n    imageUrl\\n    category\\n    __typename\\n  }\\n}\\n\"}";
+
+        // Invoke the POST request
+        Response response = invokePostRequest(synapseUrl + "/graphql", payload);
+        System.out.println(response);
+        return response;
+    }
+
+
+
+
 }
