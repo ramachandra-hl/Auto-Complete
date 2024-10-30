@@ -449,4 +449,66 @@ public class ModuleService {
 
         return res;
     }
+
+
+    public void panelUpdate(String panelId, String categoryId, String subCategoryId, String materialId, String moduleId) {
+        Map<String, String> panel = new HashMap<>();
+
+        Response allShutters = getAllShutters("10003", "10001", "10192");
+        System.out.println(allShutters.asPrettyString());
+
+        List<Map<String, String>> woodenMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.woodenMaterials");
+        List<Map<String, String>> visibleSideMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.visibleSideMaterials");
+        List<Map<String, String>> multiPartShutterMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.multiPartShutterMaterials");
+
+        // Combining all materials into one list
+        List<Map<String, String>> allShutterDetails = new ArrayList<>();
+        allShutterDetails.addAll(woodenMaterials);
+        allShutterDetails.addAll(visibleSideMaterials);
+        allShutterDetails.addAll(multiPartShutterMaterials);
+
+        // Populate panel details based on core code
+        for (Map<String, String> shutter : allShutterDetails) {
+            if ("10075".equals(shutter.get("shutterCoreCode"))) {
+                panel.put("coreCode", shutter.get("shutterCoreCode"));
+                panel.put("coreName", shutter.get("shutterCoreName"));
+                panel.put("finishCode", shutter.get("shutterFinishCode"));
+                panel.put("finishName", shutter.get("shutterFinishName"));
+            }
+        }
+
+        Response getColor = getMaterialColor("shutter", "10001", "10063-10227");
+        System.out.println(getColor.asPrettyString());
+
+        List<Map<String, Object>> colours = getColor.jsonPath().getList("data.getColour");
+        for (Map<String, Object> colour : colours) {
+            if ("12626".equals(colour.get("colourId").toString())) {
+                panel.put("colourCode", colour.get("colourId").toString());
+                panel.put("colourName", colour.get("colourName").toString());
+                panel.put("colourImage", colour.get("colourImage").toString());
+                panel.put("materialId", colour.get("assetMaterialId").toString());
+            }
+        }
+
+        // Constructing the formatted string with null checks
+        String formattedString = "{\n" +
+                "    \"panelId\": " + panelId + ",\n" +
+                "    \"coreCode\": \"" + (panel.get("coreCode") != null ? panel.get("coreCode") : "null") + "\",\n" +
+                "    \"coreName\": \"" + (panel.get("coreName") != null ? panel.get("coreName") : "null") + "\",\n" +
+                "    \"finishCode\": \"" + (panel.get("finishCode") != null ? panel.get("finishCode") : "null") + "\",\n" +
+                "    \"finishName\": \"" + (panel.get("finishName") != null ? panel.get("finishName") : "null") + "\",\n" +
+                "    \"colourCode\": \"" + (panel.get("colourCode") != null ? panel.get("colourCode") : "null") + "\",\n" +
+                "    \"colourName\": \"" + (panel.get("colourName") != null ? panel.get("colourName") : "null") + "\",\n" +
+                "    \"colourImage\": \"" + (panel.get("colourImage") != null ? panel.get("colourImage") : "null") + "\",\n" +
+                "    \"materialId\": \"" + (panel.get("materialId") != null ? panel.get("materialId") : "null") + "\",\n" +
+                "    \"glassMaterialName\": " + (panel.get("glassMaterialName") != null ? "\"" + panel.get("glassMaterialName") + "\"" : "null") + ",\n" +
+                "    \"glassColorCode\": " + (panel.get("glassColorCode") != null ? "\"" + panel.get("glassColorCode") + "\"" : "null") + ",\n" +
+                "    \"glassColorName\": " + (panel.get("glassColorName") != null ? "\"" + panel.get("glassColorName") + "\"" : "null") + ",\n" +
+                "    \"glassMaterialId\": " + (panel.get("glassMaterialId") != null ? "\"" + panel.get("glassMaterialId") + "\"" : "null") + "\n" +
+                "}";
+
+        // Print or use the formatted string as needed
+        System.out.println(formattedString);
+    }
+
 }
