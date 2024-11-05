@@ -1,0 +1,9 @@
+test\CreateRoomBasedOnType.class
+test\RoomWallAndEnvironmentalFileManagementTest.class
+test\FurnitureAdditionTest.class
+test\IntializeSpaceCraft.class
+test\CreateMultipleRoomsAndAddFurniture.class
+test\RoomAndWallCreationTest.class
+test\TwoDimagesTest.class
+test\DeleteRoomsInFloor.class
+test\TestConfig.class

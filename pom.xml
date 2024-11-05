@@ -12,6 +12,8 @@
         <maven.compiler.source>21</maven.compiler.source>  <!-- Java 21 -->
         <maven.compiler.target>21</maven.compiler.target>  <!-- Java 21 -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <test.suite.file>roomWithModules.xml</test.suite.file>
+
     </properties>
 
     <dependencies>
@@ -20,7 +22,6 @@
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
             <version>5.5.0</version>
-<!--            <scope>test</scope>-->
         </dependency>
 
         <dependency>
@@ -53,11 +54,6 @@
         </dependency>
 
 
-        <dependency>
-            <groupId>commons-io</groupId>
-            <artifactId>commons-io</artifactId>
-            <version>2.11.0</version>  <!-- Use the latest version -->
-        </dependency>
 
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
@@ -97,8 +93,11 @@
         <dependency>
             <groupId>com.aventstack</groupId>
             <artifactId>extentreports</artifactId>
-            <version>5.0.9</version>
+            <version>5.1.2</version>
         </dependency>
+
+
+
 
         <!-- Optional: ExtentReports adapter for TestNG -->
         <dependency>
@@ -112,15 +111,19 @@
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>7.10.2</version>
-            <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.testng</groupId>
-            <artifactId>testng</artifactId>
-            <version>7.10.2</version>
-            <scope>compile</scope>
-        </dependency>
+
     </dependencies>
+    <repositories>
+        <repository>
+            <id>sonatype-snapshots</id>
+            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
 
     <build>
         <plugins>
@@ -130,10 +133,20 @@
                 <version>3.8.1</version>
                 <configuration>
                     <source>21</source>
-                    <target>21</target> <!-- Updated to match Java 21 -->
+                    <target>21</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>${basedir}/${test.suite.file}</suiteXmlFile>
+                    </suiteXmlFiles>
                 </configuration>
             </plugin>
         </plugins>
     </build>
-
 </project>

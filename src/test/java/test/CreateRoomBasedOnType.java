@@ -166,6 +166,7 @@ public class CreateRoomBasedOnType extends TestConfig {
     }
 
 
+
     public void handleRoomCreation(String roomType, Map<String, String> zoneData) throws InterruptedException {
         String wallpath = "";
         String roomPath = "";
