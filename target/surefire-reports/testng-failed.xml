@@ -1,26 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Failed suite [Surefire suite]" verbose="0">
-  <test thread-count="5" name="Surefire test(failed)" verbose="0">
+<suite name="Failed suite [Sample Test Suite]" guice-stage="DEVELOPMENT" verbose="0">
+  <test thread-count="5" name="Sample Test(failed)" verbose="0">
     <classes>
-      <class name="test.FurnitureAdditionTest">
+      <class name="test.IntializeSpaceCraft">
         <methods>
+          <include name="intialize"/>
           <include name="beforeMethod"/>
-          <include name="addFurnitureToRoom"/>
+          <include name="setUp"/>
           <include name="afterMethod"/>
           <include name="afterSuite"/>
           <include name="beforeSuite"/>
         </methods>
-      </class> <!-- test.FurnitureAdditionTest -->
-      <class name="test.TwoDimagesTest">
-        <methods>
-          <include name="beforeMethod"/>
-          <include name="test"/>
-          <include name="afterMethod"/>
-          <include name="afterSuite"/>
-          <include name="beforeSuite"/>
-        </methods>
-      </class> <!-- test.TwoDimagesTest -->
+      </class> <!-- test.IntializeSpaceCraft -->
     </classes>
-  </test> <!-- Surefire test(failed) -->
-</suite> <!-- Failed suite [Surefire suite] -->
+  </test> <!-- Sample Test(failed) -->
+</suite> <!-- Failed suite [Sample Test Suite] -->
