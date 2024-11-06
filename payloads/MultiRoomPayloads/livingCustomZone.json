@@ -1,0 +1,18 @@
+{
+  "zoneType": "DEFAULT",
+  "zoneName": "DEFAULT1729765329196",
+  "categoryId": "10003",
+  "subCategoryId": "10001",
+  "categoryName": "Wardrobe",
+  "subCategoryName": "Hinged",
+  "position": {
+    "x": -3049.7136,
+    "y": 0,
+    "z": 5104.15433
+  },
+  "rotation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

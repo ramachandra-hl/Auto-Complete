@@ -1,0 +1,32 @@
+{
+  "unitEntryType": "FITTED_FURNITURE",
+  "category_name": "Kitchen",
+  "isGola": false,
+  "max_depth": "200",
+  "rotation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "length": 3900,
+  "max_height": "18",
+  "subCategoryId": "10065",
+  "addedFromMySpace": false,
+  "max_width": "1200",
+  "module_id": "10225",
+  "category_id": "10001",
+  "sub_category_id": "10010",
+  "width": 3050,
+  "sub_category_name": "Suspended",
+  "zoneID": "97f4b046-b472-477d-ae65-9826b5c5ead8",
+  "position": {
+    "x": 4406.352000000001,
+    "y": 0,
+    "z": -2961.5723
+  },
+  "zoneName": "DU-T3S1-PL KIT 1",
+  "categoryId": "10011",
+  "roomType": "KITCHEN",
+  "height": 2582,
+  "room_type": "KITCHEN"
+}

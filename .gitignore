@@ -3,6 +3,8 @@
 
 # Log file
 *.log
+# html files
+*html
 
 # BlueJ files
 *.ctxt
@@ -23,6 +25,7 @@
 hs_err_pid*
 replay_pid*
 
-.idea/AutoQA-Complete.iml
-.idea/workspace.xml
+#reports
+/reports/ExtentReports/*
+/environmetalFiles/*
 

@@ -1,0 +1,256 @@
+package configurator;
+
+import io.restassured.response.Response;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+
+import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
+
+import static io.restassured.RestAssured.given;
+
+public class ApiService {
+
+    public static Response invokePostRequestWithFile(String url, String filePath, Map<String, String> headers) {
+        File payload = new File(filePath);
+
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(payload)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+    public static Response invokePostRequest(String url, JSONArray data, Map<String, String> headers) {
+
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(data)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokePostRequest(String url, JSONObject data, Map<String, String> headers) {
+
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(data)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+    public static Response invokePostRequest(String url, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+    public static Response invokePostRequest(String url, String payload) {
+        return given()
+                .contentType("application/json")
+                .body(payload)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokePostRequest(String url, String payload, Map<String, String> token) {
+        return given()
+                .headers(token)
+                .contentType("application/json")
+                .body(payload)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+  public static   Response invokePostRequestFormDataAsUrlencoded(String url, Map<String, Object> formData) {
+        // Create a POST request with URL-encoded form data and return the response
+        return given()
+                .contentType("application/x-www-form-urlencoded")
+                .formParams(formData) // Directly add form parameters
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+    public static Response invokePutRequest(String url, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .when()
+                .put(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokePutRequest(String url, String jsonPayload, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(jsonPayload)
+                .when()
+                .put(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokePatchRequest(String url, String jsonPayload, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(jsonPayload)
+                .when()
+                .patch(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokeDeleteRequest(String url,  Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .when()
+                .delete(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokeDeleteRequest(String url, String jsonPayload, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(jsonPayload)
+                .when()
+                .delete(url)
+                .then()
+                .extract()
+                .response();
+    }
+    public static Response invokeDeleteRequest(String url, JSONArray jsonPayload, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(jsonPayload)
+                .when()
+                .delete(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+
+    public static  Response invokeGetRequest(String url) {
+        System.out.println(url);
+        return given()
+                .when()
+                .get(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static  Response invokeGetRequest(String url, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .when()
+                .get(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokeGetRequestWithHeaders(String url, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .when()
+                .get(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static  Response invokeGetRequestWithCookies(String url, Map<String, String> headers, Map<String, String> cookies) {
+        return given()
+                .headers(headers)
+                .cookies(cookies)
+                .when()
+                .get(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static  Response invokeGetRequestWithQueryParams(String url, Map<String, String> queryParams) {
+        return given()
+                .queryParams(queryParams)
+                .when()
+                .get(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static  Response invokeGetRequestWithHeadersAndQueryParams(String url, Map<String, String> headers, Map<String, String> queryParams) {
+        return given()
+                .headers(headers)
+                .queryParams(queryParams)
+                .when()
+                .get(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static  Response invokePostGraphqlQuery(String url, String query) {
+        return given()
+                .contentType("application/json")
+                .body(query)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    protected Map<String, String> addingHeader(String token) {
+        HashMap<String, String> headerData = new HashMap<String, String>();
+        headerData.put("Authorization", token);
+        return headerData;
+    }
+
+    public static Response invokePostRequestWithCookies(String url,Map<String, String> payLoad, Map<String, String> cookies) {
+
+        return given()
+                .cookies(cookies)
+                .contentType("application/json")
+                .body(payLoad)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+}
+

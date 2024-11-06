@@ -1,0 +1,35 @@
+{
+  "imageData": {
+    "imageName": "bed-Hinged - 1-Shutter-Material[10/17/24,10:48:28AM]",
+    "customNote": null,
+    "imageUrl": "https://d1a9er7t5ytmcq.cloudfront.net/design/0db2a0db-e304-4459-b3d6-3d961cb816c4/5f642b7d-ce8a-43f3-b38c-8b909d80e93f/0297d58536d38h6h9f52451eb740038c/bed-Hinged%20-%201-Shutter-Material%5B10/17/24%2C10%3A48%3A28AM%5DAUTO.jpg",
+    "automationType": "AUTO",
+    "poojaMandir": null,
+    "id": "e9e72156-e78b-4cab-bd2f-78b7500f8fcf"
+  },
+  "colorData": [
+    {
+      "annotationName": [
+        "GLS01"
+      ],
+      "laminateColorCode": "SG-NACH RAL 1001",
+      "laminateColorName": "SG-Beige"
+    }
+  ],
+  "sectionData": [
+    {
+      "orientation": "LEFT",
+      "height": 1989,
+      "width": 598,
+      "designSection": "hinged wardrobe 2 door-design 1 left_Section 1"
+    },
+    {
+      "orientation": "RIGHT",
+      "height": 1989,
+      "width": 598,
+      "designSection": "hinged wardrobe 2 door-design 1 right_Section 1"
+    }
+  ],
+  "handleData": [],
+  "modelData": []
+}
