@@ -1,106 +1,134 @@
 package utility;
 
-import java.io.File;
 import org.apache.commons.mail.*;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Properties;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.*;
+import java.util.*;
 
 public class SendEmail {
-    public static void sendEmail(String recipient, String subject, String messageBody) throws EmailException, IOException {
-        Properties prop = new Properties();
 
-        FileInputStream files = null;
+    private static final Logger logger = LoggerFactory.getLogger(SendEmail.class);
+    private static final Properties prop = new Properties();
+
+    static {
         try {
-            files = new FileInputStream("configurations/config.properties");
-        } catch (Exception e) {
-            System.out.println(e);
+            FileInputStream files = new FileInputStream("configurations/CommonConfig.properties");
+            prop.load(files);
+            logger.info("Loaded Gmail configuration: {}", prop.getProperty("gmail"));
+        } catch (IOException e) {
+            logger.error("Failed to load configuration file: {}", e.getMessage());
         }
-        prop.load(files);
-        Email email = new SimpleEmail();
-        email.setHostName("smtp.gmail.com");
-        email.setSmtpPort(465);
-        email.setAuthenticator(new DefaultAuthenticator(prop.getProperty("gmail"), prop.getProperty("gmail.app.password")));
-        email.setSSLOnConnect(true);
-        email.setFrom(prop.getProperty("gmail"));
-        email.setSubject(subject);
-        email.setMsg(messageBody);
-        email.addTo(recipient);
-        email.send();
-
     }
 
+    // Method to send a basic email
+    public static void sendEmail(String recipient, String subject, String messageBody) throws EmailException {
+        try {
+            logger.info("Preparing to send email to {}", recipient);
+
+            Email email = new SimpleEmail();
+            email.setHostName("smtp.gmail.com");
+            email.setSmtpPort(465);
+            email.setAuthenticator(new DefaultAuthenticator(prop.getProperty("gmail"), prop.getProperty("gmail.app.password")));
+            email.setSSLOnConnect(true);
+            email.setFrom(prop.getProperty("gmail"));
+            email.setSubject(subject);
+            email.setMsg(messageBody);
+            email.addTo(recipient);
+
+            logger.info("Sending email...");
+            email.send();
+            logger.info("Email sent successfully to {}", recipient);
+        } catch (EmailException e) {
+            logger.error("Error sending email to {}: {}", recipient, e.getMessage());
+            throw e;  // Re-throw the exception after logging
+        }
+    }
+
+    // Method to send an email with a single attachment
     public static void sendEmailWithAttachment(String toEmail, String subject, String messageBody, File attachmentPath) {
         try {
-            // Create the attachment
+            logger.info("Preparing to send email with attachment to {}", toEmail);
+
             EmailAttachment attachment = new EmailAttachment();
-            System.out.println(String.valueOf(attachmentPath));
-            attachment.setPath(String.valueOf(attachmentPath));
+            attachment.setPath(attachmentPath.getAbsolutePath());
             attachment.setDisposition(EmailAttachment.ATTACHMENT);
             attachment.setDescription("File attachment");
-            attachment.setName("Attachment");
+            attachment.setName(attachmentPath.getName());
+
             MultiPartEmail email = new MultiPartEmail();
             email.setHostName("smtp.gmail.com");
             email.setSmtpPort(465);
-            email.setAuthentication("ramachanndra2001@gmail.com", "dbcwgvisvdcuefvu");
+            email.setAuthentication(prop.getProperty("gmail"), prop.getProperty("gmail.app.password"));
             email.setSSLOnConnect(true);
-
-            email.setFrom("ramachanndra2001@gmail.com");
+            email.setFrom(prop.getProperty("gmail"));
             email.addTo(toEmail);
             email.setSubject(subject);
             email.setMsg(messageBody);
             email.attach(attachment);
+
+            logger.info("Sending email with attachment...");
             email.send();
-
-            System.out.println("Email sent successfully with attachment!");
-
+            logger.info("Email sent successfully with attachment to {}", toEmail);
         } catch (EmailException e) {
-            e.printStackTrace();
+            logger.error("Error sending email with attachment to {}: {}", toEmail, e.getMessage());
         }
     }
 
-    public static void sendEmailWithAttachments(String toEmail, String subject, String messageBody, List<File> attachments) {
+    // Method to send an email with multiple attachments
+    public static void sendEmailWithAttachments(List<String> toEmails, List<String> ccEmails, String subject, String messageBody, List<File> attachments) {
         try {
+            logger.info("Preparing to send email with multiple attachments.");
+
             MultiPartEmail email = new MultiPartEmail();
             email.setHostName("smtp.gmail.com");
             email.setSmtpPort(465);
-            email.setAuthentication("ramachanndra2001@gmail.com", "dbcwgvisvdcuefvu");
+            email.setAuthentication(prop.getProperty("gmail"), prop.getProperty("gmail.app.password"));
             email.setSSLOnConnect(true);
+            email.setFrom(prop.getProperty("gmail"));
 
-            email.setFrom("ramachanndra2001@gmail.com");
-            email.addTo(toEmail);
+            // Add multiple "To" addresses
+            for (String toEmail : toEmails) {
+                email.addTo(toEmail);
+            }
+
+            // Add multiple "CC" addresses
+            for (String ccEmail : ccEmails) {
+                email.addCc(ccEmail);
+            }
+
             email.setSubject(subject);
             email.setMsg(messageBody);
 
             // Attach multiple files
             for (File attachmentPath : attachments) {
                 EmailAttachment attachment = new EmailAttachment();
-                System.out.println(String.valueOf(attachmentPath));
-                attachment.setPath(String.valueOf(attachmentPath));
+                attachment.setPath(attachmentPath.getAbsolutePath());
                 attachment.setDisposition(EmailAttachment.ATTACHMENT);
                 attachment.setDescription("File attachment");
                 attachment.setName(attachmentPath.getName());
                 email.attach(attachment);
             }
 
+            logger.info("Sending email with multiple attachments...");
             email.send();
-            System.out.println("Email sent successfully with attachments!");
-
+            logger.info("Email sent successfully with multiple attachments!");
         } catch (EmailException e) {
-            e.printStackTrace();
+            logger.error("Error sending email with multiple attachments: {}", e.getMessage());
         }
     }
 
+    // Get the latest file from a folder based on extension and filename
     public static File getLatestFile(String folderPath, String fileExtension, String fileName) {
         File folder = new File(folderPath);
         File[] files = folder.listFiles((dir, name) -> name.endsWith(fileExtension));
 
         if (files == null || files.length == 0) {
+            logger.warn("No files found in folder: {}", folderPath);
             return null;
         }
+
         File latestFile = files[0];
         for (File file : files) {
             if (file.lastModified() > latestFile.lastModified() && file.getName().contains(fileName)) {
@@ -108,12 +136,17 @@ public class SendEmail {
             }
         }
 
-        return latestFile; // Return the latest file
+        logger.info("Latest file found: {}", latestFile.getName());
+        return latestFile;
     }
 
+    // Get the latest folder in a directory
     public static File getLatestFolder(String directoryPath) {
         File[] folders = new File(directoryPath).listFiles(File::isDirectory);
-        if (folders == null || folders.length == 0) return null;
+        if (folders == null || folders.length == 0) {
+            logger.warn("No folders found in directory: {}", directoryPath);
+            return null;
+        }
 
         File latestFolder = folders[0];
         for (File folder : folders) {
@@ -122,9 +155,11 @@ public class SendEmail {
             }
         }
 
+        logger.info("Latest folder found: {}", latestFolder.getName());
         return latestFolder;
     }
 
+    // List all files in a folder
     public static List<File> listFilesInFolder(String folderPath) {
         File folder = new File(folderPath);
         File[] listOfFiles = folder.listFiles();
@@ -137,14 +172,20 @@ public class SendEmail {
                 }
             }
         } else {
-            System.out.println("The folder is empty or does not exist.");
+            logger.warn("The folder is empty or does not exist: {}", folderPath);
         }
-
         return fileList;
     }
 
+    // Test the email sending functionality
     public static void main(String[] args) {
-        System.out.println(listFilesInFolder("download"));
-        sendEmailWithAttachments("civilramachandra2001@gmail.com", "send", "me", listFilesInFolder("download")  );
+        logger.info("Starting email sending test...");
+
+        List<String> toEmails = List.of("nitishk.hlc@homelane.com");
+        List<String> ccEmails = List.of("ramachanndra2001@gmail.com");
+        List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
+        String msgBody = "Hi Team, please find the attached files, kindly validate and share the reports.";
+
+        sendEmailWithAttachments(toEmails, ccEmails, "Test Subject", msgBody, attachments);
     }
 }

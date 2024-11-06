@@ -376,8 +376,7 @@ public class ModuleService {
         // Extract data from the response
         String responseShutterId = res.jsonPath().getString("wardrobeShutters." + side + ".objectId");
         String name = res.jsonPath().getString("wardrobeShutters." + side + ".name");
-        List<Map<String, Object>> panels = res.jsonPath().getList("wardrobeShutters." + side + ".panels");
-
+        List<Map<String, Object>> panels = (List<Map<String, Object>>) res.jsonPath().getList("wardrobeShutters." + side + ".panels").get(0);
         // Update the multiPartShutterData map with response data
         multiPartShutterData.put("shutterId", responseShutterId);
         multiPartShutterData.put("name", name);
@@ -423,21 +422,53 @@ public class ModuleService {
         String frameColourImage = shuttersData.get("frameColourImage").toString();
         String frameMaterialId = shuttersData.get("frameMaterialId").toString();
 
-        // Constructing the JSON string
-        String json = "{" +
-                "\"modules\":[{" +
-                "\"moduleObjectId\":\"" + moduleObjectId + "\"," +
-                "\"shutterCategory\":\"" + shutterCategory + "\"," +
-                "\"multipartShutters\":{\"" + side + "\":{" +
-                "\"shutterObjectId\":\"" + shutterObjectId + "\"," +
-                "\"frameName\":\"" + newFrameName + "\"," +
-                "\"frameCode\":\"" + shutterFrameCode + "\"," +
-                "\"frameColorName\":\"" + frameColorName + "\"," +
-                "\"frameColorCode\":\"" + shutterFrameColorCode + "\"," +
-                "\"frameColourImage\":\"" + frameColourImage + "\"," +
-                "\"frameMaterialId\":\"" + frameMaterialId + "\"," +
-                "\"panels\":[]" +
-                "}}}]" +
+        // Create an ArrayList to hold the panel JSON objects
+        List<String> panels = new ArrayList<>();
+        List<Map<String, Object>> panelsData = (List<Map<String, Object>>) shuttersData.get("panels");
+        System.out.println(panelsData);
+        List <String> panelIds = new ArrayList<>();
+        for(Map<String, Object> panel : panelsData){
+            System.out.println( panel.get("panelID"));
+            String panelName = (String) panel.get("name");
+            if (panelName != null && panelName.toLowerCase().contains("top section") || panelName.toLowerCase().contains("bottom section") ) {
+                panelIds.add( panel.get("panelID").toString());
+            }        }
+        System.out.println(panelIds);
+        // Loop through the panel IDs and call panelUpdate for each one
+        for (String panelId : panelIds) {
+            panels.add(panelUpdate(panelId, categoryId, subCategoryId, dimension, moduleId, "laminated"));
+        }
+
+        // Create the final JSON for multiPartShutter
+        String json = "{\n" +
+                "\"modules\": [\n" +
+                "{\n" +
+                "\"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
+                "\"shutterCategory\": \"" + shutterCategory + "\",\n" +
+                "\"multipartShutters\": {\n" +
+                "\"" + side + "\": {\n" +
+                "\"shutterObjectId\": \"" + shutterObjectId + "\",\n" +
+                "\"frameName\": \"" + newFrameName + "\",\n" +
+                "\"frameCode\": \"" + shutterFrameCode + "\",\n" +
+                "\"frameColorName\": \"" + frameColorName + "\",\n" +
+                "\"frameColorCode\": \"" + shutterFrameColorCode + "\",\n" +
+                "\"frameColourImage\": \"" + frameColourImage + "\",\n" +
+                "\"frameMaterialId\": \"" + frameMaterialId + "\",\n" +
+                "\"panels\": [\n";
+
+        // Add the panels to the JSON string
+        for (int i = 0; i < panels.size(); i++) {
+            json += panels.get(i);
+            if (i < panels.size() - 1) {
+                json += ",\n";
+            }
+        }
+
+        json += "]\n" +
+                "}\n" +
+                "}\n" +
+                "}\n" +
+                "]\n" +
                 "}";
 
         logger.info("Sending PUT request to URL: {}", url);
@@ -451,16 +482,16 @@ public class ModuleService {
     }
 
 
-    public void panelUpdate(String panelId, String categoryId, String subCategoryId, String materialId, String moduleId) {
+    public String panelUpdate(String panelId, String categoryId, String subCategoryId, String materialId, String moduleId, String materialType, String colourId) {
         Map<String, String> panel = new HashMap<>();
 
-        Response allShutters = getAllShutters("10003", "10001", "10192");
+        Response allShutters = getAllShutters(categoryId, subCategoryId, moduleId);
         System.out.println(allShutters.asPrettyString());
 
         List<Map<String, String>> woodenMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.woodenMaterials");
         List<Map<String, String>> visibleSideMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.visibleSideMaterials");
         List<Map<String, String>> multiPartShutterMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.multiPartShutterMaterials");
-
+        List<Map<String, String>> glassMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.glassMaterials");
         // Combining all materials into one list
         List<Map<String, String>> allShutterDetails = new ArrayList<>();
         allShutterDetails.addAll(woodenMaterials);
@@ -476,8 +507,19 @@ public class ModuleService {
                 panel.put("finishName", shutter.get("shutterFinishName"));
             }
         }
+        if(panel.isEmpty()){
+            for (Map<String, String> glassMaterial : glassMaterials) {
+                if ("10075".equals(glassMaterial.get("shutterCoreCode"))) {
+                    panel.put("coreCode", glassMaterial.get("shutterCoreCode"));
+                    panel.put("coreName", glassMaterial.get("shutterCoreName"));
+                    panel.put("finishCode", glassMaterial.get("shutterFinishCode"));
+                    panel.put("finishName", glassMaterial.get("shutterFinishName"));
+                }
+            }
 
-        Response getColor = getMaterialColor("shutter", "10001", "10063-10227");
+        }
+
+        Response getColor = getMaterialColor("shutter", "10001", materialId);
         System.out.println(getColor.asPrettyString());
 
         List<Map<String, Object>> colours = getColor.jsonPath().getList("data.getColour");
@@ -489,7 +531,6 @@ public class ModuleService {
                 panel.put("materialId", colour.get("assetMaterialId").toString());
             }
         }
-
         // Constructing the formatted string with null checks
         String formattedString = "{\n" +
                 "    \"panelId\": " + panelId + ",\n" +
@@ -509,6 +550,107 @@ public class ModuleService {
 
         // Print or use the formatted string as needed
         System.out.println(formattedString);
+        return formattedString;
     }
 
+
+    public String panelUpdate(String panelId, String categoryId, String subCategoryId, String materialId, String moduleId, String materialType) {
+        Map<String, String> panel = new HashMap<>();
+
+        // Log method entry
+        logger.info("Entering panelUpdate method with panelId: {}, categoryId: {}, subCategoryId: {}, materialType: {}",
+                panelId, categoryId, subCategoryId, materialType);
+
+        Response allShutters = getAllShutters(categoryId, subCategoryId, moduleId);
+        logger.debug("Response from getAllShutters: {}", allShutters.asPrettyString());
+
+        List<Map<String, String>> woodenMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.woodenMaterials");
+        List<Map<String, String>> visibleSideMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.visibleSideMaterials");
+        List<Map<String, String>> multiPartShutterMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.multiPartShutterMaterials");
+        List<Map<String, String>> glassMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.glassMaterials");
+
+        // Combining all materials into one list
+        List<Map<String, String>> allShutterDetails = new ArrayList<>();
+        allShutterDetails.addAll(woodenMaterials);
+        allShutterDetails.addAll(visibleSideMaterials);
+        allShutterDetails.addAll(multiPartShutterMaterials);
+
+        // Check if the materials list is empty
+        if (allShutterDetails.isEmpty()) {
+            logger.error("No shutter details found for the given materials.");
+            return null;
+        }
+
+        // Populate panel details based on core code
+        if (materialType.equals("laminated")) {
+            logger.info("Processing laminated material.");
+
+            Map<String, String> shutter = allShutterDetails.get(0);
+            panel.put("coreCode", shutter.get("shutterCoreCode"));
+            panel.put("coreName", shutter.get("shutterCoreName"));
+            panel.put("finishCode", shutter.get("shutterFinishCode"));
+            panel.put("finishName", shutter.get("shutterFinishName"));
+
+            Response getColor = getMaterialColor("shutter", "10001", "10063-10227");
+            if (getColor.jsonPath().getList("data.getColour").isEmpty()) {
+                logger.error("No color found for laminated material.");
+                return null;
+            }
+
+            Map<String, String> colour = (Map<String, String>) getColor.jsonPath().getList("data.getColour").get(1);
+            panel.put("colourCode", colour.get("colourId").toString());
+            panel.put("colourName", colour.get("colourName").toString());
+            panel.put("colourImage", colour.get("colourImage").toString());
+            panel.put("materialId", colour.get("assetMaterialId").toString());
+
+            logger.debug("Laminated material processed. Colour details: {}", colour);
+
+        } else {
+            logger.info("Processing glass material: {}", materialType);
+
+            Response getColor = getMaterialColor("glass", "10001", materialType);
+
+            if (getColor.jsonPath().getList("data.getColour").isEmpty()) {
+                logger.error("No color found for glass material: {}", materialType);
+                return null;
+            }
+
+            Map<String, String> color = (Map<String, String>) getColor.jsonPath().getList("data.getColour").get(0);
+            panel.put("glassMaterialName", materialType);
+            panel.put("glassMaterialId", color.get("assetMaterialId"));
+            panel.put("glassColorCode", color.get("colourId"));
+            panel.put("glassColorName", color.get("colourName"));
+
+            logger.debug("Glass material processed. Color details: {}", color);
+
+        }
+
+        // Constructing the formatted string with null checks
+        String formattedString = "{\n" +
+                "    \"panelId\": " + panelId + ",\n" +
+                "    \"coreCode\": \"" + (panel.get("coreCode") != null ? panel.get("coreCode") : "null") + "\",\n" +
+                "    \"coreName\": \"" + (panel.get("coreName") != null ? panel.get("coreName") : "null") + "\",\n" +
+                "    \"finishCode\": \"" + (panel.get("finishCode") != null ? panel.get("finishCode") : "null") + "\",\n" +
+                "    \"finishName\": \"" + (panel.get("finishName") != null ? panel.get("finishName") : "null") + "\",\n" +
+                "    \"colourCode\": \"" + (panel.get("colourCode") != null ? panel.get("colourCode") : "null") + "\",\n" +
+                "    \"colourName\": \"" + (panel.get("colourName") != null ? panel.get("colourName") : "null") + "\",\n" +
+                "    \"colourImage\": \"" + (panel.get("colourImage") != null ? panel.get("colourImage") : "null") + "\",\n" +
+                "    \"materialId\": \"" + (panel.get("materialId") != null ? panel.get("materialId") : "null") + "\",\n" +
+                "    \"glassMaterialName\": " + (panel.get("glassMaterialName") != null ? "\"" + panel.get("glassMaterialName") + "\"" : "null") + ",\n" +
+                "    \"glassColorCode\": " + (panel.get("glassColorCode") != null ? "\"" + panel.get("glassColorCode") + "\"" : "null") + ",\n" +
+                "    \"glassColorName\": " + (panel.get("glassColorName") != null ? "\"" + panel.get("glassColorName") + "\"" : "null") + ",\n" +
+                "    \"glassMaterialId\": " + (panel.get("glassMaterialId") != null ? "\"" + panel.get("glassMaterialId") + "\"" : "null") + "\n" +
+                "}";
+
+        // Log the formatted result
+        logger.info("Formatted panel update string: {}", formattedString);
+        return formattedString;
+    }
+
+//    public Response addMirror(){
+//        String payLoad = "{\"meshId\":null,\"offsetLeft\":5,\"offsetRight\":4,\"offsetBottom\":95,\"offsetTop\":95,\"type\":\"Mirror\",\"position\":{\"x\":0,\"y\":0,\"z\":0},\"rotation\":{\"x\":0,\"y\":0,\"z\":0},\"colorName\":\"Mirror\",\"colorImage\":\"https://d2sy33g84bb5i8.cloudfront.net/materials/d44158de-8496-48c0-b8fa-4878ce0636b1\",\"colorCode\":\"10013\",\"shutterMaterialId\":\"78fa35c7-f95f-4919-afaf-d3d9134ab0d3\"}";
+//    }
+
 }
+
+

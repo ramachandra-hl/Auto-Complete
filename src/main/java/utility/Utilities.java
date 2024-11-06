@@ -212,13 +212,13 @@ public class Utilities {
 
         switch (roomCategory) {
             case "Kitchen":
-                wallFilePath = "payloads/MultiRoomPayloads/kitchenwall.json";
+                wallFilePath = "payloads/MultiRoomPayloads/kitchenWall.json";
                 break;
             case "LivingRoom":
-                wallFilePath = "payloads/MultiRoomPayloads/livingroomwall.json";
+                wallFilePath = "payloads/MultiRoomPayloads/livingRoomWall.json";
                 break;
             case "BedRoom":
-                wallFilePath = "payloads/MultiRoomPayloads/bedroomWall.json";
+                wallFilePath = "payloads/MultiRoomPayloads/bedRoomWall.json";
                 break;
             default:
                 throw new IllegalArgumentException("Unknown room type: " + roomCategory);

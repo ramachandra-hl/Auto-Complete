@@ -3,11 +3,9 @@ package test;
 import io.restassured.response.Response;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
-import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utility.ReadDataFromCSV;
-import utility.UpdateJsons;
 import utility.Utilities;
 
 import java.io.IOException;
@@ -16,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 import static utility.Utilities.handleCustomZone;
-import static utility.Utilities.updatePositionInModule;
+
 
 public class CreateRoomBasedOnType extends TestConfig {
 
@@ -174,18 +172,18 @@ public class CreateRoomBasedOnType extends TestConfig {
 
         switch (roomType) {
             case "Kitchen":
-                wallpath = "payloads/MultiRoomPayloads/kitchenwall.json";
-                roomPath = "payloads/MultiRoomPayloads/kitchenroom.json";
+                wallpath = "payloads/MultiRoomPayloads/kitchenWall.json";
+                roomPath = "payloads/MultiRoomPayloads/kitchenRoom.json";
                 customzonePath = "payloads/MultiRoomPayloads/kitchenCustomZone.json";
                 break;
             case "LivingRoom":
-                wallpath = "payloads/MultiRoomPayloads/livingroomwall.json";
-                roomPath = "payloads/MultiRoomPayloads/livingroom.json";
+                wallpath = "payloads/MultiRoomPayloads/livingRoomWall.json";
+                roomPath = "payloads/MultiRoomPayloads/livingRoom.json";
                 customzonePath = "payloads/MultiRoomPayloads/livingCustomZone.json";
                 break;
             case "BedRoom":
-                wallpath = "payloads/MultiRoomPayloads/bedroomWall.json";
-                roomPath = "payloads/MultiRoomPayloads/bedroom.json";
+                wallpath = "payloads/MultiRoomPayloads/bedRoomWall.json";
+                roomPath = "payloads/MultiRoomPayloads/bedRoom.json";
                 customzonePath = "payloads/MultiRoomPayloads/bedroomCustomZone.json";
                 break;
             default:

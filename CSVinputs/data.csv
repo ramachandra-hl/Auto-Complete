@@ -1,5 +1,5 @@
 s.no,Room Type,Room Name,Furniture Type,categoryName,CategoryID,subCategoryName,SubCategoryID,modulename,ModuleId,width,depth,height,AliasName,CarcassCode,CarcassName,CarcassColourCode,ShutterCoreCode,ShutterFinishCode,ShutterCategory,ShutterColourCode,internalId,section,accessoryCode
-1,Kitchen,Kitchen,Kitchen,Kitchen,10001,Floor Standing,10011,,12241,600,560,550,,,,,,,,,,,
+1,Kitchen,Kitchen,Kitchen,Kitchen,10001,Floor Standing,10011,,12241,,,,,,,,,,,,,,
 2,LivingRoom,LivingRoom,Fitted Furniture,Loft,10006,Box Loft,10013,Loft Box Loft-2 Alu Glass shutter,10807,700,330,400,,,,,,,,,,,
 3,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,Sink Unit 1 Shutter With Bottom-Version 1,12295,600,560,550,,,,,,,,,,,
 4,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,Base Cabinet 1 Shutter,10002,300,330,550,CORNER1729692660883,,,,,,,,,,
