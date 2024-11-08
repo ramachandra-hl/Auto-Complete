@@ -18,6 +18,11 @@ public class UpdateJsons {
             map.forEach(jsonObject::put);
             writeJsonFile(filename, jsonObject);
         }
+    public static void updatePayloadWithObject(Map<String, Object> map, String filename)  {
+        JSONObject jsonObject = readJsonFile(filename);
+        map.forEach(jsonObject::put);
+        writeJsonFile(filename, jsonObject);
+    }
 
         public static void updatePayload(Map<String, Object> map, String filename, String nestedObjectName) throws IOException, ParseException {
             JSONObject jsonObject = readJsonFile(filename);

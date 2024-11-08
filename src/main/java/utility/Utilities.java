@@ -1,6 +1,8 @@
 package utility;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -10,10 +12,77 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.Map;
-import java.util.UUID;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+
+import static io.restassured.RestAssured.given;
 
 public class Utilities {
+
+    public static String getRandomnumber() {
+        Random rnd = new Random();
+        int number = rnd.nextInt(9999999);
+        // System.out.println("2"+String.format("%06d", number));
+        return "387" + String.format("%06d", number);
+
+    }
+
+    public static String getValidPhoneNumber() {
+        String num = "";
+        for (int i = 0; i < 100; i++) {
+            num = getRandomnumber();
+            if (validatePhoneNumber(num) == true)
+                break;
+        }
+        return num;
+    }
+
+    public static boolean validatePhoneNumber(String phNum) {
+        RequestSpecification req = given();
+        String payload = "{\"phone\":\"" + phNum + "\",\"country\":\"IN\"}";
+        req.header("referer", "https://website-preprod.homelane.com/");
+        req.header("content-type", "text/plain;charset=UTF-8");
+
+        req.body(payload);
+        System.out.println(payload);
+        req.contentType("text/plain");
+        Response res = req.post("https://website-preprod-node.homelane.com/api/v1/validatePhone").then().extract()
+                .response();
+        System.out.println(res.asPrettyString());
+        boolean isValid = (boolean) res.jsonPath().getMap("data").get("valid");
+
+        return isValid;
+    }
+
+    public static String getTomorrowDate() {
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        Date date = new Date();
+        Calendar c = Calendar.getInstance();
+        c.setTime(date);
+        c.add(Calendar.DATE, 1);
+        date = c.getTime();
+        String date1 = formatter.format(date);
+
+        return date1;
+
+    }
+
+    public static String getDateTwoMonthsInTheFuture() {
+        // Get the current date
+        LocalDate today = LocalDate.now();
+
+        // Add two months to the current date
+        LocalDate twoMonthsLater = today.plusMonths(2);
+
+        // Define the desired date format
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        // Return the formatted date
+        return twoMonthsLater.format(formatter);
+    }
+
 
     public String generateUniqueKeyAndID() {
         UUID uuid = UUID.randomUUID();

@@ -14,8 +14,8 @@ import static utility.PropertiesReader.baseURl;
 import static utility.PropertiesReader.cookies;
 import static utility.PropertiesReader.projectID;
 
-public class IntializeSpaceCraft extends UIBaseClass {
-    private static final Logger logger = LoggerFactory.getLogger(IntializeSpaceCraft.class);
+public class InitializeSpaceCraft extends UIBaseClass {
+    private static final Logger logger = LoggerFactory.getLogger(InitializeSpaceCraft.class);
 
     @Test
     public void intialize() throws InterruptedException {

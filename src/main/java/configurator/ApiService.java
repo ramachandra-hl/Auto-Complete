@@ -1,6 +1,10 @@
 package configurator;
 
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import io.restassured.specification.MultiPartSpecification;
+import io.restassured.specification.RequestSpecification;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 
@@ -59,6 +63,14 @@ public class ApiService {
                 .then()
                 .extract()
                 .response();
+    }
+
+    public static Response invokePostRequestWithMapOfObjet(String url, Map<String, Object> formData, Map<String, String> headers) {
+         return RestAssured.given()
+                .headers(headers)
+                .contentType(ContentType.URLENC)
+                .formParams(formData)
+                .post(url);
     }
     public static Response invokePostRequest(String url, String payload) {
         return given()
@@ -248,6 +260,19 @@ public class ApiService {
                 .body(payLoad)
                 .when()
                 .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokeGetRequestWithQueryParams(String url,Map<String, String> payLoad, Map<String, String> headers) {
+
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .queryParams(payLoad)
+                .when()
+                .get(url)
                 .then()
                 .extract()
                 .response();
