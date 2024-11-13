@@ -10,15 +10,21 @@ import java.util.Map;
 
 import static configurator.ApiService.invokeGetRequest;
 import static configurator.ApiService.invokePostRequest;
-import static io.restassured.RestAssured.given;
 import static utility.PropertiesReader.orderProfileType;
 import static utility.PropertiesReader.priceVersion;
 import static utility.PropertiesReader.synapseUrl;
 
-
 public class SynapseService {
     private static final Logger log = LoggerFactory.getLogger(SynapseService.class);
 
+    /**
+     * Fetches material color details for a given material type, city, and material ID.
+     *
+     * @param materialType The type of the material.
+     * @param cityId The ID of the city.
+     * @param materialId The ID of the material.
+     * @return The response from the GraphQL API with the material color details.
+     */
     public static Response getMaterialColor(String materialType, String cityId, String materialId) {
         log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, cityId, materialId);
         String query = "{\"operationName\":\"getColourData\","
@@ -34,71 +40,104 @@ public class SynapseService {
                 + "colourId colourName colourImage assetMaterialId __typename }}"
                 + "\"}";
 
+        // Send the POST request to fetch the material color data
         Response response = invokePostRequest(synapseUrl + "/graphql", query);
         log.info("Received response for material color: Status code {}", response.getStatusCode());
         return response;
     }
 
-
+    /**
+     * Fetches internal details based on module, dimension, section, category, and subcategory.
+     *
+     * @param moduleId The ID of the module.
+     * @param dimension The dimension of the internal.
+     * @param applicableSection The section where the internal is applicable.
+     * @param categoryId The ID of the category.
+     * @param subcategoryId The ID of the subcategory.
+     * @return The response containing internal details from the GraphQL API.
+     */
     public static Response getInternalsQuery(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
         log.info("Fetching internals query for moduleId: {}, dimension: {}, applicableSection: {}, categoryId: {}, subcategoryId: {}",
                 moduleId, dimension, applicableSection, categoryId, subcategoryId);
-        String payload = "{\"operationName\":\"getInternalsQuery\"," +
-                "\"variables\": {" +
-                "\"moduleId\": " + moduleId + "," +
-                "\"applicableSection\": \"" + applicableSection + "\"," +
-                "\"dimension\": \"" + dimension + "\"," +
-                "\"categoryId\": " + categoryId + "," +
-                "\"subcategoryId\": " + subcategoryId +
-                "}," +
-                "\"query\": \"query getInternalsQuery($moduleId: Int!, $applicableSection: String!, $dimension: String!, $categoryId: Int!, $subcategoryId: Int!) {" +
-                "getInternals(moduleId: $moduleId, applicableSection: $applicableSection, dimension: $dimension, categoryId: $categoryId, subcategoryId: $subcategoryId) {" +
-                "internalId internalName internalDescription image brand lifestyle height accessories {" +
-                "code name imageUrl minQty maxQty __typename } __typename } }\"}";
+        String payload = "{\"operationName\":\"getInternalsQuery\","
+                + "\"variables\": {"
+                + "\"moduleId\": " + moduleId + ","
+                + "\"applicableSection\": \"" + applicableSection + "\","
+                + "\"dimension\": \"" + dimension + "\","
+                + "\"categoryId\": " + categoryId + ","
+                + "\"subcategoryId\": " + subcategoryId
+                + "},"
+                + "\"query\": \"query getInternalsQuery($moduleId: Int!, $applicableSection: String!, $dimension: String!, $categoryId: Int!, $subcategoryId: Int!) {"
+                + "getInternals(moduleId: $moduleId, applicableSection: $applicableSection, dimension: $dimension, categoryId: $categoryId, subcategoryId: $subcategoryId) {"
+                + "internalId internalName internalDescription image brand lifestyle height accessories {"
+                + "code name imageUrl minQty maxQty __typename } __typename } }\"}";
 
+        // Log and sleep before making the request
         log.debug("Payload for internals query: {}", payload);
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        Response response = invokePostRequest(synapseUrl+ "/graphql", payload);
-        System.out.println(response.getStatusCode());
+
+        // Make the POST request to fetch internal data
+        Response response = invokePostRequest(synapseUrl + "/graphql", payload);
         log.info("Received response for internals query: Status code {}", response.getStatusCode());
-        return  response;
+        return response;
     }
 
+    /**
+     * Fetches accessory details based on internal ID, category, subcategory, and dimensions.
+     *
+     * @param internalId The ID of the internal component.
+     * @param categoryId The ID of the category.
+     * @param subcategoryId The ID of the subcategory.
+     * @param width The width of the accessory.
+     * @param depth The depth of the accessory.
+     * @param height The height of the accessory.
+     * @return The response containing accessory details.
+     */
     public static Response getAccDetails(String internalId, String categoryId, String subcategoryId, String width, String depth, String height) {
         log.info("Fetching accessory details for internalId: {}, categoryId: {}, subcategoryId: {}, dimensions: {}/{}/{}",
                 internalId, categoryId, subcategoryId, width, depth, height);
 
-                // Build the complete URL
+        // Build the URL with dynamic parameters
         String url = synapseUrl + "/wardrobe/internal/" + internalId +
                 "/category/" + categoryId +
                 "/subcategory/" + subcategoryId +
                 "/accessories/" + width +
                 "/" + depth +
                 "/" + height +
-                "?orderProfileType="+orderProfileType;
+                "?orderProfileType=" + orderProfileType;
 
-        // Invoke the GET request
+        // Send a GET request for accessory details
         Response response = invokeGetRequest(url);
         log.info("Received response for accessory details: Status code {}", response.getStatusCode());
         return response;
     }
 
-    public boolean checkModuleDimension(String moduleId, String width, String depth, String height){
+    /**
+     * Checks if the module has a dimension that matches the given width, depth, and height.
+     *
+     * @param moduleId The ID of the module.
+     * @param width The width to check.
+     * @param depth The depth to check.
+     * @param height The height to check.
+     * @return true if the dimension exists, false otherwise.
+     */
+    public boolean checkModuleDimension(String moduleId, String width, String depth, String height) {
         log.info("Checking module dimensions for moduleId: {}", moduleId);
-        Response res = invokeGetRequest(synapseUrl+"/modules/"+moduleId+"/dimensions");
+        // Make a GET request to retrieve the dimensions for the module
+        Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId + "/dimensions");
         List<Map<String, Object>> dimensions = res.jsonPath().getList("data");
-        // Iterate through each dimension map
+
+        // Iterate through the list of dimensions to find a match
         for (Map<String, Object> dimension : dimensions) {
-            // Retrieve dimensions, converting them to strings as necessary
             String dimWidth = dimension.get("width").toString();
             String dimDepth = dimension.get("depth").toString();
             String dimHeight = dimension.get("height").toString();
 
-            // Compare each dimension with the provided parameters
+            // Compare the provided dimensions with the module's dimensions
             if (dimWidth.equals(width) && dimDepth.equals(depth) && dimHeight.equals(height)) {
                 return true;
             }
@@ -107,13 +146,21 @@ public class SynapseService {
         return false;
     }
 
-    public Map<String, String> getModuleDimension(String moduleId){
+    /**
+     * Fetches the minimum dimensions (width, depth, and height) for a module.
+     *
+     * @param moduleId The ID of the module.
+     * @return A map containing the minimum dimensions (width, depth, height).
+     */
+    public Map<String, String> getModuleDimension(String moduleId) {
         log.info("Fetching module dimensions for moduleId: {}", moduleId);
-        Response res = invokeGetRequest(synapseUrl+"/modules/"+moduleId);
+        // Make a GET request to retrieve the module data
+        Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId);
         String minWidth = res.jsonPath().getString("minWidth");
         String minDepth = res.jsonPath().getString("minDepth");
         String minHeight = res.jsonPath().getString("minHeight");
 
+        // Store dimensions in a map and return
         Map<String, String> dimension = new HashMap<>();
         dimension.put("width", minWidth);
         dimension.put("depth", minDepth);
@@ -122,46 +169,104 @@ public class SynapseService {
         return dimension;
     }
 
-  public static Response getAllShutters(String categoryId, String subCategoryId, String moduleId){
-      log.info("Fetching all shutters for categoryId: {}, subCategoryId: {}, moduleId: {}", categoryId, subCategoryId, moduleId);
-      String payload = "{\"operationName\":\"getWardrobeMaterials\"," +
-              "\"variables\":{\"cityId\":10001," +
-              "\"categoryId\":" + categoryId + "," +
-              "\"subCategoryId\":" + subCategoryId + "," +
-              "\"moduleId\":" + moduleId + "," +
-              "\"finishId\":\"\"," +
-              "\"xpDoowupInHL\":true," +
-              "\"orderProfileType\":\"" + orderProfileType + "\"," +
-              "\"priceVersion\":" + priceVersion +
-              "}," +
-              "\"query\":\"query getWardrobeMaterials($categoryId: Int!, $subCategoryId: Int!, $moduleId: Int!, $cityId: Int!, $finishId: String, $xpDoowupInHL: Boolean!, $orderProfileType: OrderProfileType!, $priceVersion: Int!) {\\n  getWardrobeMaterial(categoryId: $categoryId, subCategoryId: $subCategoryId, moduleId: $moduleId, cityId: $cityId, finishId: $finishId, xpDoowupInHL: $xpDoowupInHL, orderProfileType: $orderProfileType, priceVersion: $priceVersion) {\\n    woodenMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    frameMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    visibleSideMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    multiPartShutterMaterials {\\n      shutterFinishCode\\n      shutterFinishName\\n      shutterCoreName\\n      shutterCoreCode\\n      minWidth\\n      maxWidth\\n      minHeight\\n      maxHeight\\n      __typename\\n    }\\n    glassMaterials {\\n      type\\n      materialId\\n      isMirror\\n      __typename\\n    }\\n    __typename\\n  }\\n}\\n\"}";
+    /**
+     * Fetches all shutters based on category, subcategory, and module ID.
+     *
+     * @param categoryId The ID of the category.
+     * @param subCategoryId The ID of the subcategory.
+     * @param moduleId The ID of the module.
+     * @return The response containing all shutters from the GraphQL API.
+     */
+    public static Response getAllShutters(String categoryId, String subCategoryId, String moduleId) {
+        log.info("Fetching all shutters for categoryId: {}, subCategoryId: {}, moduleId: {}", categoryId, subCategoryId, moduleId);
+        String payload = "{\"operationName\":\"getWardrobeMaterials\","
+                + "\"variables\":{\"cityId\":10001,"
+                + "\"categoryId\":" + categoryId + ","
+                + "\"subCategoryId\":" + subCategoryId + ","
+                + "\"moduleId\":" + moduleId + ","
+                + "\"finishId\":\"\","
+                + "\"xpDoowupInHL\":true,"
+                + "\"orderProfileType\":\"" + orderProfileType + "\","
+                + "\"priceVersion\":" + priceVersion
+                + "},"
+                + "\"query\":\"query getWardrobeMaterials($categoryId: Int!, $subCategoryId: Int!, $moduleId: Int!, $cityId: Int!, $finishId: String, $xpDoowupInHL: Boolean!, $orderProfileType: OrderProfileType!, $priceVersion: Int!) {\\n  getWardrobeMaterial(categoryId: $categoryId, subCategoryId: $subCategoryId, moduleId: $moduleId, cityId: $cityId, finishId: $finishId, xpDoowupInHL: $xpDoowupInHL, orderProfileType: $orderProfileType, priceVersion: $priceVersion) {\\n    woodenMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    frameMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    visibleSideMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    multiPartShutterMaterials {\\n      shutterFinishCode\\n      shutterFinishName\\n      shutterCoreName\\n      shutterCoreCode\\n      minWidth\\n      maxWidth\\n      minHeight\\n      maxHeight\\n      __typename\\n    }\\n    glassMaterials {\\n      type\\n      materialId\\n      isMirror\\n      __typename\\n    }\\n    __typename\\n  }\\n}\\n\"}";
 
-      Response response= invokePostRequest(synapseUrl + "/graphql", payload);
-      log.info("Received response for all shutters: Status code {}", response.getStatusCode());
-      return response;
-  }
+        // Send the POST request for shutters
+        Response response = invokePostRequest(synapseUrl + "/graphql", payload);
+        log.info("Received response for all shutters: Status code {}", response.getStatusCode());
+        return response;
+    }
 
-
+    /**
+     * Fetches multi-part shutter details based on module, dimension, city, category, and subcategory.
+     *
+     * @param moduleId The ID of the module.
+     * @param dimension The dimension for the shutter.
+     * @param cityId The ID of the city.
+     * @param categoryId The ID of the category.
+     * @param subCategoryId The ID of the subcategory.
+     * @return The response containing multi-part shutter details.
+     */
     public static Response getMultiPartShutter(String moduleId, String dimension,
                                                String cityId, String categoryId, String subCategoryId) {
-        // Create the JSON payload with dynamic values
-        System.out.println(moduleId + " "+ dimension+" "+cityId+ " "+categoryId+" "+subCategoryId);
-        String payload = "{\"operationName\":\"getMultiPartShutter\"," +
-                "\"variables\":{\"moduleId\":\"" + moduleId + "\"," +
-                "\"applicableSection\":\"\"," +
-                "\"dimension\":\"" + dimension + "\"," +
-                "\"cityId\":\"" + cityId + "\"," +
-                "\"categoryId\":\"" + categoryId + "\"," +
-                "\"subCategoryId\":\"" + subCategoryId + "\"}," +
-                "\"query\":\"query getMultiPartShutter($moduleId: Int!, $applicableSection: String!, $dimension: String, $cityId: Int!, $categoryId: Int, $subCategoryId: Int) {\\n  getMultiPartShutter(moduleId: $moduleId, applicableSection: $applicableSection, dimension: $dimension, cityId: $cityId, categoryId: $categoryId, subCategoryId: $subCategoryId) {\\n    shutterId\\n    name\\n    description\\n    modelId\\n    imageUrl\\n    category\\n    __typename\\n  }\\n}\\n\"}";
+        // Log the parameters for debugging
+        System.out.println(moduleId + " " + dimension + " " + cityId + " " + categoryId + " " + subCategoryId);
+        String payload = "{\"operationName\":\"getMultiPartShutter\","
+                + "\"variables\":{\"moduleId\":\"" + moduleId + "\","
+                + "\"applicableSection\":\"\","
+                + "\"dimension\":\"" + dimension + "\","
+                + "\"cityId\":\"" + cityId + "\","
+                + "\"categoryId\":\"" + categoryId + "\","
+                + "\"subCategoryId\":\"" + subCategoryId + "\"},"
+                + "\"query\":\"query getMultiPartShutter($moduleId: Int!, $applicableSection: String!, $dimension: String, $cityId: Int!, $categoryId: Int, $subCategoryId: Int) {\\n  getMultiPartShutter(moduleId: $moduleId, applicableSection: $applicableSection, dimension: $dimension, cityId: $cityId, categoryId: $categoryId, subCategoryId: $subCategoryId) {\\n    shutterId\\n    name\\n    description\\n    modelId\\n    imageUrl\\n    category\\n    __typename\\n  }\\n}\\n\"}";
 
-        // Invoke the POST request
+        // Make the POST request for multi-part shutter data
         Response response = invokePostRequest(synapseUrl + "/graphql", payload);
         System.out.println(response);
         return response;
     }
 
+    /**
+     * Fetches zone data based on zone, category, subcategory, module, and dimension.
+     *
+     * @param zoneId The ID of the zone.
+     * @param categoryId The ID of the category.
+     * @param subCategoryId The ID of the subcategory.
+     * @param moduleId The ID of the module.
+     * @param dimension The dimension for the module.
+     * @return The response containing zone data.
+     */
+    public static Response getZoneData(String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension) {
+        // Construct the GraphQL request body
+        String requestBody = "{\n" +
+                "  \"operationName\": \"getZoneDataQuery\",\n" +
+                "  \"variables\": {\n" +
+                "    \"cityId\": 10001,\n" +
+                "    \"roomType\": \"Kitchen\",\n" +
+                "    \"zoneId\": \"" + zoneId + "\",\n" +
+                "    \"categoryId\": " + categoryId + ",\n" +
+                "    \"subCategoryId\": " + subCategoryId + ",\n" +
+                "    \"moduleIds\": [\n" +
+                "      {\n" +
+                "        \"moduleId\": \"" + moduleId + "\",\n" +
+                "        \"dimension\": \"" + dimension + "\",\n" +
+                "        \"selectedShutterDesign\": \"\"\n" +
+                "      }\n" +
+                "    ],\n" +
+                "    \"completeData\": true,\n" +
+                "    \"profileType\": \"REGULAR\",\n" +
+                "    \"xpDoowupInHL\": true,\n" +
+                "    \"orderProfileType\": \"" + orderProfileType + "\",\n" +
+                "    \"priceVersion\": 10100\n" +
+                "  },\n" +
+                "  \"query\": \"query getZoneDataQuery($roomType: String!, $zoneId: String!, $categoryId: String!, $subCategoryId: String!, $completeData: Boolean!, $cityId: Int!, $profileType: ProfileType!, $moduleIds: [ModuleWithDimension], $xpDoowupInHL: Boolean!, $orderProfileType: OrderProfileType!, $priceVersion: Int!) {\\n  getZoneData(roomType: $roomType, zoneId: $zoneId, subCategoryId: $subCategoryId, categoryId: $categoryId, completeData: $completeData, moduleIds: $moduleIds, profileType: $profileType, cityId: $cityId, xpDoowupInHL: $xpDoowupInHL, orderProfileType: $orderProfileType, priceVersion: $priceVersion) {\\n    name\\n    imageUrl\\n    editable\\n    zoneId\\n    categoryId\\n    counterType\\n    graphqlModules {\\n      hingeMotion\\n      tcMotion\\n      hasCounterTop\\n      allowNSWidth\\n      allowNSDepth\\n      allowNSHeight\\n      nsWidthStep\\n      nsDepthStep\\n      nsHeightStep\\n      maxDepth\\n      maxHeight\\n      maxWidth\\n      minDepth\\n      minHeight\\n      minWidth\\n      hasMirror\\n      hasSkirting\\n      shutterOnly\\n      cabinetOnly\\n      nucleusModuleId\\n      wardrobeType\\n      assetModuleId\\n      applicableSections\\n      modelId\\n      moduleImage\\n      moduleName\\n      moduleDimension {\\n        dimensionId\\n        dimensionName\\n        width\\n        depth\\n        height\\n        __typename\\n      }\\n      partType\\n      accessoryCapMin\\n      accessoryCapMax\\n      cabinetAccesoryCap\\n      cabinetAccessories {\\n        minQty\\n        maxQty\\n        addOns {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        code\\n        cutleries {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        isEnabled\\n        name\\n        price\\n        imageUrl\\n        htcMotion\\n        htcMake\\n        __typename\\n      }\\n      shuttersWithAccessories {\\n        shutterId\\n        jaali\\n        shutterType\\n        name\\n        hasGlass\\n        hasAluminium\\n        allowMirror\\n        handlePositions {\\n          positionId\\n          desc\\n          location\\n          xOffset\\n          yOffset\\n          zOffset\\n          rotationFromXY\\n          rotationInXY\\n          forBase\\n          forWall\\n          forTall\\n          __typename\\n        }\\n        accessories {\\n          minQty\\n          maxQty\\n          addOns {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          code\\n          cutleries {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          isEnabled\\n          name\\n          price\\n          imageUrl\\n          htcMotion\\n          htcMake\\n          __typename\\n        }\\n        familyNotApplicable\\n        shutterHeight\\n        shutterWidth\\n        widthFormula\\n        heightFormula\\n        allowTopExt\\n        maxTopExt\\n        allowSideExt\\n        maxSideExt\\n        allow2SideExt\\n        __typename\\n      }\\n      graphqlShutters {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        shutterCategory\\n        orderProfileTypes\\n        __typename\\n      }\\n      graphqlCarcasses {\\n        carcassCode\\n        carcassName\\n        __typename\\n      }\\n      graphqlGlassPanels {\\n        isGlass\\n        epId\\n        panelGroup\\n        panelName\\n        __typename\\n      }\\n      graphqlExposedPanels {\\n        epId\\n        panelName\\n        panelType\\n        meshId\\n        isSkirting\\n        useShutterFinish\\n        hasMirror\\n        allowExposed\\n        panelGroup\\n        __typename\\n      }\\n      jaaliTypes {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        __typename\\n      }\\n      __typename\\n    }\\n    visibleSideMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    group25Materials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupOSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupBSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    __typename\\n  }\\n}\"}";
 
+        // Send the POST request to get zone data
+        Response response = invokePostRequest(synapseUrl + "/graphql", requestBody);
 
-
+        // Print the response for debugging
+        System.out.println("url : " + synapseUrl + "/graphql");
+        System.out.println("Response: " + response.asString());
+        return response;
+    }
 }

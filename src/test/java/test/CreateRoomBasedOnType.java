@@ -124,6 +124,9 @@ public class CreateRoomBasedOnType extends TestConfig {
             }
         }
 
+        //Adding Accesories to the Modules
+        moduleService.addAccessories(projectID,floorID,roomId,zoneId,categoryId,subCategoryId,moduleObjectId,shutterObjectId,moduleId,dimension,accessaryCode,token);
+
         // Apply shutters if details are provided
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
             Response shutterResponse;
@@ -144,7 +147,7 @@ public class CreateRoomBasedOnType extends TestConfig {
             System.out.println(internalId);
             if (!internalId.isEmpty() && !section.isEmpty()) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
-                Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
+                Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, categoryId, categoryId, moduleObjectId, zoneId, internalId, section, dimension, token);
                 if (internalResponse.getStatusCode() == 200) {
                     ReporterPass("Internal component added successfully.");
                     wardrobeInternalId = moduleService.getWardrobeInternalId(internalResponse, internalId);
@@ -233,7 +236,7 @@ public class CreateRoomBasedOnType extends TestConfig {
 
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/testData.csv";
+        String csvPath = "CSVinputs/data - Kitchen.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 

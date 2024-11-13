@@ -277,7 +277,7 @@ public class RoasterService extends BaseClass {
 
         response = invokePostRequestWithMapOfObjet(baseUrl + "/welcome/updateAddressToZohoAndLocalDB", dataMap, commonHeaders());
         log.log(Level.INFO, response.body().asString());
-        System.out.println();
+        System.out.println(dataMap);
         Assert.assertEquals(200, response.statusCode());
         log.log(Level.INFO, "Address Updated Sucessfully");
     }

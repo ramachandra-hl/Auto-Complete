@@ -7,6 +7,11 @@ import org.slf4j.LoggerFactory;
 import java.io.*;
 import java.util.*;
 
+/**
+ * Utility class for sending emails using Gmail's SMTP server.
+ * Supports sending basic emails, emails with single or multiple attachments,
+ * and utility methods to work with files in a directory.
+ */
 public class EmailUtilities {
 
     private static final Logger logger = LoggerFactory.getLogger(EmailUtilities.class);
@@ -22,11 +27,19 @@ public class EmailUtilities {
         }
     }
 
-    // Method to send a basic email
+    /**
+     * Sends a basic email to a recipient with a subject and message body.
+     *
+     * @param recipient The email address of the recipient.
+     * @param subject The subject of the email.
+     * @param messageBody The body content of the email.
+     * @throws EmailException If an error occurs while sending the email.
+     */
     public static void sendEmail(String recipient, String subject, String messageBody) throws EmailException {
         try {
             logger.info("Preparing to send email to {}", recipient);
 
+            // Create a simple email object
             Email email = new SimpleEmail();
             email.setHostName("smtp.gmail.com");
             email.setSmtpPort(465);
@@ -37,26 +50,36 @@ public class EmailUtilities {
             email.setMsg(messageBody);
             email.addTo(recipient);
 
+            // Send the email
             logger.info("Sending email...");
             email.send();
             logger.info("Email sent successfully to {}", recipient);
         } catch (EmailException e) {
             logger.error("Error sending email to {}: {}", recipient, e.getMessage());
-            throw e;  // Re-throw the exception after logging
+            throw e;
         }
     }
 
-    // Method to send an email with a single attachment
+    /**
+     * Sends an email with a single attachment.
+     *
+     * @param toEmail The recipient's email address.
+     * @param subject The subject of the email.
+     * @param messageBody The body content of the email.
+     * @param attachmentPath The file to be attached to the email.
+     */
     public static void sendEmailWithAttachment(String toEmail, String subject, String messageBody, File attachmentPath) {
         try {
             logger.info("Preparing to send email with attachment to {}", toEmail);
 
+            // Create an email attachment object
             EmailAttachment attachment = new EmailAttachment();
             attachment.setPath(attachmentPath.getAbsolutePath());
             attachment.setDisposition(EmailAttachment.ATTACHMENT);
             attachment.setDescription("File attachment");
             attachment.setName(attachmentPath.getName());
 
+            // Create a multi-part email object
             MultiPartEmail email = new MultiPartEmail();
             email.setHostName("smtp.gmail.com");
             email.setSmtpPort(465);
@@ -68,6 +91,7 @@ public class EmailUtilities {
             email.setMsg(messageBody);
             email.attach(attachment);
 
+            // Send the email
             logger.info("Sending email with attachment...");
             email.send();
             logger.info("Email sent successfully with attachment to {}", toEmail);
@@ -76,11 +100,20 @@ public class EmailUtilities {
         }
     }
 
-    // Method to send an email with multiple attachments
+    /**
+     * Sends an email with multiple attachments and multiple recipients (To and CC).
+     *
+     * @param toEmails A list of recipient email addresses (To).
+     * @param ccEmails A list of email addresses to be added in CC.
+     * @param subject The subject of the email.
+     * @param messageBody The body content of the email.
+     * @param attachments A list of files to be attached to the email.
+     */
     public static void sendEmailWithAttachments(List<String> toEmails, List<String> ccEmails, String subject, String messageBody, List<File> attachments) {
         try {
             logger.info("Preparing to send email with multiple attachments.");
 
+            // Create a multi-part email object
             MultiPartEmail email = new MultiPartEmail();
             email.setHostName("smtp.gmail.com");
             email.setSmtpPort(465);
@@ -88,12 +121,12 @@ public class EmailUtilities {
             email.setSSLOnConnect(true);
             email.setFrom(prop.getProperty("gmail"));
 
-            // Add multiple "To" addresses
+            // Add multiple "To" recipients
             for (String toEmail : toEmails) {
                 email.addTo(toEmail);
             }
 
-            // Add multiple "CC" addresses
+            // Add multiple "CC" recipients
             for (String ccEmail : ccEmails) {
                 email.addCc(ccEmail);
             }
@@ -101,7 +134,7 @@ public class EmailUtilities {
             email.setSubject(subject);
             email.setMsg(messageBody);
 
-            // Attach multiple files
+            // Attach all files in the list
             for (File attachmentPath : attachments) {
                 EmailAttachment attachment = new EmailAttachment();
                 attachment.setPath(attachmentPath.getAbsolutePath());
@@ -111,6 +144,7 @@ public class EmailUtilities {
                 email.attach(attachment);
             }
 
+            // Send the email
             logger.info("Sending email with multiple attachments...");
             email.send();
             logger.info("Email sent successfully with multiple attachments!");
@@ -119,7 +153,14 @@ public class EmailUtilities {
         }
     }
 
-    // Get the latest file from a folder based on extension and filename
+    /**
+     * Retrieves the latest file from a folder based on file extension and filename.
+     *
+     * @param folderPath The path to the folder where files are stored.
+     * @param fileExtension The file extension (e.g., .txt, .jpg).
+     * @param fileName A part of the filename to filter the files.
+     * @return The latest file that matches the criteria, or null if no files found.
+     */
     public static File getLatestFile(String folderPath, String fileExtension, String fileName) {
         File folder = new File(folderPath);
         File[] files = folder.listFiles((dir, name) -> name.endsWith(fileExtension));
@@ -140,7 +181,12 @@ public class EmailUtilities {
         return latestFile;
     }
 
-    // Get the latest folder in a directory
+    /**
+     * Retrieves the latest folder from a directory based on the last modified timestamp.
+     *
+     * @param directoryPath The path to the directory where folders are stored.
+     * @return The latest folder, or null if no folders are found.
+     */
     public static File getLatestFolder(String directoryPath) {
         File[] folders = new File(directoryPath).listFiles(File::isDirectory);
         if (folders == null || folders.length == 0) {
@@ -159,7 +205,12 @@ public class EmailUtilities {
         return latestFolder;
     }
 
-    // List all files in a folder
+    /**
+     * Lists all files in a specified folder.
+     *
+     * @param folderPath The path to the folder.
+     * @return A list of files in the folder.
+     */
     public static List<File> listFilesInFolder(String folderPath) {
         File folder = new File(folderPath);
         File[] listOfFiles = folder.listFiles();
@@ -176,16 +227,4 @@ public class EmailUtilities {
         }
         return fileList;
     }
-
-    // Test the email sending functionality
-//    public static void main(String[] args) {
-//        logger.info("Starting email sending test...");
-//
-//        List<String> toEmails = List.of("nitishk.hlc@homelane.com");
-//        List<String> ccEmails = List.of("ramachanndra2001@gmail.com");
-//        List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
-//        String msgBody = "Hi Team, please find the attached files, kindly validate and share the reports.";
-//
-//        sendEmailWithAttachments(toEmails, ccEmails, "Test Subject", msgBody, attachments);
-//    }
 }
