@@ -3,7 +3,7 @@ reporter\ExtentFactory.class
 utility\ReadDataFromCSV.class
 configurator\ApiService.class
 services\EnvironmentalService.class
-utility\SendEmail.class
+utility\EmailUtilities.class
 utility\UpdateJsons.class
 utility\PropertiesReader.class
 services\RoomService.class

@@ -647,9 +647,56 @@ public class ModuleService {
         return formattedString;
     }
 
-//    public Response addMirror(){
-//        String payLoad = "{\"meshId\":null,\"offsetLeft\":5,\"offsetRight\":4,\"offsetBottom\":95,\"offsetTop\":95,\"type\":\"Mirror\",\"position\":{\"x\":0,\"y\":0,\"z\":0},\"rotation\":{\"x\":0,\"y\":0,\"z\":0},\"colorName\":\"Mirror\",\"colorImage\":\"https://d2sy33g84bb5i8.cloudfront.net/materials/d44158de-8496-48c0-b8fa-4878ce0636b1\",\"colorCode\":\"10013\",\"shutterMaterialId\":\"78fa35c7-f95f-4919-afaf-d3d9134ab0d3\"}";
-//    }
+   public void addAccessories(String projectId, String floorId, String roomId,String unitEntryId, String moduleObjectId, String shutterObjectId, Map<String,String>token){
+        String url = baseURl+"/api/v1.0/projects/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+unitEntryId+"/accessories";
+
+        String requestBody = "{\n" +
+               "  \"modules\": [\n" +
+               "    {\n" +
+               "      \"moduleObjectId\": \""+moduleObjectId+"\",\n" +
+               "      \"shutterAccessories\": [\n" +
+               "        {\n" +
+               "          \"shutterObjectId\": \""+shutterObjectId+"\",\n" +
+               "          \"accessory\": {},\n" +
+               "          \"addOnAccessories\": [],\n" +
+               "          \"cutleryAccessories\": []\n" +
+               "        }\n" +
+               "      ],\n" +
+               "      \"cabinetAccessories\": [\n" +
+               "        {\n" +
+               "          \"accessory\": {\n" +
+               "            \"code\": 10478,\n" +
+               "            \"name\": \"Spitze wicker basket 600w ht 300mm\",\n" +
+               "            \"quantity\": 1,\n" +
+               "            \"enabled\": true,\n" +
+               "            \"image\": \"/images/accessories/Spitze%20wicker%20basket%20600w%20ht%20300mm.jpg\",\n" +
+               "            \"htcMotion\": \"Soft-close\",\n" +
+               "            \"htcMake\": \"Spitze\",\n" +
+               "            \"softClose\": true\n" +
+               "          },\n" +
+               "          \"addOnAccessories\": [],\n" +
+               "          \"cutleryAccessories\": []\n" +
+               "        },\n" +
+               "        {\n" +
+               "          \"accessory\": {\n" +
+               "            \"code\": 11210,\n" +
+               "            \"name\": \"Tyrox Wicker Basket 600W Ht 120mm\",\n" +
+               "            \"quantity\": 1,\n" +
+               "            \"enabled\": true,\n" +
+               "            \"htcMotion\": \"NA\",\n" +
+               "            \"htcMake\": \"NA\",\n" +
+               "            \"softClose\": false\n" +
+               "          },\n" +
+               "          \"addOnAccessories\": [],\n" +
+               "          \"cutleryAccessories\": []\n" +
+               "        }\n" +
+               "      ]\n" +
+               "    }\n" +
+               "  ]\n" +
+               "}";
+
+        Response res = invokePutRequest(url, requestBody, token);
+   }
 
 }
 

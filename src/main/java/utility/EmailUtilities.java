@@ -7,9 +7,9 @@ import org.slf4j.LoggerFactory;
 import java.io.*;
 import java.util.*;
 
-public class SendEmail {
+public class EmailUtilities {
 
-    private static final Logger logger = LoggerFactory.getLogger(SendEmail.class);
+    private static final Logger logger = LoggerFactory.getLogger(EmailUtilities.class);
     private static final Properties prop = new Properties();
 
     static {
@@ -178,14 +178,14 @@ public class SendEmail {
     }
 
     // Test the email sending functionality
-    public static void main(String[] args) {
-        logger.info("Starting email sending test...");
-
-        List<String> toEmails = List.of("nitishk.hlc@homelane.com");
-        List<String> ccEmails = List.of("ramachanndra2001@gmail.com");
-        List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
-        String msgBody = "Hi Team, please find the attached files, kindly validate and share the reports.";
-
-        sendEmailWithAttachments(toEmails, ccEmails, "Test Subject", msgBody, attachments);
-    }
+//    public static void main(String[] args) {
+//        logger.info("Starting email sending test...");
+//
+//        List<String> toEmails = List.of("nitishk.hlc@homelane.com");
+//        List<String> ccEmails = List.of("ramachanndra2001@gmail.com");
+//        List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
+//        String msgBody = "Hi Team, please find the attached files, kindly validate and share the reports.";
+//
+//        sendEmailWithAttachments(toEmails, ccEmails, "Test Subject", msgBody, attachments);
+//    }
 }

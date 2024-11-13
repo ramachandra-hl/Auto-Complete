@@ -29,10 +29,19 @@ public class BaseClass extends ApiService{
 
     public BaseClass(){
         addToTestData("Configurations/CommonConfig.properties", testData);
-        addToTestData("CityConfigureData/Bengaluru.properties", testData);
-
         env = testData.get("environment");
       citycode = testData.get("cityId");
+        switch (env) {
+            case "doowup":
+                addToTestData("Configurations/doowUp.properties", testData);
+                break;
+            case "HDS":
+                addToTestData("Configurations/HL.properties", testData);
+                break;
+            case "LUXE" :
+                addToTestData("Configurations/LUXE.properties", testData);
+                break;
+        }
 
         switch (citycode) {
             case "1":

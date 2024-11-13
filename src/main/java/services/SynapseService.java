@@ -10,6 +10,7 @@ import java.util.Map;
 
 import static configurator.ApiService.invokeGetRequest;
 import static configurator.ApiService.invokePostRequest;
+import static io.restassured.RestAssured.given;
 import static utility.PropertiesReader.orderProfileType;
 import static utility.PropertiesReader.priceVersion;
 import static utility.PropertiesReader.synapseUrl;
