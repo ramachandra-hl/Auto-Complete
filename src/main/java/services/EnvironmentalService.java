@@ -30,12 +30,14 @@ public class EnvironmentalService {
     private static final Logger logger = LogManager.getLogger(EnvironmentalService.class);
     static String folderName;
 
+    // Constructor creates the folder for saving files
     public EnvironmentalService() {
         createFolder();
     }
 
     Response response;
 
+    // Download methods for different file types
     public Response downloadCutlist(String projectId, Map<String, String> token) {
         response = invokeGetRequestWithHeaders(baseURl + "/d2m/validation/cutlist/" + projectId, token);
         Assert.assertEquals(200, response.statusCode());
@@ -59,6 +61,7 @@ public class EnvironmentalService {
         Assert.assertEquals(200, response.statusCode());
         Map<String, Object> data = response.jsonPath().getMap("data");
 
+        // Process and save files for each part of the BOM
         for (Map.Entry<String, Object> entry : data.entrySet()) {
             String key = entry.getKey();
             Object value = entry.getValue();
@@ -107,6 +110,7 @@ public class EnvironmentalService {
         return response;
     }
 
+    // A method that decides which file to download based on the type passed
     public Response downloadByType(String type, String projectId, Map<String, String> token) {
         switch (type.toLowerCase()) {
             case "cutlist":
@@ -129,6 +133,7 @@ public class EnvironmentalService {
         }
     }
 
+    // Batch download of multiple types of files
     public List<Response> downloadByType(List<String> types, String projectId, Map<String, String> token) {
         List<Response> responses = new ArrayList<>();
         for (String type : types) {
@@ -143,6 +148,7 @@ public class EnvironmentalService {
         return responses;
     }
 
+    // Helper method to save the file to disk
     public void saveFile(String fileName, String extension, byte[] fileContent) {
         File downloadFile = new File(folderName + "/" + fileName + "." + extension);
         try {
@@ -153,12 +159,14 @@ public class EnvironmentalService {
         }
     }
 
+    // Helper method to extract byte arrays from the response
     private List<byte[]> extractMultipleFiles(Response response) {
         List<byte[]> files = new ArrayList<>();
         files.add(response.asByteArray());
         return files;
     }
 
+    // Static method to delete all files in a given directory
     public static void deleteAllFiles(String directoryPath) {
         Path directory = Paths.get(directoryPath);
 
@@ -167,7 +175,6 @@ public class EnvironmentalService {
             return;
         }
 
-        // Walk through the directory and delete files
         try {
             DirectoryStream<Path> directoryStream = Files.newDirectoryStream(directory);
             for (Path path : directoryStream) {
@@ -181,10 +188,12 @@ public class EnvironmentalService {
         }
     }
 
+    // Converts a JSONObject into a byte array for saving
     public static byte[] convertJsonObjectToBytes(JSONObject jsonObject) {
         return jsonObject.toString().getBytes(StandardCharsets.UTF_8);
     }
 
+    // Creates a folder for saving downloaded files, named based on the project ID and current date-time
     public static void createFolder() {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
         Date date = new Date();

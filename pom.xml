@@ -12,8 +12,6 @@
         <maven.compiler.source>21</maven.compiler.source>  <!-- Java 21 -->
         <maven.compiler.target>21</maven.compiler.target>  <!-- Java 21 -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <test.suite.file>roomWithModules.xml</test.suite.file>
-
     </properties>
 
     <dependencies>
@@ -142,9 +140,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
                 <configuration>
-                    <suiteXmlFiles>
-                        <suiteXmlFile>${basedir}/${test.suite.file}</suiteXmlFile>
-                    </suiteXmlFiles>
+                    <suiteXmlFiles>${filename}</suiteXmlFiles>
                 </configuration>
             </plugin>
         </plugins>

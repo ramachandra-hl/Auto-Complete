@@ -3,14 +3,15 @@ reporter\ExtentFactory.class
 utility\ReadDataFromCSV.class
 configurator\ApiService.class
 services\EnvironmentalService.class
-utility\SendEmail.class
+utility\EmailUtilities.class
 utility\UpdateJsons.class
 utility\PropertiesReader.class
 services\RoomService.class
 services\SynapseService.class
 services\ModuleService.class
+services\RoasterService.class
+services\UrlService.class
 reporter\ExtentManager.class
-services\NucleausService.class
 utility\Utilities.class
 configurator\UIBaseClass.class
 configurator\BaseClass.class

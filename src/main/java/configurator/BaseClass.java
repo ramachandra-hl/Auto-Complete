@@ -23,8 +23,40 @@ public class BaseClass extends ApiService{
     private static final Logger log = LogManager.getLogger(BaseClass.class);
     public static ExtentTest extentTest;
     protected static HashMap<String, String> testData = new HashMap<>();
+
+    String env = "";
+    String citycode = "";
+
     public BaseClass(){
         addToTestData("Configurations/CommonConfig.properties", testData);
+        env = testData.get("environment");
+      citycode = testData.get("cityId");
+        switch (env) {
+            case "doowup":
+                addToTestData("Configurations/doowUp.properties", testData);
+                break;
+            case "HDS":
+                addToTestData("Configurations/HL.properties", testData);
+                break;
+            case "LUXE" :
+                addToTestData("Configurations/LUXE.properties", testData);
+                break;
+        }
+
+        switch (citycode) {
+            case "1":
+                addToTestData("CityConfigureData/Bengaluru.properties", testData);
+                break;
+            case "2":
+                addToTestData("CityConfigureData/Delhi.properties", testData);
+                break;
+            case "3":
+                addToTestData("CityConfigureData/Mumbai.properties", testData);
+            case "4":
+                addToTestData("CityConfigureData/Kolkata.properties", testData);
+                break;
+
+        }
     }
 
     public void addToTestData(String fileName, Map<String, String> testData) {
@@ -94,6 +126,7 @@ public class BaseClass extends ApiService{
         } else if (status == ITestResult.FAILURE) {
             ExtentFactory.getInstance().getExtentTest().fail("Test Method " + testName + " Failed");
             ExtentFactory.getInstance().getExtentTest().log(Status.FAIL, result.getThrowable());
+            System.exit(1);
         } else if (status == ITestResult.SKIP) {
             ExtentFactory.getInstance().getExtentTest().skip("Test Method " + testName + " Skipped");
         }

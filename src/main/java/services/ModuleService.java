@@ -647,9 +647,152 @@ public class ModuleService {
         return formattedString;
     }
 
-//    public Response addMirror(){
-//        String payLoad = "{\"meshId\":null,\"offsetLeft\":5,\"offsetRight\":4,\"offsetBottom\":95,\"offsetTop\":95,\"type\":\"Mirror\",\"position\":{\"x\":0,\"y\":0,\"z\":0},\"rotation\":{\"x\":0,\"y\":0,\"z\":0},\"colorName\":\"Mirror\",\"colorImage\":\"https://d2sy33g84bb5i8.cloudfront.net/materials/d44158de-8496-48c0-b8fa-4878ce0636b1\",\"colorCode\":\"10013\",\"shutterMaterialId\":\"78fa35c7-f95f-4919-afaf-d3d9134ab0d3\"}";
-//    }
+   public void addAccessories(String projectId, String floorId, String roomId,String unitEntryId,String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectIds, String moduleId,String dimension, String code, Map<String,String>token){
+        String url = baseURl+"/api/v1.0/projects/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+unitEntryId+"/accessories";
+     Map<String, String> accessoryData = getAccessories(unitEntryId,categoryId,subCategoryId, moduleId, dimension,code);
+       String requestBody="";
+     if (accessoryData.get("cabinateCode")!= null) {
+         requestBody = "{\n" +
+                 "  \"modules\": [\n" +
+                 "    {\n" +
+                 "      \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
+                 "      \"shutterAccessories\": [\n" +
+                 "        {\n" +
+                 "          \"shutterObjectId\": \"" + shutterObjectIds.get(0) + "\",\n" +
+                 "          \"accessory\": {},\n" +
+                 "          \"addOnAccessories\": [],\n" +
+                 "          \"cutleryAccessories\": []\n" +
+                 "        }\n" +
+                 "      ],\n" +
+                 "      \"cabinetAccessories\": [\n" +
+                 "        {\n" +
+                 "          \"accessory\": {\n" +
+                 "            \"code\": \"" + accessoryData.get("cabinateCode") + "\",\n" +  // Use the code from the accessoryData map
+                 "            \"name\": \"" + accessoryData.get("cabinateName") + "\",\n" + // Use the name from the accessoryData map
+                 "            \"quantity\": 1,\n" +
+                 "            \"enabled\": "+accessoryData.get("cabinateIsEnabled")+",\n" +
+                 "            \"image\": \"" + accessoryData.get("cabinateImgUrl") + "\",\n" + // Use the imageUrl from accessoryData map
+                 "            \"htcMotion\": \"" + accessoryData.get("cabinateHtcMotion") + "\",\n" + // Use htcMotion from accessoryData
+                 "            \"htcMake\": \"" + accessoryData.get("cabinateHtcMake") + "\",\n" + // Use htcMake from accessoryData
+                 "            \"softClose\": "+accessoryData.get("cabinateIsEnabled")+"\n" +
+                 "          },\n" +
+                 "          \"addOnAccessories\": [],\n" +
+                 "          \"cutleryAccessories\": []\n" +
+                 "        }\n" +
+                 "      ]\n" +
+                 "    }\n" +
+                 "  ]\n" +
+                 "}";
+     }else{
+          requestBody = "{\n" +
+                 "  \"modules\": [\n" +
+                 "    {\n" +
+                 "      \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
+                 "      \"shutterAccessories\": [\n";
+
+         // Loop over the list of shutterObjectIds and add accessories data
+         boolean isFirstShutter = true;
+         for (String shutterObjectId : shutterObjectIds) {
+             if (isFirstShutter) {
+
+                 String shutterCode = accessoryData.get("shutterCode");
+                 String shutterName = accessoryData.get("shutterName");
+                 String shutterIsEnabled = accessoryData.get("shutterIsEnabled");
+                 String shutterImgUrl = accessoryData.get("shutterImgUrl");
+                 String shutterHtcMotion = accessoryData.get("shutterHtcMotion");
+                 String shutterHtcMake = accessoryData.get("shutterHtcMake");
+
+                 requestBody += "      {\n" +
+                         "        \"shutterObjectId\": \"" + shutterObjectId + "\",\n" +
+                         "        \"accessory\": {\n" +
+                         "          \"code\": \"" + shutterCode + "\",\n" +
+                         "          \"name\": \"" + shutterName + "\",\n" +
+                         "          \"quantity\": 1,\n" +
+                         "          \"enabled\": " + shutterIsEnabled + ",\n" +
+                         "          \"image\": \"" + shutterImgUrl + "\",\n" +
+                         "          \"htcMotion\": \"" + shutterHtcMotion + "\",\n" +
+                         "          \"htcMake\": \"" + shutterHtcMake + "\",\n" +
+                         "          \"softClose\": " + shutterIsEnabled + "\n" +
+                         "        },\n" +
+                         "        \"addOnAccessories\": [],\n" +
+                         "        \"cutleryAccessories\": []\n" +
+                         "      },\n";
+                 isFirstShutter = false;
+             } else {
+                 // For the other shutters, leave the accessory data empty or provide defaults
+                 requestBody += "      {\n" +
+                         "        \"shutterObjectId\": \"" + shutterObjectId + "\",\n" +
+                         "        \"accessory\": {},\n" +
+                         "        \"addOnAccessories\": [],\n" +
+                         "        \"cutleryAccessories\": []\n" +
+                         "      },\n";
+             }
+         }
+         }
+      if (shutterObjectIds.size() > 0) {
+             requestBody = requestBody.substring(0, requestBody.length() - 2);
+         }
+
+         requestBody += "\n      ],\n";
+
+         // Handle cabinetAccessories (you can modify this as needed)
+         requestBody += "      \"cabinetAccessories\": []\n" +
+                 "    }\n" +
+                 "  ]\n" +
+                 "}\n";
+
+       System.out.println(requestBody);
+
+       response = invokePutRequest(url, requestBody, token);
+       System.out.println(response.asPrettyString());
+     Assert.assertEquals(200, response.getStatusCode());
+
+   }
+
+    public Map<String, String> getAccessories(String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension, String accesoryCode){
+        Response response =  getZoneData("09053f15-56fe-4ff8-b94a-1aee561caf4d","10001","10011","10916","1050 X 560 X 800");
+        List<Map<String, Object>> cabinetAccessories = response.jsonPath().getList("data.getZoneData.graphqlModules[0].cabinetAccessories");
+        List<Map<String, Object>>shutterAccessories = response.jsonPath().getList("data.getZoneData.graphqlModules[0].shuttersWithAccessories");
+        Map<String, String> accessoriesData = new HashMap<>();
+
+        boolean checkFlag = false;
+        if (cabinetAccessories != null) {
+            for (Map<String, Object> cabinetAccessory : cabinetAccessories){
+                if (cabinetAccessory.get("code").toString().equals("11214")){
+                    checkFlag = true;
+                    accessoriesData.put("cabinateCode",cabinetAccessory.get("code").toString());
+                    accessoriesData.put("cabinateIsEnabled", cabinetAccessory.get("isEnabled").toString());
+                    accessoriesData.put("cabinateName", cabinetAccessory.get("name").toString());
+                    accessoriesData.put("cabinateImgUrl", cabinetAccessory.get("imageUrl").toString());
+                    accessoriesData.put("cabinateHtcMotion", cabinetAccessory.get("htcMotion").toString());
+                    accessoriesData.put("cabinateHtcMake", cabinetAccessory.get("htcMake").toString());
+                }
+            }
+        }
+        System.out.println(checkFlag);
+        if (!checkFlag){
+            if (shutterAccessories != null) {
+                for (Map<String, Object> shutterAccessory : shutterAccessories) {
+                    List<Map<String, Object>> accessories = (List<Map<String, Object>>) shutterAccessory.get("accessories");
+                    for (Map<String, Object> accessory : accessories) {
+                        if (accessory.get("code").toString().equals("10877")) {
+                            accessoriesData.put("shutterCode", accessory.get("code").toString());
+                            accessoriesData.put("shutterIsEnabled", accessory.get("isEnabled").toString());
+                            accessoriesData.put("shutterName", accessory.get("name").toString());
+                            accessoriesData.put("shutterImgUrl", accessory.get("imageUrl").toString());
+                            accessoriesData.put("shutterHtcMotion", accessory.get("htcMotion").toString());
+                            accessoriesData.put("shutterHtcMake", accessory.get("htcMake").toString());
+                        }
+                    }
+
+                }
+            }
+
+        }
+        System.out.println(accessoriesData);
+        System.out.println("hh");
+        return  accessoriesData;
+    }
 
 }
 

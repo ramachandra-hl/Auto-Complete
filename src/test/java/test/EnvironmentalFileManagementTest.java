@@ -1,11 +1,8 @@
 package test;
 
-import io.restassured.response.Response;
-import org.testng.Assert;
+
 import org.testng.annotations.Test;
 import services.EnvironmentalService;
-import utility.ReadDataFromCSV;
-import utility.UpdateJsons;
 
 import java.util.ArrayList;
 import java.util.List;
