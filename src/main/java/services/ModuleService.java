@@ -470,7 +470,6 @@ public class ModuleService {
                    panelIds.add(panel.get("panelID").toString());
                }
            }
-           System.out.println(panelIds);
            // Loop through the panel IDs and call panelUpdate for each one
            for (String panelId : panelIds) {
                panels.add(panelUpdate(panelId, categoryId, subCategoryId, dimension, moduleId, "laminated"));

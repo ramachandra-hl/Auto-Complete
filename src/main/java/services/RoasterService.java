@@ -52,11 +52,6 @@ public class RoasterService extends BaseClass {
         String userId = custmDetails.get("userId");
         String userData1 =  getUserData(userId);
         System.out.println(userData1);
-        System.out.println("kk");
-//        System.out.println(userData1.get("lastMeetingInfo"));
-
-        System.out.println("keerthi");
-        // Update the user's address based on userId.
         updateAdress(userId);
         updateStakeholders(userData1, custmDetails.get("userId"));
         // Generate project details and store them in the userData map.
