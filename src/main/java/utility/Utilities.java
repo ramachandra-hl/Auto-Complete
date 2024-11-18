@@ -308,10 +308,10 @@ public class Utilities {
             double maxBoundaryX = targetPositionValues[0];
             double maxBoundaryZ = targetPositionValues[1];
             double minBoundaryX = targetPositionValues[2];
-            double newPositionX = currentPositionX.longValue() + 1500;
+            double newPositionX = currentPositionX.longValue() + 2000;
 
             if (newPositionX > maxBoundaryX - 300) {
-                long newPositionZ = currentPositionZ.longValue() + 1500;
+                long newPositionZ = currentPositionZ.longValue() + 2000;
                 newPositionX = (minBoundaryX + 300);
                 positionBounds.put("z", newPositionZ);
             }
@@ -365,5 +365,18 @@ public class Utilities {
         } catch (ParseException e) {
             throw new RuntimeException("Error parsing wall data file: " + wallFilePath, e);
         }
+    }
+
+    public static String generateRandomString(int length) {
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+        Random random = new Random();
+        StringBuilder stringBuilder = new StringBuilder(length);
+
+        for (int i = 0; i < length; i++) {
+            int index = random.nextInt(characters.length());
+            stringBuilder.append(characters.charAt(index));
+        }
+
+        return stringBuilder.toString();
     }
 }

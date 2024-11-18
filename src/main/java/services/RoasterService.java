@@ -12,9 +12,11 @@ import utility.Utilities;
 import java.io.File;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import static io.restassured.RestAssured.given;
+import static utility.Utilities.generateRandomString;
 
 public class RoasterService extends BaseClass {
 
@@ -48,10 +50,11 @@ public class RoasterService extends BaseClass {
 
         // Extract userId from customer details.
         String userId = custmDetails.get("userId");
-
-        // Update the user's address based on userId.
+        Thread.sleep(5000);
+        String userData1 =  getUserData(userId);
+        System.out.println(userData1);
         updateAdress(userId);
-
+        updateStakeholders(userData1, custmDetails.get("userId"));
         // Generate project details and store them in the userData map.
         Map<String, String> projectDetails = updateCustmDetails(userId, email, installationCity);
 
@@ -101,7 +104,7 @@ public class RoasterService extends BaseClass {
         // Set up the request body for the customer details form.
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
-        body.put("name", testData.get("name"));
+        body.put("name", "HLQA"+generateRandomString(5));
         body.put("email", email);
         body.put("mobile", Utilities.getValidPhoneNumber());
         body.put("city", testData.get("city"));
@@ -225,6 +228,40 @@ public class RoasterService extends BaseClass {
         Assert.assertEquals(200, response.statusCode());
     }
 
+    public void updateStakeholders(String userId, String customerId){
+
+        String payload = "{\n" +
+                "    \"users\": [\n" +
+                "        {\n" +
+                "            \"id\": \""+userId+"\",\n" +
+                "            \"roleName\": \"dp\",\n" +
+                "            \"is_curated\": \"No\",\n" +
+                "            \"isNewDp\": false,\n" +
+                "            \"reason\": \"No Matching DPs available\"\n" +
+                "    }],\n" +
+                "    \"customerID\": \""+customerId+"\",\n" +
+                "    \"loggedInUserID\": \""+testData.get("logged_in_user_id")+"\"\n" +
+                "}";
+        System.out.println(payload);
+           response = invokePostRequest(baseUrl+"/apis/user_hierarchy/update_stakeholders", payload,commonHeaders());
+        System.out.println(response.asPrettyString());
+           Assert.assertEquals(200, response.getStatusCode());
+    }
+
+public String getCustomerDetails(String customerID){
+    String url = "https://rosters-preprod-new.homelane.com/apis/Customer_detail_v2/get_customer_details";
+
+    // Define the query parameters (cust_id)
+    Map<String, String> payLoad = new HashMap<>();
+    payLoad.put("cust_id", customerID);
+
+     response = invokeGetRequestWithQueryParams(url, payLoad, commonHeaders());
+    Assert.assertEquals(200,response.getStatusCode());
+    System.out.println(response.asPrettyString());
+  String id = response.jsonPath().getString("data.lastMeetingInfo.lastMeetingInfo[0].created_by");
+    System.out.println(id);
+  return id;
+}
 
     public void assignNearst_Pv_City(String cityName) {
 
@@ -296,8 +333,8 @@ public class RoasterService extends BaseClass {
           headers.put("cookie", "traffic_source=utmcsr=direct|device=null|keyword=null|position=null|adgroup_id=null|landingpage=website-preprod.homelane.com/sc-quotes/f4f1cdc0-fd30-46e9-9489-ea3a57e23d67; first_interaction=utmcsr=direct|device=null|keyword=null|position=null|adgroup_id=null; session_date=28/10/2024; _vwo_uuid=D1A268D4533A6473771A699F20BA9B8BD; _vwo_ds=3%241730118359%3A29.97085574%3A%3A; _vis_opt_s=1%7C; _gcl_au=1.1.1686710418.1730118360; _tgpc=3a42702c-7149-577f-aaeb-30f67eb88b61; _tglksd=eyJzIjoiY2QxZTBlY2EtZmRkNS01ZjU0LWFkOWUtYzRjY2RjYjM4MTg2Iiwic3QiOjE3MzAxMTgzNjAzMjIsInNvZCI6InNwYWNlY3JhZnQtZGV2LTQuaG9tZWxhbmUuY29tIiwic29kdCI6MTczMDExODM2MDMyMiwic29kcyI6ImMiLCJzb2RzdCI6MTczMDExODM2NjAxNn0=; _uetvid=cae339e0952711efb3152f107db8041e; _ga_G0HBTJ9HSK=GS1.2.1730118362.1.1.1730118366.56.0.0; cto_bundle=hiXJV18lMkJsWk9yWThCRmJNZHhaWW5PJTJGUmxkZWE1ZGFYMjBXOVZXWnJObFVGWCUyQlltc0JreGdvMHFHcXZkZzdodzFjWXZqalRWSWtIVGE0eWo1Z2lkQmElMkI5OTFLN2RmM3NzcnZoWFFnbVZvJTJGcEI0eWdDWEQ4VEEwYm00T2I1M2tsUVg1eUY3b0UxdE1qRzdsYzZpRmE1RFJsbktSZTZRdTRDRWRXTWs3aFlvZGlLRCUyRmIwWGpMd01sQ1IybnJvUkJ4c3NPRUJuMDZWOUx3b2UlMkZ2YkdVSEtTSERVZnclM0QlM0Q; _ga_GPY7DV32LQ=GS1.1.1730118360.1.1.1730118369.51.0.0; _gid=GA1.2.600670166.1731297852; _clck=l6ai1e%7C2%7Cfqs%7C0%7C1750; _clsk=1ytz13t%7C1731316338017%7C1%7C1%7Cn.clarity.ms%2Fcollect; _ga=GA1.1.708559775.1729056170; ci_session=fb5a2bd2c56c9dd544750683519c2d2b60c4cb05; user_name=test_finance%40homelane.com; cookie_pass=3bYwtyoWHcgU7iRIE1Ds%2BXhAAzLVWnbGu7YKRp6BQsk%3D; user_details=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJtYXBwZWRfbWVudSI6WyIxIiwiNCIsIjgiLCIxMiIsIjMxIiwiNTUiLCI5MyIsIjk1IiwiOTciLCI5OCIsIjEwMCIsIjEwMSIsIjEyMiIsIjEyNCIsIjE2NCIsIjE2OSIsIjE3MCIsIjI4OCIsIjI4OSIsIjI5MCIsIjI5NyIsIjMxNSIsIjEwIiwiMTQyIiwiNTkiLCI2MCIsIjM1IiwiNDAiLCI1MiIsIjYxIiwiNjIiLCI2NCIsIjY1IiwiNjYiLCI2NyIsIjY4IiwiNzIiLCI3NCIsIjgzIiwiOTkiLCIxMDYiLCIxMDciLCIxMDgiLCIxMDkiLCIxMTAiLCIxMTEiLCIxMTIiLCIxMjEiLCIxMjMiLCIxMjUiLCIxMjYiLCIxMjciLCIxMjgiLCIxNDAiLCIxNDMiLCIxNTciLCIxNTgiLCIxNTkiLCIxNjAiLCIxOTAiLCIyMDciLCIyMTEiLCIyMTgiLCIyMTkiLCIyMjAiLCIyMzEiLCIyMzIiLCIyMzMiLCIyMzQiLCIyMzUiLCIyMzgiLCIzMDEiLCIzMDUiLCI0MSIsIjQyIiwiNDgiLCI5MSIsIjkyIiwiMjg3IiwiMjE3IiwiNzUiLCIyMjYiLCIxNzMiLCIxNzQiLCIxNzciLCIxNzgiLCIxNzkiLCIxODAiLCIxODEiLCIxODIiLCIxODMiLCIxODQiLCIxODUiLCIxODYiLCIxODciLCIxODgiLCIxOTIiLCIxOTQiLCIxOTUiLCIxOTYiLCIxOTciLCIxOTgiLCIyMDAiLCIyMDEiLCIyMDIiLCIyMDMiLCIyMDQiLCIyMDYiLCIyOTEiLCIyOTIiLCIyOTgiLCIzMDAiLCIyOTkiLCIzMjgiLCI0NSIsIjUzIiwiNTQiLCI4MiIsIjI5MyIsIjI5NCIsIjI5NSIsIjI5NiIsIjM0OSIsIjM4NiIsIjM4NCIsIjI2NiIsIjM5MSIsIjE3NiJdLCJyb2xlIjoiZmluYW5jZSIsInVzZXJfbmFtZSI6IkZpbmFuY2UgVGVzdCIsInVzZXJfaWQiOiIxNTU2MDYiLCJ1c2VyX3BpYyI6Imh0dHBzOlwvXC9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tXC9jYXByaWNvYXN0XC9ob21lbGFuZV91c2VyaW1hZ2VfMTU1NjA2XzE2NTMyOTY1NjAuanBlZyIsIm1vYl9leHAiOjE3MzE0NzI4MTgsImNpdHkiOiIyIiwiZW1haWwiOiJ0ZXN0X2ZpbmFuY2VAaG9tZWxhbmUuY29tIiwiY2l0eV9uYW1lIjoiQ2hlbm5haSIsIm1vYmlsZSI6IjY4NzU4Nzg2ODciLCJvbV9kZWZhdWx0X3RhYiI6ImRpc3BhdGNoIiwiZXhwIjoxNzYyOTIyNDE4fQ.GC3LOuYs3vN1yyMOrXOQN3s6qQcG6pcehZYKCgUTook; rosterV2_access=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzMxODE4NDE4LCJqdGkiOiIxMjZiZmEyNzJjOTE0ZmQ3ODg1N2VmZjliZDc0ZGY3MyIsImlkIjoyNDA0MCwiZ3JvdXBzIjpbOF19.8KTVBDs6m9Pk65vHjk7pMY8fQfbAcKE_S2g09H9-u6A; rosterV2_refresh=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTczMTk5MTIxOCwianRpIjoiY2RhNmQ0MjVkOTVjNGM5MGI5ODk5ZTU4M2U2MDlkZTkiLCJpZCI6MjQwNDAsImdyb3VwcyI6WzhdfQ.T0-kK3JeOmsQRES3yDXYl4gZNXLA2cFtdwkT7jnUWSc; _ga_3V06EYW4GV=GS1.1.1731384778.24.1.1731386444.0.0.0; mp_930ff1d63438a667a2a39beaaf781ea4_mixpanel=%7B%22distinct_id%22%3A%20%22%24device%3A192ae312934424-014162277ddfe9-26011951-e1000-192ae312934424%22%2C%22%24device_id%22%3A%20%22192ae312934424-014162277ddfe9-26011951-e1000-192ae312934424%22%2C%22%24initial_referrer%22%3A%20%22https%3A%2F%2Frosters-preprod-new.homelane.com%2Fv2%2Flogin%22%2C%22%24initial_referring_domain%22%3A%20%22rosters-preprod-new.homelane.com%22%2C%22__mps%22%3A%20%7B%7D%2C%22__mpso%22%3A%20%7B%22%24initial_referrer%22%3A%20%22https%3A%2F%2Frosters-preprod-new.homelane.com%2Fv2%2Flogin%22%2C%22%24initial_referring_domain%22%3A%20%22rosters-preprod-new.homelane.com%22%7D%2C%22__mpus%22%3A%20%7B%7D%2C%22__mpa%22%3A%20%7B%7D%2C%22__mpu%22%3A%20%7B%7D%2C%22__mpr%22%3A%20%5B%5D%2C%22__mpap%22%3A%20%5B%5D%2C%22%24search_engine%22%3A%20%22google%22%7D; ci_session=fb5a2bd2c56c9dd544750683519c2d2b60c4cb05");
 
 
-        response = invokePostRequest(baseUrl + "/apis/quote/updateCustomerDetails", requestBody, headers);
-
+        response = invokePostRequest(baseUrl + "/apis/quote/updateCustomerDetails", requestBody, commonHeaders());
+        System.out.println(response.asPrettyString());
         Assert.assertEquals(response.getStatusCode(), 200, "Status code mismatch. Expected 200.");
         String project_id = response.jsonPath().getString("SC_project_creation_response.projectId");
         String floor_id = response.jsonPath().getString("SC_project_creation_response.selectedFloorId");
@@ -372,17 +409,16 @@ public class RoasterService extends BaseClass {
     }
 
 
-    public LinkedHashMap<String, String> getUserData(String userId) {
+    public String getUserData(String userId) {
         log.log(Level.INFO, "Executing getUserData method");
         Map<String, String> payLoad = new HashMap<>();
         payLoad.put("cust_id", userId);
         response = invokeGetRequestWithQueryParams("https://rosters-preprod-new.homelane.com/apis/Customer_detail_v2/get_customer_details/", payLoad, commonHeaders());
         log.log(Level.DEBUG, response.body().asString());
         Assert.assertEquals(200, response.statusCode());
-        Assert.assertEquals("Success", response.jsonPath().get("msg"));
-        Map<String, String> userDetails = new LinkedHashMap<String, String>();
-        userDetails = response.jsonPath().getMap("data");
-        return (LinkedHashMap<String, String>) userDetails;
+        System.out.println(response.asPrettyString());
+        String userID = response.jsonPath().getString("data.lastMeetingInfo.lastMeetingInfo[0].id");
+        return  userID;
     }
 
     public void createProject(String city) throws InterruptedException {
@@ -391,7 +427,7 @@ public class RoasterService extends BaseClass {
         Map<String, String> ad1 = doCreateProLead("hltestpriceversion" + Utilities.getValidPhoneNumber() + "@mailinator.com", city);
         String userId = ad1.get("userId");
         String customerId = ad1.get("customerId");
-        data = getUserData(userId);
+//        data = getUserData(userId);
         projectId = ad1.get("projectId");
         floorId = ad1.get("floorId");
         System.out.println(projectId);

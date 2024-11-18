@@ -294,7 +294,6 @@ public class ApiService {
     }
 
     public static Response invokeGetRequestWithQueryParams(String url,Map<String, String> payLoad, Map<String, String> headers) {
-
         return given()
                 .headers(headers)
                 .contentType("application/json")

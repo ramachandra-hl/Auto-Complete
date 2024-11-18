@@ -3,6 +3,8 @@ package test;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
 
+import static services.SynapseService.getMultiPartShutter;
+
 
 public class DeleteRoomsInFloor extends TestConfig {
 

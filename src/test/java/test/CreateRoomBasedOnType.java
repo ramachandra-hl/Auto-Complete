@@ -9,6 +9,7 @@ import utility.ReadDataFromCSV;
 import utility.Utilities;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,7 +28,6 @@ public class CreateRoomBasedOnType extends TestConfig {
     String zoneId="";
     @Test(dataProvider = "DetailsList")
     void processMultipleRoomTypes(Map<String, String> roomDetails) throws IOException, ParseException, InterruptedException {
-
         // Extract room details
         String roomType = roomDetails.get("Room Type");
         String roomName = roomDetails.get("Room Name");
@@ -46,11 +46,34 @@ public class CreateRoomBasedOnType extends TestConfig {
         String carcassCode = roomDetails.get("CarcassCode");
         String carcassName = roomDetails.get("CarcassName");
         String carcassColour = roomDetails.get("CarcassColourCode");
-        String shutterCoreCode = roomDetails.get("ShutterCoreCode");
-        String shutterFinishCode = roomDetails.get("ShutterFinishCode");
         String shutterCategory = roomDetails.get("ShutterCategory");
-        String shutterColourCode = roomDetails.get("ShutterColourCode");
-        String shutterSide = roomDetails.get("ShutterSide");
+        List<Map<String, String>> shutterDetailsList = new ArrayList<>();
+
+        // Extracting shutter 1 details (always present)
+        Map<String, String> shutter1 = new HashMap<>();
+        shutter1.put("ShutterFinishCode", roomDetails.get("ShutterFinishCode"));
+        shutter1.put("ShutterCoreCode", roomDetails.get("ShutterCoreCode"));
+        shutter1.put("ShutterColourCode", roomDetails.get("ShutterColourCode"));
+        shutter1.put("ShutterSide", roomDetails.get("ShutterSide"));
+        shutter1.put("ShutterCategory", roomDetails.get("ShutterCategory"));
+
+        System.out.println("shutter1 "+ shutter1);
+        // Add Shutter 1 details to the list (always present)
+        shutterDetailsList.add(shutter1);
+
+        // Check if Shutter 2 details are present (check for "1" suffixed keys)
+        if (!roomDetails.get("ShutterFinishCode1").isEmpty()) {
+            Map<String, String> shutter2 = new HashMap<>();
+            shutter2.put("ShutterFinishCode", roomDetails.get("ShutterFinishCode1"));
+            shutter2.put("ShutterCoreCode", roomDetails.get("ShutterCoreCode1"));
+            shutter2.put("ShutterColourCode", roomDetails.get("ShutterColourCode1"));
+            shutter2.put("ShutterSide", roomDetails.get("ShutterSide"));
+            shutter2.put("ShutterCategory", roomDetails.get("ShutterCategory1"));
+
+            // Add Shutter 2 details to the list (only if available)
+            shutterDetailsList.add(shutter2);
+        }
+
 
         // Prepare zone data
         Map<String, String> zoneData = new HashMap<>();
@@ -125,25 +148,30 @@ public class CreateRoomBasedOnType extends TestConfig {
         }
 
         //Adding Accesories to the Modules
-        moduleService.addAccessories(projectID,floorID,roomId,zoneId,categoryId,subCategoryId,moduleObjectId,shutterObjectId,moduleId,dimension,accessaryCode,token);
-
-        // Apply shutters if details are provided
-        if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
-            Response shutterResponse;
-            if (shutterCategory.equals("WOODEN")) {
-                shutterResponse = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, shutterCoreCode, shutterFinishCode, shutterCategory, moduleObjectId, shutterObjectId, shutterColourCode, token);
-            }else{
-                shutterResponse = moduleService.multiPartShutter(projectID,floorID,roomId,zoneId,categoryId,subCategoryId,dimension,moduleId,moduleObjectId,shutterSide,shutterCoreCode,shutterFinishCode,shutterColourCode,shutterCategory,token);
-            }
-             if (shutterResponse.getStatusCode() == 200) {
-                ReporterPass("Shutter applied successfully.");
-            } else {
-                ReporterFail("Failed to apply shutter. Status code: " + shutterResponse.getStatusCode());
-            }
+        if (roomType.equals("Kitchen")) {
+         response =  moduleService.addAccessories(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleObjectId, shutterObjectId, moduleId, dimension, accessaryCode, token);
+           if (response.getStatusCode() == 200){
+               ReporterPass("Accesories added Successfully");
+           }else{
+               ReporterFail("Failed to Add Accessories to the Module "+ response.getStatusCode());
+           }
         }
 
+        // Apply shutters if details are provided
+            if (shutterCategory.equals("WOODEN")) {
+                response = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, moduleObjectId, shutterObjectId,shutterDetailsList, token);
+            }else if(shutterCategory.equals("ALUMINIUM")){
+                response = moduleService.multiPartShutter(projectID,floorID,roomId,zoneId,categoryId,subCategoryId,dimension,moduleId,moduleObjectId,shutterDetailsList,token);
+            }
+             if (response.getStatusCode() == 200) {
+                ReporterPass("Shutter applied successfully.");
+            } else {
+                ReporterFail("Failed to apply shutter. Status code: " + response.getStatusCode());
+            }
+
+
         // Handle wardrobe-specific operations
-        if (categoryId.equals("10003")) {
+        if (roomType.equals("LivingRoom")) {
             System.out.println(internalId);
             if (!internalId.isEmpty() && !section.isEmpty()) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
@@ -239,7 +267,7 @@ public class CreateRoomBasedOnType extends TestConfig {
         String csvPath = "CSVinputs/data - Kitchen.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-
+        System.out.println("qqq");
         System.out.println(details);
         System.out.println(details.size());
 
