@@ -2,25 +2,34 @@ package configurator;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.BeforeClass;
 
+import java.time.Duration;
+
+
 public class UIBaseClass extends BaseClass {
-    public static WebDriver webDriver;
+    public static WebDriver driver;
 
     @BeforeClass
-    public void setUp(){
+    public void setUp() {
         String browser = GlobalVariables.browser;
         System.out.println(browser);
-        switch ("chrome"){
+        switch ("chrome") {
             case "chrome":
-                webDriver = new ChromeDriver();
+
+                ChromeOptions options = new ChromeOptions();
+                String userHome = System.getProperty("user.home");
+                options.addArguments("--user-data-dir=" + userHome + "\\AppData\\Local\\Google\\Chrome\\User Data\\Default");// For Windows
+                driver = new ChromeDriver(options);
                 break;
-            case "firefox":
-                webDriver = new FirefoxDriver();
+             case "firefox":
+                driver = new FirefoxDriver();
         }
 
-        webDriver.manage().window().maximize();
-        webDriver.manage().deleteAllCookies();
+        driver.manage().window().maximize();
+        driver.manage().deleteAllCookies();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 }
