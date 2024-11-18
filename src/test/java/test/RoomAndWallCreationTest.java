@@ -10,6 +10,8 @@ import utility.ReadDataFromCSV;
 import utility.UpdateJsons;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -37,6 +39,15 @@ public class RoomAndWallCreationTest extends TestConfig {
         String height = roomDetails.get("height");
         String categoryId = roomDetails.get("CategoryID");
         String subCategoryId = roomDetails.get("SubCategoryID");
+        List<Map<String, String>> shutterDetailsList = new ArrayList<>();
+
+        // Extracting shutter 1 details (always present)
+        Map<String, String> shutter1 = new HashMap<>();
+        shutter1.put("ShutterFinishCode", roomDetails.get("ShutterFinishCode"));
+        shutter1.put("ShutterCoreCode", roomDetails.get("ShutterCoreCode"));
+        shutter1.put("ShutterColourCode", roomDetails.get("ShutterColourCode"));
+        shutter1.put("ShutterSide", roomDetails.get("ShutterSide"));
+        shutter1.put("ShutterCategory", roomDetails.get("ShutterCategory"));
 
         // Prepare zone data
         Map<String, String> zoneData = new ListHashMap<>();
@@ -109,7 +120,7 @@ public class RoomAndWallCreationTest extends TestConfig {
 
         // Apply Shutters
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
-            Response shutterResponse = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, shutterCoreCode, shutterFinishCode, shutterCategory, moduleObjectId, shutterObjectId, shutterColourCode, token);
+            Response shutterResponse = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, moduleObjectId, shutterObjectId,shutterDetailsList, token);
             Assert.assertEquals(shutterResponse.getStatusCode(), 200, "Expected status code 200 for applyShutter");
             ReporterPass("Shutter applied successfully.");
         }

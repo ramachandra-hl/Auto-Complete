@@ -35,7 +35,7 @@ public class BaseClass extends ApiService{
             case "doowup":
                 addToTestData("Configurations/doowUp.properties", testData);
                 break;
-            case "HDS":
+            case "HL":
                 addToTestData("Configurations/HL.properties", testData);
                 break;
             case "LUXE" :
