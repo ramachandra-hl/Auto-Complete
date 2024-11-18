@@ -50,6 +50,7 @@ public class RoasterService extends BaseClass {
 
         // Extract userId from customer details.
         String userId = custmDetails.get("userId");
+        Thread.sleep(5000);
         String userData1 =  getUserData(userId);
         System.out.println(userData1);
         updateAdress(userId);
@@ -259,7 +260,6 @@ public String getCustomerDetails(String customerID){
     System.out.println(response.asPrettyString());
   String id = response.jsonPath().getString("data.lastMeetingInfo.lastMeetingInfo[0].created_by");
     System.out.println(id);
-    System.out.println("llllllllllll");
   return id;
 }
 
