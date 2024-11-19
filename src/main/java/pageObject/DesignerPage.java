@@ -88,9 +88,10 @@ public class DesignerPage extends UIBaseClass {
         return placementStatusLocator.isDisplayed();
     }
 
-    public void clickGenerate2DImage() throws InterruptedException {
+    public void clickOnActions(){
         actionsLocator.click();
-        Thread.sleep(2000);
+    }
+    public void clickGenerate2DImage() throws InterruptedException {
         WebElement generate2DImageOption = wait.until(ExpectedConditions.elementToBeClickable(generate2DDrawingImageByLocator));
         generate2DImageOption.click();
     }

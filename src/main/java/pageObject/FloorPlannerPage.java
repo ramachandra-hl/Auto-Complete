@@ -1,6 +1,7 @@
 package pageObject;
 
 import configurator.UIBaseClass;
+import io.restassured.response.Response;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -9,15 +10,23 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import services.RoomService;
+import services.UrlService;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
+import static utility.PropertiesReader.projectID;
+import static utility.PropertiesReader.token;
 
 public class FloorPlannerPage extends UIBaseClass {
     public WebDriver driver;
     WebDriverWait wait;
     Actions actions;
-
+public FloorPlannerPage(){};
     public FloorPlannerPage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -29,7 +38,7 @@ public class FloorPlannerPage extends UIBaseClass {
     WebElement RoomsLocator;
 
     @FindBy(xpath = "//span[@class='Rooms__projectName--k_LP6']")
-    List<WebElement> roomListItemsLocator;
+    public List<WebElement> roomListItemsLocator;
 
     @FindBy(xpath = "//span[@class='Topbar__roomName--5NKvS']")
     WebElement addedCartOptionLocator;
@@ -64,7 +73,7 @@ public class FloorPlannerPage extends UIBaseClass {
     WebElement fittedFurnitureLocator;
     @FindBy(xpath = "//div[contains(text(),'Loose Furniture')]")
     WebElement LooseFurnitureLocator;
-
+    @FindBy(xpath = "//div[@class='Topbar__totalPrice--1W2h6']//*[name()='svg']") WebElement errorImgLocator;
     @FindBy(xpath = "//div[contains(text(),'Beds')]")
     WebElement bedsLocator;
     @FindBy(xpath = "//div[contains(text(),'All Beds')]")
@@ -109,7 +118,9 @@ public class FloorPlannerPage extends UIBaseClass {
         bedsLocator.click();
         allBedsLocator.click();
     }
-
+ public boolean checkErrorImg(){
+        return errorImgLocator.isDisplayed();
+ }
     public void clickOnFittedFurniture() {
         fittedFurnitureLocator.click();
     }
@@ -227,6 +238,23 @@ public class FloorPlannerPage extends UIBaseClass {
         actions.moveToElement(addButton).click().perform();
         WebElement addToQuoteButton = wait.until(ExpectedConditions.visibilityOfElementLocated(AddToQuoteInServiceByLocator));
         addToQuoteButton.click();
+    }
+
+    public List<Map<String, String>>  getRoomDetails(){
+        RoomService roomService = new RoomService();
+        Map<String, String> token = addingHeader(new UrlService().getSpaceCraftToken());
+        Response projectRes =  roomService.getProjectDetails(projectID,token);
+        List<Map<String, Object>> rooms = (List<Map<String, Object>>) projectRes.jsonPath().getList("floors.rooms").get(0);
+        List<Map<String, String>> roomsData = new ArrayList<>();
+
+        for (Map<String, Object> data : rooms){
+            Map<String, String> roomData = new HashMap<>();
+            roomData.put("id",data.get("id").toString());
+            roomData.put("name",data.get("name").toString());
+            roomsData.add(roomData);
+        }
+        System.out.println(roomsData);
+     return roomsData;
     }
 }
 
