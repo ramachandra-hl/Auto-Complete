@@ -6,4 +6,3 @@ test\RoomAndWallCreationTest.class
 test\DeleteRoomsInFloor.class
 test\RosterTest.class
 test\TestConfig.class
-test\InitializeSpaceCraft.class

@@ -223,7 +223,6 @@ public class ModuleService {
 
 
     public Response addInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
-        System.out.println();
         Response internalDetails = getInternalsQuery(moduleId, section, dimension, categoryId, subCategoryId);
         List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
 
@@ -386,7 +385,7 @@ public class ModuleService {
         logger.debug("Payload: {}", payload);
 
         Response res = invokePostRequest(url, payload, token);
-        System.out.println("9999999999");
+
         System.out.println(res.asPrettyString());
         Assert.assertEquals(200, res.getStatusCode());
 
@@ -410,7 +409,6 @@ public class ModuleService {
        Response res = null;
         Map<String, Object> shuttersData=new HashMap<>();
         System.out.println(shutterDetailsList);
-        System.out.println("333");
        for(Map <String, String> shutterDetails :  shutterDetailsList) {
            String frameCode = shutterDetails.get("ShutterCoreCode");
            String frameFinishCode = shutterDetails.get("ShutterFinishCode");
@@ -451,7 +449,6 @@ public class ModuleService {
            if (newFrameName.startsWith("\"") && newFrameName.endsWith("\"")) {
                newFrameName = newFrameName.substring(1, newFrameName.length() - 1);
            }
-           System.out.println(shutterObjectId +  "  tt-2  "+ newFrameName);
            String shutterFrameCode = frameCode;
            String frameColorName = shuttersData.get("frameColorName").toString();
            String shutterFrameColorCode = frameColorCode;
@@ -688,7 +685,6 @@ public class ModuleService {
         Map<String, String> accessoryData = getAccessories(unitEntryId,categoryId,subCategoryId, moduleId, dimension,code);
         String requestBody="";
         if (accessoryData.get("cabinateCode")!= null) {
-            System.out.println("oooooooooo");
             requestBody ="{\n" +
                     "  \"modules\": [\n" +
                     "    {\n" +
