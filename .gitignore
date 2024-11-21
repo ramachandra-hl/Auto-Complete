@@ -27,5 +27,5 @@ replay_pid*
 
 #reports
 /reports/ExtentReports/*
-/environmetalFiles/*
+/environmentalFiles/*
 

@@ -1,6 +1,7 @@
 package test.UI_Interaction;
 
 import configurator.UIBaseClass;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
@@ -78,7 +79,7 @@ public class InitializeSpaceCraft extends UIBaseClass {
                 logger.info("Room '{}' selected successfully. Clicking 3D view.", data.get("name"));
                 floorPlannerPage.clickTo3d();
             }
-           designerPage.clickOnActions();
+            designerPage.clickOnActions();
             designerPage.clickGenerate2DImage();
             logger.info("Clicked 'Generate 2D Image' button.");
              Thread.sleep(5000);
@@ -110,6 +111,12 @@ public class InitializeSpaceCraft extends UIBaseClass {
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));  // 60 seconds wait
             wait.until(driver -> driver.getWindowHandles().size() > windowHandlesBefore.size());
 
+            Set<String> windowHandles = driver.getWindowHandles();
+            String[] handles = windowHandles.toArray(new String[0]);
+            driver.switchTo().window(handles[1]);
+            Thread.sleep(2000);
+            driver.close();
+            driver.switchTo().window(handles[0]);
             driver.get("https://spacecraft-dev-4.homelane.com/v/floorplanner/" + projectID);
             logger.info("Navigating back to floorplanner: https://spacecraft-dev-4.homelane.com/v/floorplanner/{}", projectID);
             Thread.sleep(5000);

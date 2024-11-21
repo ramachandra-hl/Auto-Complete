@@ -55,8 +55,9 @@ public class DesignerPage extends UIBaseClass {
     @FindBy(xpath = "//div[@title='Placement Status']")
     WebElement placementStatusLocator;
 
-    @FindBy(xpath = "//div[@title='Actions']")
-    WebElement actionsLocator;
+    @FindBy(xpath = "//div[@title='Actions' and @class='Topbar__actions--S3ZPz']")
+     WebElement actionsLocator;
+
     @FindBy(className = "UpdateProduct__updateMaterialsSelect--1ZmoB")
     WebElement materialTypeDropDownLocator;
 
@@ -88,8 +89,10 @@ public class DesignerPage extends UIBaseClass {
         return placementStatusLocator.isDisplayed();
     }
 
-    public void clickOnActions(){
-        actionsLocator.click();
+    public void clickOnActions() throws InterruptedException {
+        Thread.sleep(5000);
+        WebElement actionOption = wait.until(ExpectedConditions.elementToBeClickable(actionsLocator));
+        actionOption.click();
     }
     public void clickGenerate2DImage() throws InterruptedException {
         WebElement generate2DImageOption = wait.until(ExpectedConditions.elementToBeClickable(generate2DDrawingImageByLocator));

@@ -5,6 +5,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.BeforeClass;
+import utility.PropertiesReader;
 
 import java.time.Duration;
 
@@ -14,15 +15,10 @@ public class UIBaseClass extends BaseClass {
 
     @BeforeClass
     public void setUp() {
-        String browser = GlobalVariables.browser;
-        System.out.println(browser);
-        switch ("chrome") {
+        String browser = PropertiesReader.browser;
+        switch (browser) {
             case "chrome":
-
-                ChromeOptions options = new ChromeOptions();
-                String userHome = System.getProperty("user.home");
-                options.addArguments("--user-data-dir=" + userHome + "\\AppData\\Local\\Google\\Chrome\\User Data\\Default");// For Windows
-                driver = new ChromeDriver(options);
+                driver = new ChromeDriver();
                 break;
              case "firefox":
                 driver = new FirefoxDriver();
