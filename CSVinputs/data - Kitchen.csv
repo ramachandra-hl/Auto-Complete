@@ -2,3 +2,8 @@ s.no,Room Type,Room Name,Furniture Type,categoryName,CategoryID,subCategoryName,
 1,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,OB-WB,10033,600,560,700,STORAGE1731425636436,,,,,,,,,,,,,,,,10479
 2,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,OB,10034,600,560,700,STORAGE1731431736969,,,,,,,,,,,,,,,,11215
 3,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Versa Hinge Wardrobe,10077,versa,10630,1000,560,2100,DEFAULT1731511456682,,,,,,,,,,,,,,,,,
+4,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Hinged,10001,HW-1S,10192,600,560,2100,,,,,10476,10017-10047,ALUMINIUM,10301,LEFT,,,,,,,,
+5,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Hinged,10001,HW-1S,10192,600,560,2100,,,,,10477,10017-10047,ALUMINIUM,10301,RIGHT,,,,,,,,
+8,LivingRoom,LivingRoom,Fitted Furniture,Storio,10014,F-Hinged Wardrobe,10104,,12710,1800,560,2100,,,,,,,,,,,,,,,14707,LEFT,,
+9,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Flex Composite Floor-to-Ceiling,10101,Versa Flex Composite Shell 4,12675,1900,490,2650,STORAGE1731431736969,,,,,,,,,,,,,,15216,LEFT,,
+9,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Versa Floor-to-Ceiling,10100,Versa Floor,12650,1000,490,2100,STORAGE1731431736969,,,,,,,,,,,,,,15040,LEFT,,

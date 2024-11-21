@@ -1,5 +1,6 @@
 package services;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -171,7 +172,7 @@ public class ModuleService {
         String shutterFinishCode = shutterDetails.get(0).get("ShutterFinishCode");
         String shutterCategory = shutterDetails.get(0).get("ShutterCategory");
         String shutterColourCode = shutterDetails.get(0).get("ShutterColourCode");
-        String shutterSide = shutterDetails.get(0).get("ShutterSide");
+
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
             Response res = getAllShutters(categoryId, subCategoryId, moduleId);
             // Extracting each list of materials
@@ -222,7 +223,7 @@ public class ModuleService {
     }
 
 
-    public Response addInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
+    public Response replaceInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
         Response internalDetails = getInternalsQuery(moduleId, section, dimension, categoryId, subCategoryId);
         List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
 
@@ -446,7 +447,7 @@ public class ModuleService {
            }
 
            String newFrameName = shuttersData.get("name").toString();
-           if (newFrameName.startsWith("\"") && newFrameName.endsWith("\"")) {
+           if (newFrameName.startsWith("\"[") && newFrameName.endsWith("]\"")) {
                newFrameName = newFrameName.substring(1, newFrameName.length() - 1);
            }
            String shutterFrameCode = frameCode;
@@ -482,7 +483,7 @@ public class ModuleService {
                    "\"" + side + "\": {\n" +
                    "\"shutterObjectId\": \"" + shutterObjectId + "\",\n" +
                    "\"frameName\": \"" + newFrameName + "\",\n" +
-                   "\"frameCode\": \"" + shutterFrameCode + "\",\n" +
+                   "\"frameCode\": \"" + frameFinishCode + "\",\n" +
                    "\"frameColorName\": \"" + frameColorName + "\",\n" +
                    "\"frameColorCode\": \"" + shutterFrameColorCode + "\",\n" +
                    "\"frameColourImage\": \"" + frameColourImage + "\",\n" +
@@ -828,6 +829,97 @@ public class ModuleService {
         return  accessoriesData;
     }
 
-}
+
+    public  String internalSectionDimension(String width, String height, String depth, String subCategoryId, String side) {
+        double sectionWidth;
+
+        try {
+            int intWidth = Integer.parseInt(width);
+            double intHeight = Double.parseDouble(height);
+            double intDepth = Double.parseDouble(depth);
+
+            switch (subCategoryId) {
+                case "10101":
+                    switch (side) {
+                        case "LEFT":
+                        case "RIGHT":
+                            sectionWidth = ((intWidth - (5 * 18)) / 2.0) * (2.0 / 3);
+                            break;
+                        case "MIDLEFT":
+                        case "MIDRIGHT":
+                            sectionWidth = ((intWidth - (5 * 18)) / 2.0) * (1.0 / 3);
+                            break;
+                        default:
+                            sectionWidth = intWidth;
+                            break;
+                    }
+                    return String.format("%.0f X %.0f X %.0f", sectionWidth, intDepth, intHeight);
+
+                case "10100":
+                    switch (side) {
+                        case "LEFT":
+                        case "RIGHT":
+                            sectionWidth = ((intWidth - (3 * 18)) / 2.0) ;
+                            break;
+                        default:
+                            sectionWidth = intWidth;
+                            break;
+                    }
+                    return String.format("%.0f X %.0f X %.0f", sectionWidth, intDepth, intHeight);
+
+                case "10038":
+                    sectionWidth = (intWidth - (4 * 18.0)) / 3.0;
+                    return String.format("%.0f X %.0f X %.0f", sectionWidth, intDepth, intHeight);
+
+                default:
+                    return String.format("%s X %s X %s", width, depth, height); // Use the original dimensions if no match
+            }
+        } catch (NumberFormatException e) {
+            // Handle invalid number formats if any input is not a valid integer/decimal
+            return "Invalid input dimensions";
+        }
+    }
+
+    public  Response addInternalComponent(String projectId, String floorId, String roomId,String categoryId, String subCategoryId, String unitEntryId,String moduleObjectId, String moduleId,String internalId, String dimension,String section, Map<String, String> token) {
+        Response internalDetails = getInternalsQuery(moduleId,dimension,section, categoryId, subCategoryId);
+        String url = baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryId + "/addInternalComponent";
+
+        List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
+        String[] dimensionParts = dimension.split(" X ");
+     String height = dimensionParts[dimensionParts.length - 1];
+        boolean flag = false;
+        System.out.println(internalIds);
+        for (int intern : internalIds) {
+            System.out.println("Checking internalId: " + intern + " against: " + internalId);
+            if (intern == Integer.parseInt(internalId)) {
+                flag = true;
+                break; // No need to continue if found
+            }
+        }
+        if (flag) {
+            String jsonPayload = "{"
+                    + "\"moduleObjectId\":\""+moduleObjectId+"\","
+                    + "\"internals\":["
+                    + "  {"
+                    + "    \"dimension\":\"" + dimension + "\","
+                    + "    \"internalId\":" + internalId + ","
+                    + "    \"section\":\"" + section + "\","
+                    + "    \"height\":" + height + ","
+                    + "    \"internalProperty\":null,"
+                    + "    \"position\":{\"x\":0,\"y\":118,\"z\":0},"
+                    + "    \"rotation\":{\"x\":0,\"y\":0,\"z\":0}"
+                    + "  }"
+                    + "]"
+                    + "}";
+
+            response = invokePostRequest(url, jsonPayload, token);
+            Assert.assertEquals(200, response.getStatusCode());
+
+        }
+        return response;
+    }
+
+
+    }
 
 

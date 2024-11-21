@@ -62,18 +62,18 @@ public class CreateRoomBasedOnType extends TestConfig {
         shutterDetailsList.add(shutter1);
 
         // Check if Shutter 2 details are present (check for "1" suffixed keys)
-        if (!roomDetails.get("ShutterFinishCode1").isEmpty()) {
+        if (!roomDetails.get("ShutterCoreCode1").isEmpty()) {
             Map<String, String> shutter2 = new HashMap<>();
             shutter2.put("ShutterFinishCode", roomDetails.get("ShutterFinishCode1"));
             shutter2.put("ShutterCoreCode", roomDetails.get("ShutterCoreCode1"));
             shutter2.put("ShutterColourCode", roomDetails.get("ShutterColourCode1"));
-            shutter2.put("ShutterSide", roomDetails.get("ShutterSide"));
+            shutter2.put("ShutterSide", roomDetails.get("ShutterSide1"));
             shutter2.put("ShutterCategory", roomDetails.get("ShutterCategory1"));
 
             // Add Shutter 2 details to the list (only if available)
             shutterDetailsList.add(shutter2);
         }
-
+        System.out.println(shutterDetailsList);
 
         // Prepare zone data
         Map<String, String> zoneData = new HashMap<>();
@@ -159,8 +159,10 @@ public class CreateRoomBasedOnType extends TestConfig {
 
         // Apply shutters if details are provided
             if (shutterCategory.equals("WOODEN")) {
+                System.out.println("11111");
                 response = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, moduleObjectId, shutterObjectId,shutterDetailsList, token);
             }else if(shutterCategory.equals("ALUMINIUM")){
+                System.out.println("raa");
                 response = moduleService.multiPartShutter(projectID,floorID,roomId,zoneId,categoryId,subCategoryId,dimension,moduleId,moduleObjectId,shutterDetailsList,token);
             }
              if (response.getStatusCode() == 200) {
@@ -173,9 +175,14 @@ public class CreateRoomBasedOnType extends TestConfig {
         // Handle wardrobe-specific operations
         if (roomType.equals("LivingRoom")) {
             System.out.println(internalId);
+            Response internalResponse = null;
             if (!internalId.isEmpty() && !section.isEmpty()) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
-                Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, categoryId, categoryId, moduleObjectId, zoneId, internalId, section, dimension, token);
+                String sectionDimension = moduleService.internalSectionDimension(width,height,depth,subCategoryId,section);
+                if (subCategoryId.equals("10101") || subCategoryId.equals(10038) || subCategoryId.equals(10100)){
+                    internalResponse = moduleService.addInternalComponent(projectID,floorID,roomId,categoryId,subCategoryId,zoneId,moduleObjectId,moduleId,internalId,sectionDimension,section,token);
+                }
+                 internalResponse = moduleService.replaceInternalComponent(projectID, floorID, roomId, moduleId, categoryId, categoryId, moduleObjectId, zoneId, internalId, section, sectionDimension, token);
                 if (internalResponse.getStatusCode() == 200) {
                     ReporterPass("Internal component added successfully.");
                     wardrobeInternalId = moduleService.getWardrobeInternalId(internalResponse, internalId);
