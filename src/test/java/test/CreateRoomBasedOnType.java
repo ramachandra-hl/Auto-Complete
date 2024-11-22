@@ -3,6 +3,7 @@ package test;
 import io.restassured.response.Response;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
+import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utility.ReadDataFromCSV;
@@ -137,6 +138,19 @@ public class CreateRoomBasedOnType extends TestConfig {
         String moduleObjectId = moduleResponse.jsonPath().getString("miqModules[0].objectId");
         List<String> shutterObjectId = moduleResponse.jsonPath().get("miqModules[0].shuttersWithAccessory.objectId");
 
+        // check its module required internals
+        if(moduleService.internals.keySet().contains(moduleId)){
+            Map<String, String> internalIDs = moduleService.internals.get(moduleId);
+            for (Map.Entry<String, String> internal : internalIDs.entrySet()){
+                String internalSection = internal.getKey();
+                String internalCode = internal.getValue();
+                System.out.println(internalSection + "   "+ internalCode);
+                String sectionDimension = moduleService.internalSectionDimension(width,height,depth,subCategoryId,internalSection);
+                Thread.sleep(5000);
+                response = moduleService.addInternalComponent(projectID,floorID,roomId,categoryId,subCategoryId,zoneId,moduleObjectId,moduleId,internalCode,sectionDimension,internalSection,token);
+                Assert.assertEquals(200, response.getStatusCode());
+            }
+        }
         // Adding carcass if details are provided
         if (!carcassCode.isEmpty() && !carcassName.isEmpty() && !carcassColour.isEmpty()) {
             Response carcassResponse = moduleService.applyCarcass(projectID, floorID, roomId, zoneId, carcassCode, carcassName, moduleObjectId, carcassColour, token);
@@ -179,10 +193,11 @@ public class CreateRoomBasedOnType extends TestConfig {
             if (!internalId.isEmpty() && !section.isEmpty()) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
                 String sectionDimension = moduleService.internalSectionDimension(width,height,depth,subCategoryId,section);
-                if (subCategoryId.equals("10101") || subCategoryId.equals(10038) || subCategoryId.equals(10100)){
+                if (subCategoryId.equals("10101") || subCategoryId.equals("10038") || subCategoryId.equals("10100")){
                     internalResponse = moduleService.addInternalComponent(projectID,floorID,roomId,categoryId,subCategoryId,zoneId,moduleObjectId,moduleId,internalId,sectionDimension,section,token);
+                }else {
+                    internalResponse = moduleService.replaceInternalComponent(projectID, floorID, roomId, moduleId, categoryId, categoryId, moduleObjectId, zoneId, internalId, section, sectionDimension, token);
                 }
-                 internalResponse = moduleService.replaceInternalComponent(projectID, floorID, roomId, moduleId, categoryId, categoryId, moduleObjectId, zoneId, internalId, section, sectionDimension, token);
                 if (internalResponse.getStatusCode() == 200) {
                     ReporterPass("Internal component added successfully.");
                     wardrobeInternalId = moduleService.getWardrobeInternalId(internalResponse, internalId);
@@ -274,9 +289,6 @@ public class CreateRoomBasedOnType extends TestConfig {
         String csvPath = "CSVinputs/data - Kitchen.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-        System.out.println("qqq");
-        System.out.println(details);
-        System.out.println(details.size());
 
         Map[] data = new Map[details.size()];
         for (int i = 0; i < details.size(); i++) {

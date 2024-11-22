@@ -1,7 +1,6 @@
 package test.UI_Interaction;
 
 import configurator.UIBaseClass;
-import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
@@ -52,10 +51,6 @@ public class InitializeSpaceCraft extends UIBaseClass {
 
         driver.get(floorPlannerUrl);
 
-        if (!designerPage.checkPlacementStatusAvailability()) {
-            logger.error("Placement status is unavailable. Exiting the process.");
-            return;
-        }
 
         List<Map<String, String>> roomsData = floorPlannerPage.getRoomDetails();
 
@@ -79,6 +74,8 @@ public class InitializeSpaceCraft extends UIBaseClass {
                 logger.info("Room '{}' selected successfully. Clicking 3D view.", data.get("name"));
                 floorPlannerPage.clickTo3d();
             }
+             Thread.sleep(5000);
+
             designerPage.clickOnActions();
             designerPage.clickGenerate2DImage();
             logger.info("Clicked 'Generate 2D Image' button.");

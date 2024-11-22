@@ -1,6 +1,5 @@
 package services;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -100,7 +99,7 @@ public class ModuleService {
     }
 
 
-    public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourId, Map<String, String> token) throws IOException, ParseException {
+    public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourId, Map<String, String> token)  {
         Response MaterialColorCarcasResponse = getMaterialColor("cabinet", "10001", carcassCode);
         List<Map<String, Object>> carcasColourDetailsList = MaterialColorCarcasResponse.jsonPath().getList("data.getColour");
         Map<String, String> carcasMap = new HashMap<>();
@@ -117,7 +116,6 @@ public class ModuleService {
                 carcassMaterialId = map.get("assetMaterialId").toString();
             }
         }
-//
 
         carcasMap.put("carcassCode", carcassCode);
         carcasMap.put("carcassName", carcassName);
@@ -135,7 +133,7 @@ public class ModuleService {
     }
 
 
-    public Response applyShutterMaterial(String projectId, String floorId, String roomId, String uId, Map<String, Object> payloadData, List<String> shutterObjectId, Map<String, String> token) throws IOException, ParseException {
+    public Response applyShutterMaterial(String projectId, String floorId, String roomId, String uId, Map<String, Object> payloadData, List<String> shutterObjectId, Map<String, String> token) {
         String str = "";
         String coreCode = (String) payloadData.get("shutterCoreCode");
         String coreName = (String) payloadData.get("shutterCoreName");
@@ -830,13 +828,16 @@ public class ModuleService {
     }
 
 
-    public  String internalSectionDimension(String width, String height, String depth, String subCategoryId, String side) {
-        double sectionWidth;
-
+    public String internalSectionDimension(String width, String height, String depth, String subCategoryId, String side) {
         try {
             int intWidth = Integer.parseInt(width);
             double intHeight = Double.parseDouble(height);
             double intDepth = Double.parseDouble(depth);
+
+            double sectionWidth;
+
+            System.out.println("Subcategory ID: " + subCategoryId + ", Side: " + side);
+            System.out.println("Original Dimensions: " + width + " X " + height + " X " + depth);
 
             switch (subCategoryId) {
                 case "10101":
@@ -853,34 +854,42 @@ public class ModuleService {
                             sectionWidth = intWidth;
                             break;
                     }
-                    return String.format("%.0f X %.0f X %.0f", sectionWidth, intDepth, intHeight);
+                    break;
 
                 case "10100":
                     switch (side) {
                         case "LEFT":
                         case "RIGHT":
-                            sectionWidth = ((intWidth - (3 * 18)) / 2.0) ;
+                        case "MID":
+                            sectionWidth = ((intWidth - (3 * 18)) / 2.0);
                             break;
                         default:
                             sectionWidth = intWidth;
                             break;
                     }
-                    return String.format("%.0f X %.0f X %.0f", sectionWidth, intDepth, intHeight);
+                    break;
 
                 case "10038":
                     sectionWidth = (intWidth - (4 * 18.0)) / 3.0;
-                    return String.format("%.0f X %.0f X %.0f", sectionWidth, intDepth, intHeight);
+                    break;
 
                 default:
-                    return String.format("%s X %s X %s", width, depth, height); // Use the original dimensions if no match
+                    return String.format("%s X %s X %s", width, depth, height);
             }
+
+            // Log calculated values
+            System.out.println("Calculated Section Width: " + sectionWidth);
+
+            return String.format("%.0f X %.0f X %.0f", sectionWidth, intDepth, intHeight);
         } catch (NumberFormatException e) {
-            // Handle invalid number formats if any input is not a valid integer/decimal
+            System.err.println("Invalid input dimensions: " + e.getMessage());
             return "Invalid input dimensions";
         }
     }
 
+
     public  Response addInternalComponent(String projectId, String floorId, String roomId,String categoryId, String subCategoryId, String unitEntryId,String moduleObjectId, String moduleId,String internalId, String dimension,String section, Map<String, String> token) {
+
         Response internalDetails = getInternalsQuery(moduleId,dimension,section, categoryId, subCategoryId);
         String url = baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryId + "/addInternalComponent";
 
@@ -888,9 +897,7 @@ public class ModuleService {
         String[] dimensionParts = dimension.split(" X ");
      String height = dimensionParts[dimensionParts.length - 1];
         boolean flag = false;
-        System.out.println(internalIds);
         for (int intern : internalIds) {
-            System.out.println("Checking internalId: " + intern + " against: " + internalId);
             if (intern == Integer.parseInt(internalId)) {
                 flag = true;
                 break; // No need to continue if found
@@ -898,28 +905,70 @@ public class ModuleService {
         }
         if (flag) {
             String jsonPayload = "{"
-                    + "\"moduleObjectId\":\""+moduleObjectId+"\","
+                    + "\"moduleObjectId\":\"" + moduleObjectId + "\","
                     + "\"internals\":["
                     + "  {"
                     + "    \"dimension\":\"" + dimension + "\","
                     + "    \"internalId\":" + internalId + ","
                     + "    \"section\":\"" + section + "\","
                     + "    \"height\":" + height + ","
-                    + "    \"internalProperty\":null,"
+                    + "    \"internalProperty\":\"fixed\","
                     + "    \"position\":{\"x\":0,\"y\":118,\"z\":0},"
                     + "    \"rotation\":{\"x\":0,\"y\":0,\"z\":0}"
                     + "  }"
                     + "]"
                     + "}";
 
+
             response = invokePostRequest(url, jsonPayload, token);
             Assert.assertEquals(200, response.getStatusCode());
-
         }
         return response;
     }
 
 
+  public    Map<String, Map<String, String>> internals = Map.of(
+            "12672", Map.of(
+                    "LEFT", "15092",
+                    "RIGHT", "15093"
+            ),
+            "12673", Map.of(
+                    "LEFT", "15128",
+                    "RIGHT", "15129",
+                    "MIDRIGHT", "15131",
+                    "MIDLEFT", "15130"
+            ),
+            "12674", Map.of(
+                    "LEFT", "15198",
+                    "RIGHT", "15200",
+                    "MIDRIGHT", "15201",
+                    "MIDLEFT", "15199"
+            ),
+            "12675",Map.of(
+                    "LEFT","15204",
+                    "RIGHT", "15205",
+                    "MIDRIGHT","15207",
+                    "MIDLEFT", "15206"
+            ),"12646", Map.of(
+                    "LEFT", "14899",
+                    "RIGHT", "14900"
+            ), "12647", Map.of(
+                    "LEFT", "14917",
+                    "RIGHT", "14918"
+            ),
+            "12648", Map.of(
+                    "MID", "14935"
+            ),
+            "12649",Map.of(
+                    "LEFT", "14999",
+                    "RIGHT","15000"
+            ),
+            "12650",Map.of(
+                  "LEFT","15037",
+                  "RIGHT","15038",
+                  "MID","15039"
+            )
+    );
     }
 
 
