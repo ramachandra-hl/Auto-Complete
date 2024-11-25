@@ -132,7 +132,7 @@ public class RoomAndWallCreationTest extends TestConfig {
 
                 String dimension = width + " X " + depth + " X " + height;
 
-                Response internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
+                Response internalResponse = moduleService.replaceInternalComponent(projectID, floorID, roomId, moduleId, roomDetails.get("CategoryID"), roomDetails.get("SubCategoryID"), moduleObjectId, zoneId, internalId, section, dimension, token);
                 Assert.assertEquals(internalResponse.getStatusCode(), 200, "Expected status code 200 for addInternalComponent");
                 ReporterPass("Internal component added successfully.");
                 wardrobeInternalId = moduleService.getWardrobeInternalId(internalResponse, internalId);

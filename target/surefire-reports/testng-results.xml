@@ -1,95 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+<testng-results ignored="0" total="1" passed="0" failed="0" skipped="1">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2024-11-20T11:43:34 IST" name="Sample Test Suite" finished-at="2024-11-20T11:43:44 IST" duration-ms="9945">
+  <suite started-at="2024-11-25T09:50:35 IST" name="Sample Test Suite" finished-at="2024-11-25T09:50:56 IST" duration-ms="21199">
     <groups>
     </groups>
-    <test started-at="2024-11-20T11:43:34 IST" name="Sample Test" finished-at="2024-11-20T11:43:44 IST" duration-ms="9945">
-      <class name="test.EnvironmentalFileManagementTest">
-        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:test.EnvironmentalFileManagementTest@3a209918]" started-at="2024-11-20T11:43:34 IST" name="beforeSuite" finished-at="2024-11-20T11:43:34 IST" duration-ms="595" status="PASS">
+    <test started-at="2024-11-25T09:50:35 IST" name="Sample Test" finished-at="2024-11-25T09:50:56 IST" duration-ms="21199">
+      <class name="test.UI_Interaction.InitializeSpaceCraft">
+        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@488eb7f2]" started-at="2024-11-25T09:50:34 IST" name="beforeSuite" finished-at="2024-11-25T09:50:35 IST" duration-ms="1448" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeSuite -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.EnvironmentalFileManagementTest@3a209918]" started-at="2024-11-20T11:43:34 IST" name="beforeMethod" finished-at="2024-11-20T11:43:34 IST" duration-ms="20" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@6b289535]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[public void test.EnvironmentalFileManagementTest.createWallRoomAndDownloadEnvironmentalFiles()]]>
-              </value>
-            </param>
-          </params>
+        <test-method is-config="true" signature="setUp()[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@488eb7f2]" started-at="2024-11-25T09:50:35 IST" name="setUp" finished-at="2024-11-25T09:50:43 IST" duration-ms="7737" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="intializeScPro()[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@488eb7f2]" started-at="2024-11-25T09:50:43 IST" name="intializeScPro" finished-at="2024-11-25T09:50:56 IST" duration-ms="13258" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Failed to initialize: <html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Failed to initialize: <html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+at services.UrlService.getUrlSpaceCraft(UrlService.java:46)
+at test.UI_Interaction.InitializeSpaceCraft.intializeScPro(InitializeSpaceCraft.java:33)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- intializeScPro -->
+        <test-method signature="generating2DDImages()[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@488eb7f2]" started-at="2024-11-25T09:50:56 IST" name="generating2DDImages" finished-at="2024-11-25T09:50:56 IST" duration-ms="0" status="SKIP">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[Failed to initialize: <html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: Failed to initialize: <html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+at services.UrlService.getUrlSpaceCraft(UrlService.java:46)
+at test.UI_Interaction.InitializeSpaceCraft.intializeScPro(InitializeSpaceCraft.java:33)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- generating2DDImages -->
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@488eb7f2]" started-at="2024-11-25T09:50:56 IST" name="beforeMethod" finished-at="2024-11-25T09:50:56 IST" duration-ms="0" status="SKIP">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="createWallRoomAndDownloadEnvironmentalFiles()[pri:0, instance:test.EnvironmentalFileManagementTest@3a209918]" started-at="2024-11-20T11:43:34 IST" name="createWallRoomAndDownloadEnvironmentalFiles" finished-at="2024-11-20T11:43:38 IST" duration-ms="4182" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- createWallRoomAndDownloadEnvironmentalFiles -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.EnvironmentalFileManagementTest@3a209918]" started-at="2024-11-20T11:43:38 IST" name="afterMethod" finished-at="2024-11-20T11:43:38 IST" duration-ms="1" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=createWallRoomAndDownloadEnvironmentalFiles status=SUCCESS method=EnvironmentalFileManagementTest.createWallRoomAndDownloadEnvironmentalFiles()[pri:0, instance:test.EnvironmentalFileManagementTest@3a209918] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[public void test.EnvironmentalFileManagementTest.createWallRoomAndDownloadEnvironmentalFiles()]]>
-              </value>
-            </param>
-          </params>
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@488eb7f2]" started-at="2024-11-25T09:50:56 IST" name="afterMethod" finished-at="2024-11-25T09:50:56 IST" duration-ms="0" status="SKIP">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="afterSuite()[pri:0, instance:test.EnvironmentalFileManagementTest@3a209918]" started-at="2024-11-20T11:43:44 IST" name="afterSuite" finished-at="2024-11-20T11:43:44 IST" duration-ms="283" status="PASS">
+        <test-method is-config="true" signature="afterSuite()[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@488eb7f2]" started-at="2024-11-25T09:50:57 IST" name="afterSuite" finished-at="2024-11-25T09:50:57 IST" duration-ms="0" status="SKIP">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterSuite -->
-      </class> <!-- test.EnvironmentalFileManagementTest -->
-      <class name="test.SentEmail">
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.SentEmail@570b2057]" started-at="2024-11-20T11:43:38 IST" name="beforeMethod" finished-at="2024-11-20T11:43:38 IST" duration-ms="1" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@6b289535]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[public void test.SentEmail.sendEmailWithAttachedFiles()]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="sendEmailWithAttachedFiles()[pri:0, instance:test.SentEmail@570b2057]" started-at="2024-11-20T11:43:38 IST" name="sendEmailWithAttachedFiles" finished-at="2024-11-20T11:43:44 IST" duration-ms="5678" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- sendEmailWithAttachedFiles -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.SentEmail@570b2057]" started-at="2024-11-20T11:43:44 IST" name="afterMethod" finished-at="2024-11-20T11:43:44 IST" duration-ms="1" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=sendEmailWithAttachedFiles status=SUCCESS method=SentEmail.sendEmailWithAttachedFiles()[pri:0, instance:test.SentEmail@570b2057] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[public void test.SentEmail.sendEmailWithAttachedFiles()]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-      </class> <!-- test.SentEmail -->
+      </class> <!-- test.UI_Interaction.InitializeSpaceCraft -->
     </test> <!-- Sample Test -->
   </suite> <!-- Sample Test Suite -->
 </testng-results>

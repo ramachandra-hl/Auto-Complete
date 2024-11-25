@@ -16,4 +16,3 @@ utility\Utilities.class
 configurator\UIBaseClass.class
 configurator\BaseClass.class
 configurator\GlobalVariables.class
-services\TwoDImageService.class

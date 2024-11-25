@@ -309,10 +309,10 @@ public class Utilities {
             double maxBoundaryZ = targetPositionValues[1];
             double minBoundaryX = targetPositionValues[2];
             double newPositionX = currentPositionX.longValue() + 2000;
-
-            if (newPositionX > maxBoundaryX - 300) {
+            System.out.println("N  "+newPositionX +"       m"+  maxBoundaryX);
+            if (newPositionX > (maxBoundaryX - 500)) {
                 long newPositionZ = currentPositionZ.longValue() + 2000;
-                newPositionX = (minBoundaryX + 300);
+                newPositionX = (minBoundaryX + 1500);
                 positionBounds.put("z", newPositionZ);
             }
 
