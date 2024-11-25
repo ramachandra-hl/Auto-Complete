@@ -828,7 +828,7 @@ public class ModuleService {
     }
 
 
-    public String internalSectionDimension(String width, String height, String depth, String subCategoryId, String side) {
+    public String internalSectionDimension(String width, String height, String depth, String moduleId, String side) {
         try {
             int intWidth = Integer.parseInt(width);
             double intHeight = Double.parseDouble(height);
@@ -836,11 +836,11 @@ public class ModuleService {
 
             double sectionWidth;
 
-            System.out.println("Subcategory ID: " + subCategoryId + ", Side: " + side);
+            System.out.println("module  ID: " + moduleId + ", Side: " + side);
             System.out.println("Original Dimensions: " + width + " X " + height + " X " + depth);
 
-            switch (subCategoryId) {
-                case "10101":
+            switch (moduleId) {
+                case "12675":
                     switch (side) {
                         case "LEFT":
                         case "RIGHT":
@@ -856,11 +856,40 @@ public class ModuleService {
                     }
                     break;
 
-                case "10100":
+                case "12674":
                     switch (side) {
                         case "LEFT":
                         case "RIGHT":
-                        case "MID":
+                            sectionWidth = ((intWidth - (5 * 18)) / 2.0) * (1.0 / 3);
+                            break;
+                        case "MIDLEFT":
+                        case "MIDRIGHT":
+                            sectionWidth = ((intWidth - (5 * 18)) / 2.0) * (2.0 / 3);
+                            break;
+                        default:
+                            sectionWidth = intWidth;
+                            break;
+                    }
+                    break;
+
+                case "12673":
+                    switch (side) {
+                        case "LEFT":
+                        case "RIGHT":
+                        case "MIDRIGHT":
+                        case "MIDLEFT":
+                            sectionWidth = ((intWidth - (5 * 18)) / 4.0);
+                            break;
+                        default:
+                            sectionWidth = intWidth;
+                            break;
+                    }
+                    break;
+                case "12672":
+                case "12649":
+                    switch (side) {
+                        case "LEFT":
+                        case "RIGHT":
                             sectionWidth = ((intWidth - (3 * 18)) / 2.0);
                             break;
                         default:
@@ -869,16 +898,61 @@ public class ModuleService {
                     }
                     break;
 
-                case "10038":
-                    sectionWidth = (intWidth - (4 * 18.0)) / 3.0;
+                case "12650":
+                    switch (side) {
+                        case "LEFT":
+                        case "RIGHT":
+                        case "MID":
+                            sectionWidth = ((intWidth - (4 * 18)) / 2.0);
+                            break;
+                        default:
+                            sectionWidth = intWidth;
+                            break;
+                    }
+                    break;
+
+                case "12648":
+                    switch (side) {
+                        case "MID":
+                            sectionWidth = (intWidth - 32.0);
+                            break;
+                        default:
+                            sectionWidth = intWidth;
+                            break;
+                    }
+                    break;
+
+                case "12647":
+                    switch (side) {
+                        case "LEFT":
+                            sectionWidth = (intWidth - (3 * 18)) * (2.0 / 3);
+                            break;
+                        case "RIGHT":
+                            sectionWidth = (intWidth - (3 * 18)) * (1.0 / 3);
+                            break;
+                        default:
+                            sectionWidth = intWidth;
+                            break;
+                    }
+                    break;
+                case "12646":
+                    switch (side) {
+                        case "RIGHT":
+                            sectionWidth = (intWidth - (3 * 18)) * (2.0 / 3);
+                            break;
+                        case "LEFT":
+                            sectionWidth = (intWidth - (3 * 18)) * (1.0 / 3);
+                            break;
+                        default:
+                            sectionWidth = intWidth;
+                            break;
+                    }
                     break;
 
                 default:
                     return String.format("%s X %s X %s", width, depth, height);
             }
 
-            // Log calculated values
-            System.out.println("Calculated Section Width: " + sectionWidth);
 
             return String.format("%.0f X %.0f X %.0f", sectionWidth, intDepth, intHeight);
         } catch (NumberFormatException e) {
@@ -913,7 +987,7 @@ public class ModuleService {
                     + "    \"section\":\"" + section + "\","
                     + "    \"height\":" + height + ","
                     + "    \"internalProperty\":\"fixed\","
-                    + "    \"position\":{\"x\":0,\"y\":118,\"z\":0},"
+                    + "    \"position\":{\"x\":0,\"y\":334,\"z\":0},"
                     + "    \"rotation\":{\"x\":0,\"y\":0,\"z\":0}"
                     + "  }"
                     + "]"
@@ -926,49 +1000,108 @@ public class ModuleService {
         return response;
     }
 
+    public  Response addFixedInternalComponent(String projectId, String floorId, String roomId,String categoryId, String subCategoryId, String unitEntryId,String moduleObjectId, String moduleId,String internalId, String dimension,String section, Map<String, String> token) {
 
-  public    Map<String, Map<String, String>> internals = Map.of(
-            "12672", Map.of(
-                    "LEFT", "15092",
-                    "RIGHT", "15093"
-            ),
-            "12673", Map.of(
-                    "LEFT", "15128",
-                    "RIGHT", "15129",
-                    "MIDRIGHT", "15131",
-                    "MIDLEFT", "15130"
-            ),
-            "12674", Map.of(
-                    "LEFT", "15198",
-                    "RIGHT", "15200",
-                    "MIDRIGHT", "15201",
-                    "MIDLEFT", "15199"
-            ),
-            "12675",Map.of(
-                    "LEFT","15204",
-                    "RIGHT", "15205",
-                    "MIDRIGHT","15207",
-                    "MIDLEFT", "15206"
-            ),"12646", Map.of(
-                    "LEFT", "14899",
-                    "RIGHT", "14900"
-            ), "12647", Map.of(
-                    "LEFT", "14917",
-                    "RIGHT", "14918"
-            ),
-            "12648", Map.of(
-                    "MID", "14935"
-            ),
-            "12649",Map.of(
-                    "LEFT", "14999",
-                    "RIGHT","15000"
-            ),
-            "12650",Map.of(
-                  "LEFT","15037",
-                  "RIGHT","15038",
-                  "MID","15039"
-            )
-    );
+        Response internalDetails = getInternalsQuery(moduleId,dimension,section, categoryId, subCategoryId);
+        String url = baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryId + "/addInternalComponent";
+
+        List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
+        String[] dimensionParts = dimension.split(" X ");
+        String height = dimensionParts[dimensionParts.length - 1];
+        boolean flag = false;
+        for (int intern : internalIds) {
+            if (intern == Integer.parseInt(internalId)) {
+                System.out.println(internalId);
+                flag = true;
+                break; // No need to continue if found
+            }
+        }
+        if (flag) {
+            String jsonPayload = "{"
+                    + "\"moduleObjectId\":\"" + moduleObjectId + "\","
+                    + "\"internals\":["
+                    + "  {"
+                    + "    \"dimension\":\"" + dimension + "\","
+                    + "    \"internalId\":" + internalId + ","
+                    + "    \"section\":\"" + section + "\","
+                    + "    \"height\":" + height + ","
+                    + "    \"internalProperty\":\"fixed\","
+                    + "    \"position\":{\"x\":0,\"y\":118,\"z\":0},"
+                    + "    \"rotation\":{\"x\":0,\"y\":0,\"z\":0}"
+                    + "  }"
+                    + "]"
+                    + "}";
+
+
+            response = invokePostRequest(url, jsonPayload, token);
+            System.out.println(jsonPayload);
+            Assert.assertEquals(200, response.getStatusCode());
+        }
+        return response;
     }
+    Map<String, Map<String, String>> internals = new HashMap<>();
+
+    public ModuleService()  {
+    internals.put("12672", Map.of(
+            "LEFT", "15092",
+            "RIGHT", "15093"
+    ));
+    internals.put("12673", Map.of(
+            "LEFT", "15128",
+            "RIGHT", "15129",
+            "MIDRIGHT", "15131",
+            "MIDLEFT", "15130"
+    ));
+    internals.put("12674", Map.of(
+            "LEFT", "15198",
+            "RIGHT", "15200",
+            "MIDRIGHT", "15201",
+            "MIDLEFT", "15199"
+    ));
+    internals.put("12675", Map.of(
+            "LEFT", "15204",
+            "RIGHT", "15205",
+            "MIDRIGHT", "15207",
+            "MIDLEFT", "15206"
+    ));
+    internals.put("12646", Map.of(
+            "LEFT", "14899",
+            "RIGHT", "14900"
+    ));
+    internals.put("12647", Map.of(
+            "LEFT", "14917",
+            "RIGHT", "14918"
+    ));
+    internals.put("12648", Map.of(
+            "MID", "14935"
+    ));
+    internals.put("12649", Map.of(
+            "LEFT", "14999",
+            "RIGHT", "15000"
+    ));
+    internals.put("12650", Map.of(
+            "LEFT", "15037",
+            "RIGHT", "15038",
+            "MID", "15039"
+    ));
+    internals.put("11692", Map.of(
+            "MID", "14828"
+    ));
+    internals.put("11666", Map.of(
+            "LEFT", "14752",
+            "RIGHT", "14753"
+    ));
+    internals.put("11693", Map.of(
+            "MID", "14828"
+    ));
+    internals.put("11694", Map.of(
+            "MID", "14828"
+    ));
+}
+    public Map<String, Map<String, String>> getInternals() {
+        return internals;
+    }
+
+}
 
 

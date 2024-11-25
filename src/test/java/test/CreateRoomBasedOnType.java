@@ -139,15 +139,16 @@ public class CreateRoomBasedOnType extends TestConfig {
         List<String> shutterObjectId = moduleResponse.jsonPath().get("miqModules[0].shuttersWithAccessory.objectId");
 
         // check its module required internals
-        if(moduleService.internals.keySet().contains(moduleId)){
-            Map<String, String> internalIDs = moduleService.internals.get(moduleId);
+        Map<String, Map<String, String>> internals = moduleService.getInternals();
+        if(internals.keySet().contains(moduleId)){
+            Map<String, String> internalIDs = internals.get(moduleId);
             for (Map.Entry<String, String> internal : internalIDs.entrySet()){
                 String internalSection = internal.getKey();
                 String internalCode = internal.getValue();
                 System.out.println(internalSection + "   "+ internalCode);
-                String sectionDimension = moduleService.internalSectionDimension(width,height,depth,subCategoryId,internalSection);
+                String sectionDimension = moduleService.internalSectionDimension(width,height,depth,moduleId,internalSection);
                 Thread.sleep(5000);
-                response = moduleService.addInternalComponent(projectID,floorID,roomId,categoryId,subCategoryId,zoneId,moduleObjectId,moduleId,internalCode,sectionDimension,internalSection,token);
+                response = moduleService.addFixedInternalComponent(projectID,floorID,roomId,categoryId,subCategoryId,zoneId,moduleObjectId,moduleId,internalCode,sectionDimension,internalSection,token);
                 Assert.assertEquals(200, response.getStatusCode());
             }
         }
@@ -192,7 +193,7 @@ public class CreateRoomBasedOnType extends TestConfig {
             Response internalResponse = null;
             if (!internalId.isEmpty() && !section.isEmpty()) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
-                String sectionDimension = moduleService.internalSectionDimension(width,height,depth,subCategoryId,section);
+                String sectionDimension = moduleService.internalSectionDimension(width,height,depth,moduleId,section);
                 if (subCategoryId.equals("10101") || subCategoryId.equals("10038") || subCategoryId.equals("10100")){
                     internalResponse = moduleService.addInternalComponent(projectID,floorID,roomId,categoryId,subCategoryId,zoneId,moduleObjectId,moduleId,internalId,sectionDimension,section,token);
                 }else {
