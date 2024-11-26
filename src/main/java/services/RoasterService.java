@@ -126,10 +126,10 @@ public class RoasterService extends BaseClass {
         body.put("locality", testData.get("locality"));
         body.put("state", testData.get("state"));
         body.put("postal_code", testData.get("postal_code"));
-        body.put("property_type", testData.get("property_type"));
-        body.put("property_conf", testData.get("property_conf"));
+        body.put("property_type","Apartment");
+        body.put("property_conf", "1 BHK");
         body.put("possession_month", Utilities.getTomorrowDate());
-        body.put("property_status", testData.get("property_status"));
+        body.put("property_status","New");
         body.put("iron_man_id", testData.get("iron_man_id"));
         body.put("email_id", email);
 
@@ -302,7 +302,7 @@ public String getCustomerDetails(String customerID){
         dataMap.put("project_unique_id", "ChIJbU60yXAWrjsR4E9-UejD3_g");
         dataMap.put("location_type", "Site Visit");
         dataMap.put("city_id", testData.get("city_id"));
-        dataMap.put("ins_city_id", testData.get("ins_city_id"));
+        dataMap.put("ins_city_id", testData.get("city_id"));
         dataMap.put("ins_city", testData.get("ins_city"));
         dataMap.put("user_ins_city", testData.get("user_ins_city"));
         dataMap.put("pincode2", testData.get("pincode2"));

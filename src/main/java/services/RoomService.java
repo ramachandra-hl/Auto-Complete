@@ -236,7 +236,7 @@ public class RoomService {
                 jsonFile = filepath2 + "/livingRoom.json";
                 break;
             case "Kitchen":
-                jsonFile = filepath2 + "/kitchen.json";
+                jsonFile = filepath2 + "/kitchenRoom.json";
                 break;
 
             case "Bedroom":
@@ -277,7 +277,7 @@ public class RoomService {
                 jsonFile = filepath2 + "/livingRoom.json";
                 break;
             case "Kitchen":
-                jsonFile = filepath2 + "/kitchen.json";
+                jsonFile = filepath2 + "/kitchenRoom.json";
                 break;
 
             case "Bedroom":

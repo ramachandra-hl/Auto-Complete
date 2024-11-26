@@ -6,3 +6,4 @@ test\RoomAndWallCreationTest.class
 test\DeleteRoomsInFloor.class
 test\RosterTest.class
 test\TestConfig.class
+test\UI_Interaction\InitializeSpaceCraft.class

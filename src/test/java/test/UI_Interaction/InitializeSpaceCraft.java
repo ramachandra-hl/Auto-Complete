@@ -116,7 +116,7 @@ public class InitializeSpaceCraft extends UIBaseClass {
             driver.switchTo().window(handles[0]);
             driver.get("https://spacecraft-dev-4.homelane.com/v/floorplanner/" + projectID);
             logger.info("Navigating back to floorplanner: https://spacecraft-dev-4.homelane.com/v/floorplanner/{}", projectID);
-            Thread.sleep(5000);
+            Thread.sleep(10000);
         }
 
         logger.info("2D image generation process completed.");

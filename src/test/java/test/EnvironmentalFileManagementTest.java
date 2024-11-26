@@ -10,7 +10,7 @@ import java.util.List;
 public class EnvironmentalFileManagementTest extends TestConfig {
 
     @Test
-    public void createWallRoomAndDownloadEnvironmentalFiles() {
+    public void downloadEnvironmentalFiles() {
 
         // List of valid environmental file types
         List<String> validNames = new ArrayList<>();

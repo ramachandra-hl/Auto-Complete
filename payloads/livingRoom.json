@@ -1,1 +1,265 @@
-{"area":80601.05524067448,"loc":{"s":false,"x":-450.2443590718111,"y":-155.89452795515257},"breadth":321.02873670768906,"length":251.07115352749668,"fill":"#BEFFD3","suggestedRoomType":"null","fixture":{"roomFixtures":{},"wallParts":{"doors":{},"windows":{}}},"walls":[{"empt2":{"x":13728.851999999999,"y":-8073.5723,"className":"go.Point"},"thickness":100,"empt1":{"x":13628.851999999999,"y":-7973.5723,"className":"go.Point"},"length":18440,"startPoint":{"x":-4866.148,"y":-8023.5723,"className":"go.Point"},"caption":"wall A","wallType":"BRICK","maxLocation":{"x":"NaN","y":"9e9999","className":"go.Point"},"url":null,"endPoint":{"x":13678.851999999999,"y":-8023.5723,"className":"go.Point"},"smpt2":{"x":-4916.148,"y":-8073.5723,"className":"go.Point"},"smpt1":{"x":-4816.148,"y":-7973.5723,"className":"go.Point"},"minLocation":{"x":"NaN","y":"-9e9999","className":"go.Point"},"width":null,"category":"WallGroup","isGroup":true,"key":"8c02ad7974aebdc9c7d6cc46767840c8","wallHeight":3000},{"empt2":{"x":-4916.148,"y":-8073.5723,"className":"go.Point"},"thickness":100,"empt1":{"x":-4816.148,"y":-7973.5723,"className":"go.Point"},"length":10020,"startPoint":{"x":-4866.148,"y":2100.4277,"className":"go.Point"},"caption":"wall D","wallType":"BRICK","maxLocation":{"x":"9e9999","y":"NaN","className":"go.Point"},"url":null,"endPoint":{"x":-4866.148,"y":-8023.5723,"className":"go.Point"},"smpt2":{"x":-4916.148,"y":2150.4277,"className":"go.Point"},"smpt1":{"x":-4816.148000000001,"y":2050.4277,"className":"go.Point"},"minLocation":{"x":"-9e9999","y":"NaN","className":"go.Point"},"width":null,"category":"WallGroup","isGroup":true,"key":"a2f036082b7d2da955fdcab44e8e6bec","wallHeight":3000},{"empt2":{"x":-4916.148,"y":2150.4277,"className":"go.Point"},"thickness":100,"empt1":{"x":-4816.148000000001,"y":2050.4277,"className":"go.Point"},"length":18440,"startPoint":{"x":13678.851999999999,"y":2100.4277,"className":"go.Point"},"caption":"wall C","wallType":"BRICK","maxLocation":{"x":"NaN","y":"9e9999","className":"go.Point"},"url":null,"endPoint":{"x":-4866.148,"y":2100.4277,"className":"go.Point"},"smpt2":{"x":13728.851999999999,"y":2150.4277,"className":"go.Point"},"smpt1":{"x":13628.851999999999,"y":2050.4277,"className":"go.Point"},"minLocation":{"x":"NaN","y":"-9e9999","className":"go.Point"},"width":null,"category":"WallGroup","isGroup":true,"key":"8973e0cc2a655d7598bb96885771bc50","wallHeight":3000},{"empt2":{"x":13728.851999999999,"y":2150.4277,"className":"go.Point"},"thickness":100,"empt1":{"x":13628.851999999999,"y":2050.4277,"className":"go.Point"},"length":10020,"startPoint":{"x":13678.851999999999,"y":-8023.5723,"className":"go.Point"},"caption":"wall B","wallType":"BRICK","maxLocation":{"x":"9e9999","y":"NaN","className":"go.Point"},"url":null,"endPoint":{"x":13678.851999999999,"y":2100.4277,"className":"go.Point"},"smpt2":{"x":13728.851999999999,"y":-8073.5723,"className":"go.Point"},"smpt1":{"x":13628.851999999999,"y":-7973.5723,"className":"go.Point"},"minLocation":{"x":"-9e9999","y":"NaN","className":"go.Point"},"width":null,"category":"WallGroup","isGroup":true,"key":"e2b9ee8cca1386df889ee03c4e829e2c","wallHeight":3000}],"assets":[],"roomShape":"Rect-0","boundaryWalls":[{"key":"8c02ad7974aebdc9c7d6cc46767840c8","direction":1},{"key":"a2f036082b7d2da955fdcab44e8e6bec","direction":1},{"key":"8973e0cc2a655d7598bb96885771bc50","direction":1},{"key":"e2b9ee8cca1386df889ee03c4e829e2c","direction":1}],"isSuggested":0,"name":"LivingRoom","isSelected":false,"isDoowUp":false,"id":"58g295280339074682570b001886c928","category":"RoomNode","roomType":"Livingroom","key":"58g295280339074682570b001886c928"}
+{
+  "area": 250025,
+  "roomType": "Livingroom",
+  "loc": {
+    "x": 125.36095023671248,
+    "y": 262.5556780010415,
+    "s": false
+  },
+  "breadth": 500,
+  "length": 500.05,
+  "category": "RoomNode",
+  "isSuggested": 0,
+  "suggestedRoomType": "null",
+  "fill": "#FFF7EF",
+  "key": "4381a1f6b685da70f11afc0969cdf924",
+  "walls": [
+    {
+      "key": "571221c509a624ef4b0324ef12b50d2b",
+      "caption": "wall A",
+      "category": "WallGroup",
+      "wallType": "BRICK",
+      "url": null,
+      "color": "#979797",
+      "length": 10000,
+      "wallHeight": 3000,
+      "width": null,
+      "thickness": 100,
+      "isGroup": true,
+      "isDivider": false,
+      "startPoint": {
+        "className": "go.Point",
+        "x": 2457.21900473425,
+        "y": 5201.11356002083
+      },
+      "endPoint": {
+        "className": "go.Point",
+        "x": 12557.21900473425,
+        "y": 5201.11356002083
+      },
+      "smpt1": {
+        "className": "go.Point",
+        "x": 2507.21900473425,
+        "y": 5251.11356002083
+      },
+      "smpt2": {
+        "className": "go.Point",
+        "x": 2407.21900473425,
+        "y": 5151.11356002083
+      },
+      "empt1": {
+        "className": "go.Point",
+        "x": 12507.21900473425,
+        "y": 5251.11356002083
+      },
+      "empt2": {
+        "className": "go.Point",
+        "x": 12607.21900473425,
+        "y": 5151.11356002083
+      },
+      "minLocation": {
+        "className": "go.Point",
+        "x": "NaN",
+        "y": "-9e9999"
+      },
+      "maxLocation": {
+        "className": "go.Point",
+        "x": "NaN",
+        "y": "9e9999"
+      }
+    },
+    {
+      "key": "9374f6477b5558bb47c0cd7b07336ec3",
+      "caption": "wall D",
+      "category": "WallGroup",
+      "wallType": "BRICK",
+      "url": null,
+      "color": "#979797",
+      "length": 10000,
+      "wallHeight": 3000,
+      "width": null,
+      "thickness": 100,
+      "isGroup": true,
+      "isDivider": false,
+      "startPoint": {
+        "className": "go.Point",
+        "x": 2457.21900473425,
+        "y": 15302.113560020829
+      },
+      "endPoint": {
+        "className": "go.Point",
+        "x": 2457.21900473425,
+        "y": 5201.11356002083
+      },
+      "smpt1": {
+        "className": "go.Point",
+        "x": 2507.2190047342497,
+        "y": 15252.113560020829
+      },
+      "smpt2": {
+        "className": "go.Point",
+        "x": 2407.21900473425,
+        "y": 15352.113560020829
+      },
+      "empt1": {
+        "className": "go.Point",
+        "x": 2507.21900473425,
+        "y": 5251.11356002083
+      },
+      "empt2": {
+        "className": "go.Point",
+        "x": 2407.21900473425,
+        "y": 5151.11356002083
+      },
+      "minLocation": {
+        "className": "go.Point",
+        "x": "-9e9999",
+        "y": "NaN"
+      },
+      "maxLocation": {
+        "className": "go.Point",
+        "x": "9e9999",
+        "y": "NaN"
+      }
+    },
+    {
+      "key": "037f58493c00e31e0adceebc2f8129a9",
+      "caption": "wall C",
+      "category": "WallGroup",
+      "wallType": "BRICK",
+      "url": null,
+      "color": "#979797",
+      "length": 10000,
+      "wallHeight": 3000,
+      "width": null,
+      "thickness": 100,
+      "isGroup": true,
+      "isDivider": false,
+      "startPoint": {
+        "className": "go.Point",
+        "x": 12557.21900473425,
+        "y": 15302.113560020829
+      },
+      "endPoint": {
+        "className": "go.Point",
+        "x": 2457.21900473425,
+        "y": 15302.113560020829
+      },
+      "smpt1": {
+        "className": "go.Point",
+        "x": 12507.21900473425,
+        "y": 15252.113560020829
+      },
+      "smpt2": {
+        "className": "go.Point",
+        "x": 12607.21900473425,
+        "y": 15352.113560020829
+      },
+      "empt1": {
+        "className": "go.Point",
+        "x": 2507.2190047342497,
+        "y": 15252.113560020829
+      },
+      "empt2": {
+        "className": "go.Point",
+        "x": 2407.21900473425,
+        "y": 15352.113560020829
+      },
+      "minLocation": {
+        "className": "go.Point",
+        "x": "NaN",
+        "y": "-9e9999"
+      },
+      "maxLocation": {
+        "className": "go.Point",
+        "x": "NaN",
+        "y": "9e9999"
+      }
+    },
+    {
+      "key": "ffbcabe0066bf20b344dce4ead5ea7fb",
+      "caption": "wall B",
+      "category": "WallGroup",
+      "wallType": "BRICK",
+      "url": null,
+      "color": "#979797",
+      "length": 10000,
+      "wallHeight": 3000,
+      "width": null,
+      "thickness": 100,
+      "isGroup": true,
+      "isDivider": false,
+      "startPoint": {
+        "className": "go.Point",
+        "x": 12557.21900473425,
+        "y": 5201.11356002083
+      },
+      "endPoint": {
+        "className": "go.Point",
+        "x": 12557.21900473425,
+        "y": 15302.113560020829
+      },
+      "smpt1": {
+        "className": "go.Point",
+        "x": 12507.21900473425,
+        "y": 5251.11356002083
+      },
+      "smpt2": {
+        "className": "go.Point",
+        "x": 12607.21900473425,
+        "y": 5151.11356002083
+      },
+      "empt1": {
+        "className": "go.Point",
+        "x": 12507.21900473425,
+        "y": 15252.113560020829
+      },
+      "empt2": {
+        "className": "go.Point",
+        "x": 12607.21900473425,
+        "y": 15352.113560020829
+      },
+      "minLocation": {
+        "className": "go.Point",
+        "x": "-9e9999",
+        "y": "NaN"
+      },
+      "maxLocation": {
+        "className": "go.Point",
+        "x": "9e9999",
+        "y": "NaN"
+      }
+    }
+  ],
+  "boundaryWalls": [
+    {
+      "direction": 1,
+      "key": "571221c509a624ef4b0324ef12b50d2b"
+    },
+    {
+      "direction": 1,
+      "key": "9374f6477b5558bb47c0cd7b07336ec3"
+    },
+    {
+      "direction": 1,
+      "key": "037f58493c00e31e0adceebc2f8129a9"
+    },
+    {
+      "direction": 1,
+      "key": "ffbcabe0066bf20b344dce4ead5ea7fb"
+    }
+  ],
+  "assets": [],
+  "name": "Livingroom",
+  "isSelected": false,
+  "fixture": {
+    "roomFixtures": {},
+    "wallParts": {
+      "doors": {},
+      "windows": {}
+    }
+  },
+  "id": "4381a1f6b685da70f11afc0969cdf924",
+  "isDoowUp": false,
+  "roomShape": "Rect-0"
+}

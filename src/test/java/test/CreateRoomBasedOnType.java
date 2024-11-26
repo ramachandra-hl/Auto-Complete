@@ -219,23 +219,29 @@ public class CreateRoomBasedOnType extends TestConfig {
         String wallpath = "";
         String roomPath = "";
         String customzonePath = "";
-
+        String filePath = "payloads";
         switch (roomType) {
             case "Kitchen":
-                wallpath = "payloads/MultiRoomPayloads/kitchenWall.json";
-                roomPath = "payloads/MultiRoomPayloads/kitchenRoom.json";
-                customzonePath = "payloads/MultiRoomPayloads/kitchenCustomZone.json";
+                wallpath = filePath+"/kitchenWall.json";
+                roomPath = filePath+"/kitchenRoom.json";
+                customzonePath = filePath+"/kitchenCustomZone.json";
                 break;
             case "LivingRoom":
-                wallpath = "payloads/MultiRoomPayloads/livingRoomWall.json";
-                roomPath = "payloads/MultiRoomPayloads/livingRoom.json";
-                customzonePath = "payloads/MultiRoomPayloads/livingCustomZone.json";
+                wallpath = filePath+"/livingRoomWall.json";
+                roomPath = filePath+"/livingRoom.json";
+                customzonePath = filePath+"/livingCustomZone.json";
                 break;
             case "BedRoom":
-                wallpath = "payloads/MultiRoomPayloads/bedRoomWall.json";
-                roomPath = "payloads/MultiRoomPayloads/bedRoom.json";
-                customzonePath = "payloads/MultiRoomPayloads/bedroomCustomZone.json";
+                wallpath = filePath+"/bedRoomWall.json";
+                roomPath = filePath+"/bedRoom.json";
+                customzonePath = filePath+"/bedRoomCustomZone.json";
                 break;
+            case "BathRoom" :
+                wallpath = filePath+"/bathRoomWall.json";
+                roomPath = filePath+"/bathRoom.json";
+                customzonePath = filePath+"/bathRoomCustomZone.json";
+                break;
+
             default:
                 ReporterFail("Unknown room type: " + roomType);
                 return; // Exit method if room type is unknown
