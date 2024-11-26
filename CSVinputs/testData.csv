@@ -1,7 +1,6 @@
 s.no,Room Type,Room Name,Furniture Type,categoryName,CategoryID,subCategoryName,SubCategoryID,modulename,ModuleId,width,depth,height,AliasName,CarcassCode,CarcassName,CarcassColourCode,ShutterCoreCode,ShutterFinishCode,ShutterCategory,ShutterColourCode,ShutterSide,internalId,section,accessoryCode
 1,Kitchen,Kitchen,Fitted Furniture,Miscelleneous,10007,Partition System,10023,Shoji Jaali Triangular,10681,600,44,2100,DEFAULT1730961471877,,,,,,,,,,,
 2,Kitchen,Kitchen,Fitted Furniture,Miscelleneous,10007,Partition System,10023,Shoji Jaali Clover,10684,600,44,2100,DEFAULT1730961471877,,,,,,,,,,,
-3,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,Hob Cabinet 1 Shutter-Version 1,12241,600,560,550,STORAGE1730962123479,10002,Prelam BWR Ply,10002,,,,,,,,
 4,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,Sink Unit 1 Shutter With Bottom-Version 1,12295,500,500,550,STORAGE1730962249702,,,,,,,,,,,
 5,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,Sink Base Blind Corner 1 Shutter - Right-Version 1,12301,1050,560,550,CORNER1730962694479,,,,,,,,,,,
 6,Kitchen,Kitchen,Fitted Furniture,Loft,10006,Box Loft,10013,Loft Box Loft-2 Shutter,10386,,,,DEFAULT1730962975326,10030,Prelam MDF-R,10144,10075,10004-10003,WOODEN,10016,,,,
@@ -13,6 +12,6 @@ s.no,Room Type,Room Name,Furniture Type,categoryName,CategoryID,subCategoryName,
 12,LivingRoom,LivingRoom,Fitted Furniture,Miscelleneous,10007,Chest of Drawer,10020,,10369,400,430,710,DEFAULT1730964904190,,,,,,,,,,,
 13,LivingRoom,LivingRoom,Fitted Furniture,Miscelleneous,10007,Window Seating,10022,Base 2 Shutter -Uto 710H,10312,650,330,510,DEFAULT1730965314482,,,,,,,,,,,
 14,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Versa Hinge Wardrobe,10077,Versa Wardrobe,10630,1000,430,2100,,10021,Prelam Hydrogaurd Plus-HDF,10364,10075,10004-10144,WOODEN,11268,,,,
-15,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Hinged,10001,,10200,900,560,2100,DEFAULT1234561244211,,,,,,,,,13508,MID,10201
+15,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Hinged,10001,,10200,900,560,2100,DEFAULT1234561244211,,,,,,,,,13508,MID,,
 16,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Hinged,10001,,10192,600,330,2100,DEFAULT1234561244211,,,,10491,10017-10047,ALUMINIUM,10301,RIGHT,,,
 17,LivingRoom,LivingRoom,Fitted Furniture,Storage,10005,Study Unit,10029,,11106,1200,450,760,DEFAULT1730969716652,,,,,,,,,,,

@@ -10,10 +10,7 @@ import utility.ReadDataFromCSV;
 import utility.Utilities;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static utility.Utilities.handleCustomZone;
 
@@ -58,12 +55,11 @@ public class CreateRoomBasedOnType extends TestConfig {
         shutter1.put("ShutterSide", roomDetails.get("ShutterSide"));
         shutter1.put("ShutterCategory", roomDetails.get("ShutterCategory"));
 
-        System.out.println("shutter1 "+ shutter1);
         // Add Shutter 1 details to the list (always present)
         shutterDetailsList.add(shutter1);
 
         // Check if Shutter 2 details are present (check for "1" suffixed keys)
-        if (!roomDetails.get("ShutterCoreCode1").isEmpty()) {
+        if (roomDetails.get("ShutterCoreCode1") != null && !roomDetails.get("ShutterCoreCode1").isEmpty()) {
             Map<String, String> shutter2 = new HashMap<>();
             shutter2.put("ShutterFinishCode", roomDetails.get("ShutterFinishCode1"));
             shutter2.put("ShutterCoreCode", roomDetails.get("ShutterCoreCode1"));
@@ -145,7 +141,6 @@ public class CreateRoomBasedOnType extends TestConfig {
             for (Map.Entry<String, String> internal : internalIDs.entrySet()){
                 String internalSection = internal.getKey();
                 String internalCode = internal.getValue();
-                System.out.println(internalSection + "   "+ internalCode);
                 String sectionDimension = moduleService.internalSectionDimension(width,height,depth,moduleId,internalSection);
                 Thread.sleep(5000);
                 response = moduleService.addFixedInternalComponent(projectID,floorID,roomId,categoryId,subCategoryId,zoneId,moduleObjectId,moduleId,internalCode,sectionDimension,internalSection,token);
@@ -163,7 +158,7 @@ public class CreateRoomBasedOnType extends TestConfig {
         }
 
         //Adding Accesories to the Modules
-        if (roomType.equals("Kitchen")) {
+        if (roomType.equals("Kitchen") && !accessaryCode.isEmpty()) {
          response =  moduleService.addAccessories(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleObjectId, shutterObjectId, moduleId, dimension, accessaryCode, token);
            if (response.getStatusCode() == 200){
                ReporterPass("Accesories added Successfully");
@@ -174,17 +169,17 @@ public class CreateRoomBasedOnType extends TestConfig {
 
         // Apply shutters if details are provided
             if (shutterCategory.equals("WOODEN")) {
-                System.out.println("11111");
-                response = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, moduleObjectId, shutterObjectId,shutterDetailsList, token);
-            }else if(shutterCategory.equals("ALUMINIUM")){
-                System.out.println("raa");
-                response = moduleService.multiPartShutter(projectID,floorID,roomId,zoneId,categoryId,subCategoryId,dimension,moduleId,moduleObjectId,shutterDetailsList,token);
+                response = moduleService.applyShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleId, moduleObjectId, shutterObjectId, shutterDetailsList, token);
+            } else if (shutterCategory.equals("ALUMINIUM")) {
+                response = moduleService.multiPartShutter(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, dimension, moduleId, moduleObjectId, shutterDetailsList, token);
             }
-             if (response.getStatusCode() == 200) {
+            if (response.getStatusCode() == 200) {
+                System.out.println(response.asPrettyString());
                 ReporterPass("Shutter applied successfully.");
             } else {
                 ReporterFail("Failed to apply shutter. Status code: " + response.getStatusCode());
             }
+
 
 
         // Handle wardrobe-specific operations
@@ -265,8 +260,6 @@ public class CreateRoomBasedOnType extends TestConfig {
         boolean roomFound = false;
 
         for (Map<String, Object> room : rooms) {
-            System.out.println(room.get("id"));
-            System.out.println(room.get("roomType"));
             if (room.get("roomType").toString().equalsIgnoreCase(roomType)) {
                 roomId = (String) room.get("id");
                 roomFound = true;
@@ -287,7 +280,7 @@ public class CreateRoomBasedOnType extends TestConfig {
 
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/data - Kitchen.csv";
+        String csvPath = "CSVinputs/testData.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 

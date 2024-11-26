@@ -1,27 +1,27 @@
 {
-  "area": 62961.351605883276,
+  "area": 250025.00000000012,
   "roomType": "Kitchen",
   "loc": {
-    "x": -47.92440299162274,
-    "y": -212.94972187329722,
+    "x": 933.8905066140929,
+    "y": 248.8996049243633,
     "s": false
   },
-  "breadth": 271.57021034799146,
-  "length": 231.84189283944022,
+  "breadth": 500.05000000000007,
+  "length": 500,
   "category": "RoomNode",
   "isSuggested": 0,
   "suggestedRoomType": "null",
-  "fill": "#BEFFD3",
-  "key": "949511b963dda7175e8e51175ead143e",
+  "fill": "#FFF29C",
+  "key": "11d276bf4950e545f57882cdabc503d5",
   "walls": [
     {
-      "key": "aa26a1a8175bdd962ac70960b13a5b1a",
-      "caption": "wall E",
+      "key": "384a09eb258be90277b4f82aa2f13234",
+      "caption": "wall G",
       "category": "WallGroup",
       "wallType": "BRICK",
       "url": null,
       "color": "#979797",
-      "length": 4120,
+      "length": 10000,
       "wallHeight": 3000,
       "width": null,
       "thickness": 100,
@@ -29,33 +29,33 @@
       "isDivider": false,
       "startPoint": {
         "className": "go.Point",
-        "x": -2994.9039352600175,
-        "y": -2750.4219813612413
+        "x": 18627.81013228186,
+        "y": 4927.992098487266
       },
       "endPoint": {
         "className": "go.Point",
-        "x": 1222.4097694938841,
-        "y": -2750.4219813612413
+        "x": 28728.810132281862,
+        "y": 4927.992098487266
       },
       "smpt1": {
         "className": "go.Point",
-        "x": -2944.9039352600175,
-        "y": -2700.4219813612413
+        "x": 18677.81013228186,
+        "y": 4977.992098487266
       },
       "smpt2": {
         "className": "go.Point",
-        "x": -3044.9039352600175,
-        "y": -2800.4219813612413
+        "x": 18577.81013228186,
+        "y": 4877.992098487266
       },
       "empt1": {
         "className": "go.Point",
-        "x": 1172.4097694938841,
-        "y": -2700.4219813612413
+        "x": 28678.810132281862,
+        "y": 4977.992098487266
       },
       "empt2": {
         "className": "go.Point",
-        "x": 1272.4097694938841,
-        "y": -2800.4219813612413
+        "x": 28778.810132281862,
+        "y": 4877.992098487266
       },
       "minLocation": {
         "className": "go.Point",
@@ -69,13 +69,13 @@
       }
     },
     {
-      "key": "832c20fd18e78cfa432656e723805743",
-      "caption": "wall H",
+      "key": "6a9e953ba51f1cfedfd9bcc09b819b04",
+      "caption": "wall J",
       "category": "WallGroup",
       "wallType": "BRICK",
       "url": null,
       "color": "#979797",
-      "length": 4540,
+      "length": 10000,
       "wallHeight": 3000,
       "width": null,
       "thickness": 100,
@@ -83,33 +83,33 @@
       "isDivider": false,
       "startPoint": {
         "className": "go.Point",
-        "x": -2994.9039352600175,
-        "y": 1894.7351427155218
+        "x": 18627.81013228186,
+        "y": 15027.992098487266
       },
       "endPoint": {
         "className": "go.Point",
-        "x": -2994.9039352600175,
-        "y": -2750.4219813612413
+        "x": 18627.81013228186,
+        "y": 4927.992098487266
       },
       "smpt1": {
         "className": "go.Point",
-        "x": -2944.9039352600175,
-        "y": 1844.7351427155218
+        "x": 18677.81013228186,
+        "y": 14977.992098487266
       },
       "smpt2": {
         "className": "go.Point",
-        "x": -3044.9039352600175,
-        "y": 1944.7351427155218
+        "x": 18577.81013228186,
+        "y": 15077.992098487266
       },
       "empt1": {
         "className": "go.Point",
-        "x": -2944.9039352600175,
-        "y": -2700.4219813612413
+        "x": 18677.81013228186,
+        "y": 4977.992098487266
       },
       "empt2": {
         "className": "go.Point",
-        "x": -3044.9039352600175,
-        "y": -2800.4219813612413
+        "x": 18577.81013228186,
+        "y": 4877.992098487266
       },
       "minLocation": {
         "className": "go.Point",
@@ -123,13 +123,13 @@
       }
     },
     {
-      "key": "6846c91d31f65839f78d86b8e87e3f55",
-      "caption": "wall G",
+      "key": "4433c5abf25699fd90c6bc68e268956d",
+      "caption": "wall I",
       "category": "WallGroup",
       "wallType": "BRICK",
       "url": null,
       "color": "#979797",
-      "length": 4120,
+      "length": 10000,
       "wallHeight": 3000,
       "width": null,
       "thickness": 100,
@@ -137,33 +137,33 @@
       "isDivider": false,
       "startPoint": {
         "className": "go.Point",
-        "x": 1222.4097694938841,
-        "y": 1894.7351427155218
+        "x": 28728.810132281862,
+        "y": 15027.992098487266
       },
       "endPoint": {
         "className": "go.Point",
-        "x": -2994.9039352600175,
-        "y": 1894.7351427155218
+        "x": 18627.81013228186,
+        "y": 15027.992098487266
       },
       "smpt1": {
         "className": "go.Point",
-        "x": 1172.4097694938841,
-        "y": 1844.7351427155218
+        "x": 28678.810132281862,
+        "y": 14977.992098487266
       },
       "smpt2": {
         "className": "go.Point",
-        "x": 1272.4097694938841,
-        "y": 1944.7351427155218
+        "x": 28778.810132281862,
+        "y": 15077.992098487266
       },
       "empt1": {
         "className": "go.Point",
-        "x": -2944.9039352600175,
-        "y": 1844.7351427155218
+        "x": 18677.81013228186,
+        "y": 14977.992098487266
       },
       "empt2": {
         "className": "go.Point",
-        "x": -3044.9039352600175,
-        "y": 1944.7351427155218
+        "x": 18577.81013228186,
+        "y": 15077.992098487266
       },
       "minLocation": {
         "className": "go.Point",
@@ -177,13 +177,13 @@
       }
     },
     {
-      "key": "40b1134711a8661324037b0e987ec014",
-      "caption": "wall F",
+      "key": "7ce5ec3be126e7fc37de429c73ee09db",
+      "caption": "wall H",
       "category": "WallGroup",
       "wallType": "BRICK",
       "url": null,
       "color": "#979797",
-      "length": 4540,
+      "length": 10000,
       "wallHeight": 3000,
       "width": null,
       "thickness": 100,
@@ -191,33 +191,33 @@
       "isDivider": false,
       "startPoint": {
         "className": "go.Point",
-        "x": 1222.4097694938841,
-        "y": -2750.4219813612413
+        "x": 28728.810132281862,
+        "y": 4927.992098487266
       },
       "endPoint": {
         "className": "go.Point",
-        "x": 1222.4097694938841,
-        "y": 1894.7351427155218
+        "x": 28728.810132281862,
+        "y": 15027.992098487266
       },
       "smpt1": {
         "className": "go.Point",
-        "x": 1172.4097694938841,
-        "y": -2700.4219813612413
+        "x": 28678.810132281862,
+        "y": 4977.992098487266
       },
       "smpt2": {
         "className": "go.Point",
-        "x": 1272.4097694938841,
-        "y": -2800.4219813612413
+        "x": 28778.810132281862,
+        "y": 4877.992098487266
       },
       "empt1": {
         "className": "go.Point",
-        "x": 1172.4097694938841,
-        "y": 1844.7351427155218
+        "x": 28678.810132281862,
+        "y": 14977.992098487266
       },
       "empt2": {
         "className": "go.Point",
-        "x": 1272.4097694938841,
-        "y": 1944.7351427155218
+        "x": 28778.810132281862,
+        "y": 15077.992098487266
       },
       "minLocation": {
         "className": "go.Point",
@@ -234,19 +234,19 @@
   "boundaryWalls": [
     {
       "direction": 1,
-      "key": "aa26a1a8175bdd962ac70960b13a5b1a"
+      "key": "384a09eb258be90277b4f82aa2f13234"
     },
     {
       "direction": 1,
-      "key": "832c20fd18e78cfa432656e723805743"
+      "key": "6a9e953ba51f1cfedfd9bcc09b819b04"
     },
     {
       "direction": 1,
-      "key": "6846c91d31f65839f78d86b8e87e3f55"
+      "key": "4433c5abf25699fd90c6bc68e268956d"
     },
     {
       "direction": 1,
-      "key": "40b1134711a8661324037b0e987ec014"
+      "key": "7ce5ec3be126e7fc37de429c73ee09db"
     }
   ],
   "assets": [],
@@ -259,7 +259,7 @@
       "windows": {}
     }
   },
-  "id": "949511b963dda7175e8e51175ead143e",
+  "id": "11d276bf4950e545f57882cdabc503d5",
   "isDoowUp": false,
   "roomShape": "Rect-0"
 }

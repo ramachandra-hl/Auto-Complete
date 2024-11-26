@@ -233,7 +233,7 @@ public class RoasterService extends BaseClass {
         String payload = "{\n" +
                 "    \"users\": [\n" +
                 "        {\n" +
-                "            \"id\": \""+userId+"\",\n" +
+                "            \"id\": \""+testData.get("logged_in_user_id")+"\",\n" +
                 "            \"roleName\": \"dp\",\n" +
                 "            \"is_curated\": \"No\",\n" +
                 "            \"isNewDp\": false,\n" +

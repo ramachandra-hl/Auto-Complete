@@ -103,7 +103,6 @@ public class ModuleService {
         Response MaterialColorCarcasResponse = getMaterialColor("cabinet", "10001", carcassCode);
         List<Map<String, Object>> carcasColourDetailsList = MaterialColorCarcasResponse.jsonPath().getList("data.getColour");
         Map<String, String> carcasMap = new HashMap<>();
-        System.out.println(carcasColourDetailsList);
         String carcassColourName = "";
         String carcassColourImage = "";
         String carcassMaterialId = "";
@@ -127,7 +126,6 @@ public class ModuleService {
 
 
         Response applyCarcasMaterialResponse = applyCarcasMaterial(projectId, floorId, roomId, uid, carcasMap, token);
-        System.out.println(applyCarcasMaterialResponse.asPrettyString());
         Assert.assertEquals(200, applyCarcasMaterialResponse.getStatusCode());
         return applyCarcasMaterialResponse;
     }
@@ -140,7 +138,6 @@ public class ModuleService {
         String finishCode = (String) payloadData.get("shutterFinishCode");
         String finishName = (String) payloadData.get("shutterFinishName");
         String shutterColourCode = (String) payloadData.get("shutterColourCode");
-        System.out.println(shutterColourCode);
         String colourNam = (String) payloadData.get("shutterColourName");
         String materialId = (String) payloadData.get("shutterMaterialIdMaterialId");
         for (String sI : shutterObjectId) {
@@ -156,8 +153,6 @@ public class ModuleService {
                 + "			\"shutterMaterials\": [\r\n" + subPayload + "			]\r\n" + "		}\r\n" + "	]\r\n" + "}\r\n" + "";
 
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia", payload, token);
-        System.out.println(payload);
-        System.out.println(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia");
         Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
@@ -213,7 +208,6 @@ public class ModuleService {
             shutterMap.put("shutterCategory", shutterCategory);
             shutterMap.put("moduleObjectId", moduleObjectId);
 
-            System.out.println(shutterMap);
             applyShutteraterialResponse   = applyShutterMaterial(projectId, floorId, roomId, uid, shutterMap, shutterObjectId, token);
             Assert.assertEquals(200, applyShutteraterialResponse.getStatusCode());
         }
@@ -227,7 +221,6 @@ public class ModuleService {
 
         boolean flag = false;
         for (int intern : internalIds) {
-            System.out.println("Checking internalId: " + intern + " against: " + internalId);
             if (intern == Integer.parseInt(internalId)) {
                 flag = true;
                 break; // No need to continue if found
@@ -251,7 +244,6 @@ public class ModuleService {
                     "    \"profileType\": null\n" +
                     "}";
 
-            System.out.println("Payload for internal component: " + payload);
 
             response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEntryId + "/replaceModules", payload, token);
 
@@ -268,13 +260,11 @@ public class ModuleService {
         Response accessoriesRes = getAccDetails(internalId, categoryId, subCategoryId, width, depth, height);
         List<Map<String, Object>> accessoriesData = accessoriesRes.jsonPath().getList("data");
 
-        System.out.println("Accessories data: " + accessoriesData);
 
         boolean flag = false;
         String internalName = "";
         for (Map<String, Object> item : accessoriesData) {
             String code = (String) item.get("code");
-            System.out.println("Comparing internalCode: " + internalCode + " with code: " + code);
             if (code.equals(internalCode)) {
                 flag = true;
                 internalName = (String) item.get("name");
@@ -328,8 +318,6 @@ public class ModuleService {
                                                  String shutterId, String frameCode,
                                                  String frameColorCode, Map<String, String> token) {
 
-        System.out.println(side + " s "+ " id "+shutterId+" c "+frameCode+" cc "+frameColorCode);
-
         String url = baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId +
                 "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/aluminiumshutters";
 
@@ -361,7 +349,6 @@ public class ModuleService {
         multiPartShutterData.put("frameColourImage", frameColourImage);
         multiPartShutterData.put("frameMaterialId", frameMaterialId);
 
-        System.out.println(side + " s "+ " id "+shutterId+" c "+frameCode+" cc "+frameColorCode);
 
         // Construct the JSON payload
         String payload = "[{" +
@@ -436,7 +423,6 @@ public class ModuleService {
                    return null;
                }
            }else {
-               System.out.println(side + "  "+  "   "+frameCode+"     "+ frameFinishCode+ "  "+frameColorCode);
                shuttersData = aluminiumShutters(projectId,floorId,roomId,unitEntryId,moduleObjectId,side,frameCode, frameFinishCode,frameColorCode,token);
            }
            String shutterObjectId = shuttersData.get("shutterId").toString();
@@ -457,10 +443,9 @@ public class ModuleService {
            // Create an ArrayList to hold the panel JSON objects
            List<String> panels = new ArrayList<>();
            List<Map<String, Object>> panelsData = (List<Map<String, Object>>) shuttersData.get("panels");
-           System.out.println(panelsData);
+
            List<String> panelIds = new ArrayList<>();
            for (Map<String, Object> panel : panelsData) {
-               System.out.println(panel.get("panelID"));
                String panelName = (String) panel.get("name");
                if (panelName != null && panelName.toLowerCase().contains("top section") || panelName.toLowerCase().contains("bottom section")) {
                    panelIds.add(panel.get("panelID").toString());
