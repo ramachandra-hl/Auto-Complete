@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Sample Test Suite]" guice-stage="DEVELOPMENT" verbose="0">
+  <test thread-count="5" name="Sample(failed)" verbose="0">
+    <classes>
+      <class name="test.UI_Interaction.InitializeSpaceCraft">
+        <methods>
+          <include name="beforeMethod"/>
+          <include name="setUp"/>
+          <include name="afterMethod"/>
+          <include name="afterSuite"/>
+          <include name="generating2DDImages"/>
+          <include name="intializeScPro"/>
+          <include name="beforeSuite"/>
+        </methods>
+      </class> <!-- test.UI_Interaction.InitializeSpaceCraft -->
+      <class name="test.RoomConfiguration">
+        <methods>
+          <include name="beforeMethod"/>
+          <include name="processMultipleRoomTypes"/>
+          <include name="afterMethod"/>
+          <include name="afterSuite"/>
+          <include name="beforeSuite"/>
+        </methods>
+      </class> <!-- test.RoomConfiguration -->
+    </classes>
+  </test> <!-- Sample(failed) -->
+</suite> <!-- Failed suite [Sample Test Suite] -->

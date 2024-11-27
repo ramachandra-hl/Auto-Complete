@@ -989,7 +989,6 @@ public class ModuleService {
 
         Response internalDetails = getInternalsQuery(moduleId,dimension,section, categoryId, subCategoryId);
         String url = baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryId + "/addInternalComponent";
-
         List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
         String[] dimensionParts = dimension.split(" X ");
         String height = dimensionParts[dimensionParts.length - 1];

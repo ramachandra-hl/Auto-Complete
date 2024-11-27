@@ -15,8 +15,9 @@ import java.util.*;
 import static utility.Utilities.handleCustomZone;
 
 
-public class CreateRoomBasedOnType extends TestConfig {
+public class RoomConfigurationWithModuleAddition extends TestConfig {
 
+    String filePath = System.getProperty("filePath");
     Map<String, String> listOfRooms = new HashMap<>();
     String roomId = "";
     Map<String, String> roomParams = new HashMap<>();
@@ -215,7 +216,7 @@ public class CreateRoomBasedOnType extends TestConfig {
 
 
 
-    public void handleRoomCreation(String roomType, Map<String, String> zoneData) throws InterruptedException {
+    public void handleRoomCreation(String roomType, Map<String, String> zoneData)  {
         String wallpath = "";
         String roomPath = "";
         String customzonePath = "";
@@ -286,7 +287,7 @@ public class CreateRoomBasedOnType extends TestConfig {
 
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/testData.csv";
+        String csvPath = filePath;
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 

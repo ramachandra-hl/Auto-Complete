@@ -3,9 +3,9 @@
 <suite name="Sample Test Suite" verbose="1" >
     <test name="Sample Test">
         <classes>
-            <class name="test.DeleteRoomsInFloor"/>
-            <class name="test.CreateRoomBasedOnType"/>
-            <class name="test.UI_Interaction.InitializeSpaceCraft"/>
+            <class name="test.EnvironmentalFileDownload"/>
+            <class name="test.SentEmail"/>
         </classes>
     </test>
 </suite>
+

@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="Sample Test Suite" verbose="1" >
-    <test name="Sample Test">
+    <test name="">
         <classes>
-            <class name="test.EnvironmentalFileManagementTest"/>
-            <class name="test.SentEmail"/>
+            <class name="test.RosterTest"/>
         </classes>
     </test>
 </suite>

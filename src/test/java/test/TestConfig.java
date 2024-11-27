@@ -12,10 +12,6 @@ public class TestConfig extends BaseClass {
     String projectID = PropertiesReader.projectID;
     String floorID ;
     Response response;
-    String wallPayloadPath = "payloads/createWall.json";
-    String customZonePayloadPath = "payloads/customZone.json";
-    String modulePayloadPath = "payloads/addModule.json";
-
     Map<String, String> token = addingHeader(new UrlService().getSpaceCraftToken());
     RoomService roomService = new RoomService();
     ModuleService moduleService = new ModuleService();

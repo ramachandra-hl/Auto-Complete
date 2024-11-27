@@ -32,6 +32,7 @@ public class EnvironmentalService {
 
     // Constructor creates the folder for saving files
     public EnvironmentalService() {
+        deleteCreatedFolder();
         createFolder();
     }
 
@@ -212,4 +213,34 @@ public class EnvironmentalService {
             logger.warn("Folder '" + folderName + "' already exists.");
         }
     }
+
+    public static void deleteCreatedFolder() {
+        File folder = new File("environmentalFiles");
+
+        // Check if the folder exists
+        if (folder.exists() && folder.isDirectory()) {
+            try {
+                deleteFolderRecursively(folder.toPath());
+                logger.info("Folder '" + folderName + "' deleted successfully.");
+            } catch (IOException e) {
+                logger.error("Failed to delete folder '" + folderName + "'. Error: " + e.getMessage());
+            }
+        } else {
+            logger.warn("Folder '" + folderName + "' does not exist or is not a directory.");
+        }
+    }
+
+    // Recursively deletes a folder and its contents
+    private static void deleteFolderRecursively(Path folderPath) throws IOException {
+        Files.walk(folderPath)
+                .sorted((path1, path2) -> path2.compareTo(path1)) // Reverse order to delete files first
+                .forEach(path -> {
+                    try {
+                        Files.delete(path);
+                    } catch (IOException e) {
+                        logger.error("Error deleting path: " + path + " - " + e.getMessage());
+                    }
+                });
+    }
+
 }
