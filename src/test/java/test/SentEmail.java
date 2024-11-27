@@ -16,8 +16,9 @@ public class SentEmail extends TestConfig {
     public void sendEmailWithAttachedFiles(){
         logger.info("Starting email sending test...");
 
-        List<String> toEmails = List.of("nitishk.hlc@homelane.com");
-        List<String> ccEmails = List.of("ramachanndra2001@gmail.com");
+        List<String> toEmails = List.of(System.getProperty("toEmails").split(","));
+        List<String> ccEmails = List.of(System.getProperty("ccEmails").split(","));
+
         List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
         String msgBody = "Hi Team, please find the attached files, kindly validate and share the reports.";
 
