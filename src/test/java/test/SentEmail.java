@@ -11,7 +11,7 @@ import static utility.EmailUtilities.*;
 
 public class SentEmail extends TestConfig {
     private static final Logger logger = LoggerFactory.getLogger(SentEmail.class);
-
+     String subject = System.getProperty("subject");
     @Test
     public void sendEmailWithAttachedFiles(){
         logger.info("Starting email sending test...");
@@ -21,6 +21,6 @@ public class SentEmail extends TestConfig {
         List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
         String msgBody = "Hi Team, please find the attached files, kindly validate and share the reports.";
 
-        sendEmailWithAttachments(toEmails, ccEmails, "Test Subject", msgBody, attachments);
+        sendEmailWithAttachments(toEmails, ccEmails, subject, msgBody, attachments);
     }
 }

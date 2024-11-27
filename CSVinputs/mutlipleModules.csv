@@ -1,6 +1,5 @@
-ModuleId,ModuleName,CategoryId,SubCategoryId,CategoryName,SubCategoryName,Width,Depth,Height
-12672,VS-FCS1,10003,10101,Wardrobe,Flex Composite Floor-to-Ceiling,1800,490,3300
-12672,VS-FCS1,10003,10101,Wardrobe,Flex Composite Floor-to-Ceiling,1800,490,3300
-12672,VS-FCS1,10003,10101,Wardrobe,Flex Composite Floor-to-Ceiling,1800,490,3300
-12672,VS-FCS1,10003,10101,Wardrobe,Flex Composite Floor-to-Ceiling,1800,490,3300
-12672,VS-FCS1,10003,10101,Wardrobe,Flex Composite Floor-to-Ceiling,1800,490,3300
+s.no,Room Type,Room Name,ModuleId,ModuleName,CategoryId,SubCategoryId,CategoryName,SubCategoryName,width,depth,height
+1,LivingRoom,LivingRoom,10192,HW-1S,10003,10001,Wardrobe,Hinged,,,
+2,LivingRoom,LivingRoom,11288,HWSS-1S,10003,10001,Wardrobe,Hinged,,,
+3,LivingRoom,LivingRoom,10197,HW-2S,10003,10001,Wardrobe,Hinged,,,
+4,LivingRoom,LivingRoom,10629,HWFS-SM-2S,10003,10001,Wardrobe,Hinged,,,

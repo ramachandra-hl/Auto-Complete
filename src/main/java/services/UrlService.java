@@ -46,8 +46,6 @@ public class UrlService {
             throw new RuntimeException("Failed to initialize: " + response.asString());
         }
 
-        // Log the success message and return the response body as a String
-        logger.info("Successfully initialized SpaceCraft with project ID: {}", projectID);
         return response.asPrettyString();
     }
 

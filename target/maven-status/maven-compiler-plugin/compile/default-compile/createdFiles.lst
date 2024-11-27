@@ -8,10 +8,13 @@ utility\UpdateJsons.class
 utility\PropertiesReader.class
 services\RoomService.class
 services\SynapseService.class
+pageObject\DesignerPage.class
 services\ModuleService.class
 services\RoasterService.class
 services\UrlService.class
+pageObject\FloorPlannerPage.class
 reporter\ExtentManager.class
+pageObject\UIUtilities.class
 utility\Utilities.class
 configurator\UIBaseClass.class
 configurator\BaseClass.class
