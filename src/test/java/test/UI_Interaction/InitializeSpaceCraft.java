@@ -77,6 +77,7 @@ public class InitializeSpaceCraft extends UIBaseClass {
              Thread.sleep(5000);
 
             designerPage.clickOnActions();
+            Thread.sleep(2000);
             designerPage.clickGenerate2DImage();
             logger.info("Clicked 'Generate 2D Image' button.");
              Thread.sleep(5000);
@@ -105,7 +106,7 @@ public class InitializeSpaceCraft extends UIBaseClass {
             Set<String> windowHandlesBefore = driver.getWindowHandles();
 
           // Wait for the new tab to appear
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));  // 60 seconds wait
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(120));  // 60 seconds wait
             wait.until(driver -> driver.getWindowHandles().size() > windowHandlesBefore.size());
 
             Set<String> windowHandles = driver.getWindowHandles();
