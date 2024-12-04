@@ -140,10 +140,40 @@ public class ModuleService {
         String shutterColourCode = (String) payloadData.get("shutterColourCode");
         String colourNam = (String) payloadData.get("shutterColourName");
         String materialId = (String) payloadData.get("shutterMaterialIdMaterialId");
+        Map<String, String> subDesignDetails = getShutterFamilyDetails(finishCode);
+        String designCode = subDesignDetails.get("designCode");
+        String subDesignId = subDesignDetails.get("subDesignId");
+        String subDesignName = subDesignDetails.get("subDesignName");
+        int count = 0;
+        int total = shutterObjectId.size();
         for (String sI : shutterObjectId) {
-            str = str + "				{\r\n" + "					\"shutterObjectId\": \"" + sI + "\",\r\n" + "					\"coreCode\": \"" + coreCode + "\",\r\n"
+            count++;
+            str += "                {\r\n"
+                    + "                    \"shutterObjectId\": \"" + sI + "\",\r\n"
+                    + "                    \"coreCode\": \"" + coreCode + "\",\r\n"
+                    + "                    \"coreName\": \"" + coreName + "\",\r\n"
+                    + "                    \"finishCode\": \"" + finishCode + "\",\r\n"
+                    + "                    \"finishName\": \"" + finishName + "\",\r\n"
+                    + "                    \"colourCode\": \"" + shutterColourCode + "\",\r\n"
+                    + "                    \"colourName\": \"" + colourNam + "\",\r\n"
+                    + "                    \"materialId\": \"" + materialId + "\",\r\n"
+                    + "                    \"glassAnnotation\": null,\r\n"
+                    + "                    \"glassColorCode\": null,\r\n"
+                    + "                    \"glassColorName\": null,\r\n"
+                    + "                    \"glassColourImage\": null,\r\n"
+                    + "                    \"glassMaterialId\": null,\r\n"
+                    + "                    \"glassMaterialName\": null,\r\n"
+                    + "                    \"mirrorData\": null,\r\n"
+                    + "                    \"designCode\": \"" + designCode + "\",\r\n"
+                    + "                    \"subDesignName\": \"" + subDesignName + "\",\r\n"
+                    + "                    \"subDesignId\": \"" + subDesignId + "\"\r\n"
+                    + "                }\r\n";
 
-                    + "					\"coreName\": \"" + coreName + "\",\r\n" + "					\"finishCode\": \"" + finishCode + "\",\r\n" + "					\"finishName\": \"" + finishName + "\",\r\n" + "					\"colourCode\": \"" + shutterColourCode + "\",\r\n" + "					\"colourName\": \"" + colourNam + "\",\r\n" + "					\"materialId\": \"" + materialId + "\",\r\n" + "					\"glassAnnotation\": null,\r\n" + "					\"glassColorCode\": null,\r\n" + "					\"glassColorName\": null,\r\n" + "					\"glassColourImage\": null,\r\n" + "					\"glassMaterialId\": null,\r\n" + "					\"glassMaterialName\": null,\r\n" + "					\"mirrorData\": null\r\n" + "				}\r\n" + ",";
+            if (count < total) {
+                str += ",\r\n";
+            } else {
+                str += "\r\n";
+            }
         }
 
         String subPayload = str.substring(0, str.length() - 1);
@@ -155,6 +185,24 @@ public class ModuleService {
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia", payload, token);
         Assert.assertEquals(200, response.getStatusCode());
         return response;
+    }
+
+    public Map<String, String> getShutterFamilyDetails(String familyVariantId) {
+        Response response = getShutterFamily();
+        List<Map<String, Object>> shutterFamilyDetails = response.jsonPath().get();
+
+        for (Map<String, Object> shutterFamily : shutterFamilyDetails) {
+            String finishCode = shutterFamily.get("familyVariantId").toString();
+            if (finishCode.equals(familyVariantId)) {
+                Map<String, String> result = new HashMap<>();
+                result.put("subDesignName", shutterFamily.get("subDesignName").toString());
+                result.put("subDesignId", shutterFamily.get("subDesignId").toString());
+                result.put("designCode", shutterFamily.get("designCode").toString());
+                return result;
+            }
+        }
+
+        return null;
     }
 
 

@@ -270,4 +270,11 @@ public class SynapseService {
         System.out.println("Response: " + response.asString());
         return response;
     }
+
+    public static Response  getShutterFamily(){
+        Response response = invokeGetRequest(synapseUrl + "/materials/shutter/families/design");
+        // Print the response for debugging
+        System.out.println("url : " + synapseUrl + "/graphql");
+        return response;
+    }
 }
