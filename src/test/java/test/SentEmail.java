@@ -37,6 +37,7 @@ public class SentEmail extends TestConfig {
 
         // Get attachments
         List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
+         attachments.add(new File("2DImageLinks.txt"));
         String msgBody = "Hi Team, please find the attached files, kindly validate and share the reports.";
 
         // Send email

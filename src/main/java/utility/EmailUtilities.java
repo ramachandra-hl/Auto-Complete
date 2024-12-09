@@ -138,6 +138,7 @@ public class EmailUtilities {
             for (File attachmentPath : attachments) {
                 EmailAttachment attachment = new EmailAttachment();
                 attachment.setPath(attachmentPath.getAbsolutePath());
+                System.out.println("path : "+ attachmentPath.getAbsolutePath());
                 attachment.setDisposition(EmailAttachment.ATTACHMENT);
                 attachment.setDescription("File attachment");
                 attachment.setName(attachmentPath.getName());

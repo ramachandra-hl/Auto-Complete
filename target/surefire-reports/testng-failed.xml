@@ -9,20 +9,11 @@
           <include name="setUp"/>
           <include name="afterMethod"/>
           <include name="afterSuite"/>
-          <include name="generating2DDImages"/>
           <include name="intializeScPro"/>
+          <include name="generating2DDImages"/>
           <include name="beforeSuite"/>
         </methods>
       </class> <!-- test.UI_Interaction.InitializeSpaceCraft -->
-      <class name="test.RoomConfiguration">
-        <methods>
-          <include name="beforeMethod"/>
-          <include name="processMultipleRoomTypes"/>
-          <include name="afterMethod"/>
-          <include name="afterSuite"/>
-          <include name="beforeSuite"/>
-        </methods>
-      </class> <!-- test.RoomConfiguration -->
     </classes>
   </test> <!-- Sample(failed) -->
 </suite> <!-- Failed suite [Sample Test Suite] -->
