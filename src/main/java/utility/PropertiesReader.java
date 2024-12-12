@@ -12,4 +12,7 @@ public class PropertiesReader extends BaseClass {
    public static String priceVersion = testData.get("priceVersion");
    public static  String orderProfileType = testData.get("orderProfileType");
    public static String browser = testData.get("browser");
+   public static String  cityId = testData.get("cityCode");
+   public static String TwoddRequired = testData.get("2DDRequired");
+   public static String emailSubject = testData.get("emailContent");
 }

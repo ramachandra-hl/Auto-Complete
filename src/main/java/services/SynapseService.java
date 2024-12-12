@@ -3,6 +3,7 @@ package services;
 import io.restassured.response.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.testng.Assert;
 
 import java.util.HashMap;
 import java.util.List;
@@ -13,6 +14,7 @@ import static configurator.ApiService.invokePostRequest;
 import static utility.PropertiesReader.orderProfileType;
 import static utility.PropertiesReader.priceVersion;
 import static utility.PropertiesReader.synapseUrl;
+import static utility.PropertiesReader.cityId;
 
 public class SynapseService {
     private static final Logger log = LoggerFactory.getLogger(SynapseService.class);
@@ -21,24 +23,27 @@ public class SynapseService {
      * Fetches material color details for a given material type, city, and material ID.
      *
      * @param materialType The type of the material.
-     * @param cityId The ID of the city.
      * @param materialId The ID of the material.
      * @return The response from the GraphQL API with the material color details.
      */
-    public static Response getMaterialColor(String materialType, String cityId, String materialId) {
+    public static Response getMaterialColor(String materialType, String materialId) {
         log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, cityId, materialId);
         String query = "{\"operationName\":\"getColourData\","
                 + "\"variables\": {"
                 + "\"materialType\": \"" + materialType + "\","
                 + "\"cityId\": " + cityId + ","
                 + "\"materialId\": \"" + materialId + "\","
+                + "\"finishId\": \"\","
                 + "\"orderProfileType\": \"" + orderProfileType + "\","
-                + "\"priceVersion\":\"" + priceVersion + "\""
+                + "\"priceVersion\": \"" + priceVersion + "\","
+                + "\"paymentStage\": 0,"
+                + "\"projectCreationDate\": " + "1733715255413"
                 + "},"
-                + "\"query\": \"query getColourData($materialId: String!, $materialType: String!, $category: String, $subCategory: String, $family: String, $cityId: Int!, $orderProfileType: OrderProfileType!, $priceVersion: Int) {"
-                + "getColour(materialId: $materialId, cityId: $cityId, materialType: $materialType, category: $category, subCategory: $subCategory, family: $family, orderProfileType: $orderProfileType, priceVersion: $priceVersion) {"
+                + "\"query\": \"query getColourData($materialId: String!, $materialType: String!, $category: String, $subCategory: String, $family: String, $cityId: Int!, $orderProfileType: OrderProfileType!, $priceVersion: Int, $finishId: String, $paymentStage: Int, $projectCreationDate: String) {"
+                + "getColour(materialId: $materialId, cityId: $cityId, materialType: $materialType, category: $category, subCategory: $subCategory, family: $family, orderProfileType: $orderProfileType, priceVersion: $priceVersion, finishId: $finishId, paymentStage: $paymentStage, projectCreationDate: $projectCreationDate) {"
                 + "colourId colourName colourImage assetMaterialId __typename }}"
                 + "\"}";
+
 
         // Send the POST request to fetch the material color data
         Response response = invokePostRequest(synapseUrl + "/graphql", query);
@@ -180,7 +185,7 @@ public class SynapseService {
     public static Response getAllShutters(String categoryId, String subCategoryId, String moduleId) {
         log.info("Fetching all shutters for categoryId: {}, subCategoryId: {}, moduleId: {}", categoryId, subCategoryId, moduleId);
         String payload = "{\"operationName\":\"getWardrobeMaterials\","
-                + "\"variables\":{\"cityId\":10001,"
+                + "\"variables\":{\"cityId\":"+cityId+","
                 + "\"categoryId\":" + categoryId + ","
                 + "\"subCategoryId\":" + subCategoryId + ","
                 + "\"moduleId\":" + moduleId + ","
@@ -196,6 +201,41 @@ public class SynapseService {
         log.info("Received response for all shutters: Status code {}", response.getStatusCode());
         return response;
     }
+
+        public static Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
+            log.info("Fetching zone data for roomType: {}, zoneId: {}, categoryId: {}, subCategoryId: {}", roomType, zoneId, categoryId, subCategoryId);
+
+            // Constructing the moduleIds payload dynamically using the passed parameters
+            String moduleIdsPayload = "[{\"moduleId\":\"" + moduleId + "\",\"dimension\":\"" + dimension + "\",\"selectedShutterDesign\":\"\"}]";
+
+            // Constructing the final payload dynamically
+            String payload = "{\"query\":\"query getZoneDataQuery($roomType: String!, $zoneId: String!, $categoryId: String!, $subCategoryId: String!, $completeData: Boolean!, $cityId: Int!, $profileType: ProfileType!, $moduleIds: [ModuleWithDimension], $xpDoowupInHL: Boolean!, $orderProfileType: OrderProfileType!, $priceVersion: Int!, $paymentStage: Int, $projectCreationDate: String, $isElemental: Boolean) {\\n  getZoneData(roomType: $roomType, zoneId: $zoneId, subCategoryId: $subCategoryId, categoryId: $categoryId, completeData: $completeData, moduleIds: $moduleIds, profileType: $profileType, cityId: $cityId, xpDoowupInHL: $xpDoowupInHL, orderProfileType: $orderProfileType, priceVersion: $priceVersion, paymentStage: $paymentStage, projectCreationDate: $projectCreationDate, isElemental: $isElemental) {\\n    name\\n    imageUrl\\n    editable\\n    zoneId\\n    categoryId\\n    counterType\\n    graphqlModules {\\n      hingeMotion\\n      tcMotion\\n      hasCounterTop\\n      allowNSWidth\\n      allowNSDepth\\n      allowNSHeight\\n      nsWidthStep\\n      nsDepthStep\\n      nsHeightStep\\n      maxDepth\\n      maxHeight\\n      maxWidth\\n      minDepth\\n      minHeight\\n      minWidth\\n      hasMirror\\n      hasSkirting\\n      shutterOnly\\n      cabinetOnly\\n      nucleusModuleId\\n      wardrobeType\\n      assetModuleId\\n      applicableSections\\n      modelId\\n      moduleImage\\n      moduleName\\n      moduleDimension {\\n        dimensionId\\n        dimensionName\\n        width\\n        depth\\n        height\\n        __typename\\n      }\\n      partType\\n      accessoryCapMin\\n      accessoryCapMax\\n      cabinetAccesoryCap\\n      cabinetAccessories {\\n        minQty\\n        maxQty\\n        addOns {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        code\\n        cutleries {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        isEnabled\\n        name\\n        price\\n        imageUrl\\n        htcMotion\\n        htcMake\\n        __typename\\n      }\\n      shuttersWithAccessories {\\n        shutterId\\n        jaali\\n        shutterType\\n        name\\n        hasGlass\\n        hasAluminium\\n        allowMirror\\n        handlePositions {\\n          positionId\\n          desc\\n          location\\n          xOffset\\n          yOffset\\n          zOffset\\n          rotationFromXY\\n          rotationInXY\\n          forBase\\n          forWall\\n          forTall\\n          __typename\\n        }\\n        accessories {\\n          minQty\\n          maxQty\\n          addOns {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          code\\n          cutleries {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          isEnabled\\n          name\\n          price\\n          imageUrl\\n          htcMotion\\n          htcMake\\n          __typename\\n        }\\n        familyNotApplicable\\n        shutterHeight\\n        shutterWidth\\n        widthFormula\\n        heightFormula\\n        allowTopExt\\n        maxTopExt\\n        allowSideExt\\n        maxSideExt\\n        allow2SideExt\\n        __typename\\n      }\\n      graphqlShutters {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        shutterCategory\\n        orderProfileTypes\\n        __typename\\n      }\\n      graphqlCarcasses {\\n        carcassCode\\n        carcassName\\n        __typename\\n      }\\n      graphqlGlassPanels {\\n        isGlass\\n        epId\\n        panelGroup\\n        panelName\\n        __typename\\n      }\\n      graphqlExposedPanels {\\n        epId\\n        panelName\\n        panelType\\n        meshId\\n        isSkirting\\n        useShutterFinish\\n        hasMirror\\n        allowExposed\\n        panelGroup\\n        __typename\\n      }\\n      jaaliTypes {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        __typename\\n      }\\n      __typename\\n    }\\n    visibleSideMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    group25Materials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupOSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupBSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    __typename\\n  }\\n}\","
+                    + "\"variables\":{"
+                    + "\"cityId\":"+cityId+","
+                    + "\"roomType\":\"" + roomType + "\","
+                    + "\"zoneId\":\"" + zoneId + "\","
+                    + "\"categoryId\":" + categoryId + ","
+                    + "\"subCategoryId\":" + subCategoryId + ","
+                    + "\"moduleIds\":" + moduleIdsPayload + ","
+                    + "\"completeData\":true,"
+                    + "\"profileType\":\"REGULAR\","
+                    + "\"xpDoowupInHL\":true,"
+                    + "\"orderProfileType\":\"HOMELANE\","
+                    + "\"priceVersion\":\"10100\","
+                    + "\"paymentStage\":0,"
+                    + "\"projectCreationDate\":\"1733807311996\","
+                    + "\"isElemental\":false"
+                    + "}}";
+
+        // Send the POST request for zone data
+        Response response = invokePostRequest(synapseUrl + "/graphql", payload);
+        System.out.println(payload);
+        log.info("Received response for zone data: Status code {}", response.getStatusCode());
+      //  System.out.println(response.jsonPath().getList("data.getZoneData.visibleSideMaterials"));
+        return response;
+    }
+
+
 
     /**
      * Fetches multi-part shutter details based on module, dimension, city, category, and subcategory.
@@ -238,36 +278,34 @@ public class SynapseService {
      * @return The response containing zone data.
      */
     public static Response getZoneData(String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension) {
-        // Construct the GraphQL request body
-        String requestBody = "{\n" +
-                "  \"operationName\": \"getZoneDataQuery\",\n" +
-                "  \"variables\": {\n" +
-                "    \"cityId\": 10001,\n" +
-                "    \"roomType\": \"Kitchen\",\n" +
-                "    \"zoneId\": \"" + zoneId + "\",\n" +
-                "    \"categoryId\": " + categoryId + ",\n" +
-                "    \"subCategoryId\": " + subCategoryId + ",\n" +
-                "    \"moduleIds\": [\n" +
-                "      {\n" +
-                "        \"moduleId\": \"" + moduleId + "\",\n" +
-                "        \"dimension\": \"" + dimension + "\",\n" +
-                "        \"selectedShutterDesign\": \"\"\n" +
-                "      }\n" +
-                "    ],\n" +
-                "    \"completeData\": true,\n" +
-                "    \"profileType\": \"REGULAR\",\n" +
-                "    \"xpDoowupInHL\": true,\n" +
-                "    \"orderProfileType\": \"" + orderProfileType + "\",\n" +
-                "    \"priceVersion\": "+priceVersion+"\n" +
-                "  },\n" +
-                "  \"query\": \"query getZoneDataQuery($roomType: String!, $zoneId: String!, $categoryId: String!, $subCategoryId: String!, $completeData: Boolean!, $cityId: Int!, $profileType: ProfileType!, $moduleIds: [ModuleWithDimension], $xpDoowupInHL: Boolean!, $orderProfileType: OrderProfileType!, $priceVersion: Int!) {\\n  getZoneData(roomType: $roomType, zoneId: $zoneId, subCategoryId: $subCategoryId, categoryId: $categoryId, completeData: $completeData, moduleIds: $moduleIds, profileType: $profileType, cityId: $cityId, xpDoowupInHL: $xpDoowupInHL, orderProfileType: $orderProfileType, priceVersion: $priceVersion) {\\n    name\\n    imageUrl\\n    editable\\n    zoneId\\n    categoryId\\n    counterType\\n    graphqlModules {\\n      hingeMotion\\n      tcMotion\\n      hasCounterTop\\n      allowNSWidth\\n      allowNSDepth\\n      allowNSHeight\\n      nsWidthStep\\n      nsDepthStep\\n      nsHeightStep\\n      maxDepth\\n      maxHeight\\n      maxWidth\\n      minDepth\\n      minHeight\\n      minWidth\\n      hasMirror\\n      hasSkirting\\n      shutterOnly\\n      cabinetOnly\\n      nucleusModuleId\\n      wardrobeType\\n      assetModuleId\\n      applicableSections\\n      modelId\\n      moduleImage\\n      moduleName\\n      moduleDimension {\\n        dimensionId\\n        dimensionName\\n        width\\n        depth\\n        height\\n        __typename\\n      }\\n      partType\\n      accessoryCapMin\\n      accessoryCapMax\\n      cabinetAccesoryCap\\n      cabinetAccessories {\\n        minQty\\n        maxQty\\n        addOns {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        code\\n        cutleries {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        isEnabled\\n        name\\n        price\\n        imageUrl\\n        htcMotion\\n        htcMake\\n        __typename\\n      }\\n      shuttersWithAccessories {\\n        shutterId\\n        jaali\\n        shutterType\\n        name\\n        hasGlass\\n        hasAluminium\\n        allowMirror\\n        handlePositions {\\n          positionId\\n          desc\\n          location\\n          xOffset\\n          yOffset\\n          zOffset\\n          rotationFromXY\\n          rotationInXY\\n          forBase\\n          forWall\\n          forTall\\n          __typename\\n        }\\n        accessories {\\n          minQty\\n          maxQty\\n          addOns {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          code\\n          cutleries {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          isEnabled\\n          name\\n          price\\n          imageUrl\\n          htcMotion\\n          htcMake\\n          __typename\\n        }\\n        familyNotApplicable\\n        shutterHeight\\n        shutterWidth\\n        widthFormula\\n        heightFormula\\n        allowTopExt\\n        maxTopExt\\n        allowSideExt\\n        maxSideExt\\n        allow2SideExt\\n        __typename\\n      }\\n      graphqlShutters {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        shutterCategory\\n        orderProfileTypes\\n        __typename\\n      }\\n      graphqlCarcasses {\\n        carcassCode\\n        carcassName\\n        __typename\\n      }\\n      graphqlGlassPanels {\\n        isGlass\\n        epId\\n        panelGroup\\n        panelName\\n        __typename\\n      }\\n      graphqlExposedPanels {\\n        epId\\n        panelName\\n        panelType\\n        meshId\\n        isSkirting\\n        useShutterFinish\\n        hasMirror\\n        allowExposed\\n        panelGroup\\n        __typename\\n      }\\n      jaaliTypes {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        __typename\\n      }\\n      __typename\\n    }\\n    visibleSideMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    group25Materials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupOSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupBSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    __typename\\n  }\\n}\"}";
+        // Constructing the moduleIds payload dynamically using the passed parameters
+        String moduleIdsPayload = "[{\"moduleId\":\"" + moduleId + "\",\"dimension\":\"" + dimension + "\",\"selectedShutterDesign\":\"\"}]";
 
+        // Constructing the final payload dynamically
+        String payload = "{\"query\":\"query getZoneDataQuery($roomType: String!, $zoneId: String!, $categoryId: String!, $subCategoryId: String!, $completeData: Boolean!, $cityId: Int!, $profileType: ProfileType!, $moduleIds: [ModuleWithDimension], $xpDoowupInHL: Boolean!, $orderProfileType: OrderProfileType!, $priceVersion: Int!, $paymentStage: Int, $projectCreationDate: String, $isElemental: Boolean) {\\n  getZoneData(roomType: $roomType, zoneId: $zoneId, subCategoryId: $subCategoryId, categoryId: $categoryId, completeData: $completeData, moduleIds: $moduleIds, profileType: $profileType, cityId: $cityId, xpDoowupInHL: $xpDoowupInHL, orderProfileType: $orderProfileType, priceVersion: $priceVersion, paymentStage: $paymentStage, projectCreationDate: $projectCreationDate, isElemental: $isElemental) {\\n    name\\n    imageUrl\\n    editable\\n    zoneId\\n    categoryId\\n    counterType\\n    graphqlModules {\\n      hingeMotion\\n      tcMotion\\n      hasCounterTop\\n      allowNSWidth\\n      allowNSDepth\\n      allowNSHeight\\n      nsWidthStep\\n      nsDepthStep\\n      nsHeightStep\\n      maxDepth\\n      maxHeight\\n      maxWidth\\n      minDepth\\n      minHeight\\n      minWidth\\n      hasMirror\\n      hasSkirting\\n      shutterOnly\\n      cabinetOnly\\n      nucleusModuleId\\n      wardrobeType\\n      assetModuleId\\n      applicableSections\\n      modelId\\n      moduleImage\\n      moduleName\\n      moduleDimension {\\n        dimensionId\\n        dimensionName\\n        width\\n        depth\\n        height\\n        __typename\\n      }\\n      partType\\n      accessoryCapMin\\n      accessoryCapMax\\n      cabinetAccesoryCap\\n      cabinetAccessories {\\n        minQty\\n        maxQty\\n        addOns {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        code\\n        cutleries {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        isEnabled\\n        name\\n        price\\n        imageUrl\\n        htcMotion\\n        htcMake\\n        __typename\\n      }\\n      shuttersWithAccessories {\\n        shutterId\\n        jaali\\n        shutterType\\n        name\\n        hasGlass\\n        hasAluminium\\n        allowMirror\\n        handlePositions {\\n          positionId\\n          desc\\n          location\\n          xOffset\\n          yOffset\\n          zOffset\\n          rotationFromXY\\n          rotationInXY\\n          forBase\\n          forWall\\n          forTall\\n          __typename\\n        }\\n        accessories {\\n          minQty\\n          maxQty\\n          addOns {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          code\\n          cutleries {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          isEnabled\\n          name\\n          price\\n          imageUrl\\n          htcMotion\\n          htcMake\\n          __typename\\n        }\\n        familyNotApplicable\\n        shutterHeight\\n        shutterWidth\\n        widthFormula\\n        heightFormula\\n        allowTopExt\\n        maxTopExt\\n        allowSideExt\\n        maxSideExt\\n        allow2SideExt\\n        __typename\\n      }\\n      graphqlShutters {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        shutterCategory\\n        orderProfileTypes\\n        __typename\\n      }\\n      graphqlCarcasses {\\n        carcassCode\\n        carcassName\\n        __typename\\n      }\\n      graphqlGlassPanels {\\n        isGlass\\n        epId\\n        panelGroup\\n        panelName\\n        __typename\\n      }\\n      graphqlExposedPanels {\\n        epId\\n        panelName\\n        panelType\\n        meshId\\n        isSkirting\\n        useShutterFinish\\n        hasMirror\\n        allowExposed\\n        panelGroup\\n        __typename\\n      }\\n      jaaliTypes {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        __typename\\n      }\\n      __typename\\n    }\\n    visibleSideMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    group25Materials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupOSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupBSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    __typename\\n  }\\n}\","
+                + "\"variables\":{"
+                + "\"cityId\":"+cityId+","
+                + "\"roomType\":\"" + "Kitchen" + "\","
+                + "\"zoneId\":\"" + zoneId + "\","
+                + "\"categoryId\":" + categoryId + ","
+                + "\"subCategoryId\":" + subCategoryId + ","
+                + "\"moduleIds\":" + moduleIdsPayload + ","
+                + "\"completeData\":true,"
+                + "\"profileType\":\"REGULAR\","
+                + "\"xpDoowupInHL\":true,"
+                + "\"orderProfileType\":\"HOMELANE\","
+                + "\"priceVersion\":\"10100\","
+                + "\"paymentStage\":0,"
+                + "\"projectCreationDate\":\"1733807311996\","
+                + "\"isElemental\":false"
+                + "}}";
         // Send the POST request to get zone data
-        Response response = invokePostRequest(synapseUrl + "/graphql", requestBody);
+        Response response = invokePostRequest(synapseUrl + "/graphql", payload);
 
         // Print the response for debugging
         System.out.println("url : " + synapseUrl + "/graphql");
-        System.out.println("Response: " + response.asString());
+//        System.out.println("Response: " + response.asString());
+        Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
 

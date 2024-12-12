@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static utility.EmailUtilities.*;
+import static utility.PropertiesReader.TwoddRequired;
+import static utility.PropertiesReader.emailSubject;
 
 public class SentEmail extends TestConfig {
     private static final Logger logger = LoggerFactory.getLogger(SentEmail.class);
@@ -37,8 +39,10 @@ public class SentEmail extends TestConfig {
 
         // Get attachments
         List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
-         attachments.add(new File("2DImageLinks.txt"));
-        String msgBody = "Hi Team, please find the attached files, kindly validate and share the reports.";
+      if (TwoddRequired.equals("true")) {
+          attachments.add(new File("2DImageLinks.txt"));
+      }
+        String msgBody = emailSubject;
 
         // Send email
         sendEmailWithAttachments(toEmails, ccEmails, subject, msgBody, attachments);

@@ -110,7 +110,7 @@ public class Utilities {
      * Saves a Map object to a JSON file with pretty-print formatting.
      *
      * @param filename The name of the JSON file.
-     * @param dataMap The map of data to be written to the JSON file.
+     * @param dataMap  The map of data to be written to the JSON file.
      */
     public static void saveMapToJson(String filename, Map<String, Object> dataMap) {
         ObjectMapper objectMapper = new ObjectMapper();
@@ -136,7 +136,7 @@ public class Utilities {
      * @param width The width to be added to the x-coordinates of the walls.
      * @return A new JSONArray with updated wall data.
      */
-    public static JSONArray updateWallData(int width) {
+    public static JSONArray updateWallDataInXAxis(int width) {
         JSONParser jsonParser = new JSONParser();
         String filePath = "payloads/wall.json";
         try {
@@ -164,15 +164,15 @@ public class Utilities {
     /**
      * Updates room details and assigns a unique key, then adds the provided wall data.
      *
-     * @param roomDetails A map containing room details to be updated.
-     * @param walls A JSONArray containing wall data.
+     * @param roomName A roomName contains updatedRoomName.
+     * @param walls       A JSONArray containing wall data.
      * @return The updated room data as a JSONObject.
      * @throws IOException If there is an issue reading the room JSON file.
      */
-    public static JSONObject updateRoomDetails(Map roomDetails, JSONArray walls) throws IOException {
+    public static JSONObject updateRoomDetails(String roomName, JSONArray walls, String roomType)  {
         JSONParser jsonParser = new JSONParser();
         String uniqueKey = generateUniqueKeyAndID();
-        String filePath = "payloads/room.json";
+        String filePath = getRoomPathBasedOnRoomType(roomType);
         JSONObject updatedRoomData = null;
         try {
             FileReader readerRoom = new FileReader(filePath);
@@ -180,9 +180,10 @@ public class Utilities {
             JSONArray boundaries = (JSONArray) roomData.get("boundaryWalls");
             roomData.put("key", uniqueKey);
             roomData.put("id", uniqueKey);
-            roomDetails.forEach((key, value) -> {
-                roomData.put(key, value);
-            });
+            roomData.put("name", roomName );
+//            roomDetails.forEach((key, value) -> {
+//                roomData.put(key, value);
+//            });
             for (int i = 0; i < walls.size(); i++) {
                 JSONObject wall = (JSONObject) walls.get(i);
                 JSONObject keyItem = (JSONObject) boundaries.get(i);
@@ -228,7 +229,7 @@ public class Utilities {
      * Updates position data in a custom zone based on the provided custom zone and zone data.
      *
      * @param customzone The existing custom zone data as a JSONObject.
-     * @param zoneData A map containing the zone data to update.
+     * @param zoneData   A map containing the zone data to update.
      * @return The updated custom zone data as a JSONObject.
      */
     public static JSONObject updatePositionInModule(JSONObject customzone, Map<String, String> zoneData) {
@@ -266,11 +267,18 @@ public class Utilities {
         return customZoneData;
     }
 
+    public static JSONObject updatePositionInCustomZone(JSONObject customZoneData, Map<String, String> zoneData) {
+            for (Map.Entry<String, String> entry : zoneData.entrySet()) {
+                customZoneData.put(entry.getKey(), entry.getValue());
+            }
+        return customZoneData;
+    }
+
     /**
      * Handles updates to custom zones based on room category and additional zone data.
      *
-     * @param roomCategory The category of the room (e.g., Kitchen, LivingRoom, BedRoom).
-     * @param customZoneData The existing custom zone data.
+     * @param roomCategory       The category of the room (e.g., Kitchen, LivingRoom, BedRoom).
+     * @param customZoneData     The existing custom zone data.
      * @param additionalZoneData Additional data to update in the custom zone.
      * @return The resulting custom zone data as a JSONObject.
      */
@@ -292,8 +300,8 @@ public class Utilities {
     /**
      * Updates the position in a module for a given room category, adjusting the X and Z values based on boundaries.
      *
-     * @param roomCategory The category of the room (e.g., Kitchen, LivingRoom).
-     * @param customZoneData The existing custom zone data.
+     * @param roomCategory       The category of the room (e.g., Kitchen, LivingRoom).
+     * @param customZoneData     The existing custom zone data.
      * @param additionalZoneData Additional data to update in the custom zone.
      * @return The updated custom zone data as a JSONObject.
      */
@@ -309,7 +317,7 @@ public class Utilities {
             double maxBoundaryZ = targetPositionValues[1];
             double minBoundaryX = targetPositionValues[2];
             double newPositionX = currentPositionX.longValue() + 2000;
-            System.out.println("N  "+newPositionX +"       m"+  maxBoundaryX);
+            System.out.println("N  " + newPositionX + "       m" + maxBoundaryX);
             if (newPositionX > (maxBoundaryX - 500)) {
                 long newPositionZ = currentPositionZ.longValue() + 2000;
                 newPositionX = (minBoundaryX + 1500);
@@ -381,5 +389,136 @@ public class Utilities {
         }
 
         return stringBuilder.toString();
+    }
+
+
+    public static JSONArray updateWallDataInYAxis(int width, String roomType) {
+        JSONParser jsonParser = new JSONParser();
+        String filePath = getFilePathBasedOnRoomType(roomType);  // Get the file path based on room type
+
+        try {
+            JSONArray newWallData = new JSONArray();
+            FileReader readerWall = new FileReader(filePath);
+            JSONArray wallData = (JSONArray) jsonParser.parse(readerWall);
+
+            // Process each wall data
+            wallData.forEach(value -> {
+                JSONObject eachWall = (JSONObject) value;
+                String uniqueKey = Utilities.generateUniqueKeyAndID();
+                eachWall.put("key", uniqueKey);
+
+                // Update Y-axis data for each wall
+                JSONObject endPoint = (JSONObject) eachWall.get("endPoint");
+                JSONObject startPoint = (JSONObject) eachWall.get("startPoint");
+                double y = Double.parseDouble(endPoint.get("y").toString());
+                double ys = Double.parseDouble(startPoint.get("y").toString());
+
+                endPoint.put("y", y + width);
+                startPoint.put("y", ys + width);
+                newWallData.add(eachWall);
+            });
+
+            return newWallData;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static JSONObject updateZoneZValueBasedOnZoneType(int distance, String roomType) {
+        String filePath = getCustomZoneFilePathBasedOnZoneType(roomType);
+        JSONParser jsonParser = new JSONParser();
+        JSONObject updatedCustomZone = new JSONObject();  // Initialize updatedCustomZone
+
+        try {
+            FileReader readerCustomZone = new FileReader(filePath);
+            JSONObject zoneData = (JSONObject) jsonParser.parse(readerCustomZone);
+
+            // Get the position bounds and update the Z value
+            JSONObject positionBounds = (JSONObject) zoneData.get("position");
+            Number currentPositionZ = (Number) positionBounds.get("z");
+            positionBounds.put("z", currentPositionZ.doubleValue() + distance);
+
+            // Update the zoneData with the new position
+            updatedCustomZone.putAll(zoneData);  // Adding all key-value pairs from zoneData
+            updatedCustomZone.put("position", positionBounds);
+
+        } catch (Exception e) {
+            System.out.println("Error while updating zone Z value: " + e);
+        }
+
+        return updatedCustomZone;
+    }
+
+    private static String getFilePathBasedOnRoomType(String roomType) {
+        String filePath = "";
+        System.out.println(roomType);
+        switch (roomType.toLowerCase()) {
+            case "livingroom":
+                filePath = "payloads/livingRoomWall.json";
+                break;
+            case "kitchen":
+                filePath = "payloads/kitchenWall.json";
+                break;
+            case "bedroom":
+                filePath = "payloads/bedRoomWall.json";
+                break;
+            case "bathroom":
+                filePath = "payloads/bathRoomWall.json";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid room type: " + roomType);
+        }
+
+        return filePath;
+    }
+
+    private static String getRoomPathBasedOnRoomType(String roomType) {
+        String roomPath = "";
+
+        switch (roomType.toLowerCase()) {
+            case "livingroom":
+                roomPath = "payloads/livingRoom.json";
+                break;
+            case "kitchen":
+                roomPath = "payloads/kitchenRoom.json";
+                break;
+            case "bedroom":
+                roomPath = "payloads/bedRoom.json";
+                break;
+            case "bathroom":
+                roomPath = "payloads/bathRoom.json";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid room type: " + roomType);
+        }
+
+        return roomPath;
+    }
+
+    private static String getCustomZoneFilePathBasedOnZoneType(String roomType) {
+        String filePath = "";
+
+        switch (roomType.toLowerCase()) {
+            case "livingroom":
+                filePath = "payloads/livingCustomZone.json";
+                break;
+            case "kitchen":
+                filePath = "payloads/kitchenCustomZone.json";
+                break;
+            case "bedroom":
+                filePath = "payloads/bedRoomCustomZone.json";
+                break;
+            case "bathroom":
+                filePath = "payloads/bathRoomCustomZone.json";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid zone type: " + roomType);
+        }
+
+        return filePath;
+    }
+
+    public static boolean isNonEmpty(Map<String, String> map, String key) {
+        return map.containsKey(key) && map.get(key) != null && !map.get(key).trim().isEmpty();
     }
 }

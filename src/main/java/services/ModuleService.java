@@ -59,6 +59,7 @@ public class ModuleService {
 
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
+        System.out.println(response.asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         logger.debug("Response: " + response.body().asPrettyString());
         logger.info("Module with dimensions is successfully added");
@@ -85,6 +86,8 @@ public class ModuleService {
     public Response addCustomZone(String projectId, String floorId, String roomId, JSONObject data, Map<String, String> token) {
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
+        System.out.println(data);
+        logger.debug("Response: " + response.body().asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         logger.debug("Response: " + response.body().asPrettyString());
         logger.info("Custom zone is successfully added");
@@ -100,7 +103,8 @@ public class ModuleService {
 
 
     public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourId, Map<String, String> token)  {
-        Response MaterialColorCarcasResponse = getMaterialColor("cabinet", "10001", carcassCode);
+        Response MaterialColorCarcasResponse = getMaterialColor("cabinet", carcassCode);
+        System.out.println(MaterialColorCarcasResponse.asPrettyString());
         List<Map<String, Object>> carcasColourDetailsList = MaterialColorCarcasResponse.jsonPath().getList("data.getColour");
         Map<String, String> carcasMap = new HashMap<>();
         String carcassColourName = "";
@@ -206,7 +210,7 @@ public class ModuleService {
     }
 
 
-    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId,List<Map<String, String>> shutterDetails, Map<String, String> token) throws IOException, ParseException {
+    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId,List<Map<String, String>> shutterDetails,String roomType,String dimension, Map<String, String> token) throws IOException, ParseException {
 
         Response applyShutteraterialResponse = null;
         String shutterCoreCode = shutterDetails.get(0).get("ShutterCoreCode");
@@ -215,11 +219,11 @@ public class ModuleService {
         String shutterColourCode = shutterDetails.get(0).get("ShutterColourCode");
 
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
-            Response res = getAllShutters(categoryId, subCategoryId, moduleId);
+            Response res = getZoneData(roomType, uid,categoryId, subCategoryId, dimension, moduleId);
             // Extracting each list of materials
-            List<Map<String, String>> woodenMaterials = res.jsonPath().getList("data.getWardrobeMaterial.woodenMaterials");
-            List<Map<String, String>> visibleSideMaterials = res.jsonPath().getList("data.getWardrobeMaterial.visibleSideMaterials");
-            List<Map<String, String>> multiPartShutterMaterials = res.jsonPath().getList("data.getWardrobeMaterial.multiPartShutterMaterials");
+            List<Map<String, String>> woodenMaterials = res.jsonPath().getList("data.getZoneData.visibleSideMaterials");
+            List<Map<String, String>> visibleSideMaterials = res.jsonPath().getList("data.getZoneData.group25Materials");
+            List<Map<String, String>> multiPartShutterMaterials = res.jsonPath().getList("data.getZoneData.groupOSLMaterials");
             String shutterCoreName = "";
             String shutterFinishName = "";
 
@@ -237,7 +241,7 @@ public class ModuleService {
             }
             Map<String, Object> shutterMap = new HashMap<>();
 
-            Response MaterialColorShutterResponse = getMaterialColor("shutter", "10001", shutterFinishCode);
+            Response MaterialColorShutterResponse = getMaterialColor("shutter", shutterFinishCode);
 
             List<Map<String, Object>> shutterColourDetailsList = MaterialColorShutterResponse.jsonPath().getList("data.getColour");
             for (Map<String, Object> color : shutterColourDetailsList) {
@@ -257,6 +261,7 @@ public class ModuleService {
             shutterMap.put("moduleObjectId", moduleObjectId);
 
             applyShutteraterialResponse   = applyShutterMaterial(projectId, floorId, roomId, uid, shutterMap, shutterObjectId, token);
+            System.out.println(applyShutteraterialResponse.asPrettyString());
             Assert.assertEquals(200, applyShutteraterialResponse.getStatusCode());
         }
         return applyShutteraterialResponse;
@@ -362,22 +367,26 @@ public class ModuleService {
     }
 
     public Map<String, Object> aluminiumShutters(String projectId, String floorId, String roomId,
-                                                 String unitEntryId,String moduleObjectId, String side,
-                                                 String shutterId, String frameCode,
-                                                 String frameColorCode, Map<String, String> token) {
+                                                 String unitEntryId, String moduleObjectId, Map<String, String> shutterIds,
+                                                 String frameCode, String frameColorCode, Map<String, String> token) {
 
+        // Construct the URL for the API endpoint
         String url = baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId +
                 "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/aluminiumshutters";
 
+        // Initialize the map to store the shutter data
         Map<String, Object> multiPartShutterData = new HashMap<>();
         String frameColorName = "";
         String frameColourImage = "";
         String frameMaterialId = "";
 
+        System.out.println("Frame Code: " + frameCode);
+
         // Get color material data
-        Response colorResponse = getMaterialColor("shutter", "10001", "10017-10047");
+        Response colorResponse = getMaterialColor("shutter", frameCode);
         logger.info("Color response: {}", colorResponse.asPrettyString());
 
+        // Extract the color data from the response
         List<Map<String, Object>> colours = colorResponse.jsonPath().getList("data.getColour");
         for (Map<String, Object> colourData : colours) {
             if (colourData.get("colourId").toString().equals(frameColorCode)) {
@@ -391,18 +400,33 @@ public class ModuleService {
         logger.debug("Frame details: Code: {}, Color Code: {}, Color Image: {}, Material ID: {}",
                 frameCode, frameColorCode, frameColourImage, frameMaterialId);
 
-        // Populate the multiPartShutterData map
+        // Populate the multiPartShutterData map with frame data
         multiPartShutterData.put("frameCode", frameCode);
         multiPartShutterData.put("frameColorName", frameColorName);
         multiPartShutterData.put("frameColourImage", frameColourImage);
         multiPartShutterData.put("frameMaterialId", frameMaterialId);
 
+        // Add the color details to multiPartShutterData
+        Map<String, String> colorDetails = new HashMap<>();
+        colorDetails.put("frameColorName", frameColorName);
+        colorDetails.put("frameColourImage", frameColourImage);
+        colorDetails.put("frameMaterialId", frameMaterialId);
+        multiPartShutterData.put("colorDetails", colorDetails);
 
-        // Construct the JSON payload
+        // Construct the JSON payload dynamically
+        StringBuilder shutterIdsJson = new StringBuilder();
+        for (Map.Entry<String, String> entry : shutterIds.entrySet()) {
+            if (shutterIdsJson.length() > 0) {
+                shutterIdsJson.append(",");
+            }
+            shutterIdsJson.append("\"").append(entry.getKey()).append("\":").append(entry.getValue());
+        }
+
+        // Construct the payload
         String payload = "[{" +
                 "\"moduleId\":\"" + moduleObjectId + "\"," +
                 "\"isSectionEnabled\":{}," +
-                "\"shutterIds\":{\"" + side + "\":\"" + shutterId + "\"}," +
+                "\"shutterIds\":{" + shutterIdsJson.toString() + "}," +
                 "\"frameData\":{" +
                 "\"frameCode\":\"" + frameCode + "\"," +
                 "\"frameColorCode\":\"" + frameColorCode + "\"," +
@@ -423,129 +447,153 @@ public class ModuleService {
         System.out.println(res.asPrettyString());
         Assert.assertEquals(200, res.getStatusCode());
 
-        // Extract data from the response
-        String responseShutterId = res.jsonPath().getString("wardrobeShutters." + side + ".objectId");
-        String name = res.jsonPath().getString("wardrobeShutters." + side + ".name");
-        List<Map<String, Object>> panels = (List<Map<String, Object>>) res.jsonPath().getList("wardrobeShutters." + side + ".panels").get(0);
-        // Update the multiPartShutterData map with response data
-        multiPartShutterData.put("shutterId", responseShutterId);
-        multiPartShutterData.put("name", name);
-        multiPartShutterData.put("panels", panels);
+        // Extract data for shutters dynamically
+        Map<String, Map<String, Object>> shutterDataMap = new HashMap<>();
+        for (String side : shutterIds.keySet()) {
+            String shutterPath = "wardrobeShutters." + side;
 
-        logger.info("Multi-part shutter data: {}", multiPartShutterData);
+            String responseShutterId = res.jsonPath().getString(shutterPath + ".objectId");
+            String name = res.jsonPath().getString(shutterPath + ".name");
+            List<Map<String, Object>> panels = res.jsonPath().getList(shutterPath + ".panels");
+
+            // Store the extracted data for each shutter side
+            Map<String, Object> shutterDetails = new HashMap<>();
+            shutterDetails.put("shutterId", responseShutterId);
+            shutterDetails.put("name", name);
+         //   shutterDetails.put("panels", panels);
+
+            shutterDataMap.put(side, shutterDetails);
+        }
+
+        // Log the extracted shutter data for debugging
+        logger.info("Extracted shutter data: {}", shutterDataMap);
+
+        // Add the extracted shutter data to multiPartShutterData
+        multiPartShutterData.put("shutters", shutterDataMap);
+        System.out.println(multiPartShutterData);
+
         return multiPartShutterData;
     }
 
     public Response multiPartShutter(String projectId, String floorId, String roomId, String unitEntryId,
                                      String categoryId, String subCategoryId, String dimension,
-                                     String moduleId, String moduleObjectId, List<Map<String,String>> shutterDetailsList, Map<String, String> token) {
+                                     String moduleId, String moduleObjectId, List<Map<String, String>> shutterDetailsList, Map<String, String> token) {
 
-       Response res = null;
-        Map<String, Object> shuttersData=new HashMap<>();
+        Response res = null;
+        Map<String, Object> shuttersData = new HashMap<>();
         System.out.println(shutterDetailsList);
-       for(Map <String, String> shutterDetails :  shutterDetailsList) {
-           String frameCode = shutterDetails.get("ShutterCoreCode");
-           String frameFinishCode = shutterDetails.get("ShutterFinishCode");
-           String shutterCategory = shutterDetails.get("ShutterCategory");
-           String frameColorCode = shutterDetails.get("ShutterColourCode");
-           String side = shutterDetails.get("ShutterSide");
+        Map<String, String> shutterIds = new HashMap<>();
+        String frameCode = "";
+        String frameFinishCode = "";
+        String shutterCategory = "";
+        String frameColorCode = "";
+
+        // Process shutter details
+        for (Map<String, String> shutterDetails : shutterDetailsList) {
+            frameCode = shutterDetails.get("ShutterCoreCode");
+            frameFinishCode = shutterDetails.get("ShutterFinishCode");
+            shutterCategory = shutterDetails.get("ShutterCategory");
+            frameColorCode = shutterDetails.get("ShutterColourCode");
+            String side = shutterDetails.get("ShutterSide");
+            shutterIds.put(side, frameCode);
+        }
+
+        String url = baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId +
+                "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/material/multiPartShutter";
+            shuttersData = aluminiumShutters(projectId, floorId, roomId, unitEntryId, moduleObjectId, shutterIds, frameFinishCode, frameColorCode, token);
+        System.out.println("shutterData : " +shuttersData );
+        String shutterObjectIdLeft = null;
+        String shutterObjectIdRight = null;
+        String frameNameLeft = null;
+        String frameNameRight = null;
+        Map<String , Object > shutters = (Map<String, Object>) shuttersData.get("shutters");
+        // Handle LEFT shutter if it exists
+        if (shutters.containsKey("LEFT")) {
+            shutterObjectIdLeft = cleanString(((Map<String, String>) shutters.get("LEFT")).get("shutterId"));
+            frameNameLeft = cleanString(((Map<String, String>) shutters.get("LEFT")).get("name"));
+        }
+
+        // Handle RIGHT shutter if it exists
+        if (shutters.containsKey("RIGHT")) {
+            shutterObjectIdRight = cleanString(((Map<String, String>) shutters.get("RIGHT")).get("shutterId"));
+            frameNameRight = cleanString(((Map<String, String>) shutters.get("RIGHT")).get("name"));
+        }
+
+        // Extract additional frame details
+        String frameColorName = shuttersData.get("frameColorName").toString();
+        String frameColourImage = shuttersData.get("frameColourImage").toString();
+        String frameMaterialId = shuttersData.get("frameMaterialId").toString();
+
+        // Construct the final JSON manually using string concatenation
+        String json = "{\n"
+                + "\"modules\": [\n"
+                + "{\n"
+                + "\"moduleObjectId\": \"" + moduleObjectId + "\",\n"
+                + "\"shutterCategory\": \"" + shutterCategory + "\",\n";
+
+// Only add multipartShutters if at least one shutter exists
+        if (shutterObjectIdLeft != null || shutterObjectIdRight != null) {
+            json += "\"multipartShutters\": {\n";
+
+            boolean hasLeft = false; // To track if LEFT section exists
+            if (shutterObjectIdLeft != null) {
+                json += "\"LEFT\": {\n"
+                        + "\"shutterObjectId\": \"" + shutterObjectIdLeft + "\",\n"
+                        + "\"frameName\": \"" + frameNameLeft + "\",\n"
+                        + "\"frameCode\": \"" + frameCode + "\",\n"
+                        + "\"frameColorName\": \"" + frameColorName + "\",\n"
+                        + "\"frameColorCode\": \"" + frameColorCode + "\",\n"
+                        + "\"frameColourImage\": \"" + frameColourImage + "\",\n"
+                        + "\"frameMaterialId\": \"" + frameMaterialId + "\",\n"
+                        + "\"panels\": []\n"
+                        + "}";
+                hasLeft = true; // Mark LEFT as added
+            }
+
+            if (shutterObjectIdRight != null) {
+                if (hasLeft) {
+                    json += ",\n"; // Add comma only if LEFT exists
+                }
+                json += "\"RIGHT\": {\n"
+                        + "\"shutterObjectId\": \"" + shutterObjectIdRight + "\",\n"
+                        + "\"frameName\": \"" + frameNameRight + "\",\n"
+                        + "\"frameCode\": \"" + frameCode + "\",\n"
+                        + "\"frameColorName\": \"" + frameColorName + "\",\n"
+                        + "\"frameColorCode\": \"" + frameColorCode + "\",\n"
+                        + "\"frameColourImage\": \"" + frameColourImage + "\",\n"
+                        + "\"frameMaterialId\": \"" + frameMaterialId + "\",\n"
+                        + "\"panels\": []\n"
+                        + "}";
+            }
+            json += "\n}\n"; // Close multipartShutters
+        } else {
+            logger.warn("No shutters available to include in the multipartShutters section.");
+        }
+
+        json += "}\n"
+                + "]\n"
+                + "}";
 
 
-           String url = baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId +
-                   "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/material/multiPartShutter";
 
-           boolean shutterFlag = false;
-           if (shutterCategory.equals("WOODEN")) {
-               Response shutterResponse = getAllShutters(categoryId, subCategoryId, moduleId);
-               List<Map<String, Object>> frameMaterials = shutterResponse.jsonPath().getList("data.getWardrobeMaterial.frameMaterials");
-               for (Map<String, Object> frameMaterial : frameMaterials) {
-                   String frameCodeValue = frameMaterial.get("shutterFinishCode").toString();
-                   if (frameCodeValue.equals(frameCode)) {
-                       logger.info("Frame code {} matched.", frameCodeValue);
-                       shutterFlag = true;
-                       break;
-                   }
-               }
-               if (!shutterFlag) {
-                   logger.warn("Frame code {} not found in frame materials.", frameCode);
-                   return null;
-               }
-           }else {
-               shuttersData = aluminiumShutters(projectId,floorId,roomId,unitEntryId,moduleObjectId,side,frameCode, frameFinishCode,frameColorCode,token);
-           }
-           String shutterObjectId = shuttersData.get("shutterId").toString();
-           if (shutterObjectId.startsWith("\"") && shutterObjectId.endsWith("\"")) {
-               shutterObjectId = shutterObjectId.substring(1, shutterObjectId.length() - 1);
-           }
 
-           String newFrameName = shuttersData.get("name").toString();
-           if (newFrameName.startsWith("\"[") && newFrameName.endsWith("]\"")) {
-               newFrameName = newFrameName.substring(1, newFrameName.length() - 1);
-           }
-           String shutterFrameCode = frameCode;
-           String frameColorName = shuttersData.get("frameColorName").toString();
-           String shutterFrameColorCode = frameColorCode;
-           String frameColourImage = shuttersData.get("frameColourImage").toString();
-           String frameMaterialId = shuttersData.get("frameMaterialId").toString();
+        logger.info("Sending PUT request to URL: {}", url);
+        logger.debug("Payload: {}", json);
 
-           // Create an ArrayList to hold the panel JSON objects
-           List<String> panels = new ArrayList<>();
-           List<Map<String, Object>> panelsData = (List<Map<String, Object>>) shuttersData.get("panels");
+        res = invokePutRequest(url, json, token);
+        logger.info("Response: {}", res.asPrettyString());
+        Assert.assertEquals(200, res.getStatusCode());
 
-           List<String> panelIds = new ArrayList<>();
-           for (Map<String, Object> panel : panelsData) {
-               String panelName = (String) panel.get("name");
-               if (panelName != null && panelName.toLowerCase().contains("top section") || panelName.toLowerCase().contains("bottom section")) {
-                   panelIds.add(panel.get("panelID").toString());
-               }
-           }
-           // Loop through the panel IDs and call panelUpdate for each one
-           for (String panelId : panelIds) {
-               panels.add(panelUpdate(panelId, categoryId, subCategoryId, dimension, moduleId, "laminated"));
-           }
-
-           // Create the final JSON for multiPartShutter
-           String json = "{\n" +
-                   "\"modules\": [\n" +
-                   "{\n" +
-                   "\"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
-                   "\"shutterCategory\": \"" + shutterCategory + "\",\n" +
-                   "\"multipartShutters\": {\n" +
-                   "\"" + side + "\": {\n" +
-                   "\"shutterObjectId\": \"" + shutterObjectId + "\",\n" +
-                   "\"frameName\": \"" + newFrameName + "\",\n" +
-                   "\"frameCode\": \"" + frameFinishCode + "\",\n" +
-                   "\"frameColorName\": \"" + frameColorName + "\",\n" +
-                   "\"frameColorCode\": \"" + shutterFrameColorCode + "\",\n" +
-                   "\"frameColourImage\": \"" + frameColourImage + "\",\n" +
-                   "\"frameMaterialId\": \"" + frameMaterialId + "\",\n" +
-                   "\"panels\": [\n";
-
-           // Add the panels to the JSON string
-           for (int i = 0; i < panels.size(); i++) {
-               json += panels.get(i);
-               if (i < panels.size() - 1) {
-                   json += ",\n";
-               }
-           }
-
-           json += "]\n" +
-                   "}\n" +
-                   "}\n" +
-                   "}\n" +
-                   "]\n" +
-                   "}";
-
-           logger.info("Sending PUT request to URL: {}", url);
-           logger.debug("Payload: {}", json);
-
-            res = invokePutRequest(url, json, token);
-           logger.info("Response: {}", res.asPrettyString());
-           Assert.assertEquals(200, res.getStatusCode());
-       }
         return res;
     }
 
+    // Helper method to clean string (remove surrounding quotes)
+    private String cleanString(String input) {
+        if (input != null && input.startsWith("\"") && input.endsWith("\"")) {
+            return input.substring(1, input.length() - 1);
+        }
+        return input;
+    }
 
     public String panelUpdate(String panelId, String categoryId, String subCategoryId, String materialId, String moduleId, String materialType, String colourId) {
         Map<String, String> panel = new HashMap<>();
@@ -584,7 +632,7 @@ public class ModuleService {
 
         }
 
-        Response getColor = getMaterialColor("shutter", "10001", materialId);
+        Response getColor = getMaterialColor("shutter", materialId);
         System.out.println(getColor.asPrettyString());
 
         List<Map<String, Object>> colours = getColor.jsonPath().getList("data.getColour");
@@ -656,7 +704,7 @@ public class ModuleService {
             panel.put("finishCode", shutter.get("shutterFinishCode"));
             panel.put("finishName", shutter.get("shutterFinishName"));
 
-            Response getColor = getMaterialColor("shutter", "10001", "10063-10227");
+            Response getColor = getMaterialColor("shutter", "10063-10227");
             if (getColor.jsonPath().getList("data.getColour").isEmpty()) {
                 logger.error("No color found for laminated material.");
                 return null;
@@ -673,7 +721,7 @@ public class ModuleService {
         } else {
             logger.info("Processing glass material: {}", materialType);
 
-            Response getColor = getMaterialColor("glass", "10001", materialType);
+            Response getColor = getMaterialColor("glass", materialType);
 
             if (getColor.jsonPath().getList("data.getColour").isEmpty()) {
                 logger.error("No color found for glass material: {}", materialType);
@@ -713,6 +761,7 @@ public class ModuleService {
     }
 
     public Response addAccessories(String projectId, String floorId, String roomId,String unitEntryId,String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectIds, String moduleId,String dimension, String code, Map<String,String>token){
+
         String url = baseURl+"/api/v1.0/projects/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+unitEntryId+"/accessories";
         Map<String, String> accessoryData = getAccessories(unitEntryId,categoryId,subCategoryId, moduleId, dimension,code);
         String requestBody="";
@@ -732,7 +781,7 @@ public class ModuleService {
                     "      \"cabinetAccessories\": [\n" +
                     "        {\n" +
                     "          \"accessory\": {\n" +
-                    "            \"code\": \"" + accessoryData.get("cabinateCode") + "\",\n" +  // Use the code from the accessoryData map\n" +
+                    "            \"code\": "+ Integer.parseInt(accessoryData.get("cabinateCode"))+",\n" +  // Use the code from the accessoryData map\n" +
                     "            \"name\": \"" + accessoryData.get("cabinateName") + "\",\n" + // Use the name from the accessoryData map\n" +
                     "            \"quantity\": 1,\n" +
                     "            \"enabled\": " + (accessoryData.get("cabinateIsEnabled") != null ? accessoryData.get("cabinateIsEnabled") : "false") + ",\n" +
@@ -809,7 +858,6 @@ public class ModuleService {
         }
 
         System.out.println(requestBody);
-
         response = invokePutRequest(url, requestBody, token);
         System.out.println(response.asPrettyString());
         Assert.assertEquals(200, response.getStatusCode());

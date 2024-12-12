@@ -16,6 +16,7 @@ import java.util.Set;
 import static configurator.ApiService.*;
 
 import static utility.PropertiesReader.baseURl;
+import static utility.Utilities.*;
 
 
 /**
@@ -294,6 +295,34 @@ public class RoomService {
         List<Map<String, String>> roomdetails = response.jsonPath().getList("rooms");
         return roomdetails.get(0).get("id");
 
+    }
+
+
+    public  Map<String, Object> createMultiRooms(int count, String roomType){
+        Map<String, Object> updatedPayloads = new HashMap<>();
+        int quotient = count / 10;
+        int remainder = count % 10;
+        if (remainder == 1){
+            int width = 15000 * quotient;
+            JSONArray updatedWallData  =updateWallDataInYAxis(width,roomType);
+            System.out.println(updatedWallData);
+            String roomName = roomType+quotient;
+            JSONObject updateRoomData = updateRoomDetails(roomName,updatedWallData,roomType);
+            System.out.println(updateRoomData);
+            JSONObject updatedCustomeZone = updateZoneZValueBasedOnZoneType(width,roomType);
+            System.out.println(updatedCustomeZone);
+            updatedPayloads.put("wallPayload", updatedWallData);
+            updatedPayloads.put("roomPayload", updateRoomData);
+            updatedPayloads.put("customZonePayload", updatedCustomeZone);
+            return updatedPayloads;
+
+        }
+        return updatedPayloads;
+    }
+
+    public static void main(String[] args) {
+        new RoomService().createMultiRooms(11, "LivingRoom");
+        System.out.println(1111);
     }
 
 }

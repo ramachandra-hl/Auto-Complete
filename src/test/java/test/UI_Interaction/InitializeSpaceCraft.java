@@ -24,6 +24,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static utility.PropertiesReader.projectID;
+import static utility.PropertiesReader.TwoddRequired;
 
 public class InitializeSpaceCraft extends UIBaseClass {
     public String floorPlannerUrl;
@@ -33,6 +34,10 @@ public class InitializeSpaceCraft extends UIBaseClass {
 
     @BeforeClass
     public void intializeScPro() throws InterruptedException {
+        if (TwoddRequired.equals("false")) {
+            logger.info("2D image generation is not required. Skipping the test.");
+            return;
+        }
         logger.info("Initializing SpaceCraft application...");
 
         String url = new UrlService().getUrlSpaceCraft();
@@ -50,8 +55,12 @@ public class InitializeSpaceCraft extends UIBaseClass {
         logger.info("Successfully navigated to floor planner URL: {}", floorPlannerUrl);
     }
 
-    @Test
-    public void generating2DDImages() throws InterruptedException, IOException {
+        @Test
+        public void generating2DDImages () throws InterruptedException, IOException {
+        if (TwoddRequired.equals("false")) {
+           // logger.info("2D image generation is not required. Skipping the test.");
+            return;
+        }
         logger.info("Starting 2D image generation process...");
 
         driver.get(floorPlannerUrl);
@@ -121,7 +130,7 @@ public class InitializeSpaceCraft extends UIBaseClass {
                 // Handle new tab
                 Set<String> windowHandlesBefore = driver.getWindowHandles();
 
-                WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(120)); // 120 seconds wait
+                WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(300)); // 300 seconds wait
                 wait.until(driver -> driver.getWindowHandles().size() > windowHandlesBefore.size());
 
                 Set<String> windowHandles = driver.getWindowHandles();
@@ -139,5 +148,4 @@ public class InitializeSpaceCraft extends UIBaseClass {
 
         logger.info("2D image generation process completed.");
     }
-
 }
