@@ -13,20 +13,20 @@ import utility.Utilities;
 import java.io.IOException;
 import java.util.*;
 
-import static utility.Utilities.handleCustomZone;
-import static utility.Utilities.isNonEmpty;
+import static utility.PropertiesReader.modulesInRoom;
+import static utility.Utilities.*;
 
 
 public class RoomConfigurationWithModuleAddition extends TestConfig {
 
-    String filePath = System.getProperty("filePath");
+    String filePath = System.getProperty("dataFile");
     Map<String, String> listOfRooms = new HashMap<>();
     String roomId = "";
     Map<String, String> roomParams = new HashMap<>();
     Map<String, JSONObject> listOfCustomZonesData = new HashMap<>();
     JSONObject customZoneData;
     Response roomRes;
-    String zoneId="";
+    String zoneId = "";
     Map<String, Integer> roomTypeCounters = new HashMap<>();
     @Test(dataProvider = "DetailsList")
     void processMultipleRoomTypes(Map<String, String> roomDetails) throws IOException, ParseException, InterruptedException {
@@ -178,26 +178,26 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         // Increment the counter for the room type
         roomTypeCounters.put(roomType, roomTypeCounters.get(roomType) + 1);
         // Check if the counter for the room type has reached 10
-         if (roomTypeCounters.get(roomType) % 10 == 1 && roomTypeCounters.get(roomType) > 10) {
-              // Call the separate method for the room type
-               handleMultiRoomCreation(roomType,roomTypeCounters.get(roomType), zoneData);
-         }else {
+        if (roomTypeCounters.get(roomType) % modulesInRoom == 1 && roomTypeCounters.get(roomType) > modulesInRoom) {
+            // Call the separate method for the room type
+            handleMultiRoomCreation(roomType, roomTypeCounters.get(roomType), zoneData);
+        } else {
 
-             // Check if the room already exists
-             if (listOfRooms.containsKey(roomType)) {
-                 System.out.println(listOfRooms.get(roomType));
-                 roomId = listOfRooms.get(roomType);
-                 customZoneData = handleCustomZone(roomType, listOfCustomZonesData.get(roomType), zoneData);
-             } else {
-                 handleRoomCreation(roomType, zoneData);
-             }
-         }
+            // Check if the room already exists
+            if (listOfRooms.containsKey(roomType)) {
+                System.out.println(listOfRooms.get(roomType));
+                roomId = listOfRooms.get(roomType);
+                customZoneData = handleCustomZone(roomType, listOfCustomZonesData.get(roomType), zoneData);
+            } else {
+                handleRoomCreation(roomType, zoneData);
+            }
+        }
 
         // Add custom zone
         ReporterInfo("Adding custom zone for room ID: " + roomId);
         Response zoneResponse = moduleService.addCustomZone(projectID, floorID, roomId, customZoneData, token);
         if (zoneResponse.getStatusCode() == 200) {
-             zoneId = zoneResponse.jsonPath().getString("objectId");
+            zoneId = zoneResponse.jsonPath().getString("objectId");
             ReporterPass("Custom zone added successfully with ID: " + zoneId);
             listOfCustomZonesData.put(roomType, customZoneData);
         } else {
@@ -235,14 +235,14 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
         // check its module required internals
         Map<String, Map<String, String>> internals = moduleService.getInternals();
-        if(internals.keySet().contains(moduleId)){
+        if (internals.keySet().contains(moduleId)) {
             Map<String, String> internalIDs = internals.get(moduleId);
-            for (Map.Entry<String, String> internal : internalIDs.entrySet()){
+            for (Map.Entry<String, String> internal : internalIDs.entrySet()) {
                 String internalSection = internal.getKey();
                 String internalCode = internal.getValue();
-                String sectionDimension = moduleService.internalSectionDimension(width,height,depth,moduleId,internalSection);
+                String sectionDimension = moduleService.internalSectionDimension(width, height, depth, moduleId, internalSection);
                 Thread.sleep(5000);
-                response = moduleService.addFixedInternalComponent(projectID,floorID,roomId,categoryId,subCategoryId,zoneId,moduleObjectId,moduleId,internalCode,sectionDimension,internalSection,token);
+                response = moduleService.addFixedInternalComponent(projectID, floorID, roomId, categoryId, subCategoryId, zoneId, moduleObjectId, moduleId, internalCode, sectionDimension, internalSection, token);
                 Assert.assertEquals(200, response.getStatusCode());
             }
         }
@@ -260,12 +260,12 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         //Adding Accesories to the Modules
         if (roomType.equals("Kitchen") && accessoryCode != null) {
             System.out.println(accessoryCode);
-         response =  moduleService.addAccessories(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleObjectId, shutterObjectId, moduleId, dimension, accessoryCode, token);
-           if (response.getStatusCode() == 200){
-               ReporterPass("Accesories added Successfully");
-           }else{
-               ReporterFail("Failed to Add Accessories to the Module "+ response.getStatusCode());
-           }
+            response = moduleService.addAccessories(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleObjectId, shutterObjectId, moduleId, dimension, accessoryCode, token);
+            if (response.getStatusCode() == 200) {
+                ReporterPass("Accesories added Successfully");
+            } else {
+                ReporterFail("Failed to Add Accessories to the Module " + response.getStatusCode());
+            }
         }
         Response shutterResponse = null;
 
@@ -282,8 +282,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
                 case "ALUMINIUM":
                     shutterResponse = moduleService.multiPartShutter(
-                            projectID, floorID, roomId, zoneId, categoryId, subCategoryId,
-                            dimension, moduleId, moduleObjectId, shutterDetailsList, token
+                            projectID, floorID, roomId, zoneId, moduleObjectId, shutterDetailsList, token
                     );
                     break;
 
@@ -306,18 +305,16 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         }
 
 
-
-
         // Handle wardrobe-specific operations
         if (roomType.equals("LivingRoom")) {
             System.out.println(internalId);
             Response internalResponse = null;
             if (internalId != null && section != null) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
-                String sectionDimension = moduleService.internalSectionDimension(width,height,depth,moduleId,section);
-                if (subCategoryId.equals("10101") || subCategoryId.equals("10038") || subCategoryId.equals("10100")){
-                    internalResponse = moduleService.addInternalComponent(projectID,floorID,roomId,categoryId,subCategoryId,zoneId,moduleObjectId,moduleId,internalId,sectionDimension,section,token);
-                }else {
+                String sectionDimension = moduleService.internalSectionDimension(width, height, depth, moduleId, section);
+                if (subCategoryId.equals("10101") || subCategoryId.equals("10038") || subCategoryId.equals("10100")) {
+                    internalResponse = moduleService.addInternalComponent(projectID, floorID, roomId, categoryId, subCategoryId, zoneId, moduleObjectId, moduleId, internalId, sectionDimension, section, token);
+                } else {
                     internalResponse = moduleService.replaceInternalComponent(projectID, floorID, roomId, moduleId, categoryId, categoryId, moduleObjectId, zoneId, internalId, section, sectionDimension, token);
                 }
                 if (internalResponse.getStatusCode() == 200) {
@@ -340,32 +337,31 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     }
 
 
-
-    public void handleRoomCreation(String roomType, Map<String, String> zoneData)  {
+    public void handleRoomCreation(String roomType, Map<String, String> zoneData) {
         String wallpath = "";
         String roomPath = "";
         String customzonePath = "";
         String filePath = "payloads";
         switch (roomType) {
             case "Kitchen":
-                wallpath = filePath+"/kitchenWall.json";
-                roomPath = filePath+"/kitchenRoom.json";
-                customzonePath = filePath+"/kitchenCustomZone.json";
+                wallpath = filePath + "/kitchenWall.json";
+                roomPath = filePath + "/kitchenRoom.json";
+                customzonePath = filePath + "/kitchenCustomZone.json";
                 break;
             case "LivingRoom":
-                wallpath = filePath+"/livingRoomWall.json";
-                roomPath = filePath+"/livingRoom.json";
-                customzonePath = filePath+"/livingCustomZone.json";
+                wallpath = filePath + "/livingRoomWall.json";
+                roomPath = filePath + "/livingRoom.json";
+                customzonePath = filePath + "/livingCustomZone.json";
                 break;
             case "BedRoom":
-                wallpath = filePath+"/bedRoomWall.json";
-                roomPath = filePath+"/bedRoom.json";
-                customzonePath = filePath+"/bedRoomCustomZone.json";
+                wallpath = filePath + "/bedRoomWall.json";
+                roomPath = filePath + "/bedRoom.json";
+                customzonePath = filePath + "/bedRoomCustomZone.json";
                 break;
-            case "BathRoom" :
-                wallpath = filePath+"/bathRoomWall.json";
-                roomPath = filePath+"/bathRoom.json";
-                customzonePath = filePath+"/bathRoomCustomZone.json";
+            case "BathRoom":
+                wallpath = filePath + "/bathRoomWall.json";
+                roomPath = filePath + "/bathRoom.json";
+                customzonePath = filePath + "/bathRoomCustomZone.json";
                 break;
 
             default:
@@ -408,12 +404,12 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     }
 
 
-    public void handleMultiRoomCreation(String roomType, int count, Map<String, String> zoneData)  {
-          Map<String, Object> payloads = roomService.createMultiRooms(count, roomType);
-          JSONObject roomPayload = (JSONObject) payloads.get("roomPayload");
+    public void handleMultiRoomCreation(String roomType, int count, Map<String, String> zoneData) {
+        Map<String, Object> payloads = roomService.createMultiRooms(count, roomType);
+        JSONObject roomPayload = (JSONObject) payloads.get("roomPayload");
         JSONArray wallPayload = (JSONArray) payloads.get("wallPayload");
         JSONObject zonePayload = (JSONObject) payloads.get("customZonePayload");
-
+        String roomName = roomPayload.get("name").toString();
         customZoneData = Utilities.updatePositionInCustomZone(zonePayload, zoneData);
 
         // Creating wall
@@ -431,12 +427,10 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         roomRes = roomService.createRoom(projectID, floorID, token, roomPayload);
         List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
         boolean roomFound = false;
-
         for (Map<String, Object> room : rooms) {
-            if (room.get("roomType").toString().equalsIgnoreCase(roomType)) {
+            if (room.get("name").toString().equalsIgnoreCase(roomName)) {
                 roomId = (String) room.get("id");
                 roomFound = true;
-                break; // Exit loop once room is found
             }
         }
 
@@ -449,13 +443,9 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     }
 
 
-
-
-
-
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/data - Kitchen.csv";
+        String csvPath = filePath;
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 

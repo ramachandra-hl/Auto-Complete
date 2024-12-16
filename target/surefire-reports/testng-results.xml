@@ -2,20 +2,20 @@
 <testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2024-12-12T12:50:57 IST" name="Sample Test Suite" finished-at="2024-12-12T12:51:16 IST" duration-ms="18671">
+  <suite started-at="2024-12-16T11:25:24 IST" name="Sample Test Suite" finished-at="2024-12-16T11:25:29 IST" duration-ms="4911">
     <groups>
     </groups>
-    <test started-at="2024-12-12T12:50:57 IST" name="Sample Test" finished-at="2024-12-12T12:51:16 IST" duration-ms="18671">
+    <test started-at="2024-12-16T11:25:24 IST" name="Sample Test" finished-at="2024-12-16T11:25:29 IST" duration-ms="4911">
       <class name="test.EnvironmentalFileDownload">
-        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:test.EnvironmentalFileDownload@6d7b001b]" started-at="2024-12-12T12:50:57 IST" name="beforeSuite" finished-at="2024-12-12T12:50:57 IST" duration-ms="445" status="PASS">
+        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:test.EnvironmentalFileDownload@3a209918]" started-at="2024-12-16T11:25:24 IST" name="beforeSuite" finished-at="2024-12-16T11:25:24 IST" duration-ms="283" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeSuite -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.EnvironmentalFileDownload@6d7b001b]" started-at="2024-12-12T12:50:58 IST" name="beforeMethod" finished-at="2024-12-12T12:50:58 IST" duration-ms="23" status="PASS">
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.EnvironmentalFileDownload@3a209918]" started-at="2024-12-16T11:25:24 IST" name="beforeMethod" finished-at="2024-12-16T11:25:24 IST" duration-ms="15" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@614cd187]]>
+                <![CDATA[org.testng.TestRunner@197d5a87]]>
               </value>
             </param>
             <param index="1">
@@ -27,15 +27,15 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="downloadEnvironmentalFiles()[pri:0, instance:test.EnvironmentalFileDownload@6d7b001b]" started-at="2024-12-12T12:50:58 IST" name="downloadEnvironmentalFiles" finished-at="2024-12-12T12:51:09 IST" duration-ms="10935" status="PASS">
+        <test-method signature="downloadEnvironmentalFiles()[pri:0, instance:test.EnvironmentalFileDownload@3a209918]" started-at="2024-12-16T11:25:24 IST" name="downloadEnvironmentalFiles" finished-at="2024-12-16T11:25:25 IST" duration-ms="484" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- downloadEnvironmentalFiles -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.EnvironmentalFileDownload@6d7b001b]" started-at="2024-12-12T12:51:09 IST" name="afterMethod" finished-at="2024-12-12T12:51:09 IST" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.EnvironmentalFileDownload@3a209918]" started-at="2024-12-16T11:25:25 IST" name="afterMethod" finished-at="2024-12-16T11:25:25 IST" duration-ms="4" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[TestResult name=downloadEnvironmentalFiles status=SUCCESS method=EnvironmentalFileDownload.downloadEnvironmentalFiles()[pri:0, instance:test.EnvironmentalFileDownload@6d7b001b] output={null}]]]>
+                <![CDATA[[TestResult name=downloadEnvironmentalFiles status=SUCCESS method=EnvironmentalFileDownload.downloadEnvironmentalFiles()[pri:0, instance:test.EnvironmentalFileDownload@3a209918] output={null}]]]>
               </value>
             </param>
             <param index="1">
@@ -47,17 +47,21 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="afterSuite()[pri:0, instance:test.EnvironmentalFileDownload@6d7b001b]" started-at="2024-12-12T12:51:16 IST" name="afterSuite" finished-at="2024-12-12T12:51:16 IST" duration-ms="288" status="PASS">
+        <test-method is-config="true" signature="afterSuite()[pri:0, instance:test.EnvironmentalFileDownload@3a209918]" started-at="2024-12-16T11:25:29 IST" name="afterSuite" finished-at="2024-12-16T11:25:29 IST" duration-ms="331" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterSuite -->
       </class> <!-- test.EnvironmentalFileDownload -->
       <class name="test.SentEmail">
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.SentEmail@5773d271]" started-at="2024-12-12T12:51:09 IST" name="beforeMethod" finished-at="2024-12-12T12:51:09 IST" duration-ms="10" status="PASS">
+        <test-method signature="sendEmailWithAttachedFiles()[pri:0, instance:test.SentEmail@570b2057]" started-at="2024-12-16T11:25:25 IST" name="sendEmailWithAttachedFiles" finished-at="2024-12-16T11:25:29 IST" duration-ms="4345" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sendEmailWithAttachedFiles -->
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.SentEmail@570b2057]" started-at="2024-12-16T11:25:25 IST" name="beforeMethod" finished-at="2024-12-16T11:25:25 IST" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@614cd187]]>
+                <![CDATA[org.testng.TestRunner@197d5a87]]>
               </value>
             </param>
             <param index="1">
@@ -69,15 +73,11 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="sendEmailWithAttachedFiles()[pri:0, instance:test.SentEmail@5773d271]" started-at="2024-12-12T12:51:09 IST" name="sendEmailWithAttachedFiles" finished-at="2024-12-12T12:51:16 IST" duration-ms="7620" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- sendEmailWithAttachedFiles -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.SentEmail@5773d271]" started-at="2024-12-12T12:51:16 IST" name="afterMethod" finished-at="2024-12-12T12:51:16 IST" duration-ms="0" status="PASS">
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.SentEmail@570b2057]" started-at="2024-12-16T11:25:29 IST" name="afterMethod" finished-at="2024-12-16T11:25:29 IST" duration-ms="16" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[TestResult name=sendEmailWithAttachedFiles status=SUCCESS method=SentEmail.sendEmailWithAttachedFiles()[pri:0, instance:test.SentEmail@5773d271] output={null}]]]>
+                <![CDATA[[TestResult name=sendEmailWithAttachedFiles status=SUCCESS method=SentEmail.sendEmailWithAttachedFiles()[pri:0, instance:test.SentEmail@570b2057] output={null}]]]>
               </value>
             </param>
             <param index="1">

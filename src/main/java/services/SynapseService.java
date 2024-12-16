@@ -47,7 +47,10 @@ public class SynapseService {
 
         // Send the POST request to fetch the material color data
         Response response = invokePostRequest(synapseUrl + "/graphql", query);
-        log.info("Received response for material color: Status code {}", response.getStatusCode());
+        if (response.getStatusCode()!=200) {
+            log.info("Received response for material color: Status code {}", response.getStatusCode());
+        }
+        Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
 
@@ -88,6 +91,7 @@ public class SynapseService {
         // Make the POST request to fetch internal data
         Response response = invokePostRequest(synapseUrl + "/graphql", payload);
         log.info("Received response for internals query: Status code {}", response.getStatusCode());
+        Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
 
@@ -118,6 +122,7 @@ public class SynapseService {
         // Send a GET request for accessory details
         Response response = invokeGetRequest(url);
         log.info("Received response for accessory details: Status code {}", response.getStatusCode());
+        Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
 
@@ -229,10 +234,9 @@ public class SynapseService {
 
         // Send the POST request for zone data
         Response response = invokePostRequest(synapseUrl + "/graphql", payload);
-        System.out.println(payload);
         log.info("Received response for zone data: Status code {}", response.getStatusCode());
-      //  System.out.println(response.jsonPath().getList("data.getZoneData.visibleSideMaterials"));
-        return response;
+            Assert.assertEquals(200, response.getStatusCode());
+            return response;
     }
 
 
@@ -304,7 +308,6 @@ public class SynapseService {
 
         // Print the response for debugging
         System.out.println("url : " + synapseUrl + "/graphql");
-//        System.out.println("Response: " + response.asString());
         Assert.assertEquals(200, response.getStatusCode());
         return response;
     }

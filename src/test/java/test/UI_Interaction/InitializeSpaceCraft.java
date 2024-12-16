@@ -57,10 +57,7 @@ public class InitializeSpaceCraft extends UIBaseClass {
 
         @Test
         public void generating2DDImages () throws InterruptedException, IOException {
-        if (TwoddRequired.equals("false")) {
-           // logger.info("2D image generation is not required. Skipping the test.");
-            return;
-        }
+        if (TwoddRequired.equals("false")) {return;}
         logger.info("Starting 2D image generation process...");
 
         driver.get(floorPlannerUrl);

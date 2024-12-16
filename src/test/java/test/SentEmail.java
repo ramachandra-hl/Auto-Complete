@@ -3,14 +3,14 @@ package test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.annotations.Test;
+import utility.PropertiesReader;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 import static utility.EmailUtilities.*;
-import static utility.PropertiesReader.TwoddRequired;
-import static utility.PropertiesReader.emailSubject;
+import static utility.PropertiesReader.*;
 
 public class SentEmail extends TestConfig {
     private static final Logger logger = LoggerFactory.getLogger(SentEmail.class);
@@ -23,26 +23,28 @@ public class SentEmail extends TestConfig {
         List<String> toEmails = getEmails(
                 "toEmails",
                 List.of( ""),
-                getEmailsFromProperty("toExcludedEmails"),
-                getEmailsFromProperty("toAdditionEmails")
+              getEmailsFromProperty("toExcludedEmails"),
+                getEmail(PropertiesReader.toEmails)
+             //   getEmailsFromProperty("toAdditionEmails")
         );
 
         List<String> ccEmails = getEmails(
                 "ccEmails",
                 List.of(""),
                 getEmailsFromProperty("ccExcludedEmails"),
-                getEmailsFromProperty("ccAdditionEmails")
+                getEmail(PropertiesReader.ccEmails)
+                //   getEmailsFromProperty("ccAdditionEmails")
         );
 
         // Get subject
-        String subject = getSubject();
+        String subject = emailSubject;
 
         // Get attachments
         List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
       if (TwoddRequired.equals("true")) {
           attachments.add(new File("2DImageLinks.txt"));
       }
-        String msgBody = emailSubject;
+        String msgBody = emailContent;
 
         // Send email
         sendEmailWithAttachments(toEmails, ccEmails, subject, msgBody, attachments);
@@ -62,19 +64,19 @@ public class SentEmail extends TestConfig {
 
         // Remove excluded emails using a for loop
         List<String> filteredEmails = new ArrayList<>();
-        for (String email : emails) {
-            if (!excludedEmails.contains(email)) {
+        for (String email : emails ) {
+            if (!excludedEmails.contains(email) && email!="") {
                 filteredEmails.add(email);
             }
         }
 
         // Add additional emails, avoiding duplicates
         for (String email : additionalEmails) {
-            if (!filteredEmails.contains(email)) {
+            if (!filteredEmails.contains(email) && email!="") {
                 filteredEmails.add(email);
             }
         }
-
+        System.out.println("fileNames List : "+ filteredEmails);
         return filteredEmails;
     }
 
@@ -84,6 +86,14 @@ public class SentEmail extends TestConfig {
             return List.of(propertyValue.split(","));
         }
         return List.of(); // Return empty list if no property provided
+    }
+
+    private  List<String> getEmail (String emails){
+        if (emails != null && !emails.isEmpty()) {
+            System.out.println( "rama chandra :" + emails);
+            return List.of(emails.split(","));
+        }
+        return List.of();
     }
 
     private String getSubject() {

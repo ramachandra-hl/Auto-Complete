@@ -36,6 +36,8 @@ public class EnvironmentalFileDownload extends TestConfig {
         } catch (AssertionError e) {
             // Log failure if there is an assertion error
             ReporterFail("Test failed due to assertion error: " + e.getMessage());
+
+            throw new AssertionError("Test failed due to unexpected error", e);
         }
     }
 }

@@ -111,6 +111,8 @@ public class EmailUtilities {
      */
     public static void sendEmailWithAttachments(List<String> toEmails, List<String> ccEmails, String subject, String messageBody, List<File> attachments) {
         try {
+            System.out.println(toEmails);
+            System.out.println("cc : "+ ccEmails);
             logger.info("Preparing to send email with multiple attachments.");
 
             // Create a multi-part email object

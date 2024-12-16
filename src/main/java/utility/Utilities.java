@@ -8,10 +8,7 @@ import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -521,4 +518,34 @@ public class Utilities {
     public static boolean isNonEmpty(Map<String, String> map, String key) {
         return map.containsKey(key) && map.get(key) != null && !map.get(key).trim().isEmpty();
     }
+
+
+    public static void csvToProperties(String csvFilePath, String propertiesFile) throws IOException {
+        Properties properties = new Properties();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(csvFilePath));
+             FileWriter writer = new FileWriter(propertiesFile)) {
+
+            String line;
+            while ((line = br.readLine()) != null) {
+                // Split the CSV line by commas (adjust the delimiter if necessary)
+                String[] keyValue = line.split(",", 2);
+
+                if (keyValue.length == 2) {
+                    String key = keyValue[0].trim();
+                    String value = keyValue[1].trim();
+
+                    // Add the key-value pair to the properties object
+                    properties.setProperty(key, value);
+                } else {
+                    System.err.println("Invalid line in CSV: " + line);
+                }
+            }
+
+            // Write properties to the output file
+            properties.store(writer, "Generated from CSV");
+            System.out.println("Properties file created successfully: " + propertiesFile);
+        }
+    }
+
 }
