@@ -41,10 +41,13 @@ public class SentEmail extends TestConfig {
 
         // Get attachments
         List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
-      if (TwoddRequired.equals("true")) {
+      if (TwoddRequired.equals("TRUE")) {
           attachments.add(new File("2DImageLinks.txt"));
       }
         String msgBody = emailContent;
+        if ( msgBody.startsWith("\"") && msgBody.endsWith("\"")) {
+            msgBody = msgBody.substring(1, msgBody.length() - 1);
+        }
 
         // Send email
         sendEmailWithAttachments(toEmails, ccEmails, subject, msgBody, attachments);
@@ -90,7 +93,9 @@ public class SentEmail extends TestConfig {
 
     private  List<String> getEmail (String emails){
         if (emails != null && !emails.isEmpty()) {
-            System.out.println( "rama chandra :" + emails);
+            if ( emails.startsWith("\"") && emails.endsWith("\"")) {
+                emails = emails.substring(1, emails.length() - 1);
+            }
             return List.of(emails.split(","));
         }
         return List.of();

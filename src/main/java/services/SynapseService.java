@@ -80,8 +80,6 @@ public class SynapseService {
                 + "internalId internalName internalDescription image brand lifestyle height accessories {"
                 + "code name imageUrl minQty maxQty __typename } __typename } }\"}";
 
-        // Log and sleep before making the request
-        log.debug("Payload for internals query: {}", payload);
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
