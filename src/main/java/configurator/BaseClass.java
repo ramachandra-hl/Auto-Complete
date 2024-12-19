@@ -18,6 +18,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 
+import static utility.Utilities.csvToProperties;
+
 public class BaseClass extends ApiService{
 
     private static final Logger log = LogManager.getLogger(BaseClass.class);
@@ -29,6 +31,15 @@ public class BaseClass extends ApiService{
 
     public BaseClass(){
         addToTestData("Configurations/CommonConfig.properties", testData);
+        try {
+            String filePath = System.getProperty("configFile");
+            if (filePath != null) {
+                csvToProperties(filePath, "Configurations/config2.properties");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        addToTestData("Configurations/config2.properties",testData);
         env = testData.get("environment");
       citycode = testData.get("cityId");
         switch (env) {

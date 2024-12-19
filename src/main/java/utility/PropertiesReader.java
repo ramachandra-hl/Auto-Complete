@@ -1,15 +1,23 @@
 package utility;
 
 import configurator.BaseClass;
+import org.testng.annotations.Test;
 
 public class PropertiesReader extends BaseClass {
     public static String baseURl = testData.get("baseURL");
     public static String projectID = testData.get("projectID");
     public static String floorID = testData.get("floorID");
     public static String token = testData.get("token");
-   public  static String  synapseUrl= testData.get("synapseUrl");
-   public static String nucleusUrl = testData.get("nucleusUrl");
-   public static String priceVersion = testData.get("priceVersion");
-   public static  String orderProfileType = testData.get("orderProfileType");
-   public static String browser = testData.get("browser");
+    public static String synapseUrl = testData.get("synapseUrl");
+    public static String nucleusUrl = testData.get("nucleusUrl");
+    public static String priceVersion = testData.get("priceVersion");
+    public static String orderProfileType = testData.get("orderProfileType");
+    public static String browser = testData.get("browser");
+    public static String cityId = testData.get("cityCode");
+    public static String TwoddRequired = testData.get("2DDRequired");
+public static int modulesInRoom = Integer.parseInt(testData.get("modulesInRoom"));
+    public static String emailSubject = testData.get("emailSubject");
+    public static String emailContent = testData.get("emailContent");
+    public static String toEmails = testData.get("toEmails");
+    public static String ccEmails = testData.get("ccEmails");
 }

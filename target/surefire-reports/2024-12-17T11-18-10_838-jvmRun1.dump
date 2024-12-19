@@ -1,0 +1,411 @@
+# Created at 2024-12-17T11:18:40.894
+Thread dump for process (9988@ramachandrahlc):
+"main" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@23.0.1/java.io.FileOutputStream.writeBytes(Native Method)
+        at java.base@23.0.1/java.io.FileOutputStream.write(FileOutputStream.java:400)
+        at app//org.apache.logging.log4j.core.appender.OutputStreamManager.writeToDestination(OutputStreamManager.java:250)
+        at app//org.apache.logging.log4j.core.appender.FileManager.writeToDestination(FileManager.java:278)
+        at app//org.apache.logging.log4j.core.appender.OutputStreamManager.flushBuffer(OutputStreamManager.java:283)
+        at app//org.apache.logging.log4j.core.appender.OutputStreamManager.flush(OutputStreamManager.java:294)
+        at app//org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.directEncodeEvent(AbstractOutputStreamAppender.java:217)
+        at app//org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.tryAppend(AbstractOutputStreamAppender.java:208)
+        at app//org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.append(AbstractOutputStreamAppender.java:199)
+        at app//org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:161)
+        at app//org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:134)
+        at app//org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:125)
+        at app//org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:89)
+        at app//org.apache.logging.log4j.core.config.LoggerConfig.callAppenders(LoggerConfig.java:683)
+        at app//org.apache.logging.log4j.core.config.LoggerConfig.processLogEvent(LoggerConfig.java:641)
+        at app//org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:624)
+        at app//org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:560)
+        at app//org.apache.logging.log4j.core.config.AwaitCompletionReliabilityStrategy.log(AwaitCompletionReliabilityStrategy.java:82)
+        at app//org.apache.logging.log4j.core.Logger.log(Logger.java:163)
+        at app//org.apache.logging.log4j.spi.AbstractLogger.tryLogMessage(AbstractLogger.java:2168)
+        at app//org.apache.logging.log4j.spi.AbstractLogger.logMessageTrackRecursion(AbstractLogger.java:2122)
+        at app//org.apache.logging.log4j.spi.AbstractLogger.logMessageSafely(AbstractLogger.java:2105)
+        at app//org.apache.logging.log4j.spi.AbstractLogger.logMessage(AbstractLogger.java:1980)
+        at app//org.apache.logging.log4j.spi.AbstractLogger.logIfEnabled(AbstractLogger.java:1946)
+        at app//org.apache.logging.log4j.spi.AbstractLogger.info(AbstractLogger.java:1283)
+        at app//configurator.BaseClass.ReporterCommon(BaseClass.java:94)
+        at app//configurator.BaseClass.ReporterInfo(BaseClass.java:110)
+        at app//test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(RoomConfigurationWithModuleAddition.java:214)
+        at java.base@23.0.1/java.lang.invoke.DirectMethodHandle$Holder.invokeVirtual(DirectMethodHandle$Holder)
+        at java.base@23.0.1/java.lang.invoke.LambdaForm$MH/0x00000184b0263c00.invoke(LambdaForm$MH)
+        at java.base@23.0.1/java.lang.invoke.Invokers$Holder.invokeExact_MT(Invokers$Holder)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:154)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+        at java.base@23.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+        at app//org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+        at app//org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+        at app//org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+        at app//org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+        at app//org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+        at app//org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+        at app//org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+        at app//org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+        at app//org.testng.TestRunner$$Lambda/0x00000184b0599d70.accept(Unknown Source)
+        at java.base@23.0.1/java.util.ArrayList.forEach(ArrayList.java:1597)
+        at app//org.testng.TestRunner.privateRun(TestRunner.java:739)
+        at app//org.testng.TestRunner.run(TestRunner.java:614)
+        at app//org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+        at app//org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+        at app//org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+        at app//org.testng.SuiteRunner.run(SuiteRunner.java:312)
+        at app//org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+        at app//org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+        at app//org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+        at app//org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+        at app//org.testng.TestNG.runSuites(TestNG.java:1112)
+        at app//org.testng.TestNG.run(TestNG.java:1079)
+        at app//org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+        at app//org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+        at app//org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+"Reference Handler" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@23.0.1/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+        at java.base@23.0.1/java.lang.ref.Reference.processPendingReferences(Reference.java:246)
+        at java.base@23.0.1/java.lang.ref.Reference$ReferenceHandler.run(Reference.java:208)
+
+"Finalizer" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/java.lang.Object.wait0(Native Method)
+        at java.base@23.0.1/java.lang.Object.wait(Object.java:378)
+        at java.base@23.0.1/java.lang.Object.wait(Object.java:352)
+        at java.base@23.0.1/java.lang.ref.NativeReferenceQueue.await(NativeReferenceQueue.java:48)
+        at java.base@23.0.1/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:166)
+        at java.base@23.0.1/java.lang.ref.NativeReferenceQueue.remove(NativeReferenceQueue.java:89)
+        at java.base@23.0.1/java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:173)
+
+"Signal Dispatcher" 
+   java.lang.Thread.State: RUNNABLE
+
+"Attach Listener" 
+   java.lang.Thread.State: RUNNABLE
+
+"Notification Thread" 
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+        at java.base@23.0.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1852)
+        at java.base@23.0.1/java.lang.ref.ReferenceQueue.await(ReferenceQueue.java:79)
+        at java.base@23.0.1/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:151)
+        at java.base@23.0.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:229)
+        at java.base@23.0.1/jdk.internal.ref.CleanerImpl.run(CleanerImpl.java:140)
+        at java.base@23.0.1/java.lang.Thread.runWith(Thread.java:1588)
+        at java.base@23.0.1/java.lang.Thread.run(Thread.java:1575)
+        at java.base@23.0.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+"surefire-forkedjvm-stream-flusher" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+        at java.base@23.0.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1763)
+        at java.base@23.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+        at java.base@23.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1070)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        at java.base@23.0.1/java.lang.Thread.runWith(Thread.java:1588)
+        at java.base@23.0.1/java.lang.Thread.run(Thread.java:1575)
+
+"surefire-forkedjvm-command-thread" 
+   java.lang.Thread.State: RUNNABLE
+        at java.management@23.0.1/sun.management.ThreadImpl.getThreadInfo1(Native Method)
+        at java.management@23.0.1/sun.management.ThreadImpl.getThreadInfo(ThreadImpl.java:187)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.generateThreadDump(ForkedBooter.java:579)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.access$600(ForkedBooter.java:79)
+        at app//org.apache.maven.surefire.booter.ForkedBooter$4.update(ForkedBooter.java:322)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.callListeners(CommandReader.java:357)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.run(CommandReader.java:309)
+        at java.base@23.0.1/java.lang.Thread.runWith(Thread.java:1588)
+        at java.base@23.0.1/java.lang.Thread.run(Thread.java:1575)
+
+"Log4j2-TF-2-Scheduled-1" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+        at java.base@23.0.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1763)
+        at java.base@23.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+        at java.base@23.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1070)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        at java.base@23.0.1/java.lang.Thread.runWith(Thread.java:1588)
+        at java.base@23.0.1/java.lang.Thread.run(Thread.java:1575)
+
+"ForkJoinPool.commonPool-worker-1" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+"ForkJoinPool.commonPool-worker-2" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+"ForkJoinPool.commonPool-worker-3" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+"ForkJoinPool.commonPool-worker-4" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+"ForkJoinPool.commonPool-worker-5" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+
+
+# Created at 2024-12-17T11:18:40.905
+Exiting self fork JVM. Received SHUTDOWN command from Maven shutdown hook.
+Thread dump before exiting the process (9988@ramachandrahlc):
+"main" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@23.0.1/sun.nio.ch.Net.connect0(Native Method)
+        at java.base@23.0.1/sun.nio.ch.Net.connect(Net.java:589)
+        at java.base@23.0.1/sun.nio.ch.Net.connect(Net.java:578)
+        at java.base@23.0.1/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:583)
+        at java.base@23.0.1/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+        at java.base@23.0.1/java.net.Socket.connect(Socket.java:760)
+        at app//org.apache.http.conn.ssl.SSLSocketFactory.connectSocket(SSLSocketFactory.java:543)
+        at app//org.apache.http.conn.ssl.SSLSocketFactory.connectSocket(SSLSocketFactory.java:415)
+        at app//org.apache.http.impl.conn.DefaultClientConnectionOperator.openConnection(DefaultClientConnectionOperator.java:180)
+        at app//org.apache.http.impl.conn.ManagedClientConnectionImpl.open(ManagedClientConnectionImpl.java:326)
+        at app//org.apache.http.impl.client.DefaultRequestDirector.tryConnect(DefaultRequestDirector.java:605)
+        at app//org.apache.http.impl.client.DefaultRequestDirector.execute(DefaultRequestDirector.java:440)
+        at app//org.apache.http.impl.client.AbstractHttpClient.doExecute(AbstractHttpClient.java:835)
+        at app//org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:83)
+        at app//io.restassured.internal.RestAssuredHttpBuilder.doRequest(RestAssuredHttpBuilder.java:141)
+        at app//io.restassured.internal.http.HTTPBuilder.doRequest(HTTPBuilder.java:496)
+        at app//io.restassured.internal.http.HTTPBuilder.request(HTTPBuilder.java:453)
+        at io.restassured.internal.http.HTTPBuilder$request$3.call(Unknown Source)
+        at app//io.restassured.internal.RequestSpecificationImpl.sendHttpRequest(RequestSpecificationImpl.groovy:1480)
+        at app//io.restassured.internal.RequestSpecificationImpl.this$2$sendHttpRequest(RequestSpecificationImpl.groovy)
+        at java.base@23.0.1/java.lang.invoke.LambdaForm$DMH/0x00000184b0459c00.invokeVirtual(LambdaForm$DMH)
+        at java.base@23.0.1/java.lang.invoke.LambdaForm$MH/0x00000184b045cc00.invoke(LambdaForm$MH)
+        at java.base@23.0.1/java.lang.invoke.Invokers$Holder.invokeExact_MT(Invokers$Holder)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:157)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+        at java.base@23.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+        at app//org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+        at app//groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+        at app//groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1333)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1088)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:790)
+        at app//io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)
+        at app//org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)
+        at app//org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)
+        at app//io.restassured.internal.RequestSpecificationImpl.sendRequest(RequestSpecificationImpl.groovy:1229)
+        at app//io.restassured.internal.RequestSpecificationImpl.this$2$sendRequest(RequestSpecificationImpl.groovy)
+        at java.base@23.0.1/java.lang.invoke.LambdaForm$DMH/0x00000184b0338000.invokeVirtual(LambdaForm$DMH)
+        at java.base@23.0.1/java.lang.invoke.LambdaForm$MH/0x00000184b0339000.invoke(LambdaForm$MH)
+        at java.base@23.0.1/java.lang.invoke.Invokers$Holder.invokeExact_MT(Invokers$Holder)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:157)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+        at java.base@23.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+        at app//org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+        at app//groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+        at app//groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1333)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1088)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:790)
+        at app//io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)
+        at app//org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)
+        at app//org.codehaus.groovy.runtime.callsite.AbstractCallSite.call(AbstractCallSite.java:166)
+        at app//io.restassured.internal.filter.SendRequestFilter.filter(SendRequestFilter.groovy:30)
+        at io.restassured.filter.Filter$filter.call(Unknown Source)
+        at app//org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCall(CallSiteArray.java:45)
+        at io.restassured.filter.Filter$filter$0.call(Unknown Source)
+        at app//io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:72)
+        at app//io.restassured.filter.time.TimingFilter.filter(TimingFilter.java:56)
+        at io.restassured.filter.Filter$filter$0.call(Unknown Source)
+        at app//org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCall(CallSiteArray.java:45)
+        at io.restassured.filter.Filter$filter.call(Unknown Source)
+        at app//io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:72)
+        at io.restassured.filter.FilterContext$next.call(Unknown Source)
+        at app//io.restassured.internal.filter.CsrfFilter.filter(CsrfFilter.groovy:70)
+        at io.restassured.filter.Filter$filter.call(Unknown Source)
+        at app//org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCall(CallSiteArray.java:45)
+        at io.restassured.filter.Filter$filter.call(Unknown Source)
+        at app//io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:72)
+        at io.restassured.filter.FilterContext$next.call(Unknown Source)
+        at app//io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1704)
+        at app//io.restassured.internal.RequestSpecificationImpl.this$2$applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy)
+        at java.base@23.0.1/java.lang.invoke.LambdaForm$DMH/0x00000184b02da000.invokeVirtual(LambdaForm$DMH)
+        at java.base@23.0.1/java.lang.invoke.LambdaForm$MH/0x00000184b02db800.invoke(LambdaForm$MH)
+        at java.base@23.0.1/java.lang.invoke.Invokers$Holder.invokeExact_MT(Invokers$Holder)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:156)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+        at java.base@23.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+        at app//org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+        at app//groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+        at app//groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1333)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1088)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:790)
+        at app//io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)
+        at app//org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)
+        at app//org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)
+        at app//org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:203)
+        at app//io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1710)
+        at app//io.restassured.internal.RequestSpecificationImpl.this$2$applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy)
+        at java.base@23.0.1/java.lang.invoke.LambdaForm$DMH/0x00000184b02da000.invokeVirtual(LambdaForm$DMH)
+        at java.base@23.0.1/java.lang.invoke.LambdaForm$MH/0x00000184b02da400.invoke(LambdaForm$MH)
+        at java.base@23.0.1/java.lang.invoke.Invokers$Holder.invokeExact_MT(Invokers$Holder)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:156)
+        at java.base@23.0.1/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+        at java.base@23.0.1/java.lang.reflect.Method.invoke(Method.java:580)
+        at app//org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+        at app//groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+        at app//groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1333)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1088)
+        at app//groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+
+"Reference Handler" 
+   java.lang.Thread.State: RUNNABLE
+        at java.base@23.0.1/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+        at java.base@23.0.1/java.lang.ref.Reference.processPendingReferences(Reference.java:246)
+        at java.base@23.0.1/java.lang.ref.Reference$ReferenceHandler.run(Reference.java:208)
+
+"Finalizer" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/java.lang.Object.wait0(Native Method)
+        at java.base@23.0.1/java.lang.Object.wait(Object.java:378)
+        at java.base@23.0.1/java.lang.Object.wait(Object.java:352)
+        at java.base@23.0.1/java.lang.ref.NativeReferenceQueue.await(NativeReferenceQueue.java:48)
+        at java.base@23.0.1/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:166)
+        at java.base@23.0.1/java.lang.ref.NativeReferenceQueue.remove(NativeReferenceQueue.java:89)
+        at java.base@23.0.1/java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:173)
+
+"Signal Dispatcher" 
+   java.lang.Thread.State: RUNNABLE
+
+"Attach Listener" 
+   java.lang.Thread.State: RUNNABLE
+
+"Notification Thread" 
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+        at java.base@23.0.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1852)
+        at java.base@23.0.1/java.lang.ref.ReferenceQueue.await(ReferenceQueue.java:79)
+        at java.base@23.0.1/java.lang.ref.ReferenceQueue.remove0(ReferenceQueue.java:151)
+        at java.base@23.0.1/java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:229)
+        at java.base@23.0.1/jdk.internal.ref.CleanerImpl.run(CleanerImpl.java:140)
+        at java.base@23.0.1/java.lang.Thread.runWith(Thread.java:1588)
+        at java.base@23.0.1/java.lang.Thread.run(Thread.java:1575)
+        at java.base@23.0.1/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:186)
+
+"surefire-forkedjvm-stream-flusher" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+        at java.base@23.0.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1763)
+        at java.base@23.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+        at java.base@23.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1070)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        at java.base@23.0.1/java.lang.Thread.runWith(Thread.java:1588)
+        at java.base@23.0.1/java.lang.Thread.run(Thread.java:1575)
+
+"surefire-forkedjvm-command-thread" 
+   java.lang.Thread.State: RUNNABLE
+        at java.management@23.0.1/sun.management.ThreadImpl.getThreadInfo1(Native Method)
+        at java.management@23.0.1/sun.management.ThreadImpl.getThreadInfo(ThreadImpl.java:187)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.generateThreadDump(ForkedBooter.java:579)
+        at app//org.apache.maven.surefire.booter.ForkedBooter.access$600(ForkedBooter.java:79)
+        at app//org.apache.maven.surefire.booter.ForkedBooter$4.update(ForkedBooter.java:315)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.callListeners(CommandReader.java:357)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.exitByConfiguration(CommandReader.java:367)
+        at app//org.apache.maven.surefire.booter.CommandReader$CommandRunnable.run(CommandReader.java:330)
+        at java.base@23.0.1/java.lang.Thread.runWith(Thread.java:1588)
+        at java.base@23.0.1/java.lang.Thread.run(Thread.java:1575)
+
+"Log4j2-TF-2-Scheduled-1" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:269)
+        at java.base@23.0.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(AbstractQueuedSynchronizer.java:1763)
+        at java.base@23.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1182)
+        at java.base@23.0.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1070)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1130)
+        at java.base@23.0.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        at java.base@23.0.1/java.lang.Thread.runWith(Thread.java:1588)
+        at java.base@23.0.1/java.lang.Thread.run(Thread.java:1575)
+
+"ForkJoinPool.commonPool-worker-1" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+"ForkJoinPool.commonPool-worker-2" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+"ForkJoinPool.commonPool-worker-3" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+"ForkJoinPool.commonPool-worker-4" 
+   java.lang.Thread.State: WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+"ForkJoinPool.commonPool-worker-5" 
+   java.lang.Thread.State: TIMED_WAITING
+        at java.base@23.0.1/jdk.internal.misc.Unsafe.park(Native Method)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:2135)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.deactivate(ForkJoinPool.java:2099)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2043)
+        at java.base@23.0.1/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:189)
+
+
+

@@ -2,12 +2,13 @@ package configurator;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.BeforeClass;
 import utility.PropertiesReader;
 
 import java.time.Duration;
+
+import static utility.PropertiesReader.TwoddRequired;
 
 
 public class UIBaseClass extends BaseClass {
@@ -15,6 +16,9 @@ public class UIBaseClass extends BaseClass {
 
     @BeforeClass
     public void setUp() {
+        if (TwoddRequired.equals("false")){
+            return;
+        }
         String browser = PropertiesReader.browser;
         switch (browser) {
             case "chrome":
