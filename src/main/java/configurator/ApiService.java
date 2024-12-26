@@ -41,6 +41,17 @@ public class ApiService {
                 .extract()
                 .response();
     }
+    public static Response invokePostRequest(String url, JSONObject data) {
+
+        return given()
+                .contentType("application/json")
+                .body(data)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
 
     public static Response invokePostRequest(String url, JSONObject data, Map<String, String> headers) {
 

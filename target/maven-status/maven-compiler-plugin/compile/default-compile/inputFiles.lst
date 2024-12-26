@@ -5,6 +5,7 @@ C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\ma
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\utility\EmailUtilities.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\reporter\ExtentManager.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\pageObject\FloorPlannerPage.java
+C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\services\NucleusServices.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\services\UrlService.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\configurator\BaseClass.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\pageObject\IndexPage.java
@@ -14,6 +15,7 @@ C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\ma
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\services\RoomService.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\configurator\GlobalVariables.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\services\SynapseService.java
+C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\services\DefaultSettingsService.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\utility\ReadDataFromCSV.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\utility\UpdateJsons.java
 C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\main\java\configurator\UIBaseClass.java

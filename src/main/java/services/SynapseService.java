@@ -27,7 +27,7 @@ public class SynapseService {
      * @return The response from the GraphQL API with the material color details.
      */
     public static Response getMaterialColor(String materialType, String materialId) {
-        log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, cityId, materialId);
+     log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, cityId, materialId);
         String query = "{\"operationName\":\"getColourData\","
                 + "\"variables\": {"
                 + "\"materialType\": \"" + materialType + "\","

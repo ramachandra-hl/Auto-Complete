@@ -207,12 +207,17 @@ public class ModuleService {
         List<Map<String, Object>> shutterFamilyDetails = response.jsonPath().get();
 
         for (Map<String, Object> shutterFamily : shutterFamilyDetails) {
+            System.out.println("rama chandra");
+            System.out.println(shutterFamily);
             String finishCode = shutterFamily.get("familyVariantId").toString();
             if (finishCode.equals(familyVariantId)) {
                 Map<String, String> result = new HashMap<>();
-                result.put("subDesignName", shutterFamily.get("subDesignName").toString());
-                result.put("subDesignId", shutterFamily.get("subDesignId").toString());
-                result.put("designCode", shutterFamily.get("designCode").toString());
+                if(shutterFamily.get("subDesign") != null) {
+                    Map<String, String> subDesignData = (Map<String, String>) shutterFamily.get("subDesign");
+                    result.put("subDesignName", subDesignData.get("designName"));
+                    result.put("subDesignId", String.valueOf( subDesignData.get("designID")));
+                    result.put("designCode",  String.valueOf(  shutterFamily.get("designCode")));
+                }
                 return result;
             }
         }
