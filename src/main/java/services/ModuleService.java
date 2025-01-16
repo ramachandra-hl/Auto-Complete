@@ -207,7 +207,6 @@ public class ModuleService {
         List<Map<String, Object>> shutterFamilyDetails = response.jsonPath().get();
 
         for (Map<String, Object> shutterFamily : shutterFamilyDetails) {
-            System.out.println("rama chandra");
             System.out.println(shutterFamily);
             String finishCode = shutterFamily.get("familyVariantId").toString();
             if (finishCode.equals(familyVariantId)) {

@@ -177,7 +177,6 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         roomTypeCounters.putIfAbsent(roomType, 0);
         // Increment the counter for the room type
         roomTypeCounters.put(roomType, roomTypeCounters.get(roomType) + 1);
-        // Check if the counter for the room type has reached 10
         if (roomTypeCounters.get(roomType) % modulesInRoom == 1 && roomTypeCounters.get(roomType) > modulesInRoom) {
             // Call the separate method for the room type
             handleMultiRoomCreation(roomType, roomTypeCounters.get(roomType), zoneData);
@@ -195,6 +194,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
         // Add custom zone
         ReporterInfo("Adding custom zone for room ID: " + roomId);
+        System.out.println(" CD  : "+customZoneData);
         Response zoneResponse = moduleService.addCustomZone(projectID, floorID, roomId, customZoneData, token);
         if (zoneResponse.getStatusCode() == 200) {
             zoneId = zoneResponse.jsonPath().getString("objectId");
@@ -363,6 +363,26 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
                 roomPath = filePath + "/bathRoom.json";
                 customzonePath = filePath + "/bathRoomCustomZone.json";
                 break;
+            case "DeckoKitchen":
+                wallpath = filePath + "/DeckoKitchenWall.json";
+                roomPath = filePath + "/DeckoKitchenRoom.json";
+                customzonePath = filePath + "/DeckoKitchenCustomZone.json";
+                break;
+            case "DeckoLivingRoom":
+                wallpath = filePath + "/DeckoLivingRoomWall.json";
+                roomPath = filePath + "/DeckoLivingRoom.json";
+                customzonePath = filePath + "/DeckoLivingCustomZone.json";
+                break;
+            case "DeckoBedRoom":
+                wallpath = filePath + "/DeckoBedRoomWall.json";
+                roomPath = filePath + "/DeckoBedRoom.json";
+                customzonePath = filePath + "/DeckoBedRoomCustomZone.json";
+                break;
+            case "DeckoBathRoom":
+                wallpath = filePath + "/DeckoBathRoomWall.json";
+                roomPath = filePath + "/DeckoBathRoom.json";
+                customzonePath = filePath + "/DeckoBathRoomCustomZone.json";
+                break;
 
             default:
                 ReporterFail("Unknown room type: " + roomType);
@@ -370,7 +390,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         }
 
         customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
-
+        System.out.println("ccc : "+ customZoneData);
         // Creating wall
         ReporterInfo("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
         Response wallResponse = roomService.createWall(projectID, floorID, token, wallpath);
@@ -384,6 +404,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         // Creating room
         ReporterInfo("Creating room for projectID: " + projectID + ", floorID: " + floorID);
         roomRes = roomService.createRoom(projectID, floorID, token, roomPath);
+        System.out.println("roomRes : "+  roomRes.asPrettyString());
         List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
         boolean roomFound = false;
 
@@ -445,7 +466,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/testData.csv";
+        String csvPath = "CSVinputs/data - Kitchen.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 

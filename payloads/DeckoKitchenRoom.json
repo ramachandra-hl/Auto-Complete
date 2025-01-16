@@ -1,0 +1,265 @@
+{
+  "area": 247616.18401607033,
+  "roomType": "Kitchen",
+  "loc": {
+    "x": 3864.4366649369636,
+    "y": 239.40120745562376,
+    "s": false
+  },
+  "breadth": 482.21191722005597,
+  "length": 513.500755940611,
+  "category": "RoomNode",
+  "isSuggested": 0,
+  "suggestedRoomType": "null",
+  "fill": "#FFF29C",
+  "key": "09c67e97542a7eb6a65d5f2bcad662e6",
+  "walls": [
+    {
+      "key": "107277cdbbb43a81073f2dda8f2d2e51",
+      "caption": "wall U",
+      "category": "WallGroup",
+      "wallType": "BRICK",
+      "url": null,
+      "color": "#979797",
+      "length": 9640,
+      "wallHeight": 3000,
+      "width": null,
+      "thickness": 100,
+      "isGroup": true,
+      "isDivider": false,
+      "startPoint": {
+        "className": "go.Point",
+        "x": 77238.73329873927,
+        "y": 4738.024149112475
+      },
+      "endPoint": {
+        "className": "go.Point",
+        "x": 86982.9716431404,
+        "y": 4738.024149112475
+      },
+      "smpt1": {
+        "className": "go.Point",
+        "x": 77288.73329873927,
+        "y": 4788.024149112475
+      },
+      "smpt2": {
+        "className": "go.Point",
+        "x": 77188.73329873927,
+        "y": 4688.024149112475
+      },
+      "empt1": {
+        "className": "go.Point",
+        "x": 86932.9716431404,
+        "y": 4788.024149112475
+      },
+      "empt2": {
+        "className": "go.Point",
+        "x": 87032.9716431404,
+        "y": 4688.024149112475
+      },
+      "minLocation": {
+        "className": "go.Point",
+        "x": "NaN",
+        "y": "-9e9999"
+      },
+      "maxLocation": {
+        "className": "go.Point",
+        "x": "NaN",
+        "y": "9e9999"
+      }
+    },
+    {
+      "key": "af1f9d34029544a390f451264b085545",
+      "caption": "wall X",
+      "category": "WallGroup",
+      "wallType": "BRICK",
+      "url": null,
+      "color": "#979797",
+      "length": 10280,
+      "wallHeight": 3000,
+      "width": null,
+      "thickness": 100,
+      "isGroup": true,
+      "isDivider": false,
+      "startPoint": {
+        "className": "go.Point",
+        "x": 77238.73329873927,
+        "y": 15108.039267924696
+      },
+      "endPoint": {
+        "className": "go.Point",
+        "x": 77238.73329873927,
+        "y": 4738.024149112475
+      },
+      "smpt1": {
+        "className": "go.Point",
+        "x": 77288.73329873927,
+        "y": 15058.039267924696
+      },
+      "smpt2": {
+        "className": "go.Point",
+        "x": 77188.73329873927,
+        "y": 15158.039267924696
+      },
+      "empt1": {
+        "className": "go.Point",
+        "x": 77288.73329873927,
+        "y": 4788.024149112475
+      },
+      "empt2": {
+        "className": "go.Point",
+        "x": 77188.73329873927,
+        "y": 4688.024149112475
+      },
+      "minLocation": {
+        "className": "go.Point",
+        "x": "-9e9999",
+        "y": "NaN"
+      },
+      "maxLocation": {
+        "className": "go.Point",
+        "x": "9e9999",
+        "y": "NaN"
+      }
+    },
+    {
+      "key": "1825346905dba72b119515232e47afd4",
+      "caption": "wall W",
+      "category": "WallGroup",
+      "wallType": "BRICK",
+      "url": null,
+      "color": "#979797",
+      "length": 9640,
+      "wallHeight": 3000,
+      "width": null,
+      "thickness": 100,
+      "isGroup": true,
+      "isDivider": false,
+      "startPoint": {
+        "className": "go.Point",
+        "x": 86982.9716431404,
+        "y": 15108.039267924696
+      },
+      "endPoint": {
+        "className": "go.Point",
+        "x": 77238.73329873927,
+        "y": 15108.039267924696
+      },
+      "smpt1": {
+        "className": "go.Point",
+        "x": 86932.9716431404,
+        "y": 15058.039267924696
+      },
+      "smpt2": {
+        "className": "go.Point",
+        "x": 87032.9716431404,
+        "y": 15158.039267924696
+      },
+      "empt1": {
+        "className": "go.Point",
+        "x": 77288.73329873927,
+        "y": 15058.039267924696
+      },
+      "empt2": {
+        "className": "go.Point",
+        "x": 77188.73329873927,
+        "y": 15158.039267924696
+      },
+      "minLocation": {
+        "className": "go.Point",
+        "x": "NaN",
+        "y": "-9e9999"
+      },
+      "maxLocation": {
+        "className": "go.Point",
+        "x": "NaN",
+        "y": "9e9999"
+      }
+    },
+    {
+      "key": "8e0ee4166108bee9a969b74e42c23d59",
+      "caption": "wall V",
+      "category": "WallGroup",
+      "wallType": "BRICK",
+      "url": null,
+      "color": "#979797",
+      "length": 10280,
+      "wallHeight": 3000,
+      "width": null,
+      "thickness": 100,
+      "isGroup": true,
+      "isDivider": false,
+      "startPoint": {
+        "className": "go.Point",
+        "x": 86982.9716431404,
+        "y": 4738.024149112475
+      },
+      "endPoint": {
+        "className": "go.Point",
+        "x": 86982.9716431404,
+        "y": 15108.039267924696
+      },
+      "smpt1": {
+        "className": "go.Point",
+        "x": 86932.9716431404,
+        "y": 4788.024149112475
+      },
+      "smpt2": {
+        "className": "go.Point",
+        "x": 87032.9716431404,
+        "y": 4688.024149112475
+      },
+      "empt1": {
+        "className": "go.Point",
+        "x": 86932.9716431404,
+        "y": 15058.039267924696
+      },
+      "empt2": {
+        "className": "go.Point",
+        "x": 87032.9716431404,
+        "y": 15158.039267924696
+      },
+      "minLocation": {
+        "className": "go.Point",
+        "x": "-9e9999",
+        "y": "NaN"
+      },
+      "maxLocation": {
+        "className": "go.Point",
+        "x": "9e9999",
+        "y": "NaN"
+      }
+    }
+  ],
+  "boundaryWalls": [
+    {
+      "direction": 1,
+      "key": "107277cdbbb43a81073f2dda8f2d2e51"
+    },
+    {
+      "direction": 1,
+      "key": "af1f9d34029544a390f451264b085545"
+    },
+    {
+      "direction": 1,
+      "key": "1825346905dba72b119515232e47afd4"
+    },
+    {
+      "direction": 1,
+      "key": "8e0ee4166108bee9a969b74e42c23d59"
+    }
+  ],
+  "assets": [],
+  "name": "DeckoKitchen",
+  "isSelected": false,
+  "fixture": {
+    "roomFixtures": {},
+    "wallParts": {
+      "doors": {},
+      "windows": {}
+    }
+  },
+  "id": "09c67e97542a7eb6a65d5f2bcad662e6",
+  "isDoowUp": true,
+  "roomShape": "Rect-0"
+}

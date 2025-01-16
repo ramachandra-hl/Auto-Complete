@@ -3,3 +3,5 @@ s.no,Room Type,Room Name,ModuleId,ModuleName,CategoryId,SubCategoryId,CategoryNa
 2,LivingRoom,LivingRoom,11288,HWSS-1S,10003,10001,Wardrobe,Hinged,,,
 3,LivingRoom,LivingRoom,10197,HW-2S,10003,10001,Wardrobe,Hinged,,,
 4,LivingRoom,LivingRoom,10629,HWFS-SM-2S,10003,10001,Wardrobe,Hinged,,,
+5,BedRooom,BedRoom
+6,Kitchen,Kitchen

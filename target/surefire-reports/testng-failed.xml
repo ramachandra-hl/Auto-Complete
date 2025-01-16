@@ -9,8 +9,8 @@
           <include name="setUp"/>
           <include name="afterMethod"/>
           <include name="afterSuite"/>
-          <include name="generating2DDImages"/>
           <include name="intializeScPro"/>
+          <include name="generating2DDImages"/>
           <include name="beforeSuite"/>
         </methods>
       </class> <!-- test.UI_Interaction.InitializeSpaceCraft -->

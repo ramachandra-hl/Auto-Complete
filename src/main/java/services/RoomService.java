@@ -57,6 +57,7 @@ public class RoomService {
     public Response createWall(String projectId, String floorId, Map<String, String> token, String fileName) {
         log.info("Creating wall for project ID: {} and floor ID: {} using file: {}", projectId, floorId, fileName);
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", fileName, token);
+        System.out.println(response.asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         log.info("Wall created successfully.");
         return response;
@@ -83,10 +84,10 @@ public class RoomService {
 
     public Response createRoom(String projectId, String floorId, Map<String, String> token, String fileName) {
         log.info("Creating room for project ID: {} and floor ID: {} using file: {}", projectId, floorId, fileName);
-        response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", fileName, token);
-        Assert.assertEquals(200, response.statusCode());
+         Response Roomresponse = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", fileName, token);
+        Assert.assertEquals(200, Roomresponse.statusCode());
         log.info("Room created successfully.");
-        return response;
+        return Roomresponse;
     }
 
 

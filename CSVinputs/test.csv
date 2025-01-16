@@ -1,0 +1,9 @@
+s.no,Room Type,Room Name
+4,LivingRoom,LivingRoom
+5,BedRoom,BedRoom
+6,Kitchen,Kitchen
+7,BathRoom,BathRoom
+4,DeckoLivingRoom,LivingRoom
+5,DeckoBedRoom,BedRoom
+6,DeckoKitchen,Kitchen
+7,DeckoBathRoom,BathRoom
