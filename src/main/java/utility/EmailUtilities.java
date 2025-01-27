@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.util.*;
+import static utility.PropertiesReader.*;
 
 /**
  * Utility class for sending emails using Gmail's SMTP server.
@@ -119,16 +120,14 @@ public class EmailUtilities {
             MultiPartEmail email = new MultiPartEmail();
             email.setHostName("smtp.gmail.com");
             email.setSmtpPort(465);
-            email.setAuthentication(prop.getProperty("gmail"), prop.getProperty("gmail.app.password"));
+            email.setAuthentication(senderEmail, gmailPassword);
             email.setSSLOnConnect(true);
-            email.setFrom(prop.getProperty("gmail"));
+            email.setFrom(senderEmail);
 
             // Add multiple "To" recipients
             for (String toEmail : toEmails) {
                 email.addTo(toEmail);
             }
-
-            // Add multiple "CC" recipients
             for (String ccEmail : ccEmails) {
                 email.addCc(ccEmail);
             }

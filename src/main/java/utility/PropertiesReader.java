@@ -20,4 +20,6 @@ public static int modulesInRoom = Integer.parseInt(testData.get("modulesInRoom")
     public static String emailContent = testData.get("emailContent");
     public static String toEmails = testData.get("toEmails");
     public static String ccEmails = testData.get("ccEmails");
+    public static String senderEmail = testData.get("senderEmail");
+    public static String gmailPassword = testData.get("gmail.app.password");
 }
