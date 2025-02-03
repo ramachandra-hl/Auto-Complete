@@ -390,7 +390,7 @@ public class Utilities {
 
     public static JSONArray updateWallDataInYAxis(int width, String roomType) {
         JSONParser jsonParser = new JSONParser();
-        String filePath = getFilePathBasedOnRoomType(roomType);  // Get the file path based on room type
+        String filePath = getWallPathBasedOnRoomType(roomType);  // Get the file path based on room type
 
         try {
             JSONArray newWallData = new JSONArray();
@@ -432,7 +432,7 @@ public class Utilities {
             // Get the position bounds and update the Z value
             JSONObject positionBounds = (JSONObject) zoneData.get("position");
             Number currentPositionZ = (Number) positionBounds.get("z");
-            positionBounds.put("z", currentPositionZ.doubleValue() + distance);
+            positionBounds.put("z", currentPositionZ.doubleValue());
 
             // Update the zoneData with the new position
             updatedCustomZone.putAll(zoneData);  // Adding all key-value pairs from zoneData
@@ -445,7 +445,7 @@ public class Utilities {
         return updatedCustomZone;
     }
 
-    private static String getFilePathBasedOnRoomType(String roomType) {
+    public static String getWallPathBasedOnRoomType(String roomType) {
         String filePath = "";
         System.out.println(roomType);
         switch (roomType.toLowerCase()) {
@@ -461,6 +461,18 @@ public class Utilities {
             case "bathroom":
                 filePath = "payloads/bathRoomWall.json";
                 break;
+            case "deckokitchen":
+                filePath = "payloads/DeckoKitchenWall.json";
+                break;
+            case "deckolivingroom":
+                  filePath = "payloads/DeckoLivingRoomWall.json";
+                break;
+            case "deckobedroom":
+                 filePath = "payloads/DeckoBedRoomWall.json";
+                break;
+            case "deckobathroom":
+                filePath = "payloads/DeckoBathRoomWall.json";
+                break;
             default:
                 throw new IllegalArgumentException("Invalid room type: " + roomType);
         }
@@ -468,7 +480,7 @@ public class Utilities {
         return filePath;
     }
 
-    private static String getRoomPathBasedOnRoomType(String roomType) {
+    public static String getRoomPathBasedOnRoomType(String roomType) {
         String roomPath = "";
 
         switch (roomType.toLowerCase()) {
@@ -484,6 +496,18 @@ public class Utilities {
             case "bathroom":
                 roomPath = "payloads/bathRoom.json";
                 break;
+            case "deckokitchen":
+                roomPath = "payloads/DeckoKitchen.json";
+                break;
+            case "deckolivingroom":
+                roomPath = "payloads/DeckoLivingRoom.json";
+                break;
+            case "deckobedroom":
+                roomPath = "payloads/DeckoBedRoom.json";
+                break;
+            case "deckobathroom":
+                roomPath = "payloads/DeckoBathRoom.json";
+                break;
             default:
                 throw new IllegalArgumentException("Invalid room type: " + roomType);
         }
@@ -491,7 +515,7 @@ public class Utilities {
         return roomPath;
     }
 
-    private static String getCustomZoneFilePathBasedOnZoneType(String roomType) {
+    public static String getCustomZoneFilePathBasedOnZoneType(String roomType) {
         String filePath = "";
 
         switch (roomType.toLowerCase()) {
@@ -507,6 +531,17 @@ public class Utilities {
             case "bathroom":
                 filePath = "payloads/bathRoomCustomZone.json";
                 break;
+            case "deckokitchen":
+                filePath = "payloads/DeckoKitchenCustomZone.json";
+                break;
+            case "deckolivingroom":
+                 filePath = "payloads/DeckoLivingCustomZone.json";
+                break;
+            case "deckobedroom":
+                 filePath = "payloads/DeckoBedRoomCustomZone.json";
+                break;
+             case "deckobathroom":
+                 filePath ="payloads/DeckoBathRoomCustomZone.json";
             default:
                 throw new IllegalArgumentException("Invalid zone type: " + roomType);
         }

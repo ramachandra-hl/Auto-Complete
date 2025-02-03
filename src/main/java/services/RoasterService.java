@@ -53,8 +53,8 @@ public class RoasterService extends BaseClass {
         Thread.sleep(5000);
         String userData1 =  getUserData(userId);
         System.out.println(userData1);
-        updateAdress(userId);
-        updateStakeholders(userData1, custmDetails.get("userId"));
+//        updateAdress(userId);
+      //  updateStakeholders(userData1, custmDetails.get("userId"));
         // Generate project details and store them in the userData map.
         Map<String, String> projectDetails = updateCustmDetails(userId, email, installationCity);
 
@@ -233,7 +233,7 @@ public class RoasterService extends BaseClass {
         String payload = "{\n" +
                 "    \"users\": [\n" +
                 "        {\n" +
-                "            \"id\": \""+testData.get("logged_in_user_id")+"\",\n" +
+                "            \"id\": \""+userId+"\",\n" +
                 "            \"roleName\": \"dp\",\n" +
                 "            \"is_curated\": \"No\",\n" +
                 "            \"isNewDp\": false,\n" +
@@ -316,6 +316,7 @@ public String getCustomerDetails(String customerID){
         log.log(Level.INFO, response.body().asString());
         System.out.println(dataMap);
         Assert.assertEquals(200, response.statusCode());
+        System.out.println(response.asPrettyString());
         log.log(Level.INFO, "Address Updated Sucessfully");
     }
 
@@ -431,7 +432,8 @@ public String getCustomerDetails(String customerID){
         projectId = ad1.get("projectId");
         floorId = ad1.get("floorId");
         System.out.println(projectId);
-        if (testData.get("env").equals("luxe")) {
+        String env = "ff";
+        if (env.equals("luxe")) {
             System.out.println("luxe");
             convertHLtoLUXE(userId, customerId);
             String pd_id = paymentForConvertHLtoLUXE(userId);

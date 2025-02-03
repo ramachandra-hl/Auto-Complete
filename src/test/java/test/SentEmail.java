@@ -19,22 +19,10 @@ public class SentEmail extends TestConfig {
     public void sendEmailWithAttachedFiles() {
         logger.info("Starting email sending test...");
 
-        // Get email lists with defaults, exclusions, and additions
-        List<String> toEmails = getEmails(
-                "toEmails",
-                List.of( ""),
-              getEmailsFromProperty("toExcludedEmails"),
-                getEmail(PropertiesReader.toEmails)
-             //   getEmailsFromProperty("toAdditionEmails")
-        );
+        // Get email lists
+        List<String> toEmails = getEmailsFromProperty("toEmails", getEmail(PropertiesReader.toEmails));
+        List<String> ccEmails = getEmailsFromProperty("ccEmails", getEmail(PropertiesReader.ccEmails));
 
-        List<String> ccEmails = getEmails(
-                "ccEmails",
-                List.of(""),
-                getEmailsFromProperty("ccExcludedEmails"),
-                getEmail(PropertiesReader.ccEmails)
-                //   getEmailsFromProperty("ccAdditionEmails")
-        );
 
         // Get subject
         String subject = emailSubject;
@@ -83,29 +71,21 @@ public class SentEmail extends TestConfig {
         return filteredEmails;
     }
 
-    private List<String> getEmailsFromProperty(String propertyName) {
+    private List<String> getEmailsFromProperty(String propertyName, List<String> defaultEmails) {
         String propertyValue = System.getProperty(propertyName);
         if (propertyValue != null && !propertyValue.isEmpty()) {
             return List.of(propertyValue.split(","));
         }
-        return List.of(); // Return empty list if no property provided
+        return defaultEmails;
     }
 
-    private  List<String> getEmail (String emails){
+    private List<String> getEmail(String emails) {
         if (emails != null && !emails.isEmpty()) {
-            if ( emails.startsWith("\"") && emails.endsWith("\"")) {
+            if (emails.startsWith("\"") && emails.endsWith("\"")) {
                 emails = emails.substring(1, emails.length() - 1);
             }
             return List.of(emails.split(","));
         }
         return List.of();
-    }
-
-    private String getSubject() {
-        String subjectProperty = System.getProperty("subject");
-        if (subjectProperty != null && !subjectProperty.isEmpty()) {
-            return subjectProperty;
-        }
-        return "Default Subject";
     }
 }

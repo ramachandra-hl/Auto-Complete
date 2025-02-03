@@ -213,7 +213,6 @@ public class ApiService {
 
 
     public static  Response invokeGetRequest(String url) {
-        System.out.println(url);
         return given()
                 .when()
                 .get(url)

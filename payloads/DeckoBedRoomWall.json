@@ -1,0 +1,218 @@
+[
+  {
+    "key": "e7cde0eb34efb5ff5535f34677402d84",
+    "caption": "wall Y",
+    "category": "WallGroup",
+    "wallType": "BRICK",
+    "url": null,
+    "color": "#979797",
+    "length": 9380,
+    "wallHeight": 3000,
+    "width": null,
+    "thickness": 100,
+    "isGroup": true,
+    "isDivider": false,
+    "startPoint": {
+      "className": "go.Point",
+      "x": 90737.63228960687,
+      "y": 4469.834102936297
+    },
+    "endPoint": {
+      "className": "go.Point",
+      "x": 100213.68058783186,
+      "y": 4469.834102936297
+    },
+    "smpt1": {
+      "className": "go.Point",
+      "x": 90787.63228960687,
+      "y": 4519.834102936297
+    },
+    "smpt2": {
+      "className": "go.Point",
+      "x": 90687.63228960687,
+      "y": 4419.834102936297
+    },
+    "empt1": {
+      "className": "go.Point",
+      "x": 100163.68058783186,
+      "y": 4519.834102936297
+    },
+    "empt2": {
+      "className": "go.Point",
+      "x": 100263.68058783186,
+      "y": 4419.834102936297
+    },
+    "minLocation": {
+      "className": "go.Point",
+      "x": "NaN",
+      "y": "-9e9999"
+    },
+    "maxLocation": {
+      "className": "go.Point",
+      "x": "NaN",
+      "y": "9e9999"
+    }
+  },
+  {
+    "key": "d957d4273ebe4347d630592bd59dcfc2",
+    "caption": "wall AB",
+    "category": "WallGroup",
+    "wallType": "BRICK",
+    "url": null,
+    "color": "#979797",
+    "length": 10180,
+    "wallHeight": 3000,
+    "width": null,
+    "thickness": 100,
+    "isGroup": true,
+    "isDivider": false,
+    "startPoint": {
+      "className": "go.Point",
+      "x": 90737.63228960687,
+      "y": 14750.452539689792
+    },
+    "endPoint": {
+      "className": "go.Point",
+      "x": 90737.63228960687,
+      "y": 4469.834102936297
+    },
+    "smpt1": {
+      "className": "go.Point",
+      "x": 90787.63228960687,
+      "y": 14700.452539689792
+    },
+    "smpt2": {
+      "className": "go.Point",
+      "x": 90687.63228960687,
+      "y": 14800.452539689792
+    },
+    "empt1": {
+      "className": "go.Point",
+      "x": 90787.63228960687,
+      "y": 4519.834102936297
+    },
+    "empt2": {
+      "className": "go.Point",
+      "x": 90687.63228960687,
+      "y": 4419.834102936297
+    },
+    "minLocation": {
+      "className": "go.Point",
+      "x": "-9e9999",
+      "y": "NaN"
+    },
+    "maxLocation": {
+      "className": "go.Point",
+      "x": "9e9999",
+      "y": "NaN"
+    }
+  },
+  {
+    "key": "b9cbb071715d2a52b5c992ef216fe3b2",
+    "caption": "wall AA",
+    "category": "WallGroup",
+    "wallType": "BRICK",
+    "url": null,
+    "color": "#979797",
+    "length": 9380,
+    "wallHeight": 3000,
+    "width": null,
+    "thickness": 100,
+    "isGroup": true,
+    "isDivider": false,
+    "startPoint": {
+      "className": "go.Point",
+      "x": 100213.68058783186,
+      "y": 14750.452539689792
+    },
+    "endPoint": {
+      "className": "go.Point",
+      "x": 90737.63228960687,
+      "y": 14750.452539689792
+    },
+    "smpt1": {
+      "className": "go.Point",
+      "x": 100163.68058783186,
+      "y": 14700.452539689792
+    },
+    "smpt2": {
+      "className": "go.Point",
+      "x": 100263.68058783186,
+      "y": 14800.452539689792
+    },
+    "empt1": {
+      "className": "go.Point",
+      "x": 90787.63228960687,
+      "y": 14700.452539689792
+    },
+    "empt2": {
+      "className": "go.Point",
+      "x": 90687.63228960687,
+      "y": 14800.452539689792
+    },
+    "minLocation": {
+      "className": "go.Point",
+      "x": "NaN",
+      "y": "-9e9999"
+    },
+    "maxLocation": {
+      "className": "go.Point",
+      "x": "NaN",
+      "y": "9e9999"
+    }
+  },
+  {
+    "key": "09cff79064341d104bf59935cc5077e1",
+    "caption": "wall Z",
+    "category": "WallGroup",
+    "wallType": "BRICK",
+    "url": null,
+    "color": "#979797",
+    "length": 10180,
+    "wallHeight": 3000,
+    "width": null,
+    "thickness": 100,
+    "isGroup": true,
+    "isDivider": false,
+    "startPoint": {
+      "className": "go.Point",
+      "x": 100213.68058783186,
+      "y": 4469.834102936297
+    },
+    "endPoint": {
+      "className": "go.Point",
+      "x": 100213.68058783186,
+      "y": 14750.452539689792
+    },
+    "smpt1": {
+      "className": "go.Point",
+      "x": 100163.68058783186,
+      "y": 4519.834102936297
+    },
+    "smpt2": {
+      "className": "go.Point",
+      "x": 100263.68058783186,
+      "y": 4419.834102936297
+    },
+    "empt1": {
+      "className": "go.Point",
+      "x": 100163.68058783186,
+      "y": 14700.452539689792
+    },
+    "empt2": {
+      "className": "go.Point",
+      "x": 100263.68058783186,
+      "y": 14800.452539689792
+    },
+    "minLocation": {
+      "className": "go.Point",
+      "x": "-9e9999",
+      "y": "NaN"
+    },
+    "maxLocation": {
+      "className": "go.Point",
+      "x": "9e9999",
+      "y": "NaN"
+    }
+  }
+]
