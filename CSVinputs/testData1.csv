@@ -1,0 +1,8 @@
+s.no,Room Type,Room Name,Furniture Type,categoryName,CategoryID,subCategoryName,SubCategoryID,modulename,ModuleId
+4,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,Sink Unit 1 Shutter With Bottom-Version 1,12295
+5,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,Sink Base Blind Corner 1 Shutter - Right-Version 1,12301
+6,Kitchen,Kitchen,Fitted Furniture,Loft,10006,Box Loft,10013,Loft Box Loft-2 Shutter,10386
+13,LivingRoom,LivingRoom,Fitted Furniture,Miscelleneous,10007,Window Seating,10022,Base 2 Shutter -Uto 710H,10312
+14,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Versa Hinge Wardrobe,10077,Versa Wardrobe,10630
+15,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Hinged,10001,,10200
+17,LivingRoom,LivingRoom,Fitted Furniture,Storage,10005,Study Unit,10029,,11106

@@ -1,870 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="17" passed="16" failed="0" skipped="1">
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-01-07T10:38:21 IST" name="Sample Test Suite" finished-at="2025-01-07T10:40:51 IST" duration-ms="150450">
+  <suite started-at="2025-01-30T10:44:35 IST" name="Sample Test Suite" finished-at="2025-01-30T10:45:01 IST" duration-ms="25397">
     <groups>
     </groups>
-    <test started-at="2025-01-07T10:38:21 IST" name="Sample" finished-at="2025-01-07T10:40:51 IST" duration-ms="150450">
-      <class name="test.UI_Interaction.InitializeSpaceCraft">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@4b476233]" started-at="2025-01-07T10:39:52 IST" name="setUp" finished-at="2025-01-07T10:40:00 IST" duration-ms="8077" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method is-config="true" signature="intializeScPro()[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@4b476233]" started-at="2025-01-07T10:40:00 IST" name="intializeScPro" finished-at="2025-01-07T10:40:51 IST" duration-ms="50690" status="FAIL">
-          <exception class="org.openqa.selenium.TimeoutException">
-            <message>
-              <![CDATA[Expected condition failed: waiting for visibility of [[ChromeDriver: chrome on windows (8f69bc7008180936e64335bd6cd63dc4)] -> xpath: //p[@class='HeaderComponent-module__design_button--qW3DU']] (tried for 10 second(s) with 500 milliseconds interval)]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of [[ChromeDriver: chrome on windows (8f69bc7008180936e64335bd6cd63dc4)] -> xpath: //p[@class='HeaderComponent-module__design_button--qW3DU']] (tried for 10 second(s) with 500 milliseconds interval)
-at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
-at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
-at pageObject.IndexPage.clickSkipToScene(IndexPage.java:24)
-at test.UI_Interaction.InitializeSpaceCraft.intializeScPro(InitializeSpaceCraft.java:51)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
-at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
-at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
-at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
-at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
-at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
-at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
-Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//p[@class='HeaderComponent-module__design_button--qW3DU']"}
-  (Session info: chrome=131.0.6778.205)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.26.0', revision: '8ccf0219d7'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '23.0.1'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [8f69bc7008180936e64335bd6cd63dc4, findElement {value=//p[@class='HeaderComponent-module__design_button--qW3DU'], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 131.0.6778.205, chrome: {chromedriverVersion: 131.0.6778.204 (52183f9e99a..., userDataDir: C:\Users\RAMACH~1.HLC\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51135}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51135/devtoo..., se:cdpVersion: 131.0.6778.205, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 8f69bc7008180936e64335bd6cd63dc4
-at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:501)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:485)
-at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
-at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:368)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:362)
-at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:68)
-at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38)
-at jdk.proxy2/jdk.proxy2.$Proxy37.isDisplayed(Unknown Source)
-at org.openqa.selenium.support.ui.ExpectedConditions.elementIfVisible(ExpectedConditions.java:304)
-at org.openqa.selenium.support.ui.ExpectedConditions$10.apply(ExpectedConditions.java:290)
-at org.openqa.selenium.support.ui.ExpectedConditions$10.apply(ExpectedConditions.java:287)
-at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:203)
-... 30 more
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.TimeoutException -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- intializeScPro -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@4b476233]" started-at="2025-01-07T10:40:51 IST" name="beforeMethod" finished-at="2025-01-07T10:40:51 IST" duration-ms="0" status="SKIP">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="generating2DDImages()[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@4b476233]" started-at="2025-01-07T10:40:51 IST" name="generating2DDImages" finished-at="2025-01-07T10:40:51 IST" duration-ms="0" status="SKIP">
-          <exception class="org.openqa.selenium.TimeoutException">
-            <message>
-              <![CDATA[Expected condition failed: waiting for visibility of [[ChromeDriver: chrome on windows (8f69bc7008180936e64335bd6cd63dc4)] -> xpath: //p[@class='HeaderComponent-module__design_button--qW3DU']] (tried for 10 second(s) with 500 milliseconds interval)]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of [[ChromeDriver: chrome on windows (8f69bc7008180936e64335bd6cd63dc4)] -> xpath: //p[@class='HeaderComponent-module__design_button--qW3DU']] (tried for 10 second(s) with 500 milliseconds interval)
-at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
-at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
-at pageObject.IndexPage.clickSkipToScene(IndexPage.java:24)
-at test.UI_Interaction.InitializeSpaceCraft.intializeScPro(InitializeSpaceCraft.java:51)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
-at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
-at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
-at org.testng.internal.invokers.TestMethodWorker.invokeBeforeClassMethods(TestMethodWorker.java:188)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
-at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
-at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
-at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
-Caused by: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//p[@class='HeaderComponent-module__design_button--qW3DU']"}
-  (Session info: chrome=131.0.6778.205)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.26.0', revision: '8ccf0219d7'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '23.0.1'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [8f69bc7008180936e64335bd6cd63dc4, findElement {value=//p[@class='HeaderComponent-module__design_button--qW3DU'], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 131.0.6778.205, chrome: {chromedriverVersion: 131.0.6778.204 (52183f9e99a..., userDataDir: C:\Users\RAMACH~1.HLC\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51135}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51135/devtoo..., se:cdpVersion: 131.0.6778.205, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 8f69bc7008180936e64335bd6cd63dc4
-at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:501)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:485)
-at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
-at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:368)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:362)
-at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:68)
-at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38)
-at jdk.proxy2/jdk.proxy2.$Proxy37.isDisplayed(Unknown Source)
-at org.openqa.selenium.support.ui.ExpectedConditions.elementIfVisible(ExpectedConditions.java:304)
-at org.openqa.selenium.support.ui.ExpectedConditions$10.apply(ExpectedConditions.java:290)
-at org.openqa.selenium.support.ui.ExpectedConditions$10.apply(ExpectedConditions.java:287)
-at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:203)
-... 30 more
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.TimeoutException -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- generating2DDImages -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.UI_Interaction.InitializeSpaceCraft@4b476233]" started-at="2025-01-07T10:40:51 IST" name="afterMethod" finished-at="2025-01-07T10:40:51 IST" duration-ms="0" status="SKIP">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-      </class> <!-- test.UI_Interaction.InitializeSpaceCraft -->
-      <class name="test.RoomConfigurationWithModuleAddition">
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:30 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:38:38 IST" duration-ms="7752" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10023, section=, categoryName=Miscelleneous, subCategoryName=Partition System, ModuleId=10681, internalId=, accessoryCode=, Room Type=Kitchen, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1730961471877, ShutterFinishCode=, modulename=Shoji Jaali Triangular, height=2100, CategoryID=10007, ShutterSide=, ShutterCategory=, s.no=1, ShutterColourCode=, CarcassName=, depth=44, ShutterCoreCode=, width=600, Room Name=Kitchen}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:30 IST" name="beforeMethod" finished-at="2025-01-07T10:38:30 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:38 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:38:40 IST" duration-ms="2122" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10023, section=, categoryName=Miscelleneous, subCategoryName=Partition System, ModuleId=10684, internalId=, accessoryCode=, Room Type=Kitchen, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1730961471877, ShutterFinishCode=, modulename=Shoji Jaali Clover, height=2100, CategoryID=10007, ShutterSide=, ShutterCategory=, s.no=2, ShutterColourCode=, CarcassName=, depth=44, ShutterCoreCode=, width=600, Room Name=Kitchen}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:38 IST" name="afterMethod" finished-at="2025-01-07T10:38:38 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:38 IST" name="beforeMethod" finished-at="2025-01-07T10:38:38 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:40 IST" name="beforeMethod" finished-at="2025-01-07T10:38:40 IST" duration-ms="10" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:40 IST" name="afterMethod" finished-at="2025-01-07T10:38:40 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:40 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:38:45 IST" duration-ms="5001" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10011, section=, categoryName=Kitchen, subCategoryName=Floor Standing, ModuleId=12295, internalId=, accessoryCode=, Room Type=Kitchen, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=STORAGE1730962249702, ShutterFinishCode=, modulename=Sink Unit 1 Shutter With Bottom-Version 1, height=550, CategoryID=10001, ShutterSide=, ShutterCategory=, s.no=4, ShutterColourCode=, CarcassName=, depth=500, ShutterCoreCode=, width=500, Room Name=Kitchen}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:45 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:38:50 IST" duration-ms="4462" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10011, section=, categoryName=Kitchen, subCategoryName=Floor Standing, ModuleId=12301, internalId=, accessoryCode=, Room Type=Kitchen, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=CORNER1730962694479, ShutterFinishCode=, modulename=Sink Base Blind Corner 1 Shutter - Right-Version 1, height=550, CategoryID=10001, ShutterSide=, ShutterCategory=, s.no=5, ShutterColourCode=, CarcassName=, depth=560, ShutterCoreCode=, width=1050, Room Name=Kitchen}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:45 IST" name="beforeMethod" finished-at="2025-01-07T10:38:45 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:45 IST" name="afterMethod" finished-at="2025-01-07T10:38:45 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:50 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:01 IST" duration-ms="11005" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=10144, SubCategoryID=10013, section=, categoryName=Loft, subCategoryName=Box Loft, ModuleId=10386, internalId=, accessoryCode=, Room Type=Kitchen, Furniture Type=Fitted Furniture, CarcassCode=10030, AliasName=DEFAULT1730962975326, ShutterFinishCode=10004-10003, modulename=Loft Box Loft-2 Shutter, height=, CategoryID=10006, ShutterSide=, ShutterCategory=WOODEN, s.no=6, ShutterColourCode=10016, CarcassName=Prelam MDF-R, depth=, ShutterCoreCode=10075, width=, Room Name=Kitchen}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:50 IST" name="beforeMethod" finished-at="2025-01-07T10:38:50 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:38:50 IST" name="afterMethod" finished-at="2025-01-07T10:38:50 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:01 IST" name="afterMethod" finished-at="2025-01-07T10:39:01 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:01 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:04 IST" duration-ms="3005" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10014, section=, categoryName=Loft, subCategoryName=Frame and Shutter, ModuleId=10381, internalId=, accessoryCode=, Room Type=Kitchen, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1730963357975, ShutterFinishCode=, modulename=Loft Frame and Shutter-1S, height=400, CategoryID=10006, ShutterSide=, ShutterCategory=, s.no=7, ShutterColourCode=, CarcassName=, depth=100, ShutterCoreCode=, width=300, Room Name=Kitchen}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:01 IST" name="beforeMethod" finished-at="2025-01-07T10:39:01 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:04 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:09 IST" duration-ms="5314" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10031, section=, categoryName=Storage, subCategoryName=Floor Standing Utility Unit, ModuleId=10027, internalId=, accessoryCode=, Room Type=Kitchen, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1730963601008, ShutterFinishCode=, modulename=Base Blind Corner Module 1 Shutter - Left, height=, CategoryID=10005, ShutterSide=, ShutterCategory=, s.no=8, ShutterColourCode=, CarcassName=, depth=, ShutterCoreCode=, width=, Room Name=Kitchen}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:04 IST" name="beforeMethod" finished-at="2025-01-07T10:39:04 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:04 IST" name="afterMethod" finished-at="2025-01-07T10:39:04 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:09 IST" name="afterMethod" finished-at="2025-01-07T10:39:09 IST" duration-ms="16" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:09 IST" name="beforeMethod" finished-at="2025-01-07T10:39:09 IST" duration-ms="2" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:09 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:12 IST" duration-ms="2443" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10028, section=, categoryName=Storage, subCategoryName=Pooja Unit, ModuleId=10354, internalId=, accessoryCode=, Room Type=Kitchen, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=, ShutterFinishCode=, modulename=Base 1 Drawer 1 Open -560D, height=510, CategoryID=10005, ShutterSide=, ShutterCategory=, s.no=9, ShutterColourCode=, CarcassName=, depth=560, ShutterCoreCode=, width=400, Room Name=Kitchen}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:12 IST" name="afterMethod" finished-at="2025-01-07T10:39:12 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:12 IST" name="beforeMethod" finished-at="2025-01-07T10:39:12 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:12 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:20 IST" duration-ms="8783" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10019, section=, categoryName=Miscelleneous, subCategoryName=Book Shelf, ModuleId=10310, internalId=, accessoryCode=, Room Type=LivingRoom, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1730964267941, ShutterFinishCode=, modulename=Base 1 Shutter -Upto 710H, height=510, CategoryID=10007, ShutterSide=, ShutterCategory=, s.no=10, ShutterColourCode=, CarcassName=, depth=330, ShutterCoreCode=, width=300, Room Name=LivingRoom}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:20 IST" name="beforeMethod" finished-at="2025-01-07T10:39:20 IST" duration-ms="15" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:20 IST" name="afterMethod" finished-at="2025-01-07T10:39:20 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:20 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:23 IST" duration-ms="2759" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10018, section=, categoryName=Miscelleneous, subCategoryName=Bedside Table, ModuleId=11192, internalId=, accessoryCode=, Room Type=LivingRoom, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1730964667770, ShutterFinishCode=, modulename=Gola Other Module Base 2 Drawer-430D, height=510, CategoryID=10007, ShutterSide=, ShutterCategory=, s.no=11, ShutterColourCode=, CarcassName=, depth=430, ShutterCoreCode=, width=400, Room Name=LivingRoom}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:23 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:26 IST" duration-ms="2440" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10020, section=, categoryName=Miscelleneous, subCategoryName=Chest of Drawer, ModuleId=10369, internalId=, accessoryCode=, Room Type=LivingRoom, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1730964904190, ShutterFinishCode=, modulename=, height=710, CategoryID=10007, ShutterSide=, ShutterCategory=, s.no=12, ShutterColourCode=, CarcassName=, depth=430, ShutterCoreCode=, width=400, Room Name=LivingRoom}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:23 IST" name="afterMethod" finished-at="2025-01-07T10:39:23 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:23 IST" name="beforeMethod" finished-at="2025-01-07T10:39:23 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:26 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:28 IST" duration-ms="2409" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10022, section=, categoryName=Miscelleneous, subCategoryName=Window Seating, ModuleId=10312, internalId=, accessoryCode=, Room Type=LivingRoom, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1730965314482, ShutterFinishCode=, modulename=Base 2 Shutter -Uto 710H, height=510, CategoryID=10007, ShutterSide=, ShutterCategory=, s.no=13, ShutterColourCode=, CarcassName=, depth=330, ShutterCoreCode=, width=650, Room Name=LivingRoom}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:26 IST" name="beforeMethod" finished-at="2025-01-07T10:39:26 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:26 IST" name="afterMethod" finished-at="2025-01-07T10:39:26 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:28 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:38 IST" duration-ms="10427" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=10364, SubCategoryID=10077, section=, categoryName=Wardrobe, subCategoryName=Versa Hinge Wardrobe, ModuleId=10630, internalId=, accessoryCode=, Room Type=LivingRoom, Furniture Type=Fitted Furniture, CarcassCode=10021, AliasName=, ShutterFinishCode=10004-10144, modulename=Versa Wardrobe, height=2100, CategoryID=10003, ShutterSide=, ShutterCategory=WOODEN, s.no=14, ShutterColourCode=11268, CarcassName=Prelam Hydrogaurd Plus-HDF, depth=430, ShutterCoreCode=10075, width=1000, Room Name=LivingRoom}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:28 IST" name="beforeMethod" finished-at="2025-01-07T10:39:28 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:28 IST" name="afterMethod" finished-at="2025-01-07T10:39:28 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:38 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:47 IST" duration-ms="8951" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10001, section=MID, categoryName=Wardrobe, subCategoryName=Hinged, ModuleId=10200, internalId=13508, accessoryCode=, Room Type=LivingRoom, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1234561244211, ShutterFinishCode=, modulename=, height=2100, CategoryID=10003, ShutterSide=, ShutterCategory=, s.no=15, ShutterColourCode=, CarcassName=, depth=560, ShutterCoreCode=, width=900, Room Name=LivingRoom}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:38 IST" name="afterMethod" finished-at="2025-01-07T10:39:38 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:38 IST" name="beforeMethod" finished-at="2025-01-07T10:39:38 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:47 IST" name="beforeMethod" finished-at="2025-01-07T10:39:47 IST" duration-ms="7" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:47 IST" name="afterMethod" finished-at="2025-01-07T10:39:47 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:47 IST" name="processMultipleRoomTypes" data-provider="DetailsList" finished-at="2025-01-07T10:39:52 IST" duration-ms="4935" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{CarcassColourCode=, SubCategoryID=10029, section=, categoryName=Storage, subCategoryName=Study Unit, ModuleId=11106, internalId=, accessoryCode=, Room Type=LivingRoom, Furniture Type=Fitted Furniture, CarcassCode=, AliasName=DEFAULT1730969716652, ShutterFinishCode=, modulename=, height=760, CategoryID=10005, ShutterSide=, ShutterCategory=, s.no=17, ShutterColourCode=, CarcassName=, depth=450, ShutterCoreCode=, width=1200, Room Name=LivingRoom}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b]" started-at="2025-01-07T10:39:52 IST" name="afterMethod" finished-at="2025-01-07T10:39:52 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=SUCCESS method=RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAddition@3dea226b] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAddition.processMultipleRoomTypes(java.util.Map) throws java.io.IOException,org.json.simple.parser.ParseException,java.lang.InterruptedException]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-      </class> <!-- test.RoomConfigurationWithModuleAddition -->
-      <class name="test.DeleteAllRoomsInFloor">
-        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:test.DeleteAllRoomsInFloor@5e68be2]" started-at="2025-01-07T10:38:20 IST" name="beforeSuite" finished-at="2025-01-07T10:38:21 IST" duration-ms="426" status="PASS">
+    <test started-at="2025-01-30T10:44:35 IST" name="Sample Test" finished-at="2025-01-30T10:45:01 IST" duration-ms="25397">
+      <class name="test.EnvironmentalFileDownload">
+        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:test.EnvironmentalFileDownload@2cae5fa7]" started-at="2025-01-30T10:44:35 IST" name="beforeSuite" finished-at="2025-01-30T10:44:35 IST" duration-ms="220" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeSuite -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloor@5e68be2]" started-at="2025-01-07T10:38:21 IST" name="beforeMethod" finished-at="2025-01-07T10:38:21 IST" duration-ms="16" status="PASS">
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.EnvironmentalFileDownload@2cae5fa7]" started-at="2025-01-30T10:44:35 IST" name="beforeMethod" finished-at="2025-01-30T10:44:35 IST" duration-ms="16" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@2605433]]>
+                <![CDATA[org.testng.TestRunner@46ee7013]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[public void test.DeleteAllRoomsInFloor.deleteRooms()]]>
+                <![CDATA[public void test.EnvironmentalFileDownload.downloadEnvironmentalFiles()]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="deleteRooms()[pri:0, instance:test.DeleteAllRoomsInFloor@5e68be2]" started-at="2025-01-07T10:38:21 IST" name="deleteRooms" finished-at="2025-01-07T10:38:30 IST" duration-ms="9624" status="PASS">
+        <test-method signature="downloadEnvironmentalFiles()[pri:0, instance:test.EnvironmentalFileDownload@2cae5fa7]" started-at="2025-01-30T10:44:35 IST" name="downloadEnvironmentalFiles" finished-at="2025-01-30T10:44:58 IST" duration-ms="22891" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- deleteRooms -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloor@5e68be2]" started-at="2025-01-07T10:38:30 IST" name="afterMethod" finished-at="2025-01-07T10:38:30 IST" duration-ms="0" status="PASS">
+        </test-method> <!-- downloadEnvironmentalFiles -->
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.EnvironmentalFileDownload@2cae5fa7]" started-at="2025-01-30T10:44:58 IST" name="afterMethod" finished-at="2025-01-30T10:44:58 IST" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[TestResult name=deleteRooms status=SUCCESS method=DeleteAllRoomsInFloor.deleteRooms()[pri:0, instance:test.DeleteAllRoomsInFloor@5e68be2] output={null}]]]>
+                <![CDATA[[TestResult name=downloadEnvironmentalFiles status=SUCCESS method=EnvironmentalFileDownload.downloadEnvironmentalFiles()[pri:0, instance:test.EnvironmentalFileDownload@2cae5fa7] output={null}]]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[public void test.DeleteAllRoomsInFloor.deleteRooms()]]>
+                <![CDATA[public void test.EnvironmentalFileDownload.downloadEnvironmentalFiles()]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="afterSuite()[pri:0, instance:test.DeleteAllRoomsInFloor@5e68be2]" started-at="2025-01-07T10:40:51 IST" name="afterSuite" finished-at="2025-01-07T10:40:52 IST" duration-ms="1124" status="PASS">
+        <test-method is-config="true" signature="afterSuite()[pri:0, instance:test.EnvironmentalFileDownload@2cae5fa7]" started-at="2025-01-30T10:45:01 IST" name="afterSuite" finished-at="2025-01-30T10:45:01 IST" duration-ms="323" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterSuite -->
-      </class> <!-- test.DeleteAllRoomsInFloor -->
-    </test> <!-- Sample -->
+      </class> <!-- test.EnvironmentalFileDownload -->
+      <class name="test.SentEmail">
+        <test-method signature="sendEmailWithAttachedFiles()[pri:0, instance:test.SentEmail@a457c2b]" started-at="2025-01-30T10:44:58 IST" name="sendEmailWithAttachedFiles" finished-at="2025-01-30T10:45:01 IST" duration-ms="2426" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sendEmailWithAttachedFiles -->
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.SentEmail@a457c2b]" started-at="2025-01-30T10:44:58 IST" name="beforeMethod" finished-at="2025-01-30T10:44:58 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@46ee7013]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[public void test.SentEmail.sendEmailWithAttachedFiles()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beforeMethod -->
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.SentEmail@a457c2b]" started-at="2025-01-30T10:45:01 IST" name="afterMethod" finished-at="2025-01-30T10:45:01 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=sendEmailWithAttachedFiles status=SUCCESS method=SentEmail.sendEmailWithAttachedFiles()[pri:0, instance:test.SentEmail@a457c2b] output={null}]]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[public void test.SentEmail.sendEmailWithAttachedFiles()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- afterMethod -->
+      </class> <!-- test.SentEmail -->
+    </test> <!-- Sample Test -->
   </suite> <!-- Sample Test Suite -->
 </testng-results>

@@ -138,7 +138,6 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
                 shutter2.put("ShutterCategory", roomDetails.get("ShutterCategory1"));
             }
 
-            // Add Shutter 2 details to the list (only if available)
             shutterDetailsList.add(shutter2);
         }
         System.out.println(shutterDetailsList);
@@ -231,7 +230,9 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
         // Retrieve module details
         String moduleObjectId = moduleResponse.jsonPath().getString("miqModules[0].objectId");
+        String assetObjectId = moduleResponse.jsonPath().getString("assets.objectId");
         List<String> shutterObjectId = moduleResponse.jsonPath().get("miqModules[0].shuttersWithAccessory.objectId");
+        moduleService.multiTransform(projectID,floorID,roomId,assetObjectId,customZoneData, token);
 
         // check its module required internals
         Map<String, Map<String, String>> internals = moduleService.getInternals();
@@ -338,59 +339,11 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
 
     public void handleRoomCreation(String roomType, Map<String, String> zoneData) {
-        String wallpath = "";
-        String roomPath = "";
-        String customzonePath = "";
-        String filePath = "payloads";
-        switch (roomType) {
-            case "Kitchen":
-                wallpath = filePath + "/kitchenWall.json";
-                roomPath = filePath + "/kitchenRoom.json";
-                customzonePath = filePath + "/kitchenCustomZone.json";
-                break;
-            case "LivingRoom":
-                wallpath = filePath + "/livingRoomWall.json";
-                roomPath = filePath + "/livingRoom.json";
-                customzonePath = filePath + "/livingCustomZone.json";
-                break;
-            case "BedRoom":
-                wallpath = filePath + "/bedRoomWall.json";
-                roomPath = filePath + "/bedRoom.json";
-                customzonePath = filePath + "/bedRoomCustomZone.json";
-                break;
-            case "BathRoom":
-                wallpath = filePath + "/bathRoomWall.json";
-                roomPath = filePath + "/bathRoom.json";
-                customzonePath = filePath + "/bathRoomCustomZone.json";
-                break;
-            case "DeckoKitchen":
-                wallpath = filePath + "/DeckoKitchenWall.json";
-                roomPath = filePath + "/DeckoKitchenRoom.json";
-                customzonePath = filePath + "/DeckoKitchenCustomZone.json";
-                break;
-            case "DeckoLivingRoom":
-                wallpath = filePath + "/DeckoLivingRoomWall.json";
-                roomPath = filePath + "/DeckoLivingRoom.json";
-                customzonePath = filePath + "/DeckoLivingCustomZone.json";
-                break;
-            case "DeckoBedRoom":
-                wallpath = filePath + "/DeckoBedRoomWall.json";
-                roomPath = filePath + "/DeckoBedRoom.json";
-                customzonePath = filePath + "/DeckoBedRoomCustomZone.json";
-                break;
-            case "DeckoBathRoom":
-                wallpath = filePath + "/DeckoBathRoomWall.json";
-                roomPath = filePath + "/DeckoBathRoom.json";
-                customzonePath = filePath + "/DeckoBathRoomCustomZone.json";
-                break;
+        String wallpath= getWallPathBasedOnRoomType(roomType);
+        String roomPath = getRoomPathBasedOnRoomType(roomType);
+        String customzonePath = getCustomZoneFilePathBasedOnZoneType(roomType);
 
-            default:
-                ReporterFail("Unknown room type: " + roomType);
-                return; // Exit method if room type is unknown
-        }
-
-        customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
-        System.out.println("ccc : "+ customZoneData);
+     customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
         // Creating wall
         ReporterInfo("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
         Response wallResponse = roomService.createWall(projectID, floorID, token, wallpath);
@@ -404,7 +357,6 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         // Creating room
         ReporterInfo("Creating room for projectID: " + projectID + ", floorID: " + floorID);
         roomRes = roomService.createRoom(projectID, floorID, token, roomPath);
-        System.out.println("roomRes : "+  roomRes.asPrettyString());
         List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
         boolean roomFound = false;
 
@@ -466,7 +418,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/data - Kitchen.csv";
+        String csvPath = filePath;
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 

@@ -65,7 +65,6 @@ public class ModuleService {
 
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
-        System.out.println(response.asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         if(response.getStatusCode()!= 200) {
             logger.debug("Response: " + response.body().asPrettyString());
@@ -98,7 +97,6 @@ public class ModuleService {
     public Response addCustomZone(String projectId, String floorId, String roomId, JSONObject data, Map<String, String> token) {
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
-        System.out.println(data);
         Assert.assertEquals(200, response.statusCode());
         if(response.getStatusCode()!= 200) {
             logger.debug("Response: " + response.body().asPrettyString());
@@ -207,7 +205,6 @@ public class ModuleService {
         List<Map<String, Object>> shutterFamilyDetails = response.jsonPath().get();
 
         for (Map<String, Object> shutterFamily : shutterFamilyDetails) {
-            System.out.println(shutterFamily);
             String finishCode = shutterFamily.get("familyVariantId").toString();
             if (finishCode.equals(familyVariantId)) {
                 Map<String, String> result = new HashMap<>();
@@ -349,7 +346,7 @@ public class ModuleService {
                     "    \"zoffset\": 28\n" +
                     "}";
 
-            System.out.println("Payload for internal accessories: " + payload);
+//            System.out.println("Payload for internal accessories: " + payload);
 
             response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntry/" + unitEntryId + "/module/" + moduleObjectId + "/wardrobeInternal/" + wardrobeInternalId + "/wardrobeInternalAccessory", payload, token);
 
@@ -398,7 +395,7 @@ public class ModuleService {
 
         // Get color material data
         Response colorResponse = getMaterialColor("shutter", frameCode);
-        logger.info("Color response: {}", colorResponse.asPrettyString());
+//        logger.info("Color response: {}", colorResponse.asPrettyString());
 
         // Extract the color data from the response
         List<Map<String, Object>> colours = colorResponse.jsonPath().getList("data.getColour");
@@ -454,7 +451,7 @@ public class ModuleService {
 
         // Send the request and assert the response status
         logger.info("Sending request to URL: {}", url);
-        logger.debug("Payload: {}", payload);
+//        logger.debug("Payload: {}", payload);
 
         Response res = invokePostRequest(url, payload, token);
 
@@ -486,7 +483,23 @@ public class ModuleService {
 
         return multiPartShutterData;
     }
+   public void multiTransform(String projrctId, String floorId, String roomId,String moduleObjectId, JSONObject customZone, Map<String, String> token ){
+       JSONObject position = (JSONObject) customZone.get("position");
+       String x = (String) position.get("x").toString();
+       String z = (String) position.get("z").toString();
 
+       String payload = "[{\"objectId\":\"" + moduleObjectId + "\","
+               + "\"position\":{\"x\":" + x + ",\"y\":" + "0" + ",\"z\":" + z + "},"
+               + "\"rotation\":{\"x\":0,\"y\":0,\"z\":0},"
+                + "\"scale\":{\"x\":1,\"y\":1,\"z\":1}}]";
+
+         Response mutlitransformResponse = invokePutRequest(baseURl + "/api/v1.0/project/"+projrctId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/multiTransform", payload, token );
+       System.out.println(payload);
+       System.out.println(baseURl + "/api/v1.0/project/"+projrctId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/multiTransform");
+       System.out.println(mutlitransformResponse.asPrettyString());
+         Assert.assertEquals(200,mutlitransformResponse.getStatusCode());
+
+   }
     public Response multiPartShutter(String projectId, String floorId, String roomId, String unitEntryId, String moduleObjectId, List<Map<String, String>> shutterDetailsList, Map<String, String> token) {
 
         Response res = null;
@@ -860,7 +873,7 @@ public class ModuleService {
                 "}\n";
         }
 
-        System.out.println(requestBody);
+//        System.out.println(requestBody);
         response = invokePutRequest(url, requestBody, token);
         Assert.assertEquals(200, response.getStatusCode());
    return response;
@@ -886,7 +899,7 @@ public class ModuleService {
                 }
             }
         }
-        System.out.println(checkFlag);
+//        System.out.println(checkFlag);
         if (!checkFlag){
             if (shutterAccessories != null) {
                 for (Map<String, Object> shutterAccessory : shutterAccessories) {

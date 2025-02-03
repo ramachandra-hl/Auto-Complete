@@ -1,5 +1,6 @@
 package services;
 
+import configurator.BaseClass;
 import io.restassured.response.Response;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -7,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import utility.UpdateJsons;
+import utility.Utilities;
 
 import java.util.HashMap;
 import java.util.List;
@@ -24,7 +26,7 @@ import static utility.Utilities.*;
  * RoomService provides an API to manage project details, rooms, and walls.
  * This includes operations for retrieving project details, creating and deleting rooms and walls.
  */
-public class RoomService {
+public class RoomService  {
     protected final static Logger log = LoggerFactory.getLogger(RoomService.class);
     Response response;
 
@@ -57,7 +59,6 @@ public class RoomService {
     public Response createWall(String projectId, String floorId, Map<String, String> token, String fileName) {
         log.info("Creating wall for project ID: {} and floor ID: {} using file: {}", projectId, floorId, fileName);
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", fileName, token);
-        System.out.println(response.asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         log.info("Wall created successfully.");
         return response;
@@ -318,10 +319,4 @@ public class RoomService {
         }
         return updatedPayloads;
     }
-
-    public static void main(String[] args) {
-        new RoomService().createMultiRooms(11, "LivingRoom");
-        System.out.println(1111);
-    }
-
 }
