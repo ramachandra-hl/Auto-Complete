@@ -1,14 +1,11 @@
 package services;
 
-import configurator.BaseClass;
 import io.restassured.response.Response;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
-import utility.UpdateJsons;
-import utility.Utilities;
 
 import java.util.HashMap;
 import java.util.List;
@@ -221,48 +218,6 @@ public class RoomService  {
     }
 
     /**
-     * Creates a room of a specific type (e.g., LivingRoom, Kitchen) with a provided name.
-     *
-     * @param projectId The project ID where the room will be created.
-     * @param floorId The floor ID where the room will be added.
-     * @param roomType The type of room (e.g., LivingRoom, Kitchen).
-     * @param roomName The name of the room.
-     * @param token Authentication token for authorization.
-     * @return The ID of the created room.
-     */
-
-    public String createRoom(String projectId, String floorId, String roomType, String roomName, Map<String, String> token) {
-        log.info("Creating room of type: {} with name: {} for project ID: {} and floor ID: {}", roomType, roomName, projectId, floorId);
-        String filepath2 = "payloads";
-        String jsonFile = "";
-        switch (roomType) {
-            case "LivingRoom":
-                jsonFile = filepath2 + "/livingRoom.json";
-                break;
-            case "Kitchen":
-                jsonFile = filepath2 + "/kitchenRoom.json";
-                break;
-
-            case "Bedroom":
-                jsonFile = filepath2 + "/bedRoom.json";
-                break;
-
-            case "Bathroom":
-                jsonFile = filepath2 + "/bathRoom.json";
-                break;
-        }
-        Map<String, String> payload = new HashMap<>();
-        payload.put("name", roomName);
-        UpdateJsons.updatePayload(payload, jsonFile);
-
-        response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room",
-                jsonFile, token);
-        Assert.assertEquals(200, response.statusCode());
-        List<Map<String, String>> roomdetails = response.jsonPath().getList("rooms");
-        return roomdetails.get(0).get("id");
-    }
-
-    /**
      * Creates a room of a specific type (e.g., LivingRoom, Kitchen) without a specified room name.
      *
      * @param projectId The project ID where the room will be created.
@@ -311,9 +266,11 @@ public class RoomService  {
             String roomName = roomType+quotient;
             JSONObject updateRoomData = updateRoomDetails(roomName,updatedWallData,roomType);
             JSONObject updatedCustomZone = updateZoneZValueBasedOnZoneType(width,roomType);
+            JSONObject updateUnitEntry = updateZonePositionZ(width);
             updatedPayloads.put("wallPayload", updatedWallData);
             updatedPayloads.put("roomPayload", updateRoomData);
             updatedPayloads.put("customZonePayload", updatedCustomZone);
+            updatedPayloads.put("transformUnitEntry", updateUnitEntry);
             return updatedPayloads;
 
         }

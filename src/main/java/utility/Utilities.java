@@ -178,9 +178,6 @@ public class Utilities {
             roomData.put("key", uniqueKey);
             roomData.put("id", uniqueKey);
             roomData.put("name", roomName );
-//            roomDetails.forEach((key, value) -> {
-//                roomData.put(key, value);
-//            });
             for (int i = 0; i < walls.size(); i++) {
                 JSONObject wall = (JSONObject) walls.get(i);
                 JSONObject keyItem = (JSONObject) boundaries.get(i);
@@ -264,6 +261,34 @@ public class Utilities {
         return customZoneData;
     }
 
+    public static JSONObject updatePositionForTransformUnitEntry(String paramsFilePath) {
+        JSONParser jsonParser = new JSONParser();
+        JSONObject updatedZoneData = null;
+
+        try {
+            // Read position data from the params file
+            FileReader paramsFileReader = new FileReader(paramsFilePath);
+            JSONObject paramsData = (JSONObject) jsonParser.parse(paramsFileReader);
+            JSONObject paramsPosition = (JSONObject) paramsData.get("position");
+
+            // Read the constant zone file
+            FileReader constantFileReader = new FileReader("payloads/transformUnitEntry.json");
+            updatedZoneData = (JSONObject) jsonParser.parse(constantFileReader);
+
+            // Update only the position in the constant file
+            updatedZoneData.put("position", paramsPosition);
+
+            // Write updated data back to the constant file
+            UpdateJsons.writeJsonFile("payloads/transformUnitEntry.json", updatedZoneData);
+
+        } catch (Exception e) {
+            System.out.println("Error while updating position: " + e.getMessage());
+        }
+
+        return updatedZoneData;
+    }
+
+
     public static JSONObject updatePositionInCustomZone(JSONObject customZoneData, Map<String, String> zoneData) {
             for (Map.Entry<String, String> entry : zoneData.entrySet()) {
                 customZoneData.put(entry.getKey(), entry.getValue());
@@ -330,6 +355,35 @@ public class Utilities {
         return currentCustomZoneData;
     }
 
+
+    public static JSONObject updateUnitPosition(String roomType, JSONObject zoneData) {
+        JSONObject updatedZoneData = null;
+        try {
+            updatedZoneData = zoneData;
+            JSONObject position = (JSONObject) updatedZoneData.get("position");
+
+            Number currentX = (Number) position.get("x");
+            Number currentZ = (Number) position.get("z");
+
+            double[] boundaryLimits = getTargetValues(roomType);
+            double maxX = boundaryLimits[0];
+            double maxZ = boundaryLimits[1];
+            double minX = boundaryLimits[2];
+
+            double newX = currentX.longValue() + 2000;
+            if (newX > (maxX - 500)) {
+                long newZ = currentZ.longValue() + 2000;
+                newX = (minX + 1500);
+                position.put("z", newZ);
+            }
+        } catch (Exception e) {
+            System.out.println("Error updating unit position: " + e.getMessage());
+        }
+        System.out.println("updated transform data "+updatedZoneData);
+        return updatedZoneData;
+    }
+
+
     /**
      * Retrieves the target boundary values for a given room category.
      *
@@ -337,24 +391,7 @@ public class Utilities {
      * @return An array containing boundary values [maxBoundaryX, maxBoundaryZ, minBoundaryX].
      */
     public static double[] getTargetValues(String roomCategory) {
-        String wallFilePath = "";
-
-        switch (roomCategory) {
-            case "Kitchen":
-                wallFilePath = "payloads/kitchenWall.json";
-                break;
-            case "LivingRoom":
-                wallFilePath = "payloads/livingRoomWall.json";
-                break;
-            case "BedRoom":
-                wallFilePath = "payloads/bedRoomWall.json";
-                break;
-            case "BathRoom":
-                wallFilePath = "payloads/bathRoomWall.json";
-                break;
-            default:
-                throw new IllegalArgumentException("Unknown room type: " + roomCategory);
-        }
+        String wallFilePath = getWallPathBasedOnRoomType(roomCategory);
 
         JSONParser jsonParser = new JSONParser();
         try {
@@ -423,7 +460,7 @@ public class Utilities {
     public static JSONObject updateZoneZValueBasedOnZoneType(int distance, String roomType) {
         String filePath = getCustomZoneFilePathBasedOnZoneType(roomType);
         JSONParser jsonParser = new JSONParser();
-        JSONObject updatedCustomZone = new JSONObject();  // Initialize updatedCustomZone
+        JSONObject updatedCustomZone = new JSONObject();
 
         try {
             FileReader readerCustomZone = new FileReader(filePath);
@@ -444,6 +481,32 @@ public class Utilities {
 
         return updatedCustomZone;
     }
+
+    public static JSONObject updateZonePositionZ(int distance) {
+        String filePath = "payloads/transformUnitEntry.json";
+        JSONParser jsonParser = new JSONParser();
+        JSONObject updatedZoneData = new JSONObject();  // Initialize updatedZoneData
+
+        try {
+            FileReader zoneFileReader = new FileReader(filePath);
+            JSONObject zoneData = (JSONObject) jsonParser.parse(zoneFileReader);
+
+            // Get the position and update the Z value
+            JSONObject position = (JSONObject) zoneData.get("position");
+            Number currentZ = (Number) position.get("z");
+            position.put("z", currentZ.doubleValue()+ distance);
+
+            // Update zoneData with the new position
+            updatedZoneData.putAll(zoneData);  // Adding all key-value pairs from zoneData
+            updatedZoneData.put("position", position);
+
+        } catch (Exception e) {
+            System.out.println("Error while updating zone Z position: " + e);
+        }
+
+        return updatedZoneData;
+    }
+
 
     public static String getWallPathBasedOnRoomType(String roomType) {
         String filePath = "";
@@ -542,6 +605,7 @@ public class Utilities {
                 break;
              case "deckobathroom":
                  filePath ="payloads/DeckoBathRoomCustomZone.json";
+                 break;
             default:
                 throw new IllegalArgumentException("Invalid zone type: " + roomType);
         }

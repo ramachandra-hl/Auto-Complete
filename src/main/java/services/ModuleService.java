@@ -8,6 +8,7 @@ import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import utility.UpdateJsons;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -97,6 +98,7 @@ public class ModuleService {
     public Response addCustomZone(String projectId, String floorId, String roomId, JSONObject data, Map<String, String> token) {
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
+        System.out.println(data);
         Assert.assertEquals(200, response.statusCode());
         if(response.getStatusCode()!= 200) {
             logger.debug("Response: " + response.body().asPrettyString());
@@ -109,6 +111,86 @@ public class ModuleService {
 
         String payload = "{\r\n" + "	\"modules\": [\r\n" + "		{\r\n" + "			\"moduleObjectId\": \"" + payloadData.get("moduleObjectId") + "\",\r\n" + "			\"carcassMaterial\": {\r\n" + "				\"carcassName\": \"" + payloadData.get("carcassName") + "\",\r\n" + "				\"carcassCode\": \"" + payloadData.get("carcassCode") + "\",\r\n" + "				\"carcassColourCode\": \"" + payloadData.get("carcassColourCode") + "\",\r\n" + "				\"carcassColourImage\": \"" + payloadData.get("carcassColourImage") + "\",\r\n" + "				\"carcassColourName\": \"" + payloadData.get("carcassColourName") + "\",\r\n" + "				\"carcassMaterialId\": \"" + payloadData.get("carcassMaterialId") + "\",\r\n" + "				\"carcassMirrorData\": {\r\n" + "					\"meshId\": null,\r\n" + "					\"position\": {\r\n" + "						\"x\": 0,\r\n" + "						\"y\": 0,\r\n" + "						\"z\": 0\r\n" + "					},\r\n" + "					\"rotation\": {\r\n" + "						\"x\": 0,\r\n" + "						\"y\": 0,\r\n" + "						\"z\": 0\r\n" + "					}\r\n" + "				}\r\n" + "			}\r\n" + "		}\r\n" + "	]\r\n" + "}";
         return response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/carcass", payload, token);
+    }
+
+
+    public Response translateZoneAndModule(String projectId, String floorId, String roomId, String objectId, String moduleObjectId,String xPosition, String zPosition, Map<String, String> token){
+        String payload = "{"
+                + "\"multiPositionInput\":{"
+                + "\"objectId\":\""+objectId+"\","
+                + "\"position\":{"
+                + "\"x\":\""+xPosition+"\","
+                + "\"y\":0,"
+                + "\"z\":\""+zPosition+"\""
+                + "},"
+                + "\"rotation\":{"
+                + "\"x\":0,"
+                + "\"y\":0,"
+                + "\"z\":0"
+                + "},"
+                + "\"scale\":{"
+                + "\"x\":1,"
+                + "\"y\":1,"
+                + "\"z\":1"
+                + "}"
+                + "},"
+                + "\"translations\":[{"
+                + "\"moduleObjectId\":\""+moduleObjectId+"\","
+                + "\"position\":{"
+                + "\"x\":0,"
+                + "\"y\":0,"
+                + "\"z\":0"
+                + "},"
+                + "\"rotate\":{"
+                + "\"x\":0,"
+                + "\"y\":0,"
+                + "\"z\":0"
+                + "},"
+                + "\"scale\":{"
+                + "\"x\":1,"
+                + "\"y\":1,"
+                + "\"z\":1"
+                + "}"
+                + "}]"
+                + "}";
+     response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/"+floorId+"/room/"+roomId+"/customzone/"+objectId+"/translateZoneAndModule", payload, token);
+     Assert.assertEquals(200, response.getStatusCode());
+        System.out.println("translate  "+payload);
+     return response;
+    }
+
+    public Response updateDimension(String projectId, String floorId, String roomId,String unitEntryId, String width, String length, String height, Map<String, String> token){
+        String payload = "{" +
+                "\"width\": " + width + "," +
+                "\"length\": " + length + "," +
+                "\"height\": " + height + "}";
+
+        response = invokePutRequest(baseURl +  "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+unitEntryId+"/dimension", payload, token);
+        Assert.assertEquals(200, response.getStatusCode());
+        return response;
+    }
+
+
+
+    public Response updateCounterTopSkirting(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String zoneId, String moduleId, String skirtingType, String skirtingHeight, String skirtingWidth, String skirtingModuleId, Map<String, String> token ){
+Response updateSkirtingResponse = null;
+   Response checkResponse = checkWoodenSkirtingApplicable(categoryId,subCategoryId,zoneId,skirtingWidth,skirtingModuleId,moduleId);
+   if (checkResponse.asPrettyString().equalsIgnoreCase("true")) {
+       String payload = "{"
+               + "\"skirtingWidths\":[{"
+               + "\"moduleId\":\"" + skirtingModuleId + "\","
+               + "\"dimension\":\"" + skirtingHeight + " X 18 X" + skirtingWidth + "\","
+               + "\"position\":{\"x\":200,\"y\":54,\"z\":185.20949999999993},"
+               + "\"orientation\":{\"x\":0,\"y\":0,\"z\":1.5707963267948966}"
+               + "}],"
+               + "\"countertopDimensions\":[]"
+               + "}";
+
+       updateSkirtingResponse = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitentry/" + zoneId + "/countertopskirting", payload, token);
+       System.out.println(updateSkirtingResponse.asPrettyString());
+       Assert.assertEquals(200, updateSkirtingResponse.getStatusCode());
+   }
+        return updateSkirtingResponse;
     }
 
 
@@ -483,7 +565,7 @@ public class ModuleService {
 
         return multiPartShutterData;
     }
-   public void multiTransform(String projrctId, String floorId, String roomId,String moduleObjectId, JSONObject customZone, Map<String, String> token ){
+   public void multiTransform(String projectId, String floorId, String roomId,String moduleObjectId, JSONObject customZone, Map<String, String> token ){
        JSONObject position = (JSONObject) customZone.get("position");
        String x = (String) position.get("x").toString();
        String z = (String) position.get("z").toString();
@@ -493,13 +575,28 @@ public class ModuleService {
                + "\"rotation\":{\"x\":0,\"y\":0,\"z\":0},"
                 + "\"scale\":{\"x\":1,\"y\":1,\"z\":1}}]";
 
-         Response mutlitransformResponse = invokePutRequest(baseURl + "/api/v1.0/project/"+projrctId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/multiTransform", payload, token );
-       System.out.println(payload);
-       System.out.println(baseURl + "/api/v1.0/project/"+projrctId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/multiTransform");
-       System.out.println(mutlitransformResponse.asPrettyString());
+         Response mutlitransformResponse = invokePutRequest(baseURl + "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/multiTransform", payload, token );
+       System.out.println(baseURl + "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/multiTransform");
          Assert.assertEquals(200,mutlitransformResponse.getStatusCode());
 
    }
+
+    public void transformUnitEntry(String projectId, String floorId, String roomId,String moduleObjectId, JSONObject unitEntrydata, Map<String, String> token ){
+
+
+        File payload =  new File("payloads/transformUnitEntry.json");
+//                "{\"position\":{\"x\":" + x + ",\"y\":" + "0" + ",\"z\":" + z + "},"
+//                            + "\"rotation\":{\"x\":0,\"y\":0,\"z\":0},"
+//                            + "\"scale\":{\"x\":1,\"y\":1,\"z\":1}}";
+
+        Response transformUnitEntryResponse = invokePutRequest(baseURl + "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+moduleObjectId+"/transform", unitEntrydata.toString(), token );
+        System.out.println(baseURl + "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+moduleObjectId+"/transform");
+        System.out.println(transformUnitEntryResponse.asPrettyString());
+        Assert.assertEquals(200,transformUnitEntryResponse.getStatusCode());
+
+    }
+
+
     public Response multiPartShutter(String projectId, String floorId, String roomId, String unitEntryId, String moduleObjectId, List<Map<String, String>> shutterDetailsList, Map<String, String> token) {
 
         Response res = null;

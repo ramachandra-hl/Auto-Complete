@@ -316,4 +316,19 @@ public class SynapseService {
         System.out.println("url : " + synapseUrl + "/graphql");
         return response;
     }
+
+    public static Response checkWoodenSkirtingApplicable(String categoryId, String subCategoryId, String zoneId, String moduleWidth, String skirtingModuleId, String moduleId) {
+        String payload = "{"
+                + "\"categoryId\":" + categoryId + ","
+                + "\"subCategoryId\":" + subCategoryId + ","
+                + "\"zoneCode\":\"" + zoneId + "\","
+                + "\"modulesWithWidth\":[{\"moduleId\":\"" + moduleId + "\",\"width\":\"" + moduleWidth + "\"}],"
+                + "\"skirtingModuleId\":\"" + skirtingModuleId + "\""
+                + "}";
+        System.out.println(payload);
+        Response response = invokePostRequest(synapseUrl + "/unitEntry/checkWoodenSkirtingApplicable?orderProfileType=" + orderProfileType, payload);
+        System.out.println("Skirting checking response: " + response.asString());
+
+        return response;
+    }
 }

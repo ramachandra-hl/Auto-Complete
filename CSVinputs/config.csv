@@ -7,7 +7,7 @@ modulesInRoom,2
 
 senderEmail,ramachandra.hlc@homelane.com
 gmail.app.password,ddcimczlmpvalrvq
-2DDRequired,TRUE
+2DDRequired,FALSE
 emailContent,"Hi Team, please find the attached files, kindly validate and share the reports."
 emailSubject,ticketName
 toEmails,"ramachanndra2001@gmail.com,civilramachandra2001@gmail.com"
