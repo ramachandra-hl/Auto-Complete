@@ -16,7 +16,7 @@ public class UIBaseClass extends BaseClass {
 
     @BeforeClass
     public void setUp() {
-        if (TwoddRequired.equals("false")){
+        if (TwoddRequired.equalsIgnoreCase("false")){
             return;
         }
         String browser = PropertiesReader.browser;

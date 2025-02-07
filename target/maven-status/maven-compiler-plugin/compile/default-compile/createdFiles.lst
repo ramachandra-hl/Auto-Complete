@@ -12,6 +12,8 @@ pageObject\DesignerPage.class
 services\ModuleService.class
 services\RoasterService.class
 services\UrlService.class
+services\DefaultSettingsService.class
+services\NucleusServices.class
 pageObject\FloorPlannerPage.class
 reporter\ExtentManager.class
 pageObject\UIUtilities.class

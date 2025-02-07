@@ -1,5 +1,5 @@
-# Created at 2024-11-27T15:13:09.472
-org.apache.maven.surefire.api.testset.TestSetFailedException: Suite file C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\roomWithModules.xml\xmlFiles is not a valid file
+# Created at 2025-02-05T14:17:22.701
+org.apache.maven.surefire.api.testset.TestSetFailedException: Suite file C:\Users\ramachandra.hlc_home\Documents\HomeLane_IntelliJ\AutoQA-Complete\src\test\resources\default-testng.xml is not a valid file
 	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.locateTestSets(TestNGXmlTestSuite.java:89)
 	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:112)
 	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)

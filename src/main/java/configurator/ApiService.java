@@ -153,7 +153,29 @@ public class ApiService {
                 .response();
     }
 
+    public static Response invokePutRequest(String url,JSONObject payload, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .body(payload)
+                .when()
+                .put(url)
+                .then()
+                .extract()
+                .response();
+    }
+
     public static Response invokePutRequest(String url, String jsonPayload, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(jsonPayload)
+                .when()
+                .put(url)
+                .then()
+                .extract()
+                .response();
+    }
+    public static Response invokePutRequest(String url, File jsonPayload, Map<String, String> headers) {
         return given()
                 .headers(headers)
                 .contentType("application/json")

@@ -29,7 +29,7 @@ public class SentEmail extends TestConfig {
 
         // Get attachments
         List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
-      if (TwoddRequired.equals("TRUE")) {
+      if (TwoddRequired.equalsIgnoreCase("TRUE")) {
           attachments.add(new File("2DImageLinks.txt"));
       }
         String msgBody = emailContent;
