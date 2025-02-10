@@ -264,9 +264,11 @@ public class RoomService  {
             int width = 15000 * quotient;
             JSONArray updatedWallData  =updateWallDataInYAxis(width,roomType);
             String roomName = roomType+quotient;
-            JSONObject updateRoomData = updateRoomDetails(roomName,updatedWallData,roomType);
+            JSONObject updateRoomData = updateRoomPayloadBasedOnWallPayload(roomName,updatedWallData,roomType);
             JSONObject updatedCustomZone = updateZoneZValueBasedOnZoneType(width,roomType);
             JSONObject updateUnitEntry = updateZonePositionZ(width);
+
+
             updatedPayloads.put("wallPayload", updatedWallData);
             updatedPayloads.put("roomPayload", updateRoomData);
             updatedPayloads.put("customZonePayload", updatedCustomZone);
