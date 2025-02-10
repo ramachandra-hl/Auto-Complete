@@ -17,6 +17,7 @@ import java.util.*;
 
 import static utility.PropertiesReader.modulesInRoom;
 import static utility.Utilities.*;
+import static utility.Utilities.getTopLeftCoordinateFromWallPayloadPath;
 
 
 public class RoomConfigurationWithModuleAddition extends TestConfig {
@@ -30,13 +31,17 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     Response roomRes;
     String zoneId = "";
     Map<String, Integer> roomTypeCounters = new HashMap<>();
+    private static double[] TopLeftRoomCoordinates;
+
+
     @Test(dataProvider = "DetailsList")
     void processMultipleRoomTypes(Map<String, String> roomDetails) throws IOException, ParseException, InterruptedException {
+        System.out.println("roomDetails " + roomDetails);
         // Declare variables for room details
         String roomType = null;
         String roomName = null;
 
-// Declare variables for module and dimension details
+        // Declare variables for module and dimension details
         String moduleId = null;
         String width = null;
         String depth = null;
@@ -44,14 +49,14 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         String categoryId = null;
         String subCategoryId = null;
 
-// Declare variables for carcass and shutter details
+        // Declare variables for carcass and shutter details
         String carcassCode = null;
         String carcassName = null;
         String carcassColour = null;
         String shutterCategory = null;
         List<Map<String, String>> shutterDetailsList = new ArrayList<>();
 
-// Declare variables for internal data
+        // Declare variables for internal data
         String internalId = null;
         String section = null;
         String accessoryCode = null;
@@ -60,7 +65,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         String skirtingType = null;
         String skirtingHeight = null;
         String skirtingModuleId = null;
-// Extract room details
+        // Extract room details
         if (isNonEmpty(roomDetails, "Room Type")) {
             roomType = roomDetails.get("Room Type");
             roomParams.put("roomType", roomType);
@@ -70,7 +75,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
             roomParams.put("name", roomName);
         }
 
-// Extract module and dimension details
+        // Extract module and dimension details
         if (isNonEmpty(roomDetails, "ModuleId")) {
             moduleId = roomDetails.get("ModuleId");
         }
@@ -90,7 +95,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
             subCategoryId = roomDetails.get("SubCategoryID");
         }
 
-// Extract carcass and shutter details
+       // Extract carcass and shutter details
         if (isNonEmpty(roomDetails, "CarcassCode")) {
             carcassCode = roomDetails.get("CarcassCode");
         }
@@ -104,7 +109,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
             shutterCategory = roomDetails.get("ShutterCategory");
         }
 
-// Extracting shutter 1 details (always present)
+        // Extracting shutter 1 details (always present)
         Map<String, String> shutter1 = new HashMap<>();
         if (isNonEmpty(roomDetails, "ShutterFinishCode")) {
             shutter1.put("ShutterFinishCode", roomDetails.get("ShutterFinishCode"));
@@ -122,10 +127,10 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
             shutter1.put("ShutterCategory", roomDetails.get("ShutterCategory"));
         }
 
-// Add Shutter 1 details to the list (always present)
+       // Add Shutter 1 details to the list (always present)
         shutterDetailsList.add(shutter1);
 
-// Check if Shutter 2 details are present (check for "1" suffixed keys)
+         // Check if Shutter 2 details are present (check for "1" suffixed keys)
         if (isNonEmpty(roomDetails, "ShutterCoreCode1")) {
             Map<String, String> shutter2 = new HashMap<>();
             if (isNonEmpty(roomDetails, "ShutterFinishCode1")) {
@@ -146,9 +151,9 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
             shutterDetailsList.add(shutter2);
         }
-        System.out.println(shutterDetailsList);
 
-// Prepare zone data
+
+    // Preparing zone data
         Map<String, String> zoneData = new HashMap<>();
         if (isNonEmpty(roomDetails, "CategoryID")) {
             zoneData.put("categoryId", categoryId);
@@ -156,14 +161,13 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         if (isNonEmpty(roomDetails, "SubCategoryID")) {
             zoneData.put("subCategoryId", subCategoryId);
         }
-        if (isNonEmpty(roomDetails, "categoryName")) {
-            zoneData.put("categoryName", roomDetails.get("categoryName"));
+        if (isNonEmpty(roomDetails, "CategoryName")) {
+            zoneData.put("categoryName", roomDetails.get("CategoryName"));
         }
-        if (isNonEmpty(roomDetails, "subCategoryName")) {
-            zoneData.put("subCategoryName", roomDetails.get("subCategoryName"));
+        if (isNonEmpty(roomDetails, "SubCategoryName")) {
+            zoneData.put("subCategoryName", roomDetails.get("SubCategoryName"));
         }
-
-// Internal data
+     // Internal data
         if (isNonEmpty(roomDetails, "internalId")) {
             internalId = roomDetails.get("internalId");
         }
@@ -200,16 +204,18 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
             if (listOfRooms.containsKey(roomType)) {
                 System.out.println(listOfRooms.get(roomType));
                 roomId = listOfRooms.get(roomType);
-                customZoneData = updatePositionInModule(roomType, listOfCustomZonesData.get(roomType), zoneData);
+                customZoneData = updatePositionOfModule(roomType, listOfCustomZonesData.get(roomType), zoneData);
             } else {
                 handleRoomCreation(roomType, zoneData);
+
             }
         }
 
+        JSONObject UpdatedZoneBasedOnTopLeftCorner = updateCustomZoneDataBasedOnTopLeftRoomCorner(customZoneData, TopLeftRoomCoordinates);
         // Add custom zone
         ReporterInfo("Adding custom zone for room ID: " + roomId);
-        Response zoneResponse = moduleService.addCustomZone(projectID, floorID, roomId, customZoneData, token);
-        System.out.println("CD "+ customZoneData);
+        Response zoneResponse = moduleService.addCustomZone(projectID, floorID, roomId, UpdatedZoneBasedOnTopLeftCorner, token);
+
         if (zoneResponse.getStatusCode() == 200) {
             zoneId = zoneResponse.jsonPath().getString("objectId");
             ReporterPass("Custom zone added successfully with ID: " + zoneId);
@@ -243,13 +249,14 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
             ReporterFail("Failed to add module. Status code: " + moduleResponse.getStatusCode());
         }
 
+
         // Retrieve module details
         String moduleobjectId = moduleResponse.jsonPath().getString("objectId");
         String moduleObjectId = moduleResponse.jsonPath().getString("miqModules[0].objectId");
         String assetObjectId = moduleResponse.jsonPath().getString("assets.objectId");
         List<String> shutterObjectId = moduleResponse.jsonPath().get("miqModules[0].shuttersWithAccessory.objectId");
-        moduleService.updateCounterTopSkirting(projectID,floorID,roomId,categoryId,subCategoryId,moduleobjectId,moduleId,skirtingType,skirtingHeight,width,skirtingModuleId,token);
-        moduleService.updateDimension(projectID,floorID,roomId,moduleobjectId,width,depth,height,token);
+        moduleService.updateCounterTopSkirting(projectID, floorID, roomId, categoryId, subCategoryId, moduleobjectId, moduleId, skirtingType, skirtingHeight, width, skirtingModuleId, token);
+        moduleService.updateDimension(projectID, floorID, roomId, moduleobjectId, width, depth, height, token);
         // check its module required internals
         Map<String, Map<String, String>> internals = moduleService.getInternals();
         if (internals.keySet().contains(moduleId)) {
@@ -352,19 +359,22 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     }
 
 
-    public void handleRoomCreation(String roomType, Map<String, String> zoneData) {
-        String wallpath= getWallPathBasedOnRoomType(roomType);
+    public void handleRoomCreation(String roomType, Map<String, String> zoneData) throws IOException {
+        String wallpath = getWallPathBasedOnRoomType(roomType);
         String roomPath = getRoomPathBasedOnRoomType(roomType);
         JSONParser jsonParser = new JSONParser();
         JSONObject roomData = null;
         try {
             FileReader readerRoom = new FileReader(roomPath);
-             roomData = (JSONObject) jsonParser.parse(readerRoom);
-        }catch (Exception e){}
+            roomData = (JSONObject) jsonParser.parse(readerRoom);
+        } catch (Exception e) {
+        }
         String roomName = roomData.get("name").toString();
         String customzonePath = getCustomZoneFilePathBasedOnZoneType(roomType);
 
-     customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
+        customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
+
+        TopLeftRoomCoordinates = getTopLeftCoordinateFromWallPayloadPath(wallpath);
         // Creating wall
         ReporterInfo("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
         Response wallResponse = roomService.createWall(projectID, floorID, token, wallpath);
@@ -399,11 +409,16 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
     public void handleMultiRoomCreation(String roomType, int count, Map<String, String> zoneData) {
         Map<String, Object> payloads = roomService.createMultiRooms(count, roomType);
+
         JSONObject roomPayload = (JSONObject) payloads.get("roomPayload");
         JSONArray wallPayload = (JSONArray) payloads.get("wallPayload");
         JSONObject zonePayload = (JSONObject) payloads.get("customZonePayload");
+
+
         String roomName = roomPayload.get("name").toString();
         customZoneData = Utilities.updatePositionInCustomZone(zonePayload, zoneData);
+
+        TopLeftRoomCoordinates = getTopmostLeftCoordinatesFromWallpayload(wallPayload);
 
         // Creating wall
         ReporterInfo("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
@@ -438,7 +453,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/data - Kitchen.csv";
+        String csvPath = "CSVinputs/testData1.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 

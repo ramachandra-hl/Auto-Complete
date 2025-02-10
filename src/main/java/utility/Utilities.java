@@ -1,5 +1,6 @@
 package utility;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
@@ -7,6 +8,8 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+
+
 
 import java.io.*;
 import java.text.SimpleDateFormat;
@@ -22,12 +25,13 @@ import static io.restassured.RestAssured.given;
  */
 public class Utilities {
 
+
     /**
      * Generates a random 7-digit number and returns it as a formatted string prefixed with "387".
      *
      * @return A randomly generated phone number with the "387" prefix and 6 random digits.
      */
-    public static String getRandomnumber() {
+    public static String getRandomNumber() {
         Random rnd = new Random();
         int number = rnd.nextInt(9999999);
         return "387" + String.format("%06d", number);
@@ -41,7 +45,7 @@ public class Utilities {
     public static String getValidPhoneNumber() {
         String num = "";
         for (int i = 0; i < 100; i++) {
-            num = getRandomnumber();
+            num = getRandomNumber();
             if (validatePhoneNumber(num))
                 break;
         }
@@ -162,44 +166,131 @@ public class Utilities {
      * Updates room details and assigns a unique key, then adds the provided wall data.
      *
      * @param roomName A roomName contains updatedRoomName.
-     * @param walls       A JSONArray containing wall data.
+     * @param wallPayload       A JSONArray containing wall data.
      * @return The updated room data as a JSONObject.
      * @throws IOException If there is an issue reading the room JSON file.
      */
-    public static JSONObject updateRoomDetails(String roomName, JSONArray walls, String roomType)  {
+
+    public static JSONObject updateRoomPayloadBasedOnWallPayload(String roomName, JSONArray wallPayload, String roomType) {
         JSONParser jsonParser = new JSONParser();
         String uniqueKey = generateUniqueKeyAndID();
         String filePath = getRoomPathBasedOnRoomType(roomType);
-        JSONObject updatedRoomData = null;
+        JSONObject updatedRoomPayloadData = null;
+
         try {
             FileReader readerRoom = new FileReader(filePath);
             JSONObject roomData = (JSONObject) jsonParser.parse(readerRoom);
-            JSONArray boundaries = (JSONArray) roomData.get("boundaryWalls");
+
+            // Update room properties
             roomData.put("key", uniqueKey);
             roomData.put("id", uniqueKey);
-            roomData.put("name", roomName );
-            for (int i = 0; i < walls.size(); i++) {
-                JSONObject wall = (JSONObject) walls.get(i);
-                JSONObject keyItem = (JSONObject) boundaries.get(i);
-                String wallKey = (String) wall.get("key");
-                keyItem.put("key", wallKey);
+            roomData.put("name", roomName);
+
+            // Update wallPayload with details from the provided wallPayload array
+            JSONArray updatedWalls = new JSONArray();
+            JSONArray updatedBoundaryWalls = new JSONArray();
+
+            for (int i = 0; i < wallPayload.size(); i++) {
+                JSONObject wall = (JSONObject) wallPayload.get(i);
+                updatedWalls.add(wall);
+
+                // Create boundary wall entry
+                JSONObject boundaryWall = new JSONObject();
+                boundaryWall.put("key", wall.get("key"));
+                boundaryWall.put("direction", 1); // Assuming direction remains unchanged
+                updatedBoundaryWalls.add(boundaryWall);
             }
-            roomData.put("boundaryWalls", boundaries);
-            updatedRoomData = roomData;
+
+            // Update room with new wallPayload and boundary wallPayload
+            roomData.put("wallPayload", updatedWalls);
+            roomData.put("boundaryWalls", updatedBoundaryWalls);
+
+            updatedRoomPayloadData = roomData;
         } catch (Exception e) {
             System.out.println(e);
         }
-        return updatedRoomData;
+        return updatedRoomPayloadData;
     }
 
-    /**
-     * Updates position data in a module with the provided position and zone data.
-     *
-     * @param position The position value to update.
-     * @param zoneData A map containing zone data to update.
-     * @return The updated custom zone data as a JSONObject.
-     */
-    public static JSONObject updatePositionInModule(int position, Map<String, String> zoneData) {
+    public static JSONObject updateCustomZoneDataBasedOnTopLeftRoomCorner(JSONObject customZoneData, double[] TopLeftRoomCoordinates) {
+        if (TopLeftRoomCoordinates == null || TopLeftRoomCoordinates.length < 2) {
+            throw new IllegalArgumentException("TopLeftRoomCoordinates must have at least two elements (x, z)");
+        }
+
+        JSONObject position = (JSONObject) customZoneData.get("position");
+        if (position == null) {
+            position = new JSONObject();
+        }
+
+        // Update x and z with TopLeftRoomCoordinates
+        position.put("x", TopLeftRoomCoordinates[0]);
+        position.put("z", TopLeftRoomCoordinates[1]);
+
+        // Keep y as it is
+        position.put("y", position.getOrDefault("y", 0.0));
+
+        // Update the main object
+        customZoneData.put("position", position);
+
+        return customZoneData;
+    }
+
+    public static JSONObject updateTransformPayloadBasedOnTopLeftRoomCoordinate(double[] globalTopLeftCoordinates) {
+        JSONParser jsonParser = new JSONParser();
+        String transformPayloadPath = "payloads/transform.json";
+
+        try (FileReader transformReader = new FileReader(transformPayloadPath)) {
+            // Parse the JSON file
+            JSONObject transformData = (JSONObject) jsonParser.parse(transformReader);
+
+            // Create a new position object
+            JSONObject position = new JSONObject();
+            position.put("x", globalTopLeftCoordinates[0]);  // Set x coordinate
+            position.put("y", 0);                            // Default y coordinate
+            position.put("z", globalTopLeftCoordinates[1]);  // Set z coordinate
+
+            // Update the transformData with the new position
+            transformData.put("position", position);
+
+            return transformData;  // Return updated transform JSON
+        } catch (IOException | ParseException e) {
+            throw new RuntimeException("Error reading or parsing transform.json: " + e.getMessage(), e);
+        }
+    }
+
+
+        public static JSONObject updateTransformPayloadBasedOnZonePosition(JSONObject customZoneData) {
+        JSONParser jsonParser = new JSONParser();
+        String transformPayloadPath = "payloads/transform.json";
+
+        try (FileReader transformReader = new FileReader(transformPayloadPath)) {
+            // Parse the JSON file
+            JSONObject transformData = (JSONObject) jsonParser.parse(transformReader);
+
+            // Extract position from customZoneData
+            JSONObject positionBounds = (JSONObject) customZoneData.get("position");
+
+            // Ensure positionBounds is not null before updating
+            if (positionBounds != null) {
+                transformData.put("position", positionBounds);
+            } else {
+                throw new RuntimeException("Missing 'position' key in customZoneData");
+            }
+
+            return transformData;  // Return updated transform JSON
+        } catch (IOException | ParseException e) {
+            throw new RuntimeException("Error reading or parsing transform.json: " + e.getMessage(), e);
+        }
+    }
+
+        /**
+         * Updates position data in a module with the provided position and zone data.
+         *
+         * @param position The position value to update.
+         * @param zoneData A map containing zone data to update.
+         * @return The updated custom zone data as a JSONObject.
+         */
+    public static JSONObject updatePositionOfModule(int position, Map<String, String> zoneData) {
         JSONParser jsonParser = new JSONParser();
         String filePath = "payloads/customZone.json";
         JSONObject customZoneData = null;
@@ -219,6 +310,8 @@ public class Utilities {
         return customZoneData;
     }
 
+
+
     /**
      * Updates position data in a custom zone based on the provided custom zone and zone data.
      *
@@ -226,7 +319,7 @@ public class Utilities {
      * @param zoneData   A map containing the zone data to update.
      * @return The updated custom zone data as a JSONObject.
      */
-    public static JSONObject updatePositionInModule(JSONObject customzone, Map<String, String> zoneData) {
+    public static JSONObject updatePositionOfModule(JSONObject customzone, Map<String, String> zoneData) {
         JSONObject customZoneData = null;
         try {
             customZoneData = customzone;
@@ -272,14 +365,14 @@ public class Utilities {
             JSONObject paramsPosition = (JSONObject) paramsData.get("position");
 
             // Read the constant zone file
-            FileReader constantFileReader = new FileReader("payloads/transformUnitEntry.json");
+            FileReader constantFileReader = new FileReader("payloads/transform.json");
             updatedZoneData = (JSONObject) jsonParser.parse(constantFileReader);
 
             // Update only the position in the constant file
             updatedZoneData.put("position", paramsPosition);
 
             // Write updated data back to the constant file
-            UpdateJsons.writeJsonFile("payloads/transformUnitEntry.json", updatedZoneData);
+            UpdateJsons.writeJsonFile("payloads/transform.json", updatedZoneData);
 
         } catch (Exception e) {
             System.out.println("Error while updating position: " + e.getMessage());
@@ -309,7 +402,7 @@ public class Utilities {
         switch (roomCategory) {
             case "Kitchen":
             case "LivingRoom":
-                resultingCustomZone = updatePositionInModule(roomCategory, customZoneData, additionalZoneData);
+                resultingCustomZone = updatePositionOfModule(roomCategory, customZoneData, additionalZoneData);
                 break;
             case "BedRoom":
                 break;
@@ -327,7 +420,7 @@ public class Utilities {
      * @param additionalZoneData Additional data to update in the custom zone.
      * @return The updated custom zone data as a JSONObject.
      */
-    public static JSONObject updatePositionInModule(String roomCategory, JSONObject customZoneData, Map<String, String> additionalZoneData) {
+    public static JSONObject updatePositionOfModule(String roomCategory, JSONObject customZoneData, Map<String, String> additionalZoneData) {
         JSONObject currentCustomZoneData = null;
         try {
             currentCustomZoneData = customZoneData;
@@ -335,6 +428,7 @@ public class Utilities {
             Number currentPositionX = (Number) positionBounds.get("x");
             Number currentPositionZ = (Number) positionBounds.get("z");
             double[] targetPositionValues = getTargetValues(roomCategory);
+            //endPointX, startPointY, startPointX
             double maxBoundaryX = targetPositionValues[0];
             double maxBoundaryZ = targetPositionValues[1];
             double minBoundaryX = targetPositionValues[2];
@@ -354,6 +448,8 @@ public class Utilities {
         }
         return currentCustomZoneData;
     }
+
+
 
 
     public static JSONObject updateUnitPosition(String roomType, JSONObject zoneData) {
@@ -433,7 +529,7 @@ public class Utilities {
             JSONArray newWallData = new JSONArray();
             FileReader readerWall = new FileReader(filePath);
             JSONArray wallData = (JSONArray) jsonParser.parse(readerWall);
-
+            System.out.println("wallData-> "+wallData);
             // Process each wall data
             wallData.forEach(value -> {
                 JSONObject eachWall = (JSONObject) value;
@@ -450,7 +546,7 @@ public class Utilities {
                 startPoint.put("y", ys + width);
                 newWallData.add(eachWall);
             });
-
+            System.out.println("new wallData"+newWallData);
             return newWallData;
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -483,7 +579,7 @@ public class Utilities {
     }
 
     public static JSONObject updateZonePositionZ(int distance) {
-        String filePath = "payloads/transformUnitEntry.json";
+        String filePath = "payloads/transform.json";
         JSONParser jsonParser = new JSONParser();
         JSONObject updatedZoneData = new JSONObject();  // Initialize updatedZoneData
 
@@ -505,6 +601,54 @@ public class Utilities {
         }
 
         return updatedZoneData;
+    }
+    public static double[] getTopmostLeftCoordinatesFromWallpayload(JSONArray wallPayload) {
+        double minX = Double.MAX_VALUE;
+        double minY = Double.MAX_VALUE;
+
+        for (Object obj : wallPayload) {
+            JSONObject wall = (JSONObject) obj;
+
+            JSONObject startPoint = (JSONObject) wall.get("startPoint");
+            JSONObject endPoint = (JSONObject) wall.get("endPoint");
+
+            double startX = Double.parseDouble(startPoint.get("x").toString());
+            double startY = Double.parseDouble(startPoint.get("y").toString());
+            double endX = Double.parseDouble(endPoint.get("x").toString());
+            double endY = Double.parseDouble(endPoint.get("y").toString());
+
+            // Find the smallest x and y values
+            minX = Math.min(minX, Math.min(startX, endX));
+            minY = Math.min(minY, Math.min(startY, endY));
+        }
+
+        return new double[]{minX, minY};
+    }
+
+    public static double[] getTopLeftCoordinateFromWallPayloadPath(String filePath) throws IOException {
+        ObjectMapper objectMapper = new ObjectMapper();
+        JsonNode walls = objectMapper.readTree(new File(filePath));
+
+        double minX = Double.MAX_VALUE;
+        double minY = Double.MAX_VALUE;
+
+        for (JsonNode wall : walls) {
+            JsonNode startPoint = wall.get("startPoint");
+            JsonNode endPoint = wall.get("endPoint");
+
+            if (startPoint != null && endPoint != null) {
+                double startX = startPoint.get("x").asDouble();
+                double startY = startPoint.get("y").asDouble();
+                double endX = endPoint.get("x").asDouble();
+                double endY = endPoint.get("y").asDouble();
+
+                // Update minX and minY for the top-left coordinate
+                minX = Math.min(minX, Math.min(startX, endX));
+                minY = Math.min(minY, Math.min(startY, endY));
+            }
+        }
+
+        return new double[]{minX, minY};
     }
 
 
