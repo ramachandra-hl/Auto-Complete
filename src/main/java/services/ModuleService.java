@@ -10,8 +10,6 @@ import utility.UpdateJsons;
 
 import java.io.File;
 import java.io.IOException;
-
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -58,17 +56,6 @@ public class ModuleService {
         return response;
     }
 
-
-    public Response addPositionOfModule(String projectId, String floorId, String roomId, String zoneID,JSONObject data , Map<String, String> token) {
-        System.out.println(baseURl+"/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/"+zoneID+"/transform");
-        response = invokePostRequestForTransform(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/"+zoneID+"/transform", data, token);
-        Assert.assertEquals(200, response.statusCode());
-        if(response.getStatusCode()!= 200) {
-            logger.debug("Response: " + response.body().asPrettyString());
-        }
-        logger.info("Module  is placed successfully in correct position in 2D");
-        return response;
-    }
     public Response addModule(String projectId, String floorId, String roomId, String zoneID, String moduleID, String width, String depth, String height, Map<String, String> token) {
         Map<String, String> moduleData = new HashMap<>();
         moduleData.put("width", width);
@@ -111,6 +98,7 @@ public class ModuleService {
     public Response addCustomZone(String projectId, String floorId, String roomId, JSONObject data, Map<String, String> token) {
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
+        System.out.println(data);
         Assert.assertEquals(200, response.statusCode());
         if(response.getStatusCode()!= 200) {
             logger.debug("Response: " + response.body().asPrettyString());
@@ -596,7 +584,7 @@ Response updateSkirtingResponse = null;
     public void transformUnitEntry(String projectId, String floorId, String roomId,String moduleObjectId, JSONObject unitEntrydata, Map<String, String> token ){
 
 
-        File payload =  new File("payloads/transform.json");
+        File payload =  new File("payloads/transformUnitEntry.json");
 //                "{\"position\":{\"x\":" + x + ",\"y\":" + "0" + ",\"z\":" + z + "},"
 //                            + "\"rotation\":{\"x\":0,\"y\":0,\"z\":0},"
 //                            + "\"scale\":{\"x\":1,\"y\":1,\"z\":1}}";
