@@ -14,6 +14,7 @@ public class DeleteAllRoomsInFloor extends TestConfig {
         Response deleteResponse = roomService.deleteAllRoomsAndWalls(projectID, floorID, token);
 
         if (deleteResponse.getStatusCode() == 200) {
+            roomService.deleteAllRoomsAndWalls(projectID, floorID, token);
             ReporterPass("Deleted existing rooms and walls successfully.");
         } else {
             ReporterFail("Failed to delete existing rooms and walls. Status code: " + deleteResponse.getStatusCode());
