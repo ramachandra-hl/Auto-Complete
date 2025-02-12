@@ -67,6 +67,7 @@ public class ModuleService {
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
         Assert.assertEquals(200, response.statusCode());
+        System.out.println(response.asPrettyString());
         if(response.getStatusCode()!= 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
@@ -100,6 +101,7 @@ public class ModuleService {
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
         System.out.println(data);
         Assert.assertEquals(200, response.statusCode());
+        System.out.println(response.asPrettyString());
         if(response.getStatusCode()!= 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
@@ -1195,6 +1197,7 @@ Response updateSkirtingResponse = null;
     public  Response addFixedInternalComponent(String projectId, String floorId, String roomId,String categoryId, String subCategoryId, String unitEntryId,String moduleObjectId, String moduleId,String internalId, String dimension,String section, Map<String, String> token) {
 
         Response internalDetails = getInternalsQuery(moduleId,dimension,section, categoryId, subCategoryId);
+        System.out.println("dd"+internalDetails.asPrettyString());
         String url = baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryId + "/addInternalComponent";
         List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
         String[] dimensionParts = dimension.split(" X ");

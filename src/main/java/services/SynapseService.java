@@ -1,6 +1,7 @@
 package services;
 
 import io.restassured.response.Response;
+import org.json.simple.JSONArray;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
@@ -137,6 +138,7 @@ public class SynapseService {
         log.info("Checking module dimensions for moduleId: {}", moduleId);
         // Make a GET request to retrieve the dimensions for the module
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId + "/dimensions");
+        System.out.println(res.asPrettyString());
         List<Map<String, Object>> dimensions = res.jsonPath().getList("data");
 
         // Iterate through the list of dimensions to find a match
@@ -330,5 +332,33 @@ public class SynapseService {
         System.out.println("Skirting checking response: " + response.asString());
 
         return response;
+    }
+
+
+    public   Map<String, String> getCategoryDetails(String moduleId){
+      Response response = invokeGetRequest(synapseUrl+"/category/module/"+moduleId);
+      Map<String, String> categoryDetails =  new HashMap<>();
+      Assert.assertEquals(200, response.getStatusCode());
+        String categoryId = response.jsonPath().getString("[0].categoryId");
+        String categoryName = response.jsonPath().getString("[0].categoryName");
+        String subCategoryId = response.jsonPath().getString("[0].subCategoryId");
+        String subCategoryName = response.jsonPath().getString("[0].subCategoryName");
+        categoryDetails.put("categoryId", categoryId);
+        categoryDetails.put("categoryName", categoryName);
+        categoryDetails.put("subCategoryId", subCategoryId);
+        categoryDetails.put("subCategoryName", subCategoryName);
+        List<String> roomTypes = response.jsonPath().getList("[0].roomTypes");
+        String roomType = null;
+        for (String room : roomTypes){
+            if (room.equalsIgnoreCase("LIVINGROOM")){
+                roomType = room;
+            }
+        }
+        if (roomType != null){
+            categoryDetails.put("roomType", roomType);
+        }else{
+            categoryDetails.put("roomType", response.jsonPath().getString("[0].roomTypes.[0]").toLowerCase());
+        }
+        return categoryDetails;
     }
 }

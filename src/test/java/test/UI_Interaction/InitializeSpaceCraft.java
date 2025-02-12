@@ -92,26 +92,6 @@ public class InitializeSpaceCraft extends UIBaseClass {
                 }
                 Thread.sleep(5000);
 
-                designerPage.clickOnActions();
-                Thread.sleep(2000);
-                designerPage.clickGenerate2DImage();
-                logger.info("Clicked 'Generate 2D Image' button.");
-                Thread.sleep(5000);
-                designerPage.check2DGenerationMessage();
-                logger.info("Checked for 2D generation message.");
-
-                // Generate the 2D drawing URL
-                String drawingUrl = "https://2d-drawing-dev-4.homelane.com/" + projectID + "/" + data.get("id");
-                logger.info("Generated 2D drawing URL: {}", drawingUrl);
-
-                // Write the room name and URL to the file
-                writer.write(data.get("name") + " : " + drawingUrl);
-                writer.newLine();
-
-                driver.get(drawingUrl);
-                logger.info("Navigating to 2D drawing URL: {}", drawingUrl);
-                Thread.sleep(10000);
-
                 JavascriptExecutor js = (JavascriptExecutor) driver;
                 js.executeScript("window.disableReview = true;");
                 logger.info("Executed JavaScript to disable review.");

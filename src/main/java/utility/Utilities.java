@@ -424,6 +424,27 @@ public class Utilities {
         return stringBuilder.toString();
     }
 
+    public static JSONArray updateWallKey(String roomType) {
+        JSONParser jsonParser = new JSONParser();
+        String filePath = getWallPathBasedOnRoomType(roomType);
+        try {
+            JSONArray newWallData = new JSONArray();
+            FileReader readerWall = new FileReader(filePath);
+            JSONArray wallData = (JSONArray) jsonParser.parse(readerWall);
+
+            // Process each wall data
+            wallData.forEach(value -> {
+                JSONObject eachWall = (JSONObject) value;
+                String uniqueKey = Utilities.generateUniqueKeyAndID();
+                eachWall.put("key", uniqueKey);
+                newWallData.add(eachWall);
+            });
+            return newWallData;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
     public static JSONArray updateWallDataInYAxis(int width, String roomType) {
         JSONParser jsonParser = new JSONParser();
@@ -457,7 +478,7 @@ public class Utilities {
         }
     }
 
-    public static JSONObject updateZoneZValueBasedOnZoneType(int distance, String roomType) {
+    public static JSONObject updateZoneZValueBasedOnZoneType( JSONArray wallPayload, String roomType) {
         String filePath = getCustomZoneFilePathBasedOnZoneType(roomType);
         JSONParser jsonParser = new JSONParser();
         JSONObject updatedCustomZone = new JSONObject();
@@ -469,7 +490,16 @@ public class Utilities {
             // Get the position bounds and update the Z value
             JSONObject positionBounds = (JSONObject) zoneData.get("position");
             Number currentPositionZ = (Number) positionBounds.get("z");
+            Number currentPositionx = (Number) positionBounds.get("z");
+            JSONObject walls = (JSONObject) wallPayload.get(0);
+            System.out.println(walls);
+            JSONObject firstWall = (JSONObject) walls.get("startPoint");
+            Number startingPointTopCornerY = (Number) firstWall.get("y");
+            Number startingPointTopCornerX = (Number) firstWall.get("x");
+            System.out.println("starting point : "+ startingPointTopCornerY);
             positionBounds.put("z", currentPositionZ.doubleValue());
+           // positionBounds.put("x", startingPointTopCornerX.doubleValue());
+//            positionBounds.put("z", startingPointTopCornerX.doubleValue() - distance);
 
             // Update the zoneData with the new position
             updatedCustomZone.putAll(zoneData);  // Adding all key-value pairs from zoneData

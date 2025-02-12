@@ -102,6 +102,7 @@ public class RoomService  {
     public Response createRoom(String projectId, String floorId, Map<String, String> token, JSONObject data) {
         log.info("Creating room for project ID: {} and floor ID: {} with provided data.", projectId, floorId);
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", data, token);
+        System.out.println(response.asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         log.info("Room created successfully.");
         return response;
@@ -265,12 +266,10 @@ public class RoomService  {
             JSONArray updatedWallData  =updateWallDataInYAxis(width,roomType);
             String roomName = roomType+quotient;
             JSONObject updateRoomData = updateRoomDetails(roomName,updatedWallData,roomType);
-            JSONObject updatedCustomZone = updateZoneZValueBasedOnZoneType(width,roomType);
-            JSONObject updateUnitEntry = updateZonePositionZ(width);
+            JSONObject updatedCustomZone = updateZoneZValueBasedOnZoneType(updatedWallData,roomType);
             updatedPayloads.put("wallPayload", updatedWallData);
             updatedPayloads.put("roomPayload", updateRoomData);
             updatedPayloads.put("customZonePayload", updatedCustomZone);
-            updatedPayloads.put("transformUnitEntry", updateUnitEntry);
             return updatedPayloads;
 
         }
