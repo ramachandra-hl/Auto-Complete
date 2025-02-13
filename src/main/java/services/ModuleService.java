@@ -364,18 +364,6 @@ Response updateSkirtingResponse = null;
 
 
     public Response replaceInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
-        Response internalDetails = getInternalsQuery(moduleId, section, dimension, categoryId, subCategoryId);
-        List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
-
-        boolean flag = false;
-        for (int intern : internalIds) {
-            if (intern == Integer.parseInt(internalId)) {
-                flag = true;
-                break; // No need to continue if found
-            }
-        }
-
-        if (flag) {
             String payload = "{\n" +
                     "    \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
                     "    \"newModuleId\": " + moduleId + ",\n" +
@@ -392,16 +380,12 @@ Response updateSkirtingResponse = null;
                     "    \"profileType\": null\n" +
                     "}";
 
-
+            System.out.println("internal Payload : "+ payload);
             response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEntryId + "/replaceModules", payload, token);
-
+            System.out.println(response.asPrettyString());
             Assert.assertEquals(response.statusCode(), 200);
             logger.info("Internal component successfully added.");
             return response;
-        } else {
-            logger.warn("Internal ID not applicable: " + internalId);
-            return null;
-        }
     }
 
     public Response addInternalAccesories(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String width, String depth, String height, String moduleObjectId, String internalId, String wardrobeInternalId, String unitEntryId, String internalCode, Map<String, String> token) {
@@ -1236,59 +1220,59 @@ Response updateSkirtingResponse = null;
     Map<String, Map<String, String>> internals = new HashMap<>();
 
     public ModuleService()  {
-    internals.put("12672", Map.of(
+    internals.put("12672", Map.of(  //Flex Composite Floor-to-Ceiling
             "LEFT", "15092",
             "RIGHT", "15093"
     ));
-    internals.put("12673", Map.of(
+    internals.put("12673", Map.of( //Flex Composite Floor-to-Ceiling
             "LEFT", "15128",
             "RIGHT", "15129",
             "MIDRIGHT", "15131",
             "MIDLEFT", "15130"
     ));
-    internals.put("12674", Map.of(
+    internals.put("12674", Map.of( //Flex Composite Floor-to-Ceiling
             "LEFT", "15198",
             "RIGHT", "15200",
             "MIDRIGHT", "15201",
             "MIDLEFT", "15199"
     ));
-    internals.put("12675", Map.of(
+    internals.put("12675", Map.of( //Flex Composite Floor-to-Ceiling
             "LEFT", "15204",
             "RIGHT", "15205",
             "MIDRIGHT", "15207",
             "MIDLEFT", "15206"
     ));
-    internals.put("12646", Map.of(
+    internals.put("12646", Map.of( //Versa Floor-to-Ceiling
             "LEFT", "14899",
             "RIGHT", "14900"
     ));
-    internals.put("12647", Map.of(
+    internals.put("12647", Map.of( //Versa Floor-to-Ceiling
             "LEFT", "14917",
             "RIGHT", "14918"
     ));
-    internals.put("12648", Map.of(
+    internals.put("12648", Map.of( //Versa Floor-to-Ceiling
             "MID", "14935"
     ));
-    internals.put("12649", Map.of(
+    internals.put("12649", Map.of( //Versa Floor-to-Ceiling
             "LEFT", "14999",
             "RIGHT", "15000"
     ));
-    internals.put("12650", Map.of(
+    internals.put("12650", Map.of( //Versa Floor-to-Ceiling
             "LEFT", "15037",
             "RIGHT", "15038",
             "MID", "15039"
     ));
-    internals.put("11692", Map.of(
+    internals.put("11692", Map.of(  //Versa Hinge Wardrobe
             "MID", "14828"
     ));
-    internals.put("11666", Map.of(
+    internals.put("11666", Map.of(  //Versa Hinge Wardrobe
             "LEFT", "14752",
             "RIGHT", "14753"
     ));
-    internals.put("11693", Map.of(
+    internals.put("11693", Map.of(   //Versa Hinge Wardrobe
             "MID", "14828"
     ));
-    internals.put("11694", Map.of(
+    internals.put("11694", Map.of(  //Versa Hinge Wardrobe
             "MID", "14828"
     ));
 }
