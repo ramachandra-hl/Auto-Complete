@@ -327,7 +327,6 @@ public class SynapseService {
                 + "\"modulesWithWidth\":[{\"moduleId\":\"" + moduleId + "\",\"width\":\"" + moduleWidth + "\"}],"
                 + "\"skirtingModuleId\":\"" + skirtingModuleId + "\""
                 + "}";
-        System.out.println(payload);
         Response response = invokePostRequest(synapseUrl + "/unitEntry/checkWoodenSkirtingApplicable?orderProfileType=" + orderProfileType, payload);
         System.out.println("Skirting checking response: " + response.asString());
 
@@ -368,6 +367,7 @@ public class SynapseService {
     public Map<String, String> getInternalDetails(String internalModuleId){
         Map<String, String> internalDetails = new HashMap<>();
       Response response = invokeGetRequest(synapseUrl+"/wardrobe/internal/"+internalModuleId);
+
       Assert.assertEquals(200, response.getStatusCode());
         String width = response.jsonPath().getString("width.min");
         String depth = response.jsonPath().getString("depth.min");
@@ -380,9 +380,7 @@ public class SynapseService {
         double heightValue = Double.parseDouble(height);
 
         String sectionDimension = String.format("%.0f X %.0f X %.0f", widthValue, depthValue, heightValue);
-//      internalDetails.put("width", width);
-//      internalDetails.put("height", height);
-//      internalDetails.put("depth", depth);
+
         internalDetails.put("sectionDimension", sectionDimension);
       internalDetails.put("applicableSections", applicableSections);
         return internalDetails;

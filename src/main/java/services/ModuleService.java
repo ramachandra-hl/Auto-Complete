@@ -66,8 +66,6 @@ public class ModuleService {
 
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
-        Assert.assertEquals(200, response.statusCode());
-        System.out.println(response.asPrettyString());
         if(response.getStatusCode()!= 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
@@ -99,9 +97,7 @@ public class ModuleService {
     public Response addCustomZone(String projectId, String floorId, String roomId, JSONObject data, Map<String, String> token) {
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
-        System.out.println(data);
         Assert.assertEquals(200, response.statusCode());
-        System.out.println(response.asPrettyString());
         if(response.getStatusCode()!= 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
@@ -157,7 +153,6 @@ public class ModuleService {
                 + "}";
      response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/"+floorId+"/room/"+roomId+"/customzone/"+objectId+"/translateZoneAndModule", payload, token);
      Assert.assertEquals(200, response.getStatusCode());
-        System.out.println("translate  "+payload);
      return response;
     }
 
@@ -189,7 +184,6 @@ Response updateSkirtingResponse = null;
                + "}";
 
        updateSkirtingResponse = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitentry/" + zoneId + "/countertopskirting", payload, token);
-       System.out.println(updateSkirtingResponse.asPrettyString());
        Assert.assertEquals(200, updateSkirtingResponse.getStatusCode());
    }
         return updateSkirtingResponse;
@@ -380,7 +374,6 @@ Response updateSkirtingResponse = null;
                     "    \"profileType\": null\n" +
                     "}";
 
-            System.out.println("internal Payload : "+ payload);
             response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEntryId + "/replaceModules", payload, token);
             System.out.println(response.asPrettyString());
             Assert.assertEquals(response.statusCode(), 200);
@@ -413,8 +406,6 @@ Response updateSkirtingResponse = null;
                     "    \"yoffset\": 1823,\n" +
                     "    \"zoffset\": 28\n" +
                     "}";
-
-//            System.out.println("Payload for internal accessories: " + payload);
 
             response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntry/" + unitEntryId + "/module/" + moduleObjectId + "/wardrobeInternal/" + wardrobeInternalId + "/wardrobeInternalAccessory", payload, token);
 
@@ -566,21 +557,6 @@ Response updateSkirtingResponse = null;
          Assert.assertEquals(200,mutlitransformResponse.getStatusCode());
 
    }
-
-    public void transformUnitEntry(String projectId, String floorId, String roomId,String moduleObjectId, JSONObject unitEntrydata, Map<String, String> token ){
-
-
-        File payload =  new File("payloads/transformUnitEntry.json");
-//                "{\"position\":{\"x\":" + x + ",\"y\":" + "0" + ",\"z\":" + z + "},"
-//                            + "\"rotation\":{\"x\":0,\"y\":0,\"z\":0},"
-//                            + "\"scale\":{\"x\":1,\"y\":1,\"z\":1}}";
-
-        Response transformUnitEntryResponse = invokePutRequest(baseURl + "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+moduleObjectId+"/transform", unitEntrydata.toString(), token );
-        System.out.println(baseURl + "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+moduleObjectId+"/transform");
-        System.out.println(transformUnitEntryResponse.asPrettyString());
-        Assert.assertEquals(200,transformUnitEntryResponse.getStatusCode());
-
-    }
 
 
     public Response multiPartShutter(String projectId, String floorId, String roomId, String unitEntryId, String moduleObjectId, List<Map<String, String>> shutterDetailsList, Map<String, String> token) {
@@ -956,7 +932,6 @@ Response updateSkirtingResponse = null;
                 "}\n";
         }
 
-//        System.out.println(requestBody);
         response = invokePutRequest(url, requestBody, token);
         Assert.assertEquals(200, response.getStatusCode());
    return response;
@@ -982,7 +957,7 @@ Response updateSkirtingResponse = null;
                 }
             }
         }
-//        System.out.println(checkFlag);
+
         if (!checkFlag){
             if (shutterAccessories != null) {
                 for (Map<String, Object> shutterAccessory : shutterAccessories) {
@@ -1170,7 +1145,6 @@ Response updateSkirtingResponse = null;
                     + "  }"
                     + "]"
                     + "}";
-
 
             response = invokePostRequest(url, jsonPayload, token);
             Assert.assertEquals(200, response.getStatusCode());

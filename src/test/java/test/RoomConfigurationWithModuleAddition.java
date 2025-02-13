@@ -3,15 +3,11 @@ package test;
 import io.restassured.response.Response;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
-import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utility.ReadDataFromCSV;
 import utility.Utilities;
-
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.*;
 
@@ -98,12 +94,6 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         if (isNonEmpty(roomDetails, "height")) {
             height = roomDetails.get("height");
         }
-        if (isNonEmpty(roomDetails, "CategoryID")) {
-            categoryId = roomDetails.get("CategoryID");
-        }
-        if (isNonEmpty(roomDetails, "SubCategoryID")) {
-            subCategoryId = roomDetails.get("SubCategoryID");
-        }
 
 // Extract carcass and shutter details
         if (isNonEmpty(roomDetails, "CarcassCode")) {
@@ -161,22 +151,6 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
             shutterDetailsList.add(shutter2);
         }
-        System.out.println(shutterDetailsList);
-
-// Prepare zone data
-//        Map<String, String> zoneData = new HashMap<>();
-//        if (isNonEmpty(roomDetails, "CategoryID")) {
-//            zoneData.put("categoryId", categoryId);
-//        }
-//        if (isNonEmpty(roomDetails, "SubCategoryID")) {
-//            zoneData.put("subCategoryId", subCategoryId);
-//        }
-//        if (isNonEmpty(roomDetails, "categoryName")) {
-//            zoneData.put("categoryName", roomDetails.get("categoryName"));
-//        }
-//        if (isNonEmpty(roomDetails, "subCategoryName")) {
-//            zoneData.put("subCategoryName", roomDetails.get("subCategoryName"));
-//        }
 
 // Internal data
         if (isNonEmpty(roomDetails, "internalId")) {
@@ -203,13 +177,13 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         }
 
 
-
-        System.out.println("internal ID : " + internalId);
         Map<String, String> zoneData = new HashMap<>();
         Map<String, String> categoryDetails = synapseService.getCategoryDetails(moduleId);
         categoryId = categoryDetails.get("categoryId");
         subCategoryId = categoryDetails.get("subCategoryId");
-        roomType = categoryDetails.get("roomType");
+        if (roomType == null) {
+            roomType = categoryDetails.get("roomType");
+        }
             zoneData.put("categoryId", categoryId);
             zoneData.put("subCategoryId", subCategoryId);
             zoneData.put("categoryName", categoryDetails.get("categoryName"));
@@ -279,8 +253,8 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         String moduleObjectId = moduleResponse.jsonPath().getString("miqModules[0].objectId");
         String assetObjectId = moduleResponse.jsonPath().getString("assets.objectId");
         List<String> shutterObjectId = moduleResponse.jsonPath().get("miqModules[0].shuttersWithAccessory.objectId");
-//        moduleService.updateCounterTopSkirting(projectID,floorID,roomId,categoryId,subCategoryId,moduleobjectId,moduleId,skirtingType,skirtingHeight,width,skirtingModuleId,token);
-      //  moduleService.updateDimension(projectID,floorID,roomId,moduleobjectId,width,depth,height,token);
+        moduleService.updateCounterTopSkirting(projectID,floorID,roomId,categoryId,subCategoryId,moduleobjectId,moduleId,skirtingType,skirtingHeight,width,skirtingModuleId,token);
+        moduleService.updateDimension(projectID,floorID,roomId,moduleobjectId,width,depth,height,token);
         // check its module required internals
 //        Map<String, Map<String, String>> internals = moduleService.getInternals();
 //        if (internals.keySet().contains(moduleId)) {
@@ -295,69 +269,65 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 //            }
 //        }
         // Adding carcass if details are provided
-//        if (carcassCode != null && carcassName != null && carcassColour != null) {
-//            System.out.println(carcassCode);
-//            Response carcassResponse = moduleService.applyCarcass(projectID, floorID, roomId, zoneId, carcassCode, carcassName, moduleObjectId, carcassColour, token);
-//            if (carcassResponse.getStatusCode() == 200) {
-//                ReporterPass("Carcass applied successfully.");
-//            } else {
-//                ReporterFail("Failed to apply carcass. Status code: " + carcassResponse.getStatusCode());
-//            }
-//        }
-//
-//        //Adding Accesories to the Modules
-//        if (roomType.equalsIgnoreCase("Kitchen") && accessoryCode != null) {
-//            System.out.println(accessoryCode);
-//            response = moduleService.addAccessories(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleObjectId, shutterObjectId, moduleId, dimension, accessoryCode, token);
-//            if (response.getStatusCode() == 200) {
-//                ReporterPass("Accesories added Successfully");
-//            } else {
-//                ReporterFail("Failed to Add Accessories to the Module " + response.getStatusCode());
-//            }
-//        }
-//        Response shutterResponse = null;
+        if (carcassCode != null && carcassName != null && carcassColour != null) {
+            Response carcassResponse = moduleService.applyCarcass(projectID, floorID, roomId, zoneId, carcassCode, carcassName, moduleObjectId, carcassColour, token);
+            if (carcassResponse.getStatusCode() == 200) {
+                ReporterPass("Carcass applied successfully.");
+            } else {
+                ReporterFail("Failed to apply carcass. Status code: " + carcassResponse.getStatusCode());
+            }
+        }
 
-// Apply shutters if details are provided
-//        if (shutterCategory != null) {
-//            switch (shutterCategory) {
-//                case "WOODEN":
-//                    shutterResponse = moduleService.applyShutter(
-//                            projectID, floorID, roomId, zoneId, categoryId, subCategoryId,
-//                            moduleId, moduleObjectId, shutterObjectId, shutterDetailsList,
-//                            roomType, dimension, token
-//                    );
-//                    break;
-//
-//                case "ALUMINIUM":
-//                    shutterResponse = moduleService.multiPartShutter(
-//                            projectID, floorID, roomId, zoneId, moduleObjectId, shutterDetailsList, token
-//                    );
-//                    break;
-//
-//                default:
-//                    ReporterFail("Unknown shutter category: " + shutterCategory);
-//                    return; // Exit early if the shutter category is invalid
-//            }
-//
-//            // Check response status
-//            if (shutterResponse != null && shutterResponse.getStatusCode() == 200) {
-//                System.out.println(shutterResponse.asPrettyString());
-//                ReporterPass("Shutter applied successfully.");
-//            } else if (shutterResponse != null) {
-//                ReporterFail("Failed to apply shutter. Status code: " + shutterResponse.getStatusCode());
-//            } else {
-//                ReporterFail("Shutter response is null. Please check the service.");
-//            }
-//        }
+        //Adding Accesories to the Modules
+        if (roomType.equalsIgnoreCase("Kitchen") && accessoryCode != null) {
+            response = moduleService.addAccessories(projectID, floorID, roomId, zoneId, categoryId, subCategoryId, moduleObjectId, shutterObjectId, moduleId, dimension, accessoryCode, token);
+            if (response.getStatusCode() == 200) {
+                ReporterPass("Accesories added Successfully");
+            } else {
+                ReporterFail("Failed to Add Accessories to the Module " + response.getStatusCode());
+            }
+        }
+        Response shutterResponse = null;
+
+       //Apply shutters if details are provided
+
+        if (shutterCategory != null) {
+            switch (shutterCategory) {
+                case "WOODEN":
+                    shutterResponse = moduleService.applyShutter(
+                            projectID, floorID, roomId, zoneId, categoryId, subCategoryId,
+                            moduleId, moduleObjectId, shutterObjectId, shutterDetailsList,
+                            roomType, dimension, token
+                    );
+                    break;
+
+                case "ALUMINIUM":
+                    shutterResponse = moduleService.multiPartShutter(
+                            projectID, floorID, roomId, zoneId, moduleObjectId, shutterDetailsList, token
+                    );
+                    break;
+
+                default:
+                    ReporterFail("Unknown shutter category: " + shutterCategory);
+                    return; // Exit early if the shutter category is invalid
+            }
+
+            // Check response status
+            if (shutterResponse != null && shutterResponse.getStatusCode() == 200) {
+                ReporterPass("Shutter applied successfully.");
+            } else if (shutterResponse != null) {
+                ReporterFail("Failed to apply shutter. Status code: " + shutterResponse.getStatusCode());
+            } else {
+                ReporterFail("Shutter response is null. Please check the service.");
+            }
+        }
 
 
         // Handle wardrobe-specific operations
          if (roomType.equalsIgnoreCase("LivingRoom")) {
-            System.out.println(internalId);
             Response internalResponse = null;
             if (internalId != null) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
-               // String sectionDimension = moduleService.internalSectionDimension(width, height, depth, moduleId, section);
                 Map<String, String> internalDetails = synapseService.getInternalDetails(internalId);
                 section = internalDetails.get("applicableSections");
                 String sectionDimension =  internalWidth + " X " + internalDepth + " X " + internalHeight;
