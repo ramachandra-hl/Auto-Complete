@@ -327,7 +327,6 @@ public class SynapseService {
                 + "\"modulesWithWidth\":[{\"moduleId\":\"" + moduleId + "\",\"width\":\"" + moduleWidth + "\"}],"
                 + "\"skirtingModuleId\":\"" + skirtingModuleId + "\""
                 + "}";
-        System.out.println(payload);
         Response response = invokePostRequest(synapseUrl + "/unitEntry/checkWoodenSkirtingApplicable?orderProfileType=" + orderProfileType, payload);
         System.out.println("Skirting checking response: " + response.asString());
 
@@ -350,7 +349,10 @@ public class SynapseService {
         List<String> roomTypes = response.jsonPath().getList("[0].roomTypes");
         String roomType = null;
         for (String room : roomTypes){
-            if (room.equalsIgnoreCase("LIVINGROOM")){
+            if (room.equalsIgnoreCase("LIVINGROOM_ELEMENTAL")){
+              roomType = "DeckoLivingRoom";
+            }
+          else if (room.equalsIgnoreCase("LIVINGROOM") ){
                 roomType = room;
             }
         }
@@ -360,5 +362,27 @@ public class SynapseService {
             categoryDetails.put("roomType", response.jsonPath().getString("[0].roomTypes.[0]").toLowerCase());
         }
         return categoryDetails;
+    }
+
+    public Map<String, String> getInternalDetails(String internalModuleId){
+        Map<String, String> internalDetails = new HashMap<>();
+      Response response = invokeGetRequest(synapseUrl+"/wardrobe/internal/"+internalModuleId);
+
+      Assert.assertEquals(200, response.getStatusCode());
+        String width = response.jsonPath().getString("width.min");
+        String depth = response.jsonPath().getString("depth.min");
+        String height = response.jsonPath().getString("height.min");
+        String applicableSections = response.jsonPath().getString("applicableSections");
+
+        // Convert to Double to avoid format exception
+        double widthValue = Double.parseDouble(width);
+        double depthValue = Double.parseDouble(depth);
+        double heightValue = Double.parseDouble(height);
+
+        String sectionDimension = String.format("%.0f X %.0f X %.0f", widthValue, depthValue, heightValue);
+
+        internalDetails.put("sectionDimension", sectionDimension);
+      internalDetails.put("applicableSections", applicableSections);
+        return internalDetails;
     }
 }

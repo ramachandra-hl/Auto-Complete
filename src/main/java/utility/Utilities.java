@@ -492,11 +492,9 @@ public class Utilities {
             Number currentPositionZ = (Number) positionBounds.get("z");
             Number currentPositionx = (Number) positionBounds.get("z");
             JSONObject walls = (JSONObject) wallPayload.get(0);
-            System.out.println(walls);
             JSONObject firstWall = (JSONObject) walls.get("startPoint");
             Number startingPointTopCornerY = (Number) firstWall.get("y");
             Number startingPointTopCornerX = (Number) firstWall.get("x");
-            System.out.println("starting point : "+ startingPointTopCornerY);
             positionBounds.put("z", currentPositionZ.doubleValue());
            // positionBounds.put("x", startingPointTopCornerX.doubleValue());
 //            positionBounds.put("z", startingPointTopCornerX.doubleValue() - distance);
