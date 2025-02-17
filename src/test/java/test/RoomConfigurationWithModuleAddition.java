@@ -192,7 +192,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
             zoneData.put("subCategoryId", subCategoryId);
             zoneData.put("categoryName", categoryDetails.get("categoryName"));
             zoneData.put("subCategoryName", categoryDetails.get("subCategoryName"));
-            zoneData.put("zoneName", moduleName);
+            zoneData.put("moduleName", moduleName);
 
 
 
