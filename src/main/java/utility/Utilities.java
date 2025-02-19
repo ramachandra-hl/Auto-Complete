@@ -253,7 +253,11 @@ public class Utilities {
             FileReader readerRoom = new FileReader(filePath);
             customZoneData = (JSONObject) jsonParser.parse(readerRoom);
             for (Map.Entry<String, String> entry : zoneData.entrySet()) {
-                customZoneData.put(entry.getKey(), entry.getValue());
+                if (entry.getKey().equalsIgnoreCase("moduleName")){
+                    customZoneData.put("zoneName", "1_"+entry.getValue());
+                }else {
+                    customZoneData.put(entry.getKey(), entry.getValue());
+                }
             }
         } catch (Exception e) {
             System.out.println(e);
@@ -290,8 +294,12 @@ public class Utilities {
 
 
     public static JSONObject updatePositionInCustomZone(JSONObject customZoneData, Map<String, String> zoneData) {
-            for (Map.Entry<String, String> entry : zoneData.entrySet()) {
+        for (Map.Entry<String, String> entry : zoneData.entrySet()) {
+            if (entry.getKey().equalsIgnoreCase("moduleName")){
+                customZoneData.put("zoneName", "1_"+entry.getValue());
+            }else {
                 customZoneData.put(entry.getKey(), entry.getValue());
+            }
             }
         return customZoneData;
     }
@@ -332,6 +340,8 @@ public class Utilities {
         try {
             currentCustomZoneData = customZoneData;
             JSONObject positionBounds = (JSONObject) currentCustomZoneData.get("position");
+            String previousZoneName = (String) currentCustomZoneData.get("zoneName");
+            int prevoiusZoneCount = Integer.parseInt(String.valueOf(previousZoneName.charAt(0)));
             Number currentPositionX = (Number) positionBounds.get("x");
             Number currentPositionZ = (Number) positionBounds.get("z");
             double[] targetPositionValues = getTargetValues(roomCategory);
@@ -346,8 +356,13 @@ public class Utilities {
             }
 
             positionBounds.put("x", newPositionX);
+            String moduleName = additionalZoneData.get("moduleName");
             for (Map.Entry<String, String> zoneDataEntry : additionalZoneData.entrySet()) {
-                currentCustomZoneData.put(zoneDataEntry.getKey(), zoneDataEntry.getValue());
+                if (zoneDataEntry.getKey().equalsIgnoreCase("moduleName")){
+                    currentCustomZoneData.put("zoneName", String.valueOf(prevoiusZoneCount+1)+"_"+moduleName);
+                }else {
+                    currentCustomZoneData.put(zoneDataEntry.getKey(), zoneDataEntry.getValue());
+                }
             }
         } catch (Exception e) {
             System.out.println(e);

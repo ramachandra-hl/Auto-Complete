@@ -34,6 +34,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
 // Declare variables for module and dimension details
         String moduleId = null;
+        String moduleName =null;
         String width = null;
         String depth = null;
         String height = null;
@@ -84,6 +85,9 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 // Extract module and dimension details
         if (isNonEmpty(roomDetails, "ModuleId")) {
             moduleId = roomDetails.get("ModuleId");
+        }
+        if (isNonEmpty(roomDetails, "Modulename")) {
+            moduleName = roomDetails.get("Modulename");
         }
         if (isNonEmpty(roomDetails, "width")) {
             width = roomDetails.get("width");
@@ -188,6 +192,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
             zoneData.put("subCategoryId", subCategoryId);
             zoneData.put("categoryName", categoryDetails.get("categoryName"));
             zoneData.put("subCategoryName", categoryDetails.get("subCategoryName"));
+            zoneData.put("moduleName", moduleName);
 
 
 
@@ -437,7 +442,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/InternalsModules .csv";
+        String csvPath = "CSVinputs/testData1.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 
