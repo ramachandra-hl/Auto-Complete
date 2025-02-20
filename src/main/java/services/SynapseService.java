@@ -359,7 +359,7 @@ public class SynapseService {
         if (roomType != null){
             categoryDetails.put("roomType", roomType);
         }else{
-            categoryDetails.put("roomType", response.jsonPath().getString("[0].roomTypes.[0]").toLowerCase());
+            categoryDetails.put("roomType", roomTypes.get(0).toLowerCase());
         }
         return categoryDetails;
     }

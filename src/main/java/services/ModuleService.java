@@ -193,6 +193,7 @@ Response updateSkirtingResponse = null;
     public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourId, Map<String, String> token)  {
         Response MaterialColorCarcasResponse = getMaterialColor("cabinet", carcassCode);
         List<Map<String, Object>> carcasColourDetailsList = MaterialColorCarcasResponse.jsonPath().getList("data.getColour");
+        System.out.println();
         Map<String, String> carcasMap = new HashMap<>();
         String carcassColourName = "";
         String carcassColourImage = "";

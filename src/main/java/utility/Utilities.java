@@ -659,6 +659,9 @@ public class Utilities {
     public static boolean isNonEmpty(Map<String, String> map, String key) {
         return map.containsKey(key) && map.get(key) != null && !map.get(key).trim().isEmpty();
     }
+    public static  String getValue(Map<String, String> map, String key) {
+        return map.containsKey(key) && map.get(key) != "" ? map.get(key) : null;
+    }
 
 
     public static void csvToProperties(String csvFilePath, String propertiesFile) throws IOException {
