@@ -1,5 +1,6 @@
 package test;
 
+import PoJoModels.RoomDetails;
 import io.restassured.response.Response;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -32,81 +33,62 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     String assetObjectId = null;
 
     @Test(dataProvider = "DetailsList")
-    void processMultipleRoomTypes(Map<String, String> roomDetails) throws IOException, ParseException, InterruptedException {
-        String categoryId = null;
-        String subCategoryId = null;
+    void processMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException, InterruptedException {
+        // Create POJO from map
+        RoomDetails roomDetails = new RoomDetails(roomDetailsMap);
 
-        // Declare variables for room details
-        String roomType = getValue(roomDetails, "Room Type");
-        String roomName = getValue(roomDetails, "Room Name");
+        // Room parameters
+        roomParams.put("roomType", roomDetails.getRoomType());
+        roomParams.put("name", roomDetails.getRoomName());
 
-// Room parameters
-        roomParams.put("roomType", roomType);
-        roomParams.put("name", roomName);
+        // Fetch category details using moduleId
+        Map<String, String> categoryDetails = synapseService.getCategoryDetails(roomDetails.getModuleId());
+        String categoryId = categoryDetails.get("categoryId");
+        String subCategoryId = categoryDetails.get("subCategoryId");
 
-// Module and dimension details
-        String moduleId = getValue(roomDetails, "ModuleId");
-        String moduleName = getValue(roomDetails, "Modulename");
-        String width = getValue(roomDetails, "width");
-        String depth = getValue(roomDetails, "depth");
-        String height = getValue(roomDetails, "height");
-
-// Carcass and shutter details
-        String carcassCode = getValue(roomDetails, "CarcassCode");
-        String carcassName = getValue(roomDetails, "CarcassName");
-        String carcassColour = getValue(roomDetails, "CarcassColourCode");
-        String shutterCategory = getValue(roomDetails, "ShutterCategory");
-
-// Internal data
-        String internalWidth = getValue(roomDetails, "internalWidth");
-        String internalDepth = getValue(roomDetails, "internalDepth");
-        String internalHeight = getValue(roomDetails, "internalHeight");
-        String internalId = getValue(roomDetails, "internalId");
-        String section = getValue(roomDetails, "section");
-        String accessoryCode = getValue(roomDetails, "accessoryCode");
-        String wardrobeInternalId = getValue(roomDetails, "wardrobeInternalId");
-        String skirtingType = getValue(roomDetails, "skirtingType");
-        String skirtingHeight = getValue(roomDetails, "skirtingHeight");
-        String skirtingModuleId = getValue(roomDetails, "skirtingModuleId");
-
-
-
-// Extract shutter details dynamically
-        List<Map<String, String>> shutterDetailsList = new ArrayList<>();
-        for (int i = 0; i < 2; i++) {  // Handle Shutter1 and Shutter2
-            String suffix = (i == 0) ? "" : "1";  // First shutter has no suffix, second has '1'
-            if (isNonEmpty(roomDetails, "ShutterCoreCode" + suffix)) {
-                Map<String, String> shutter = new HashMap<>();
-                shutter.put("ShutterFinishCode", getValue(roomDetails, "ShutterFinishCode" + suffix));
-                shutter.put("ShutterCoreCode", getValue(roomDetails, "ShutterCoreCode" + suffix));
-                shutter.put("ShutterColourCode", getValue(roomDetails, "ShutterColourCode" + suffix));
-                shutter.put("ShutterSide", getValue(roomDetails, "ShutterSide" + suffix));
-                shutter.put("ShutterCategory", getValue(roomDetails, "ShutterCategory" + suffix));
-                shutterDetailsList.add(shutter);
-            }
-        }
-
-
-
-        Map<String, String> zoneData = new HashMap<>();
-        System.out.println("module Id : "+moduleId);
-        Map<String, String> categoryDetails = synapseService.getCategoryDetails(moduleId);
-        categoryId = categoryDetails.get("categoryId");
-        subCategoryId = categoryDetails.get("subCategoryId");
+        // If roomType is null, assign the default roomType from category details
+        String roomType = roomDetails.getRoomType();
         if (roomType == null) {
             roomType = categoryDetails.get("roomType");
         }
-            zoneData.put("categoryId", categoryId);
-            zoneData.put("subCategoryId", subCategoryId);
-            zoneData.put("categoryName", categoryDetails.get("categoryName"));
-            zoneData.put("subCategoryName", categoryDetails.get("subCategoryName"));
-            zoneData.put("moduleName", moduleName);
 
-        handleRoomAndModule(roomType, zoneData, moduleId, width, depth, height, categoryId, subCategoryId);
-        applyCarcassForModule(carcassCode,carcassName,moduleObjectId,carcassColour);
-        addAccessoriesToKitchenModule(categoryId,subCategoryId,moduleObjectId,shutterObjectId,moduleId,dimension,accessoryCode,roomType);
-        applyShutterForModule(categoryId,subCategoryId,moduleId,moduleObjectId,shutterObjectId,shutterDetailsList,roomType,dimension,shutterCategory);
-        processWardrobeComponents(moduleId,categoryId,subCategoryId,moduleObjectId,internalId,internalWidth,internalDepth,internalHeight,accessoryCode,roomType);
+        // Create Zone Data Map
+        Map<String, String> zoneData = new HashMap<>();
+        zoneData.put("categoryId", categoryId);
+        zoneData.put("subCategoryId", subCategoryId);
+        zoneData.put("categoryName", categoryDetails.get("categoryName"));
+        zoneData.put("subCategoryName", categoryDetails.get("subCategoryName"));
+        zoneData.put("moduleName", roomDetails.getModuleName());
+
+        handleRoomAndModule(
+                roomType, zoneData, roomDetails.getModuleId(),
+                roomDetails.getWidth(), roomDetails.getDepth(), roomDetails.getHeight(),
+                categoryId, subCategoryId
+        );
+
+        applyCarcassForModule(
+                roomDetails.getCarcassCode(), roomDetails.getCarcassName(),
+                moduleObjectId, roomDetails.getCarcassColour()
+        );
+
+        addAccessoriesToKitchenModule(
+                categoryId, subCategoryId, moduleObjectId, shutterObjectId,
+                roomDetails.getModuleId(), dimension, roomDetails.getAccessoryCode(), roomType
+        );
+
+        applyShutterForModule(
+                categoryId, subCategoryId, roomDetails.getModuleId(), moduleObjectId,
+                shutterObjectId, roomDetails.getShutterDetailsList(), roomType,
+                dimension, roomDetails.getShutterCategory()
+        );
+
+        processWardrobeComponents(
+                roomDetails.getModuleId(), categoryId, subCategoryId, moduleObjectId,
+                roomDetails.getInternalId(), roomDetails.getInternalWidth(),
+                roomDetails.getInternalDepth(), roomDetails.getInternalHeight(),
+                roomDetails.getAccessoryCode(), roomType
+        );
+
     }
 
     public void handleRoomCreation(String roomType, Map<String, String> zoneData) {

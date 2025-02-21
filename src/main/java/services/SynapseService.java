@@ -138,7 +138,6 @@ public class SynapseService {
         log.info("Checking module dimensions for moduleId: {}", moduleId);
         // Make a GET request to retrieve the dimensions for the module
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId + "/dimensions");
-        System.out.println(res.asPrettyString());
         List<Map<String, Object>> dimensions = res.jsonPath().getList("data");
 
         // Iterate through the list of dimensions to find a match
@@ -328,8 +327,6 @@ public class SynapseService {
                 + "\"skirtingModuleId\":\"" + skirtingModuleId + "\""
                 + "}";
         Response response = invokePostRequest(synapseUrl + "/unitEntry/checkWoodenSkirtingApplicable?orderProfileType=" + orderProfileType, payload);
-        System.out.println("Skirting checking response: " + response.asString());
-
         return response;
     }
 
