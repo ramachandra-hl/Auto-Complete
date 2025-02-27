@@ -2,7 +2,7 @@ package PoJoModels;
 
 import java.util.*;
 
-public class RoomDetails {
+public class ModuleInputData {
     private String roomType;
     private String roomName;
     private String moduleId;
@@ -32,7 +32,7 @@ public class RoomDetails {
     }
 
     // Constructor
-    public RoomDetails(Map<String, String> roomDetails) {
+    public ModuleInputData(Map<String, String> roomDetails) {
         this.roomType = getValue(roomDetails, "Room Type");
         this.roomName = getValue(roomDetails, "Room Name");
         this.moduleId = getValue(roomDetails, "ModuleId");

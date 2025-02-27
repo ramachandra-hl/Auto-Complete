@@ -8,7 +8,6 @@ import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import utility.UpdateJsons;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,18 +15,18 @@ import java.util.List;
 import java.util.Map;
 
 import static configurator.ApiService.*;
-
 import static services.SynapseService.*;
-import static utility.PropertiesReader.*;
+import static utility.PropertiesReader.baseURl;
 
 public class ModuleService {
     private static final Logger logger = LogManager.getLogger(ModuleService.class);
+    UpdateJsons updateJsons = new UpdateJsons();
     Response response;
-
+  SynapseService synapseService = new SynapseService();
     public Response addUnitEntry(String projectId, String floorId, String roomId, Map<String, String> token, String fileName) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries", fileName, token);
         Assert.assertEquals(200, response.statusCode());
-        if(response.getStatusCode()!= 200) {
+        if (response.getStatusCode() != 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
         logger.info("UnitEntry is successfully added");
@@ -37,7 +36,7 @@ public class ModuleService {
     public Response deleteUnitEntry(String projectId, String floorId, String roomId, String unitEntityId, Map<String, String> token) {
         response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + unitEntityId, token);
         Assert.assertEquals(200, response.statusCode());
-        if(response.getStatusCode()!= 200) {
+        if (response.getStatusCode() != 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
         logger.info("UnitEntry is successfully deleted");
@@ -49,7 +48,7 @@ public class ModuleService {
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, fileName, token);
         Assert.assertEquals(200, response.statusCode());
-        if(response.getStatusCode()!= 200) {
+        if (response.getStatusCode() != 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
         logger.info("Module is successfully added");
@@ -62,11 +61,11 @@ public class ModuleService {
         moduleData.put("depth", depth);
         moduleData.put("height", height);
         String modulePayloadPath = "payloads/addModule.json";
-        UpdateJsons.updatePayload(moduleData, modulePayloadPath);
+        updateJsons.updatePayload(moduleData,modulePayloadPath);
 
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
-        if(response.getStatusCode()!= 200) {
+        if (response.getStatusCode() != 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
         logger.info("Module with dimensions is successfully added");
@@ -77,7 +76,7 @@ public class ModuleService {
     public Response deleteModule(String projectId, String floorId, String roomId, String unitEntryID, String fileName, Map<String, String> token) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryID + "/module", fileName, token);
         Assert.assertEquals(200, response.statusCode());
-        if(response.getStatusCode()!= 200) {
+        if (response.getStatusCode() != 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
         logger.info("Module is successfully deleted");
@@ -87,7 +86,7 @@ public class ModuleService {
     public Response addCustomZone(String projectId, String floorId, String roomId, String filename, Map<String, String> token) {
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", filename, token);
         Assert.assertEquals(200, response.statusCode());
-        if(response.getStatusCode()!= 200) {
+        if (response.getStatusCode() != 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
         logger.info("Custom zone is successfully added");
@@ -95,10 +94,11 @@ public class ModuleService {
     }
 
     public Response addCustomZone(String projectId, String floorId, String roomId, JSONObject data, Map<String, String> token) {
-        response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
+        System.out.println(data);
+        response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         Assert.assertEquals(200, response.statusCode());
-        if(response.getStatusCode()!= 200) {
+        if (response.getStatusCode() != 200) {
             logger.debug("Response: " + response.body().asPrettyString());
         }
         logger.info("Custom zone is successfully added");
@@ -111,87 +111,41 @@ public class ModuleService {
         return response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/carcass", payload, token);
     }
 
-
-    public Response translateZoneAndModule(String projectId, String floorId, String roomId, String objectId, String moduleObjectId,String xPosition, String zPosition, Map<String, String> token){
-        String payload = "{"
-                + "\"multiPositionInput\":{"
-                + "\"objectId\":\""+objectId+"\","
-                + "\"position\":{"
-                + "\"x\":\""+xPosition+"\","
-                + "\"y\":0,"
-                + "\"z\":\""+zPosition+"\""
-                + "},"
-                + "\"rotation\":{"
-                + "\"x\":0,"
-                + "\"y\":0,"
-                + "\"z\":0"
-                + "},"
-                + "\"scale\":{"
-                + "\"x\":1,"
-                + "\"y\":1,"
-                + "\"z\":1"
-                + "}"
-                + "},"
-                + "\"translations\":[{"
-                + "\"moduleObjectId\":\""+moduleObjectId+"\","
-                + "\"position\":{"
-                + "\"x\":0,"
-                + "\"y\":0,"
-                + "\"z\":0"
-                + "},"
-                + "\"rotate\":{"
-                + "\"x\":0,"
-                + "\"y\":0,"
-                + "\"z\":0"
-                + "},"
-                + "\"scale\":{"
-                + "\"x\":1,"
-                + "\"y\":1,"
-                + "\"z\":1"
-                + "}"
-                + "}]"
-                + "}";
-     response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/"+floorId+"/room/"+roomId+"/customzone/"+objectId+"/translateZoneAndModule", payload, token);
-     Assert.assertEquals(200, response.getStatusCode());
-     return response;
-    }
-
-    public Response updateDimension(String projectId, String floorId, String roomId,String unitEntryId, String width, String length, String height, Map<String, String> token){
+    public Response updateDimension(String projectId, String floorId, String roomId, String unitEntryId, String width, String length, String height, Map<String, String> token) {
         String payload = "{" +
                 "\"width\": " + width + "," +
                 "\"length\": " + length + "," +
                 "\"height\": " + height + "}";
 
-        response = invokePutRequest(baseURl +  "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+unitEntryId+"/dimension", payload, token);
+        response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/dimension", payload, token);
         Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
 
 
+    public Response updateCounterTopSkirting(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String zoneId, String moduleId, String skirtingType, String skirtingHeight, String skirtingWidth, String skirtingModuleId, Map<String, String> token) {
+        Response updateSkirtingResponse = null;
+        Response checkResponse = synapseService.checkWoodenSkirtingApplicable(categoryId, subCategoryId, zoneId, skirtingWidth, skirtingModuleId, moduleId);
+        if (checkResponse.asPrettyString().equalsIgnoreCase("true")) {
+            String payload = "{"
+                    + "\"skirtingWidths\":[{"
+                    + "\"moduleId\":\"" + skirtingModuleId + "\","
+                    + "\"dimension\":\"" + skirtingHeight + " X 18 X" + skirtingWidth + "\","
+                    + "\"position\":{\"x\":200,\"y\":54,\"z\":185.20949999999993},"
+                    + "\"orientation\":{\"x\":0,\"y\":0,\"z\":1.5707963267948966}"
+                    + "}],"
+                    + "\"countertopDimensions\":[]"
+                    + "}";
 
-    public Response updateCounterTopSkirting(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String zoneId, String moduleId, String skirtingType, String skirtingHeight, String skirtingWidth, String skirtingModuleId, Map<String, String> token ){
-Response updateSkirtingResponse = null;
-   Response checkResponse = checkWoodenSkirtingApplicable(categoryId,subCategoryId,zoneId,skirtingWidth,skirtingModuleId,moduleId);
-   if (checkResponse.asPrettyString().equalsIgnoreCase("true")) {
-       String payload = "{"
-               + "\"skirtingWidths\":[{"
-               + "\"moduleId\":\"" + skirtingModuleId + "\","
-               + "\"dimension\":\"" + skirtingHeight + " X 18 X" + skirtingWidth + "\","
-               + "\"position\":{\"x\":200,\"y\":54,\"z\":185.20949999999993},"
-               + "\"orientation\":{\"x\":0,\"y\":0,\"z\":1.5707963267948966}"
-               + "}],"
-               + "\"countertopDimensions\":[]"
-               + "}";
-
-       updateSkirtingResponse = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitentry/" + zoneId + "/countertopskirting", payload, token);
-       Assert.assertEquals(200, updateSkirtingResponse.getStatusCode());
-   }
+            updateSkirtingResponse = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitentry/" + zoneId + "/countertopskirting", payload, token);
+            Assert.assertEquals(200, updateSkirtingResponse.getStatusCode());
+        }
         return updateSkirtingResponse;
     }
 
 
-    public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourId, Map<String, String> token)  {
-        Response MaterialColorCarcasResponse = getMaterialColor("cabinet", carcassCode);
+    public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourId, Map<String, String> token) {
+        Response MaterialColorCarcasResponse = synapseService.getMaterialColor("cabinet", carcassCode);
         List<Map<String, Object>> carcasColourDetailsList = MaterialColorCarcasResponse.jsonPath().getList("data.getColour");
         System.out.println();
         Map<String, String> carcasMap = new HashMap<>();
@@ -272,7 +226,7 @@ Response updateSkirtingResponse = null;
 
         String payload = "{\r\n" + "	\"modules\": [\r\n" + "		{\r\n" + "			\"moduleObjectId\": \"" + payloadData.get("moduleObjectId") + "\",\r\n" + "			\"shutterCategory\": \"" + payloadData.get("shutterCategory") + "\",\r\n" + "			\"updateGroupPanels\": true,\r\n"
 
-                + "			\"shutterMaterials\": [\r\n" + subPayload + "			]\r\n" + "		}\r\n" + "	]\r\n" + "}\r\n" + "";
+                + "			\"shutterMaterials\": [\r\n" + subPayload + "			]\r\n" + "		}\r\n" + "	]\r\n" + "}\r\n";
 
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia", payload, token);
         Assert.assertEquals(200, response.getStatusCode());
@@ -280,18 +234,18 @@ Response updateSkirtingResponse = null;
     }
 
     public Map<String, String> getShutterFamilyDetails(String familyVariantId) {
-        Response response = getShutterFamily();
+        Response response = synapseService.getShutterFamily();
         List<Map<String, Object>> shutterFamilyDetails = response.jsonPath().get();
 
         for (Map<String, Object> shutterFamily : shutterFamilyDetails) {
             String finishCode = shutterFamily.get("familyVariantId").toString();
             if (finishCode.equals(familyVariantId)) {
                 Map<String, String> result = new HashMap<>();
-                if(shutterFamily.get("subDesign") != null) {
+                if (shutterFamily.get("subDesign") != null) {
                     Map<String, String> subDesignData = (Map<String, String>) shutterFamily.get("subDesign");
                     result.put("subDesignName", subDesignData.get("designName"));
-                    result.put("subDesignId", String.valueOf( subDesignData.get("designID")));
-                    result.put("designCode",  String.valueOf(  shutterFamily.get("designCode")));
+                    result.put("subDesignId", String.valueOf(subDesignData.get("designID")));
+                    result.put("designCode", String.valueOf(shutterFamily.get("designCode")));
                 }
                 return result;
             }
@@ -301,7 +255,7 @@ Response updateSkirtingResponse = null;
     }
 
 
-    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId,List<Map<String, String>> shutterDetails,String roomType,String dimension, Map<String, String> token) throws IOException, ParseException {
+    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId, List<Map<String, String>> shutterDetails, String roomType, String dimension, Map<String, String> token) throws IOException, ParseException {
 
         Response applyShutteraterialResponse = null;
         String shutterCoreCode = shutterDetails.get(0).get("ShutterCoreCode");
@@ -310,7 +264,7 @@ Response updateSkirtingResponse = null;
         String shutterColourCode = shutterDetails.get(0).get("ShutterColourCode");
 
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
-            Response res = getZoneData(roomType, uid,categoryId, subCategoryId, dimension, moduleId);
+            Response res = synapseService.getZoneData(roomType, uid, categoryId, subCategoryId, dimension, moduleId);
             // Extracting each list of materials
             List<Map<String, String>> woodenMaterials = res.jsonPath().getList("data.getZoneData.visibleSideMaterials");
             List<Map<String, String>> visibleSideMaterials = res.jsonPath().getList("data.getZoneData.group25Materials");
@@ -332,7 +286,7 @@ Response updateSkirtingResponse = null;
             }
             Map<String, Object> shutterMap = new HashMap<>();
 
-            Response MaterialColorShutterResponse = getMaterialColor("shutter", shutterFinishCode);
+            Response MaterialColorShutterResponse = synapseService.getMaterialColor("shutter", shutterFinishCode);
 
             List<Map<String, Object>> shutterColourDetailsList = MaterialColorShutterResponse.jsonPath().getList("data.getColour");
             for (Map<String, Object> color : shutterColourDetailsList) {
@@ -351,7 +305,7 @@ Response updateSkirtingResponse = null;
             shutterMap.put("shutterCategory", shutterCategory);
             shutterMap.put("moduleObjectId", moduleObjectId);
 
-            applyShutteraterialResponse   = applyShutterMaterial(projectId, floorId, roomId, uid, shutterMap, shutterObjectId, token);
+            applyShutteraterialResponse = applyShutterMaterial(projectId, floorId, roomId, uid, shutterMap, shutterObjectId, token);
             Assert.assertEquals(200, applyShutteraterialResponse.getStatusCode());
         }
         return applyShutteraterialResponse;
@@ -359,31 +313,31 @@ Response updateSkirtingResponse = null;
 
 
     public Response replaceInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
-            String payload = "{\n" +
-                    "    \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
-                    "    \"newModuleId\": " + moduleId + ",\n" +
-                    "    \"categoryId\": " + categoryId + ",\n" +
-                    "    \"subCategoryId\": " + subCategoryId + ",\n" +
-                    "    \"isGola\": true,\n" +
-                    "    \"internals\": [\n" +
-                    "        {\n" +
-                    "            \"internalId\": " + internalId + ",\n" +
-                    "            \"section\": \"" + dimension + "\",\n" +
-                    "            \"dimension\": \"" + section + "\"\n" +
-                    "        }\n" +
-                    "    ],\n" +
-                    "    \"profileType\": null\n" +
-                    "}";
+        String payload = "{\n" +
+                "    \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
+                "    \"newModuleId\": " + moduleId + ",\n" +
+                "    \"categoryId\": " + categoryId + ",\n" +
+                "    \"subCategoryId\": " + subCategoryId + ",\n" +
+                "    \"isGola\": true,\n" +
+                "    \"internals\": [\n" +
+                "        {\n" +
+                "            \"internalId\": " + internalId + ",\n" +
+                "            \"section\": \"" + dimension + "\",\n" +
+                "            \"dimension\": \"" + section + "\"\n" +
+                "        }\n" +
+                "    ],\n" +
+                "    \"profileType\": null\n" +
+                "}";
 
-            response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEntryId + "/replaceModules", payload, token);
-            System.out.println(response.asPrettyString());
-            Assert.assertEquals(response.statusCode(), 200);
-            logger.info("Internal component successfully added.");
-            return response;
+        response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEntryId + "/replaceModules", payload, token);
+        System.out.println(response.asPrettyString());
+        Assert.assertEquals(response.statusCode(), 200);
+        logger.info("Internal component successfully added.");
+        return response;
     }
 
     public Response addInternalAccesories(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String width, String depth, String height, String moduleObjectId, String internalId, String wardrobeInternalId, String unitEntryId, String internalCode, Map<String, String> token) {
-        Response accessoriesRes = getAccDetails(internalId, categoryId, subCategoryId, width, depth, height);
+        Response accessoriesRes = synapseService.getAccDetails(internalId, categoryId, subCategoryId, width, depth, height);
         List<Map<String, Object>> accessoriesData = accessoriesRes.jsonPath().getList("data");
 
 
@@ -411,7 +365,7 @@ Response updateSkirtingResponse = null;
             response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntry/" + unitEntryId + "/module/" + moduleObjectId + "/wardrobeInternal/" + wardrobeInternalId + "/wardrobeInternalAccessory", payload, token);
 
             Assert.assertEquals(response.getStatusCode(), 200);
-            if(response.getStatusCode()!= 200) {
+            if (response.getStatusCode() != 200) {
                 logger.debug("Response: " + response.body().asPrettyString());
             }
             logger.info("Internal accessories successfully added.");
@@ -454,7 +408,7 @@ Response updateSkirtingResponse = null;
 
 
         // Get color material data
-        Response colorResponse = getMaterialColor("shutter", frameCode);
+        Response colorResponse = synapseService.getMaterialColor("shutter", frameCode);
 //        logger.info("Color response: {}", colorResponse.asPrettyString());
 
         // Extract the color data from the response
@@ -497,7 +451,7 @@ Response updateSkirtingResponse = null;
         String payload = "[{" +
                 "\"moduleId\":\"" + moduleObjectId + "\"," +
                 "\"isSectionEnabled\":{}," +
-                "\"shutterIds\":{" + shutterIdsJson.toString() + "}," +
+                "\"shutterIds\":{" + shutterIdsJson + "}," +
                 "\"frameData\":{" +
                 "\"frameCode\":\"" + frameCode + "\"," +
                 "\"frameColorCode\":\"" + frameColorCode + "\"," +
@@ -530,7 +484,7 @@ Response updateSkirtingResponse = null;
             Map<String, Object> shutterDetails = new HashMap<>();
             shutterDetails.put("shutterId", responseShutterId);
             shutterDetails.put("name", name);
-         //   shutterDetails.put("panels", panels);
+            //   shutterDetails.put("panels", panels);
 
             shutterDataMap.put(side, shutterDetails);
         }
@@ -543,21 +497,6 @@ Response updateSkirtingResponse = null;
 
         return multiPartShutterData;
     }
-   public void multiTransform(String projectId, String floorId, String roomId,String moduleObjectId, JSONObject customZone, Map<String, String> token ){
-       JSONObject position = (JSONObject) customZone.get("position");
-       String x = (String) position.get("x").toString();
-       String z = (String) position.get("z").toString();
-
-       String payload = "[{\"objectId\":\"" + moduleObjectId + "\","
-               + "\"position\":{\"x\":" + x + ",\"y\":" + "0" + ",\"z\":" + z + "},"
-               + "\"rotation\":{\"x\":0,\"y\":0,\"z\":0},"
-                + "\"scale\":{\"x\":1,\"y\":1,\"z\":1}}]";
-
-         Response mutlitransformResponse = invokePutRequest(baseURl + "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/multiTransform", payload, token );
-       System.out.println(baseURl + "/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/multiTransform");
-         Assert.assertEquals(200,mutlitransformResponse.getStatusCode());
-
-   }
 
 
     public Response multiPartShutter(String projectId, String floorId, String roomId, String unitEntryId, String moduleObjectId, List<Map<String, String>> shutterDetailsList, Map<String, String> token) {
@@ -582,12 +521,12 @@ Response updateSkirtingResponse = null;
 
         String url = baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId +
                 "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/material/multiPartShutter";
-            shuttersData = aluminiumShutters(projectId, floorId, roomId, unitEntryId, moduleObjectId, shutterIds, frameFinishCode, frameColorCode, token);
+        shuttersData = aluminiumShutters(projectId, floorId, roomId, unitEntryId, moduleObjectId, shutterIds, frameFinishCode, frameColorCode, token);
         String shutterObjectIdLeft = null;
         String shutterObjectIdRight = null;
         String frameNameLeft = null;
         String frameNameRight = null;
-        Map<String , Object > shutters = (Map<String, Object>) shuttersData.get("shutters");
+        Map<String, Object> shutters = (Map<String, Object>) shuttersData.get("shutters");
         // Handle LEFT shutter if it exists
         if (shutters.containsKey("LEFT")) {
             shutterObjectIdLeft = cleanString(((Map<String, String>) shutters.get("LEFT")).get("shutterId"));
@@ -656,8 +595,6 @@ Response updateSkirtingResponse = null;
                 + "}";
 
 
-
-
         logger.info("Sending PUT request to URL: {}", url);
         logger.debug("Payload: {}", json);
 
@@ -676,173 +613,13 @@ Response updateSkirtingResponse = null;
         return input;
     }
 
-    public String panelUpdate(String panelId, String categoryId, String subCategoryId, String materialId, String moduleId, String materialType, String colourId) {
-        Map<String, String> panel = new HashMap<>();
+    public Response addAccessories(String projectId, String floorId, String roomId, String unitEntryId, String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectIds, String moduleId, String dimension, String code, Map<String, String> token) {
 
-        Response allShutters = getAllShutters(categoryId, subCategoryId, moduleId);
-
-        List<Map<String, String>> woodenMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.woodenMaterials");
-        List<Map<String, String>> visibleSideMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.visibleSideMaterials");
-        List<Map<String, String>> multiPartShutterMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.multiPartShutterMaterials");
-        List<Map<String, String>> glassMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.glassMaterials");
-        // Combining all materials into one list
-        List<Map<String, String>> allShutterDetails = new ArrayList<>();
-        allShutterDetails.addAll(woodenMaterials);
-        allShutterDetails.addAll(visibleSideMaterials);
-        allShutterDetails.addAll(multiPartShutterMaterials);
-
-        // Populate panel details based on core code
-        for (Map<String, String> shutter : allShutterDetails) {
-            if ("10075".equals(shutter.get("shutterCoreCode"))) {
-                panel.put("coreCode", shutter.get("shutterCoreCode"));
-                panel.put("coreName", shutter.get("shutterCoreName"));
-                panel.put("finishCode", shutter.get("shutterFinishCode"));
-                panel.put("finishName", shutter.get("shutterFinishName"));
-            }
-        }
-        if(panel.isEmpty()){
-            for (Map<String, String> glassMaterial : glassMaterials) {
-                if ("10075".equals(glassMaterial.get("shutterCoreCode"))) {
-                    panel.put("coreCode", glassMaterial.get("shutterCoreCode"));
-                    panel.put("coreName", glassMaterial.get("shutterCoreName"));
-                    panel.put("finishCode", glassMaterial.get("shutterFinishCode"));
-                    panel.put("finishName", glassMaterial.get("shutterFinishName"));
-                }
-            }
-
-        }
-
-        Response getColor = getMaterialColor("shutter", materialId);
-
-        List<Map<String, Object>> colours = getColor.jsonPath().getList("data.getColour");
-        for (Map<String, Object> colour : colours) {
-            if ("12626".equals(colour.get("colourId").toString())) {
-                panel.put("colourCode", colour.get("colourId").toString());
-                panel.put("colourName", colour.get("colourName").toString());
-                panel.put("colourImage", colour.get("colourImage").toString());
-                panel.put("materialId", colour.get("assetMaterialId").toString());
-            }
-        }
-        // Constructing the formatted string with null checks
-        String formattedString = "{\n" +
-                "    \"panelId\": " + panelId + ",\n" +
-                "    \"coreCode\": \"" + (panel.get("coreCode") != null ? panel.get("coreCode") : "null") + "\",\n" +
-                "    \"coreName\": \"" + (panel.get("coreName") != null ? panel.get("coreName") : "null") + "\",\n" +
-                "    \"finishCode\": \"" + (panel.get("finishCode") != null ? panel.get("finishCode") : "null") + "\",\n" +
-                "    \"finishName\": \"" + (panel.get("finishName") != null ? panel.get("finishName") : "null") + "\",\n" +
-                "    \"colourCode\": \"" + (panel.get("colourCode") != null ? panel.get("colourCode") : "null") + "\",\n" +
-                "    \"colourName\": \"" + (panel.get("colourName") != null ? panel.get("colourName") : "null") + "\",\n" +
-                "    \"colourImage\": \"" + (panel.get("colourImage") != null ? panel.get("colourImage") : "null") + "\",\n" +
-                "    \"materialId\": \"" + (panel.get("materialId") != null ? panel.get("materialId") : "null") + "\",\n" +
-                "    \"glassMaterialName\": " + (panel.get("glassMaterialName") != null ? "\"" + panel.get("glassMaterialName") + "\"" : "null") + ",\n" +
-                "    \"glassColorCode\": " + (panel.get("glassColorCode") != null ? "\"" + panel.get("glassColorCode") + "\"" : "null") + ",\n" +
-                "    \"glassColorName\": " + (panel.get("glassColorName") != null ? "\"" + panel.get("glassColorName") + "\"" : "null") + ",\n" +
-                "    \"glassMaterialId\": " + (panel.get("glassMaterialId") != null ? "\"" + panel.get("glassMaterialId") + "\"" : "null") + "\n" +
-                "}";
-        return formattedString;
-    }
-
-
-    public String panelUpdate(String panelId, String categoryId, String subCategoryId, String materialId, String moduleId, String materialType) {
-        Map<String, String> panel = new HashMap<>();
-
-        // Log method entry
-        logger.info("Entering panelUpdate method with panelId: {}, categoryId: {}, subCategoryId: {}, materialType: {}",
-                panelId, categoryId, subCategoryId, materialType);
-
-        Response allShutters = getAllShutters(categoryId, subCategoryId, moduleId);
-        logger.debug("Response from getAllShutters: {}", allShutters.asPrettyString());
-
-        List<Map<String, String>> woodenMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.woodenMaterials");
-        List<Map<String, String>> visibleSideMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.visibleSideMaterials");
-        List<Map<String, String>> multiPartShutterMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.multiPartShutterMaterials");
-        List<Map<String, String>> glassMaterials = allShutters.jsonPath().getList("data.getWardrobeMaterial.glassMaterials");
-
-        // Combining all materials into one list
-        List<Map<String, String>> allShutterDetails = new ArrayList<>();
-        allShutterDetails.addAll(woodenMaterials);
-        allShutterDetails.addAll(visibleSideMaterials);
-        allShutterDetails.addAll(multiPartShutterMaterials);
-
-        // Check if the materials list is empty
-        if (allShutterDetails.isEmpty()) {
-            logger.error("No shutter details found for the given materials.");
-            return null;
-        }
-
-        // Populate panel details based on core code
-        if (materialType.equals("laminated")) {
-            logger.info("Processing laminated material.");
-
-            Map<String, String> shutter = allShutterDetails.get(0);
-            panel.put("coreCode", shutter.get("shutterCoreCode"));
-            panel.put("coreName", shutter.get("shutterCoreName"));
-            panel.put("finishCode", shutter.get("shutterFinishCode"));
-            panel.put("finishName", shutter.get("shutterFinishName"));
-
-            Response getColor = getMaterialColor("shutter", "10063-10227");
-            if (getColor.jsonPath().getList("data.getColour").isEmpty()) {
-                logger.error("No color found for laminated material.");
-                return null;
-            }
-
-            Map<String, String> colour = (Map<String, String>) getColor.jsonPath().getList("data.getColour").get(1);
-            panel.put("colourCode", colour.get("colourId").toString());
-            panel.put("colourName", colour.get("colourName").toString());
-            panel.put("colourImage", colour.get("colourImage").toString());
-            panel.put("materialId", colour.get("assetMaterialId").toString());
-
-            logger.debug("Laminated material processed. Colour details: {}", colour);
-
-        } else {
-            logger.info("Processing glass material: {}", materialType);
-
-            Response getColor = getMaterialColor("glass", materialType);
-
-            if (getColor.jsonPath().getList("data.getColour").isEmpty()) {
-                logger.error("No color found for glass material: {}", materialType);
-                return null;
-            }
-
-            Map<String, String> color = (Map<String, String>) getColor.jsonPath().getList("data.getColour").get(0);
-            panel.put("glassMaterialName", materialType);
-            panel.put("glassMaterialId", color.get("assetMaterialId"));
-            panel.put("glassColorCode", color.get("colourId"));
-            panel.put("glassColorName", color.get("colourName"));
-
-            logger.debug("Glass material processed. Color details: {}", color);
-
-        }
-
-        // Constructing the formatted string with null checks
-        String formattedString = "{\n" +
-                "    \"panelId\": " + panelId + ",\n" +
-                "    \"coreCode\": \"" + (panel.get("coreCode") != null ? panel.get("coreCode") : "null") + "\",\n" +
-                "    \"coreName\": \"" + (panel.get("coreName") != null ? panel.get("coreName") : "null") + "\",\n" +
-                "    \"finishCode\": \"" + (panel.get("finishCode") != null ? panel.get("finishCode") : "null") + "\",\n" +
-                "    \"finishName\": \"" + (panel.get("finishName") != null ? panel.get("finishName") : "null") + "\",\n" +
-                "    \"colourCode\": \"" + (panel.get("colourCode") != null ? panel.get("colourCode") : "null") + "\",\n" +
-                "    \"colourName\": \"" + (panel.get("colourName") != null ? panel.get("colourName") : "null") + "\",\n" +
-                "    \"colourImage\": \"" + (panel.get("colourImage") != null ? panel.get("colourImage") : "null") + "\",\n" +
-                "    \"materialId\": \"" + (panel.get("materialId") != null ? panel.get("materialId") : "null") + "\",\n" +
-                "    \"glassMaterialName\": " + (panel.get("glassMaterialName") != null ? "\"" + panel.get("glassMaterialName") + "\"" : "null") + ",\n" +
-                "    \"glassColorCode\": " + (panel.get("glassColorCode") != null ? "\"" + panel.get("glassColorCode") + "\"" : "null") + ",\n" +
-                "    \"glassColorName\": " + (panel.get("glassColorName") != null ? "\"" + panel.get("glassColorName") + "\"" : "null") + ",\n" +
-                "    \"glassMaterialId\": " + (panel.get("glassMaterialId") != null ? "\"" + panel.get("glassMaterialId") + "\"" : "null") + "\n" +
-                "}";
-
-        // Log the formatted result
-        logger.info("Formatted panel update string: {}", formattedString);
-        return formattedString;
-    }
-
-    public Response addAccessories(String projectId, String floorId, String roomId,String unitEntryId,String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectIds, String moduleId,String dimension, String code, Map<String,String>token){
-
-        String url = baseURl+"/api/v1.0/projects/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+unitEntryId+"/accessories";
-        Map<String, String> accessoryData = getAccessories(unitEntryId,categoryId,subCategoryId, moduleId, dimension,code);
-        String requestBody="";
-        if (accessoryData.get("cabinateCode")!= null) {
-            requestBody ="{\n" +
+        String url = baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/accessories";
+        Map<String, String> accessoryData = getAccessories(unitEntryId, categoryId, subCategoryId, moduleId, dimension, code);
+        String requestBody = "";
+        if (accessoryData.get("cabinateCode") != null) {
+            requestBody = "{\n" +
                     "  \"modules\": [\n" +
                     "    {\n" +
                     "      \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
@@ -857,7 +634,7 @@ Response updateSkirtingResponse = null;
                     "      \"cabinetAccessories\": [\n" +
                     "        {\n" +
                     "          \"accessory\": {\n" +
-                    "            \"code\": "+ Integer.parseInt(accessoryData.get("cabinateCode"))+",\n" +  // Use the code from the accessoryData map\n" +
+                    "            \"code\": " + Integer.parseInt(accessoryData.get("cabinateCode")) + ",\n" +  // Use the code from the accessoryData map\n" +
                     "            \"name\": \"" + accessoryData.get("cabinateName") + "\",\n" + // Use the name from the accessoryData map\n" +
                     "            \"quantity\": 1,\n" +
                     "            \"enabled\": " + (accessoryData.get("cabinateIsEnabled") != null ? accessoryData.get("cabinateIsEnabled") : "false") + ",\n" +
@@ -873,8 +650,7 @@ Response updateSkirtingResponse = null;
                     "    }\n" +
                     "  ]\n" +
                     "}";
-        }
-        else{
+        } else {
             requestBody = "{\n" +
                     "  \"modules\": [\n" +
                     "    {\n" +
@@ -920,36 +696,36 @@ Response updateSkirtingResponse = null;
                 }
             }
 
-        if (shutterObjectIds.size() > 0) {
-            requestBody = requestBody.substring(0, requestBody.length() - 2);
-        }
+            if (shutterObjectIds.size() > 0) {
+                requestBody = requestBody.substring(0, requestBody.length() - 2);
+            }
 
-        requestBody += "\n      ],\n";
+            requestBody += "\n      ],\n";
 
-        // Handle cabinetAccessories (you can modify this as needed)
-        requestBody += "      \"cabinetAccessories\": []\n" +
-                "    }\n" +
-                "  ]\n" +
-                "}\n";
+            // Handle cabinetAccessories (you can modify this as needed)
+            requestBody += "      \"cabinetAccessories\": []\n" +
+                    "    }\n" +
+                    "  ]\n" +
+                    "}\n";
         }
 
         response = invokePutRequest(url, requestBody, token);
         Assert.assertEquals(200, response.getStatusCode());
-   return response;
+        return response;
     }
 
-    public Map<String, String> getAccessories(String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension, String accesoryCode){
-        Response response =  getZoneData(zoneId,categoryId,subCategoryId,moduleId,dimension);
+    public Map<String, String> getAccessories(String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension, String accesoryCode) {
+        Response response = synapseService.getZoneData(zoneId, categoryId, subCategoryId, moduleId, dimension);
         List<Map<String, Object>> cabinetAccessories = response.jsonPath().getList("data.getZoneData.graphqlModules[0].cabinetAccessories");
-        List<Map<String, Object>>shutterAccessories = response.jsonPath().getList("data.getZoneData.graphqlModules[0].shuttersWithAccessories");
+        List<Map<String, Object>> shutterAccessories = response.jsonPath().getList("data.getZoneData.graphqlModules[0].shuttersWithAccessories");
         Map<String, String> accessoriesData = new HashMap<>();
 
         boolean checkFlag = false;
         if (cabinetAccessories != null) {
-            for (Map<String, Object> cabinetAccessory : cabinetAccessories){
-                if (cabinetAccessory.get("code").toString().equals(accesoryCode)){
+            for (Map<String, Object> cabinetAccessory : cabinetAccessories) {
+                if (cabinetAccessory.get("code").toString().equals(accesoryCode)) {
                     checkFlag = true;
-                    accessoriesData.put("cabinateCode",cabinetAccessory.get("code").toString());
+                    accessoriesData.put("cabinateCode", cabinetAccessory.get("code").toString());
                     accessoriesData.put("cabinateIsEnabled", cabinetAccessory.get("isEnabled").toString());
                     accessoriesData.put("cabinateName", cabinetAccessory.get("name").toString());
                     accessoriesData.put("cabinateImgUrl", cabinetAccessory.get("imageUrl").toString());
@@ -959,7 +735,7 @@ Response updateSkirtingResponse = null;
             }
         }
 
-        if (!checkFlag){
+        if (!checkFlag) {
             if (shutterAccessories != null) {
                 for (Map<String, Object> shutterAccessory : shutterAccessories) {
                     List<Map<String, Object>> accessories = (List<Map<String, Object>>) shutterAccessory.get("accessories");
@@ -978,152 +754,19 @@ Response updateSkirtingResponse = null;
             }
 
         }
-        return  accessoriesData;
+        return accessoriesData;
     }
 
 
-    public String internalSectionDimension(String width, String height, String depth, String moduleId, String side) {
-        try {
-            int intWidth = Integer.parseInt(width);
-            double intHeight = Double.parseDouble(height);
-            double intDepth = Double.parseDouble(depth);
 
-            double sectionWidth;
+    public Response addInternalComponent(String projectId, String floorId, String roomId, String categoryId, String subCategoryId, String unitEntryId, String moduleObjectId, String moduleId, String internalId, String dimension, String section, Map<String, String> token) {
 
-            System.out.println("module  ID: " + moduleId + ", Side: " + side);
-            System.out.println("Original Dimensions: " + width + " X " + height + " X " + depth);
-
-            switch (moduleId) {
-                case "12675":
-                    switch (side) {
-                        case "LEFT":
-                        case "RIGHT":
-                            sectionWidth = ((intWidth - (5 * 18)) / 2.0) * (2.0 / 3);
-                            break;
-                        case "MIDLEFT":
-                        case "MIDRIGHT":
-                            sectionWidth = ((intWidth - (5 * 18)) / 2.0) * (1.0 / 3);
-                            break;
-                        default:
-                            sectionWidth = intWidth;
-                            break;
-                    }
-                    break;
-
-                case "12674":
-                    switch (side) {
-                        case "LEFT":
-                        case "RIGHT":
-                            sectionWidth = ((intWidth - (5 * 18)) / 2.0) * (1.0 / 3);
-                            break;
-                        case "MIDLEFT":
-                        case "MIDRIGHT":
-                            sectionWidth = ((intWidth - (5 * 18)) / 2.0) * (2.0 / 3);
-                            break;
-                        default:
-                            sectionWidth = intWidth;
-                            break;
-                    }
-                    break;
-
-                case "12673":
-                    switch (side) {
-                        case "LEFT":
-                        case "RIGHT":
-                        case "MIDRIGHT":
-                        case "MIDLEFT":
-                            sectionWidth = ((intWidth - (5 * 18)) / 4.0);
-                            break;
-                        default:
-                            sectionWidth = intWidth;
-                            break;
-                    }
-                    break;
-                case "12672":
-                case "12649":
-                    switch (side) {
-                        case "LEFT":
-                        case "RIGHT":
-                            sectionWidth = ((intWidth - (3 * 18)) / 2.0);
-                            break;
-                        default:
-                            sectionWidth = intWidth;
-                            break;
-                    }
-                    break;
-
-                case "12650":
-                    switch (side) {
-                        case "LEFT":
-                        case "RIGHT":
-                        case "MID":
-                            sectionWidth = ((intWidth - (4 * 18)) / 2.0);
-                            break;
-                        default:
-                            sectionWidth = intWidth;
-                            break;
-                    }
-                    break;
-
-                case "12648":
-                    switch (side) {
-                        case "MID":
-                            sectionWidth = (intWidth - 32.0);
-                            break;
-                        default:
-                            sectionWidth = intWidth;
-                            break;
-                    }
-                    break;
-
-                case "12647":
-                    switch (side) {
-                        case "LEFT":
-                            sectionWidth = (intWidth - (3 * 18)) * (2.0 / 3);
-                            break;
-                        case "RIGHT":
-                            sectionWidth = (intWidth - (3 * 18)) * (1.0 / 3);
-                            break;
-                        default:
-                            sectionWidth = intWidth;
-                            break;
-                    }
-                    break;
-                case "12646":
-                    switch (side) {
-                        case "RIGHT":
-                            sectionWidth = (intWidth - (3 * 18)) * (2.0 / 3);
-                            break;
-                        case "LEFT":
-                            sectionWidth = (intWidth - (3 * 18)) * (1.0 / 3);
-                            break;
-                        default:
-                            sectionWidth = intWidth;
-                            break;
-                    }
-                    break;
-
-                default:
-                    return String.format("%s X %s X %s", width, depth, height);
-            }
-
-
-            return String.format("%.0f X %.0f X %.0f", sectionWidth, intDepth, intHeight);
-        } catch (NumberFormatException e) {
-            System.err.println("Invalid input dimensions: " + e.getMessage());
-            return "Invalid input dimensions";
-        }
-    }
-
-
-    public  Response addInternalComponent(String projectId, String floorId, String roomId,String categoryId, String subCategoryId, String unitEntryId,String moduleObjectId, String moduleId,String internalId, String dimension,String section, Map<String, String> token) {
-
-        Response internalDetails = getInternalsQuery(moduleId,dimension,section, categoryId, subCategoryId);
+        Response internalDetails = synapseService.getInternalsQuery(moduleId, dimension, section, categoryId, subCategoryId);
         String url = baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryId + "/addInternalComponent";
 
         List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
         String[] dimensionParts = dimension.split(" X ");
-     String height = dimensionParts[dimensionParts.length - 1];
+        String height = dimensionParts[dimensionParts.length - 1];
         boolean flag = false;
         for (int intern : internalIds) {
             if (intern == Integer.parseInt(internalId)) {
@@ -1151,108 +794,6 @@ Response updateSkirtingResponse = null;
             Assert.assertEquals(200, response.getStatusCode());
         }
         return response;
-    }
-
-    public  Response addFixedInternalComponent(String projectId, String floorId, String roomId,String categoryId, String subCategoryId, String unitEntryId,String moduleObjectId, String moduleId,String internalId, String dimension,String section, Map<String, String> token) {
-
-        Response internalDetails = getInternalsQuery(moduleId,dimension,section, categoryId, subCategoryId);
-        System.out.println("dd"+internalDetails.asPrettyString());
-        String url = baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryId + "/addInternalComponent";
-        List<Integer> internalIds = internalDetails.jsonPath().getList("data.getInternals.internalId");
-        String[] dimensionParts = dimension.split(" X ");
-        String height = dimensionParts[dimensionParts.length - 1];
-        boolean flag = false;
-        for (int intern : internalIds) {
-            if (intern == Integer.parseInt(internalId)) {
-                System.out.println(internalId);
-                flag = true;
-                break; // No need to continue if found
-            }
-        }
-        if (flag) {
-            String jsonPayload = "{"
-                    + "\"moduleObjectId\":\"" + moduleObjectId + "\","
-                    + "\"internals\":["
-                    + "  {"
-                    + "    \"dimension\":\"" + dimension + "\","
-                    + "    \"internalId\":" + internalId + ","
-                    + "    \"section\":\"" + section + "\","
-                    + "    \"height\":" + height + ","
-                    + "    \"internalProperty\":\"fixed\","
-                    + "    \"position\":{\"x\":0,\"y\":118,\"z\":0},"
-                    + "    \"rotation\":{\"x\":0,\"y\":0,\"z\":0}"
-                    + "  }"
-                    + "]"
-                    + "}";
-
-
-            response = invokePostRequest(url, jsonPayload, token);
-            System.out.println(jsonPayload);
-            Assert.assertEquals(200, response.getStatusCode());
-        }
-        return response;
-    }
-    Map<String, Map<String, String>> internals = new HashMap<>();
-
-    public ModuleService()  {
-    internals.put("12672", Map.of(  //Flex Composite Floor-to-Ceiling
-            "LEFT", "15092",
-            "RIGHT", "15093"
-    ));
-    internals.put("12673", Map.of( //Flex Composite Floor-to-Ceiling
-            "LEFT", "15128",
-            "RIGHT", "15129",
-            "MIDRIGHT", "15131",
-            "MIDLEFT", "15130"
-    ));
-    internals.put("12674", Map.of( //Flex Composite Floor-to-Ceiling
-            "LEFT", "15198",
-            "RIGHT", "15200",
-            "MIDRIGHT", "15201",
-            "MIDLEFT", "15199"
-    ));
-    internals.put("12675", Map.of( //Flex Composite Floor-to-Ceiling
-            "LEFT", "15204",
-            "RIGHT", "15205",
-            "MIDRIGHT", "15207",
-            "MIDLEFT", "15206"
-    ));
-    internals.put("12646", Map.of( //Versa Floor-to-Ceiling
-            "LEFT", "14899",
-            "RIGHT", "14900"
-    ));
-    internals.put("12647", Map.of( //Versa Floor-to-Ceiling
-            "LEFT", "14917",
-            "RIGHT", "14918"
-    ));
-    internals.put("12648", Map.of( //Versa Floor-to-Ceiling
-            "MID", "14935"
-    ));
-    internals.put("12649", Map.of( //Versa Floor-to-Ceiling
-            "LEFT", "14999",
-            "RIGHT", "15000"
-    ));
-    internals.put("12650", Map.of( //Versa Floor-to-Ceiling
-            "LEFT", "15037",
-            "RIGHT", "15038",
-            "MID", "15039"
-    ));
-    internals.put("11692", Map.of(  //Versa Hinge Wardrobe
-            "MID", "14828"
-    ));
-    internals.put("11666", Map.of(  //Versa Hinge Wardrobe
-            "LEFT", "14752",
-            "RIGHT", "14753"
-    ));
-    internals.put("11693", Map.of(   //Versa Hinge Wardrobe
-            "MID", "14828"
-    ));
-    internals.put("11694", Map.of(  //Versa Hinge Wardrobe
-            "MID", "14828"
-    ));
-}
-    public Map<String, Map<String, String>> getInternals() {
-        return internals;
     }
 
 }

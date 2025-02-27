@@ -27,7 +27,7 @@ public class SynapseService {
      * @param materialId The ID of the material.
      * @return The response from the GraphQL API with the material color details.
      */
-    public static Response getMaterialColor(String materialType, String materialId) {
+    public  Response getMaterialColor(String materialType, String materialId) {
      log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, cityId, materialId);
         String query = "{\"operationName\":\"getColourData\","
                 + "\"variables\": {"
@@ -65,7 +65,7 @@ public class SynapseService {
      * @param subcategoryId The ID of the subcategory.
      * @return The response containing internal details from the GraphQL API.
      */
-    public static Response getInternalsQuery(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
+    public  Response getInternalsQuery(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
         log.info("Fetching internals query for moduleId: {}, dimension: {}, applicableSection: {}, categoryId: {}, subcategoryId: {}",
                 moduleId, dimension, applicableSection, categoryId, subcategoryId);
         String payload = "{\"operationName\":\"getInternalsQuery\","
@@ -105,7 +105,7 @@ public class SynapseService {
      * @param height The height of the accessory.
      * @return The response containing accessory details.
      */
-    public static Response getAccDetails(String internalId, String categoryId, String subcategoryId, String width, String depth, String height) {
+    public  Response getAccDetails(String internalId, String categoryId, String subcategoryId, String width, String depth, String height) {
         log.info("Fetching accessory details for internalId: {}, categoryId: {}, subcategoryId: {}, dimensions: {}/{}/{}",
                 internalId, categoryId, subcategoryId, width, depth, height);
 
@@ -186,7 +186,7 @@ public class SynapseService {
      * @param moduleId The ID of the module.
      * @return The response containing all shutters from the GraphQL API.
      */
-    public static Response getAllShutters(String categoryId, String subCategoryId, String moduleId) {
+    public  Response getAllShutters(String categoryId, String subCategoryId, String moduleId) {
         log.info("Fetching all shutters for categoryId: {}, subCategoryId: {}, moduleId: {}", categoryId, subCategoryId, moduleId);
         String payload = "{\"operationName\":\"getWardrobeMaterials\","
                 + "\"variables\":{\"cityId\":"+cityId+","
@@ -206,7 +206,7 @@ public class SynapseService {
         return response;
     }
 
-        public static Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
+        public  Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
             log.info("Fetching zone data for roomType: {}, zoneId: {}, categoryId: {}, subCategoryId: {}", roomType, zoneId, categoryId, subCategoryId);
 
             // Constructing the moduleIds payload dynamically using the passed parameters
@@ -250,7 +250,7 @@ public class SynapseService {
      * @param subCategoryId The ID of the subcategory.
      * @return The response containing multi-part shutter details.
      */
-    public static Response getMultiPartShutter(String moduleId, String dimension,
+    public  Response getMultiPartShutter(String moduleId, String dimension,
                                                String cityId, String categoryId, String subCategoryId) {
         // Log the parameters for debugging
         System.out.println(moduleId + " " + dimension + " " + cityId + " " + categoryId + " " + subCategoryId);
@@ -280,7 +280,7 @@ public class SynapseService {
      * @param dimension The dimension for the module.
      * @return The response containing zone data.
      */
-    public static Response getZoneData(String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension) {
+    public  Response getZoneData(String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension) {
         // Constructing the moduleIds payload dynamically using the passed parameters
         String moduleIdsPayload = "[{\"moduleId\":\"" + moduleId + "\",\"dimension\":\"" + dimension + "\",\"selectedShutterDesign\":\"\"}]";
 
@@ -311,14 +311,14 @@ public class SynapseService {
         return response;
     }
 
-    public static Response  getShutterFamily(){
+    public  Response  getShutterFamily(){
         Response response = invokeGetRequest(synapseUrl + "/materials/shutter/families/design");
         // Print the response for debugging
         System.out.println("url : " + synapseUrl + "/graphql");
         return response;
     }
 
-    public static Response checkWoodenSkirtingApplicable(String categoryId, String subCategoryId, String zoneId, String moduleWidth, String skirtingModuleId, String moduleId) {
+    public  Response checkWoodenSkirtingApplicable(String categoryId, String subCategoryId, String zoneId, String moduleWidth, String skirtingModuleId, String moduleId) {
         String payload = "{"
                 + "\"categoryId\":" + categoryId + ","
                 + "\"subCategoryId\":" + subCategoryId + ","

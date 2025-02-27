@@ -21,7 +21,7 @@ import static io.restassured.RestAssured.given;
  * date manipulations, UUID generation, JSON file operations, and updates.
  */
 public class Utilities {
-
+   UpdateJsons updateJsons = new UpdateJsons();
     /**
      * Generates a random 7-digit number and returns it as a formatted string prefixed with "387".
      *
@@ -263,33 +263,6 @@ public class Utilities {
             System.out.println(e);
         }
         return customZoneData;
-    }
-
-    public static JSONObject updatePositionForTransformUnitEntry(String paramsFilePath) {
-        JSONParser jsonParser = new JSONParser();
-        JSONObject updatedZoneData = null;
-
-        try {
-            // Read position data from the params file
-            FileReader paramsFileReader = new FileReader(paramsFilePath);
-            JSONObject paramsData = (JSONObject) jsonParser.parse(paramsFileReader);
-            JSONObject paramsPosition = (JSONObject) paramsData.get("position");
-
-            // Read the constant zone file
-            FileReader constantFileReader = new FileReader("payloads/transformUnitEntry.json");
-            updatedZoneData = (JSONObject) jsonParser.parse(constantFileReader);
-
-            // Update only the position in the constant file
-            updatedZoneData.put("position", paramsPosition);
-
-            // Write updated data back to the constant file
-            UpdateJsons.writeJsonFile("payloads/transformUnitEntry.json", updatedZoneData);
-
-        } catch (Exception e) {
-            System.out.println("Error while updating position: " + e.getMessage());
-        }
-
-        return updatedZoneData;
     }
 
 

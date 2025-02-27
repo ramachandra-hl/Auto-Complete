@@ -1,6 +1,6 @@
 package test;
 
-import PoJoModels.RoomDetails;
+import PoJoModels.ModuleInputData;
 import io.restassured.response.Response;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -35,19 +35,19 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     @Test(dataProvider = "DetailsList")
     void processMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException, InterruptedException {
         // Create POJO from map
-        RoomDetails roomDetails = new RoomDetails(roomDetailsMap);
+        ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
 
         // Room parameters
-        roomParams.put("roomType", roomDetails.getRoomType());
-        roomParams.put("name", roomDetails.getRoomName());
+        roomParams.put("roomType", moduleInputData.getRoomType());
+        roomParams.put("name", moduleInputData.getRoomName());
 
         // Fetch category details using moduleId
-        Map<String, String> categoryDetails = synapseService.getCategoryDetails(roomDetails.getModuleId());
+        Map<String, String> categoryDetails = synapseService.getCategoryDetails(moduleInputData.getModuleId());
         String categoryId = categoryDetails.get("categoryId");
         String subCategoryId = categoryDetails.get("subCategoryId");
 
         // If roomType is null, assign the default roomType from category details
-        String roomType = roomDetails.getRoomType();
+        String roomType = moduleInputData.getRoomType();
         if (roomType == null) {
             roomType = categoryDetails.get("roomType");
         }
@@ -58,115 +58,87 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         zoneData.put("subCategoryId", subCategoryId);
         zoneData.put("categoryName", categoryDetails.get("categoryName"));
         zoneData.put("subCategoryName", categoryDetails.get("subCategoryName"));
-        zoneData.put("moduleName", roomDetails.getModuleName());
-
+        zoneData.put("moduleName", moduleInputData.getModuleName());
         handleRoomAndModule(
-                roomType, zoneData, roomDetails.getModuleId(),
-                roomDetails.getWidth(), roomDetails.getDepth(), roomDetails.getHeight(),
+                roomType, zoneData, moduleInputData.getModuleId(),
+                moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight(),
                 categoryId, subCategoryId
         );
 
         applyCarcassForModule(
-                roomDetails.getCarcassCode(), roomDetails.getCarcassName(),
-                moduleObjectId, roomDetails.getCarcassColour()
+                moduleInputData.getCarcassCode(), moduleInputData.getCarcassName(),
+                moduleObjectId, moduleInputData.getCarcassColour()
         );
 
         addAccessoriesToKitchenModule(
                 categoryId, subCategoryId, moduleObjectId, shutterObjectId,
-                roomDetails.getModuleId(), dimension, roomDetails.getAccessoryCode(), roomType
+                moduleInputData.getModuleId(), dimension, moduleInputData.getAccessoryCode(), roomType
         );
 
         applyShutterForModule(
-                categoryId, subCategoryId, roomDetails.getModuleId(), moduleObjectId,
-                shutterObjectId, roomDetails.getShutterDetailsList(), roomType,
-                dimension, roomDetails.getShutterCategory()
+                categoryId, subCategoryId, moduleInputData.getModuleId(), moduleObjectId,
+                shutterObjectId, moduleInputData.getShutterDetailsList(), roomType,
+                dimension, moduleInputData.getShutterCategory()
         );
 
         processWardrobeComponents(
-                roomDetails.getModuleId(), categoryId, subCategoryId, moduleObjectId,
-                roomDetails.getInternalId(), roomDetails.getInternalWidth(),
-                roomDetails.getInternalDepth(), roomDetails.getInternalHeight(),
-                roomDetails.getAccessoryCode(), roomType
+                moduleInputData.getModuleId(), categoryId, subCategoryId, moduleObjectId,
+                moduleInputData.getInternalId(), moduleInputData.getInternalWidth(),
+                moduleInputData.getInternalDepth(), moduleInputData.getInternalHeight(),
+                moduleInputData.getAccessoryCode(), roomType
         );
 
     }
 
-    public void handleRoomCreation(String roomType, Map<String, String> zoneData) {
-        JSONArray wallPayLoad= updateWallKey(roomType);
-        JSONObject roomPayload = updateRoomDetails(roomType,wallPayLoad,roomType);
 
-        String roomName = roomPayload.get("name").toString();
-        String customzonePath = getCustomZoneFilePathBasedOnZoneType(roomType);
 
-        customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
-        // Creating wall
-        ReporterInfo("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
-        Response wallResponse = roomService.createWall(projectID, floorID, token, wallPayLoad);
-        if (wallResponse.getStatusCode() == 200) {
-            ReporterPass("Wall created successfully.");
-        } else {
-            ReporterFail("Failed to create wall. Status code: " + wallResponse.getStatusCode());
-            return; // Exit if wall creation fails
-        }
-
-        // Creating room
-        ReporterInfo("Creating room for projectID: " + projectID + ", floorID: " + floorID);
-        roomRes = roomService.createRoom(projectID, floorID, token, roomPayload);
-        List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
-        boolean roomFound = false;
-
-        for (Map<String, Object> room : rooms) {
-            if (room.get("name").toString().equalsIgnoreCase(roomName)) {
-                roomId = (String) room.get("id");
-                roomFound = true;
-            }
-        }
-
-        if (roomFound) {
-            ReporterPass("Room created successfully with ID: " + roomId);
-            listOfRooms.put(roomType, roomId);
-        } else {
-            ReporterFail("Room ID should not be null for room type: " + roomType);
-        }
-    }
-
-    private void handleRoomAndModule(String roomType, Map<String, String> zoneData, String moduleId, String width, String depth, String height, String categoryId, String subCategoryId) {
+    private void handleRoomAndModule(String roomType, Map<String, String> zoneDetails, String moduleIdentifier,
+                                     String moduleWidth, String moduleDepth, String moduleHeight,
+                                     String categoryIdentifier, String subCategoryIdentifier) {
         // Initialize and update room type counter
         roomTypeCounters.putIfAbsent(roomType, 0);
         roomTypeCounters.put(roomType, roomTypeCounters.get(roomType) + 1);
 
         if (roomTypeCounters.get(roomType) % modulesInRoom == 1 && roomTypeCounters.get(roomType) > modulesInRoom || modulesInRoom == 1) {
-            handleMultiRoomCreation(roomType, roomTypeCounters.get(roomType), zoneData);
+            Map<String, Object> roomCreationResponse = roomService.handleMultiRoomCreation(roomType, roomTypeCounters.get(roomType),
+                    projectID, floorID, zoneDetails,
+                    listOfRooms, token);
+            customZoneData = (JSONObject) roomCreationResponse.get("customZone");
+            listOfRooms = (Map<String, String>) roomCreationResponse.get("listOfRooms");
+            roomId = roomCreationResponse.get("roomId").toString();
         } else {
             if (listOfRooms.containsKey(roomType)) {
                 roomId = listOfRooms.get(roomType);
-                customZoneData = updatePositionInModule(roomType, listOfCustomZonesData.get(roomType), zoneData);
+                customZoneData = updatePositionInModule(roomType, listOfCustomZonesData.get(roomType), zoneDetails);
             } else {
-                handleRoomCreation(roomType, zoneData);
+                Map<String, Object> singleRoomResponse = roomService.handleRoomCreation(roomType, projectID, floorID, zoneDetails, token);
+                customZoneData = (JSONObject) singleRoomResponse.get("customZone");
+                listOfRooms = (Map<String, String>) singleRoomResponse.get("listOfRooms");
+                roomId = singleRoomResponse.get("roomId").toString();
             }
         }
 
         // Add custom zone
         ReporterInfo("Adding custom zone for room ID: " + roomId);
-        Response zoneResponse = moduleService.addCustomZone(projectID, floorID, roomId, customZoneData, token);
-        if (zoneResponse.getStatusCode() == 200) {
-            zoneId = zoneResponse.jsonPath().getString("objectId");
+        Response customZoneResponse = moduleService.addCustomZone(projectID, floorID, roomId, customZoneData, token);
+        if (customZoneResponse.getStatusCode() == 200) {
+            zoneId = customZoneResponse.jsonPath().getString("objectId");
             ReporterPass("Custom zone added successfully with ID: " + zoneId);
             listOfCustomZonesData.put(roomType, customZoneData);
         } else {
-            ReporterFail("Failed to add custom zone. Status code: " + zoneResponse.getStatusCode());
+            ReporterFail("Failed to add custom zone. Status code: " + customZoneResponse.getStatusCode());
         }
 
         // Validate and update module dimensions
-        if (width == null && depth == null && height == null) {
-            Map<String, String> dimension = synapseService.getModuleDimension(moduleId);
-            width = dimension.get("width");
-            height = dimension.get("height");
-            depth = dimension.get("depth");
+        if (moduleWidth == null && moduleDepth == null && moduleHeight == null) {
+            Map<String, String> moduleDimensions = synapseService.getModuleDimension(moduleIdentifier);
+            moduleWidth = moduleDimensions.get("width");
+            moduleHeight = moduleDimensions.get("height");
+            moduleDepth = moduleDimensions.get("depth");
         } else {
-            ReporterInfo("Checking module dimensions for module ID: " + moduleId);
-            boolean dimensionCheck = synapseService.checkModuleDimension(moduleId, width, depth, height);
-            if (dimensionCheck) {
+            ReporterInfo("Checking module dimensions for module ID: " + moduleIdentifier);
+            boolean isValidDimensions = synapseService.checkModuleDimension(moduleIdentifier, moduleWidth, moduleDepth, moduleHeight);
+            if (isValidDimensions) {
                 ReporterPass("Module dimensions verified successfully.");
             } else {
                 ReporterFail("Module dimensions do not match.");
@@ -174,60 +146,26 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
         }
 
         // Add module
-        Response moduleResponse = moduleService.addModule(projectID, floorID, roomId, zoneId, moduleId, width, depth, height, token);
-        if (moduleResponse.getStatusCode() == 200) {
+        Response moduleCreationResponse = moduleService.addModule(projectID, floorID, roomId, zoneId, moduleIdentifier,
+                moduleWidth, moduleDepth, moduleHeight, token);
+        if (moduleCreationResponse.getStatusCode() == 200) {
             ReporterPass("Module added successfully.");
         } else {
-            ReporterFail("Failed to add module. Status code: " + moduleResponse.getStatusCode());
+            ReporterFail("Failed to add module. Status code: " + moduleCreationResponse.getStatusCode());
         }
 
         // Retrieve module details
-        String moduleobjectId = moduleResponse.jsonPath().getString("objectId");
-        moduleObjectId = moduleResponse.jsonPath().getString("miqModules[0].objectId");
-        assetObjectId = moduleResponse.jsonPath().getString("assets.objectId");
-        shutterObjectId = moduleResponse.jsonPath().get("miqModules[0].shuttersWithAccessory.objectId");
-        moduleService.updateCounterTopSkirting(projectID, floorID, roomId, categoryId, subCategoryId, moduleObjectId, moduleId, "", "", width, "", token);
-        moduleService.updateDimension(projectID, floorID, roomId, moduleobjectId, width, depth, height, token);
+        String moduleObjectIdentifier = moduleCreationResponse.jsonPath().getString("objectId");
+        moduleObjectId = moduleCreationResponse.jsonPath().getString("miqModules[0].objectId");
+        assetObjectId = moduleCreationResponse.jsonPath().getString("assets.objectId");
+        shutterObjectId = moduleCreationResponse.jsonPath().get("miqModules[0].shuttersWithAccessory.objectId");
+
+        moduleService.updateCounterTopSkirting(projectID, floorID, roomId, categoryIdentifier, subCategoryIdentifier,
+                moduleObjectId, moduleIdentifier, "", "", moduleWidth, "", token);
+        moduleService.updateDimension(projectID, floorID, roomId, moduleObjectIdentifier, moduleWidth, moduleDepth,
+                moduleHeight, token);
     }
 
-
-    public void handleMultiRoomCreation(String roomType, int count, Map<String, String> zoneData) {
-        Map<String, Object> payloads = roomService.createMultiRooms(count, roomType);
-        JSONObject roomPayload = (JSONObject) payloads.get("roomPayload");
-        JSONArray wallPayload = (JSONArray) payloads.get("wallPayload");
-        JSONObject zonePayload = (JSONObject) payloads.get("customZonePayload");
-        String roomName = roomPayload.get("name").toString();
-        customZoneData = Utilities.updatePositionInCustomZone(zonePayload, zoneData);
-
-        // Creating wall
-        ReporterInfo("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
-        Response wallResponse = roomService.createWall(projectID, floorID, token, wallPayload);
-        if (wallResponse.getStatusCode() == 200) {
-            ReporterPass("Wall created successfully.");
-        } else {
-            ReporterFail("Failed to create wall. Status code: " + wallResponse.getStatusCode());
-            return; // Exit if wall creation fails
-        }
-
-        // Creating room
-        ReporterInfo("Creating room for projectID: " + projectID + ", floorID: " + floorID);
-        roomRes = roomService.createRoom(projectID, floorID, token, roomPayload);
-        List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
-        boolean roomFound = false;
-        for (Map<String, Object> room : rooms) {
-            if (room.get("name").toString().equalsIgnoreCase(roomName)) {
-                roomId = (String) room.get("id");
-                roomFound = true;
-            }
-        }
-
-        if (roomFound) {
-            ReporterPass("Room created successfully with ID: " + roomId);
-            listOfRooms.put(roomType, roomId);
-        } else {
-            ReporterFail("Room ID should not be null for room type: " + roomType);
-        }
-    }
 
     public void applyCarcassForModule(String carcassCode, String carcassName, String moduleObjectId, String carcassColour) {
         if (isCarcass.equalsIgnoreCase("TRUE")) {
@@ -324,7 +262,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
 
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/data - Kitchen.csv";
+        String csvPath = "CSVinputs/testData1.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 
