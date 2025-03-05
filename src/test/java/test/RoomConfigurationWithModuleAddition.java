@@ -2,13 +2,11 @@ package test;
 
 import PoJoModels.ModuleInputData;
 import io.restassured.response.Response;
-import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utility.ReadDataFromCSV;
-import utility.Utilities;
 import java.io.IOException;
 import java.util.*;
 
@@ -36,7 +34,6 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     void processMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException, InterruptedException {
         // Create POJO from map
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
-
         // Room parameters
         roomParams.put("roomType", moduleInputData.getRoomType());
         roomParams.put("name", moduleInputData.getRoomName());
@@ -65,8 +62,8 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
                 categoryId, subCategoryId
         );
 
-        applyCarcassForModule(
-                moduleInputData.getCarcassCode(), moduleInputData.getCarcassName(),
+        applyCarcassForModule( roomType,categoryId,subCategoryId,moduleInputData.getModuleId(),
+                moduleInputData.getCarcassCode(),
                 moduleObjectId, moduleInputData.getCarcassColour()
         );
 
@@ -135,10 +132,12 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
             moduleWidth = moduleDimensions.get("width");
             moduleHeight = moduleDimensions.get("height");
             moduleDepth = moduleDimensions.get("depth");
+            dimension = moduleWidth +" X "+moduleDepth+" X "+moduleHeight;
         } else {
             ReporterInfo("Checking module dimensions for module ID: " + moduleIdentifier);
             boolean isValidDimensions = synapseService.checkModuleDimension(moduleIdentifier, moduleWidth, moduleDepth, moduleHeight);
             if (isValidDimensions) {
+                dimension = moduleWidth +" X "+moduleDepth+" X "+moduleHeight;
                 ReporterPass("Module dimensions verified successfully.");
             } else {
                 ReporterFail("Module dimensions do not match.");
@@ -167,10 +166,10 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     }
 
 
-    public void applyCarcassForModule(String carcassCode, String carcassName, String moduleObjectId, String carcassColour) {
+    public void applyCarcassForModule(String roomType, String categoryId, String subCategoryId,String moduleId, String carcassCode, String moduleObjectId, String carcassColour) {
         if (isCarcass.equalsIgnoreCase("TRUE")) {
             System.out.println("colour "+carcassColour);
-            Response carcassResponse = moduleService.applyCarcass(projectID, floorID, roomId, zoneId, carcassCode, carcassName, moduleObjectId, carcassColour, token);
+            Response carcassResponse = moduleService.applyCarcass(projectID, floorID, roomId, zoneId,roomType,categoryId,subCategoryId,moduleId,dimension, carcassCode, moduleObjectId, carcassColour, token);
             if (carcassResponse.getStatusCode() == 200) {
                 ReporterPass("Carcass applied successfully.");
             } else {
@@ -182,7 +181,7 @@ public class RoomConfigurationWithModuleAddition extends TestConfig {
     public void addAccessoriesToKitchenModule(String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectId, String moduleId,
                                    String dimension, String accessoryCode, String roomType) {
         if (roomType.equalsIgnoreCase("Kitchen") && isAccessories.equalsIgnoreCase("TRUE")) {
-            Response response = moduleService.addAccessories(projectID, floorID, roomId, zoneId, categoryId, subCategoryId,
+            Response response = moduleService.addAccessories(projectID, floorID, roomId, zoneId,"Kitchen", categoryId, subCategoryId,
                     moduleObjectId, shutterObjectId, moduleId, dimension, accessoryCode, token);
             if (response.getStatusCode() == 200) {
                 ReporterPass("Accessories added Successfully");

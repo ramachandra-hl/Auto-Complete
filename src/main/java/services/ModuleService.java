@@ -144,10 +144,20 @@ public class ModuleService {
     }
 
 
-    public Response applyCarcass(String projectId, String floorId, String roomId, String uid, String carcassCode, String carcassName, String moduleObjectId, String carcassColourId, Map<String, String> token) {
+    public Response applyCarcass(String projectId, String floorId, String roomId, String zoneId,String roomType, String categoryId,String subCategoryId,String moduleId,String dimension, String carcassCode, String moduleObjectId, String carcassColourId, Map<String, String> token) {
+        Response getZoneDataRes =  synapseService.getZoneData(roomType,zoneId,categoryId,subCategoryId,dimension,moduleId);
+        List<Map<String, String> >carcassData = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlCarcasses").get(0);
+        String carcassName = "";
+        for (Map<String,String> carcass : carcassData){
+            if (carcass.get("carcassCode").equalsIgnoreCase(carcassCode)){
+                carcassName=carcass.get("carcassName");
+            }
+        }
+
         Response MaterialColorCarcasResponse = synapseService.getMaterialColor("cabinet", carcassCode);
         List<Map<String, Object>> carcasColourDetailsList = MaterialColorCarcasResponse.jsonPath().getList("data.getColour");
-        System.out.println();
+
+
         Map<String, String> carcasMap = new HashMap<>();
         String carcassColourName = "";
         String carcassColourImage = "";
@@ -171,7 +181,7 @@ public class ModuleService {
         carcasMap.put("moduleObjectId", moduleObjectId);
 
 
-        Response applyCarcasMaterialResponse = applyCarcasMaterial(projectId, floorId, roomId, uid, carcasMap, token);
+        Response applyCarcasMaterialResponse = applyCarcasMaterial(projectId, floorId, roomId, zoneId, carcasMap, token);
         Assert.assertEquals(200, applyCarcasMaterialResponse.getStatusCode());
         return applyCarcasMaterialResponse;
     }
@@ -227,6 +237,7 @@ public class ModuleService {
         String payload = "{\r\n" + "	\"modules\": [\r\n" + "		{\r\n" + "			\"moduleObjectId\": \"" + payloadData.get("moduleObjectId") + "\",\r\n" + "			\"shutterCategory\": \"" + payloadData.get("shutterCategory") + "\",\r\n" + "			\"updateGroupPanels\": true,\r\n"
 
                 + "			\"shutterMaterials\": [\r\n" + subPayload + "			]\r\n" + "		}\r\n" + "	]\r\n" + "}\r\n";
+        System.out.println(payload);
 
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia", payload, token);
         Assert.assertEquals(200, response.getStatusCode());
@@ -266,18 +277,11 @@ public class ModuleService {
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
             Response res = synapseService.getZoneData(roomType, uid, categoryId, subCategoryId, dimension, moduleId);
             // Extracting each list of materials
-            List<Map<String, String>> woodenMaterials = res.jsonPath().getList("data.getZoneData.visibleSideMaterials");
-            List<Map<String, String>> visibleSideMaterials = res.jsonPath().getList("data.getZoneData.group25Materials");
-            List<Map<String, String>> multiPartShutterMaterials = res.jsonPath().getList("data.getZoneData.groupOSLMaterials");
-            String shutterCoreName = "";
+            System.out.println(res.asPrettyString());
+            List<Map<String, String>> woodenShutterMaterials = (List<Map<String, String>>) res.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").get(0);
+             String shutterCoreName = "";
             String shutterFinishName = "";
-
-            // Combining all materials into one list
-            List<Map<String, String>> allShutterDetails = new ArrayList<>();
-            allShutterDetails.addAll(woodenMaterials);
-            allShutterDetails.addAll(visibleSideMaterials);
-            allShutterDetails.addAll(multiPartShutterMaterials);
-            for (Map<String, String> shutterDetail : allShutterDetails) {
+            for (Map<String, String> shutterDetail : woodenShutterMaterials) {
                 if (shutterDetail.get("shutterCoreCode").equals(shutterCoreCode) && shutterDetail.get("shutterFinishCode").equals(shutterFinishCode)) {
                     shutterCoreName = shutterDetail.get("shutterCoreName");
                     shutterFinishName = shutterDetail.get("shutterFinishName");
@@ -613,10 +617,10 @@ public class ModuleService {
         return input;
     }
 
-    public Response addAccessories(String projectId, String floorId, String roomId, String unitEntryId, String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectIds, String moduleId, String dimension, String code, Map<String, String> token) {
+    public Response addAccessories(String projectId, String floorId, String roomId, String unitEntryId,String roomType, String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectIds, String moduleId, String dimension, String code, Map<String, String> token) {
 
         String url = baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/accessories";
-        Map<String, String> accessoryData = getAccessories(unitEntryId, categoryId, subCategoryId, moduleId, dimension, code);
+        Map<String, String> accessoryData = getAccessories(roomType,unitEntryId, categoryId, subCategoryId, moduleId, dimension, code);
         String requestBody = "";
         if (accessoryData.get("cabinateCode") != null) {
             requestBody = "{\n" +
@@ -714,8 +718,8 @@ public class ModuleService {
         return response;
     }
 
-    public Map<String, String> getAccessories(String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension, String accesoryCode) {
-        Response response = synapseService.getZoneData(zoneId, categoryId, subCategoryId, moduleId, dimension);
+    public Map<String, String> getAccessories(String roomType,String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension, String accesoryCode) {
+        Response response = synapseService.getZoneData(roomType,zoneId, categoryId, subCategoryId, moduleId, dimension);
         List<Map<String, Object>> cabinetAccessories = response.jsonPath().getList("data.getZoneData.graphqlModules[0].cabinetAccessories");
         List<Map<String, Object>> shutterAccessories = response.jsonPath().getList("data.getZoneData.graphqlModules[0].shuttersWithAccessories");
         Map<String, String> accessoriesData = new HashMap<>();

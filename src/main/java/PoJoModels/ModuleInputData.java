@@ -25,6 +25,7 @@ public class ModuleInputData {
     private String skirtingHeight;
     private String skirtingModuleId;
     private List<Map<String, String>> shutterDetailsList;
+    private String fillerId;
 
     // Utility method to safely retrieve values
     private static String getValue(Map<String, String> map, String key) {
@@ -54,6 +55,7 @@ public class ModuleInputData {
         this.skirtingType = getValue(roomDetails, "skirtingType");
         this.skirtingHeight = getValue(roomDetails, "skirtingHeight");
         this.skirtingModuleId = getValue(roomDetails, "skirtingModuleId");
+        this.fillerId=getValue(roomDetails, "fillerId");
 
         // Extract shutter details dynamically
         this.shutterDetailsList = new ArrayList<>();
@@ -95,6 +97,6 @@ public class ModuleInputData {
         public String getSkirtingHeight() { return skirtingHeight; }
         public String getSkirtingModuleId() { return skirtingModuleId; }
         public List<Map<String, String>> getShutterDetailsList() { return shutterDetailsList; }
-
+        public String getFillerId(){ return fillerId;}
 }
 

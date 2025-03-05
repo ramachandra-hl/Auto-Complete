@@ -9,6 +9,8 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -101,6 +103,12 @@ public class Utilities {
     public static String generateUniqueKeyAndID() {
         UUID uuid = UUID.randomUUID();
         return uuid.toString().replace("-", "");
+    }
+    public  static String getTodayDate(){
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
+        Date date = new Date();
+        String todayTime = simpleDateFormat.format(date);
+    return todayTime;
     }
 
     /**
@@ -662,6 +670,32 @@ public class Utilities {
             // Write properties to the output file
             properties.store(writer, "Generated from CSV");
             System.out.println("Properties file created successfully: " + propertiesFile);
+        }
+    }
+
+    // Method to create a CSV file with dynamic headers (if not exists)
+    public  void createCSVReport(String[] headers,String filePath ) {
+        if (!Files.exists(Paths.get(filePath))) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
+                writer.write(String.join(",", headers)); // Write headers
+                writer.newLine();
+                System.out.println("Test report created with headers.");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    // Method to append test results to the CSV file
+    public  void appendTestResults(String[] testResults, String filepath) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filepath, true))) {
+
+                writer.write(String.join(",", testResults));
+                writer.newLine();
+
+            System.out.println("Test results added to report.");
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
