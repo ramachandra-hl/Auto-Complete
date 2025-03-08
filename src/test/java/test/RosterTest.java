@@ -1,10 +1,9 @@
 package test;
 
-import configurator.BaseClass;
 import org.testng.annotations.Test;
 import services.RoasterService;
 
-public class RosterTest extends BaseClass {
+public class RosterTest extends TestConfig {
     @Test
     public void test() throws  InterruptedException {
         RoasterService roasterService = new RoasterService();

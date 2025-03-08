@@ -27,7 +27,7 @@ public class SynapseService {
      * @param materialId The ID of the material.
      * @return The response from the GraphQL API with the material color details.
      */
-    public  Response getMaterialColor(String materialType, String materialId) {
+    public static Response getMaterialColor(String materialType, String materialId) {
      log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, cityId, materialId);
         String query = "{\"operationName\":\"getColourData\","
                 + "\"variables\": {"
@@ -65,7 +65,7 @@ public class SynapseService {
      * @param subcategoryId The ID of the subcategory.
      * @return The response containing internal details from the GraphQL API.
      */
-    public  Response getInternalsQuery(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
+    public static Response getInternalsQuery(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
         log.info("Fetching internals query for moduleId: {}, dimension: {}, applicableSection: {}, categoryId: {}, subcategoryId: {}",
                 moduleId, dimension, applicableSection, categoryId, subcategoryId);
         String payload = "{\"operationName\":\"getInternalsQuery\","
@@ -105,7 +105,7 @@ public class SynapseService {
      * @param height The height of the accessory.
      * @return The response containing accessory details.
      */
-    public  Response getAccDetails(String internalId, String categoryId, String subcategoryId, String width, String depth, String height) {
+    public static Response getAccDetails(String internalId, String categoryId, String subcategoryId, String width, String depth, String height) {
         log.info("Fetching accessory details for internalId: {}, categoryId: {}, subcategoryId: {}, dimensions: {}/{}/{}",
                 internalId, categoryId, subcategoryId, width, depth, height);
 
@@ -138,6 +138,7 @@ public class SynapseService {
         log.info("Checking module dimensions for moduleId: {}", moduleId);
         // Make a GET request to retrieve the dimensions for the module
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId + "/dimensions");
+        System.out.println(res.asPrettyString());
         List<Map<String, Object>> dimensions = res.jsonPath().getList("data");
 
         // Iterate through the list of dimensions to find a match
@@ -165,31 +166,16 @@ public class SynapseService {
         log.info("Fetching module dimensions for moduleId: {}", moduleId);
         // Make a GET request to retrieve the module data
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId);
-       String midWidth = null;
-       String midDepth = null;
-       String midHeight=null;
-       int minWidth = Integer.parseInt(res.jsonPath().getString("minWidth"));
-        String maxDepth = res.jsonPath().getString("maxDepth");
-        String maxHeight = res.jsonPath().getString("maxHeight");
-        int maxWidth = Integer.parseInt(res.jsonPath().getString("maxWidth"));
-        int nsWidthStep = Integer.parseInt(res.jsonPath().getString("nsWidthStep"));
-        if (nsWidthStep!=0){
-            midWidth =String.valueOf ((maxWidth+minWidth)/2);
-        }else {
-            int reminder = ((maxWidth+minWidth)%2);
-            if (reminder==0){
-                midWidth =String.valueOf ((maxWidth+minWidth)/2);
-            }else {
-                midWidth =String.valueOf (((maxWidth+minWidth)/2)-reminder);
-            }
-        }
+        String minWidth = res.jsonPath().getString("minWidth");
+        String minDepth = res.jsonPath().getString("minDepth");
+        String minHeight = res.jsonPath().getString("minHeight");
 
         // Store dimensions in a map and return
         Map<String, String> dimension = new HashMap<>();
-        dimension.put("width", midWidth);
-        dimension.put("depth", maxDepth);
-        dimension.put("height", maxHeight);
-        log.info("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, midWidth, maxDepth, maxHeight);
+        dimension.put("width", minWidth);
+        dimension.put("depth", minDepth);
+        dimension.put("height", minHeight);
+        log.info("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, minWidth, minDepth, minHeight);
         return dimension;
     }
 
@@ -201,7 +187,7 @@ public class SynapseService {
      * @param moduleId The ID of the module.
      * @return The response containing all shutters from the GraphQL API.
      */
-    public  Response getAllShutters(String categoryId, String subCategoryId, String moduleId) {
+    public static Response getAllShutters(String categoryId, String subCategoryId, String moduleId) {
         log.info("Fetching all shutters for categoryId: {}, subCategoryId: {}, moduleId: {}", categoryId, subCategoryId, moduleId);
         String payload = "{\"operationName\":\"getWardrobeMaterials\","
                 + "\"variables\":{\"cityId\":"+cityId+","
@@ -221,7 +207,7 @@ public class SynapseService {
         return response;
     }
 
-        public  Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
+        public static Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
             log.info("Fetching zone data for roomType: {}, zoneId: {}, categoryId: {}, subCategoryId: {}", roomType, zoneId, categoryId, subCategoryId);
 
             // Constructing the moduleIds payload dynamically using the passed parameters
@@ -239,13 +225,13 @@ public class SynapseService {
                     + "\"completeData\":true,"
                     + "\"profileType\":\"REGULAR\","
                     + "\"xpDoowupInHL\":true,"
-                    + "\"orderProfileType\":\""+orderProfileType+"\","
-                    + "\"priceVersion\":\""+priceVersion+"\","
+                    + "\"orderProfileType\":\"HOMELANE\","
+                    + "\"priceVersion\":\"10100\","
                     + "\"paymentStage\":0,"
                     + "\"projectCreationDate\":\"1733807311996\","
                     + "\"isElemental\":false"
                     + "}}";
-            System.out.println("payload : "+ payload);
+
         // Send the POST request for zone data
         Response response = invokePostRequest(synapseUrl + "/graphql", payload);
         log.info("Received response for zone data: Status code {}", response.getStatusCode());
@@ -265,7 +251,7 @@ public class SynapseService {
      * @param subCategoryId The ID of the subcategory.
      * @return The response containing multi-part shutter details.
      */
-    public  Response getMultiPartShutter(String moduleId, String dimension,
+    public static Response getMultiPartShutter(String moduleId, String dimension,
                                                String cityId, String categoryId, String subCategoryId) {
         // Log the parameters for debugging
         System.out.println(moduleId + " " + dimension + " " + cityId + " " + categoryId + " " + subCategoryId);
@@ -285,14 +271,55 @@ public class SynapseService {
         return response;
     }
 
-    public  Response  getShutterFamily(){
+    /**
+     * Fetches zone data based on zone, category, subcategory, module, and dimension.
+     *
+     * @param zoneId The ID of the zone.
+     * @param categoryId The ID of the category.
+     * @param subCategoryId The ID of the subcategory.
+     * @param moduleId The ID of the module.
+     * @param dimension The dimension for the module.
+     * @return The response containing zone data.
+     */
+    public static Response getZoneData(String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension) {
+        // Constructing the moduleIds payload dynamically using the passed parameters
+        String moduleIdsPayload = "[{\"moduleId\":\"" + moduleId + "\",\"dimension\":\"" + dimension + "\",\"selectedShutterDesign\":\"\"}]";
+
+        // Constructing the final payload dynamically
+        String payload = "{\"query\":\"query getZoneDataQuery($roomType: String!, $zoneId: String!, $categoryId: String!, $subCategoryId: String!, $completeData: Boolean!, $cityId: Int!, $profileType: ProfileType!, $moduleIds: [ModuleWithDimension], $xpDoowupInHL: Boolean!, $orderProfileType: OrderProfileType!, $priceVersion: Int!, $paymentStage: Int, $projectCreationDate: String, $isElemental: Boolean) {\\n  getZoneData(roomType: $roomType, zoneId: $zoneId, subCategoryId: $subCategoryId, categoryId: $categoryId, completeData: $completeData, moduleIds: $moduleIds, profileType: $profileType, cityId: $cityId, xpDoowupInHL: $xpDoowupInHL, orderProfileType: $orderProfileType, priceVersion: $priceVersion, paymentStage: $paymentStage, projectCreationDate: $projectCreationDate, isElemental: $isElemental) {\\n    name\\n    imageUrl\\n    editable\\n    zoneId\\n    categoryId\\n    counterType\\n    graphqlModules {\\n      hingeMotion\\n      tcMotion\\n      hasCounterTop\\n      allowNSWidth\\n      allowNSDepth\\n      allowNSHeight\\n      nsWidthStep\\n      nsDepthStep\\n      nsHeightStep\\n      maxDepth\\n      maxHeight\\n      maxWidth\\n      minDepth\\n      minHeight\\n      minWidth\\n      hasMirror\\n      hasSkirting\\n      shutterOnly\\n      cabinetOnly\\n      nucleusModuleId\\n      wardrobeType\\n      assetModuleId\\n      applicableSections\\n      modelId\\n      moduleImage\\n      moduleName\\n      moduleDimension {\\n        dimensionId\\n        dimensionName\\n        width\\n        depth\\n        height\\n        __typename\\n      }\\n      partType\\n      accessoryCapMin\\n      accessoryCapMax\\n      cabinetAccesoryCap\\n      cabinetAccessories {\\n        minQty\\n        maxQty\\n        addOns {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        code\\n        cutleries {\\n          code\\n          isEnabled\\n          name\\n          price\\n          __typename\\n        }\\n        isEnabled\\n        name\\n        price\\n        imageUrl\\n        htcMotion\\n        htcMake\\n        __typename\\n      }\\n      shuttersWithAccessories {\\n        shutterId\\n        jaali\\n        shutterType\\n        name\\n        hasGlass\\n        hasAluminium\\n        allowMirror\\n        handlePositions {\\n          positionId\\n          desc\\n          location\\n          xOffset\\n          yOffset\\n          zOffset\\n          rotationFromXY\\n          rotationInXY\\n          forBase\\n          forWall\\n          forTall\\n          __typename\\n        }\\n        accessories {\\n          minQty\\n          maxQty\\n          addOns {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          code\\n          cutleries {\\n            code\\n            isEnabled\\n            name\\n            price\\n            imageUrl\\n            __typename\\n          }\\n          isEnabled\\n          name\\n          price\\n          imageUrl\\n          htcMotion\\n          htcMake\\n          __typename\\n        }\\n        familyNotApplicable\\n        shutterHeight\\n        shutterWidth\\n        widthFormula\\n        heightFormula\\n        allowTopExt\\n        maxTopExt\\n        allowSideExt\\n        maxSideExt\\n        allow2SideExt\\n        __typename\\n      }\\n      graphqlShutters {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        shutterCategory\\n        orderProfileTypes\\n        __typename\\n      }\\n      graphqlCarcasses {\\n        carcassCode\\n        carcassName\\n        __typename\\n      }\\n      graphqlGlassPanels {\\n        isGlass\\n        epId\\n        panelGroup\\n        panelName\\n        __typename\\n      }\\n      graphqlExposedPanels {\\n        epId\\n        panelName\\n        panelType\\n        meshId\\n        isSkirting\\n        useShutterFinish\\n        hasMirror\\n        allowExposed\\n        panelGroup\\n        __typename\\n      }\\n      jaaliTypes {\\n        shutterCoreCode\\n        shutterCoreName\\n        shutterFinishCode\\n        shutterFinishName\\n        __typename\\n      }\\n      __typename\\n    }\\n    visibleSideMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    group25Materials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupOSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    groupBSLMaterials {\\n      shutterCoreCode\\n      shutterCoreName\\n      shutterFinishCode\\n      shutterFinishName\\n      orderProfileTypes\\n      __typename\\n    }\\n    __typename\\n  }\\n}\","
+                + "\"variables\":{"
+                + "\"cityId\":"+cityId+","
+                + "\"roomType\":\"" + "Kitchen" + "\","
+                + "\"zoneId\":\"" + zoneId + "\","
+                + "\"categoryId\":" + categoryId + ","
+                + "\"subCategoryId\":" + subCategoryId + ","
+                + "\"moduleIds\":" + moduleIdsPayload + ","
+                + "\"completeData\":true,"
+                + "\"profileType\":\"REGULAR\","
+                + "\"xpDoowupInHL\":true,"
+                + "\"orderProfileType\":\"HOMELANE\","
+                + "\"priceVersion\":\"10100\","
+                + "\"paymentStage\":0,"
+                + "\"projectCreationDate\":\"1733807311996\","
+                + "\"isElemental\":false"
+                + "}}";
+        // Send the POST request to get zone data
+        Response response = invokePostRequest(synapseUrl + "/graphql", payload);
+
+        // Print the response for debugging
+        System.out.println("url : " + synapseUrl + "/graphql");
+        Assert.assertEquals(200, response.getStatusCode());
+        return response;
+    }
+
+    public static Response  getShutterFamily(){
         Response response = invokeGetRequest(synapseUrl + "/materials/shutter/families/design");
         // Print the response for debugging
         System.out.println("url : " + synapseUrl + "/graphql");
         return response;
     }
 
-    public  Response checkWoodenSkirtingApplicable(String categoryId, String subCategoryId, String zoneId, String moduleWidth, String skirtingModuleId, String moduleId) {
+    public static Response checkWoodenSkirtingApplicable(String categoryId, String subCategoryId, String zoneId, String moduleWidth, String skirtingModuleId, String moduleId) {
         String payload = "{"
                 + "\"categoryId\":" + categoryId + ","
                 + "\"subCategoryId\":" + subCategoryId + ","
@@ -301,6 +328,8 @@ public class SynapseService {
                 + "\"skirtingModuleId\":\"" + skirtingModuleId + "\""
                 + "}";
         Response response = invokePostRequest(synapseUrl + "/unitEntry/checkWoodenSkirtingApplicable?orderProfileType=" + orderProfileType, payload);
+        System.out.println("Skirting checking response: " + response.asString());
+
         return response;
     }
 
@@ -324,13 +353,13 @@ public class SynapseService {
               roomType = "DeckoLivingRoom";
             }
           else if (room.equalsIgnoreCase("LIVINGROOM") ){
-                roomType = "Livingroom";
+                roomType = room;
             }
         }
         if (roomType != null){
             categoryDetails.put("roomType", roomType);
         }else{
-            categoryDetails.put("roomType", roomTypes.get(0).toLowerCase());
+            categoryDetails.put("roomType", response.jsonPath().getString("[0].roomTypes.[0]").toLowerCase());
         }
         return categoryDetails;
     }

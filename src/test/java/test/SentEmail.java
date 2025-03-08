@@ -3,7 +3,6 @@ package test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.annotations.Test;
-import utility.EmailUtilities;
 import utility.PropertiesReader;
 
 import java.io.File;
@@ -15,7 +14,7 @@ import static utility.PropertiesReader.*;
 
 public class SentEmail extends TestConfig {
     private static final Logger logger = LoggerFactory.getLogger(SentEmail.class);
-   EmailUtilities emailUtilities = new EmailUtilities();
+
     @Test
     public void sendEmailWithAttachedFiles() {
         logger.info("Starting email sending test...");
@@ -29,7 +28,7 @@ public class SentEmail extends TestConfig {
         String subject = emailSubject;
 
         // Get attachments
-        List<File> attachments =emailUtilities.listFilesInFolder(String.valueOf(emailUtilities.getLatestFolder("environmentalFiles")));
+        List<File> attachments = listFilesInFolder(String.valueOf(getLatestFolder("environmentalFiles")));
       if (TwoddRequired.equalsIgnoreCase("TRUE")) {
           attachments.add(new File("2DImageLinks.txt"));
       }
@@ -39,7 +38,7 @@ public class SentEmail extends TestConfig {
         }
 
         // Send email
-        emailUtilities.sendEmailWithAttachments(toEmails, ccEmails, subject, msgBody, attachments);
+        sendEmailWithAttachments(toEmails, ccEmails, subject, msgBody, attachments);
         logger.info("Email sent successfully.");
     }
 

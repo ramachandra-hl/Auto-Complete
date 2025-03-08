@@ -24,7 +24,7 @@ public class UpdateJsons {
      * @param map The map containing key-value pairs to be added/updated in the JSON.
      * @param filename The name of the JSON file to be updated.
      */
-    public void updatePayload(Map<String, String> map, String filename) {
+    public static void updatePayload(Map<String, String> map, String filename) {
         JSONObject jsonObject = readJsonFile(filename);
         map.forEach(jsonObject::put);  // Put all entries in the JSON object.
         writeJsonFile(filename, jsonObject);  // Write the updated JSON back to the file.
@@ -36,7 +36,7 @@ public class UpdateJsons {
      * @param map The map containing key-object pairs to be added/updated in the JSON.
      * @param filename The name of the JSON file to be updated.
      */
-    public  void updatePayloadWithObject(Map<String, Object> map, String filename) {
+    public static void updatePayloadWithObject(Map<String, Object> map, String filename) {
         JSONObject jsonObject = readJsonFile(filename);
         map.forEach(jsonObject::put);  // Put all object entries in the JSON object.
         writeJsonFile(filename, jsonObject);  // Write the updated JSON back to the file.
@@ -51,7 +51,7 @@ public class UpdateJsons {
      * @throws IOException If there is an error reading or writing the JSON file.
      * @throws ParseException If there is an error parsing the JSON content.
      */
-    public  void updatePayload(Map<String, Object> map, String filename, String nestedObjectName) throws IOException, ParseException {
+    public static void updatePayload(Map<String, Object> map, String filename, String nestedObjectName) throws IOException, ParseException {
         JSONObject jsonObject = readJsonFile(filename);
         JSONObject nestedObject = (JSONObject) jsonObject.get(nestedObjectName);
 
@@ -64,7 +64,28 @@ public class UpdateJsons {
         }
     }
 
+    /**
+     * Updates the first element of a JSON array with new entries from the provided map.
+     *
+     * @param map The map containing key-object pairs to be added/updated in the first element of the array.
+     * @param filename The name of the JSON file containing the array.
+     * @param nestedObjectName The name of the array to be updated.
+     * @throws IOException If there is an error reading or writing the JSON file.
+     * @throws ParseException If there is an error parsing the JSON content.
+     */
+    public static void updateJsonIfContainsArray(Map<String, Object> map, String filename, String nestedObjectName) throws IOException, ParseException {
+        JSONObject jsonObject = readJsonFile(filename);
+        JSONArray array = (JSONArray) jsonObject.get(nestedObjectName);
 
+        // Check if the array exists and is not empty, then update the first element.
+        if (array != null && !array.isEmpty()) {
+            JSONObject firstElement = (JSONObject) array.get(0);  // Get the first element of the array.
+            map.forEach(firstElement::put);  // Update the first element.
+            writeJsonFile(filename, jsonObject);  // Write the updated JSON back to the file.
+        } else {
+            throw new IllegalArgumentException("Array '" + nestedObjectName + "' not found or is empty.");
+        }
+    }
 
     /**
      * Reads a JSON file from the given filepath and returns it as a JSONObject.
@@ -73,7 +94,7 @@ public class UpdateJsons {
      * @return The JSON content as a JSONObject.
      * @throws RuntimeException If there is an error reading or parsing the file.
      */
-    public  JSONObject readJsonFile(String filepath) {
+    public static JSONObject readJsonFile(String filepath) {
         try (FileReader reader = new FileReader(filepath)) {
             JSONParser jsonParser = new JSONParser();
             return (JSONObject) jsonParser.parse(reader);  // Parse and return the JSON content.
@@ -91,7 +112,7 @@ public class UpdateJsons {
      * @param jsonObject The JSONObject to be written to the file.
      * @throws RuntimeException If there is an error writing to the file.
      */
-    public void writeJsonFile(String filepath, JSONObject jsonObject) {
+    public static void writeJsonFile(String filepath, JSONObject jsonObject) {
         try (FileOutputStream outputStream = new FileOutputStream(filepath)) {
             byte[] strToBytes = jsonObject.toJSONString().getBytes();
             outputStream.write(strToBytes);  // Write the JSON object as bytes to the file.
@@ -107,7 +128,7 @@ public class UpdateJsons {
      * @param jsonArray The JSONArray to be written to the file.
      * @throws RuntimeException If there is an error writing to the file.
      */
-    public  void writeJsonFile(String filepath, JSONArray jsonArray) {
+    public static void writeJsonFile(String filepath, JSONArray jsonArray) {
         try (FileOutputStream outputStream = new FileOutputStream(filepath)) {
             byte[] strToBytes = jsonArray.toJSONString().getBytes();
             outputStream.write(strToBytes);  // Write the JSON array as bytes to the file.
@@ -123,7 +144,7 @@ public class UpdateJsons {
      * @return The corresponding JSONObject.
      * @throws Exception If there is an error parsing the response.
      */
-    public  JSONObject responseToJSONObject(Response response) throws Exception {
+    public static JSONObject responseToJSONObject(Response response) throws Exception {
         JSONParser parser = new JSONParser();
         return (JSONObject) parser.parse(response.asString());  // Parse the response body as JSON.
     }

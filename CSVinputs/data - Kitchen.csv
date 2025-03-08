@@ -1,4 +1,4 @@
-s.no,Room Type,Room Name,Furniture Type,categoryName,CategoryID,subCategoryName,SubCategoryID,Modulename,ModuleId,width,depth,height,AliasName,CarcassCode,CarcassName,CarcassColourCode,ShutterCoreCode,ShutterFinishCode,ShutterCategory,ShutterColourCode,ShutterSide,ShutterCoreCode1,ShutterFinishCode1,ShutterCategory1,ShutterColourCode1,ShutterSide1,internalId,section,accessoryCode
+s.no,Room Type,Room Name,Furniture Type,categoryName,CategoryID,subCategoryName,SubCategoryID,modulename,ModuleId,width,depth,height,AliasName,CarcassCode,CarcassName,CarcassColourCode,ShutterCoreCode,ShutterFinishCode,ShutterCategory,ShutterColourCode,ShutterSide,ShutterCoreCode1,ShutterFinishCode1,ShutterCategory1,ShutterColourCode1,ShutterSide1,internalId,section,accessoryCode
 1,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,OB-WB,10033,600,560,700,STORAGE1731425636436,,,,,,,,,,,,,,,,10480
 2,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,OB,10034,600,560,700,STORAGE1731431736969,,,,,,,,,,,,,,,,
 3,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Versa Hinge Wardrobe,10077,versa,10630,1000,560,2100,DEFAULT1731511456682,,,,,,,,,,,,,,,,,

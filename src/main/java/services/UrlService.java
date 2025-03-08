@@ -23,6 +23,7 @@ public class UrlService {
     public String getUrlSpaceCraft() {
         // Build the full URL by concatenating the base URL and endpoint
         String url = baseURl + "/security/testUrl";
+        System.out.println(url);
 
         // Set up the cookies and payload (empty cookies and projectID in the payload)
         Map<String, String> cookiesMap = new HashMap<>();

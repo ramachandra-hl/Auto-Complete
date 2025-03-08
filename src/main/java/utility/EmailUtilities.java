@@ -36,7 +36,7 @@ public class EmailUtilities {
      * @param messageBody The body content of the email.
      * @throws EmailException If an error occurs while sending the email.
      */
-    public  void sendEmail(String recipient, String subject, String messageBody) throws EmailException {
+    public static void sendEmail(String recipient, String subject, String messageBody) throws EmailException {
         try {
             logger.info("Preparing to send email to {}", recipient);
 
@@ -69,7 +69,7 @@ public class EmailUtilities {
      * @param messageBody The body content of the email.
      * @param attachmentPath The file to be attached to the email.
      */
-    public  void sendEmailWithAttachment(String toEmail, String subject, String messageBody, File attachmentPath) {
+    public static void sendEmailWithAttachment(String toEmail, String subject, String messageBody, File attachmentPath) {
         try {
             logger.info("Preparing to send email with attachment to {}", toEmail);
 
@@ -110,7 +110,7 @@ public class EmailUtilities {
      * @param messageBody The body content of the email.
      * @param attachments A list of files to be attached to the email.
      */
-    public  void sendEmailWithAttachments(List<String> toEmails, List<String> ccEmails, String subject, String messageBody, List<File> attachments) {
+    public static void sendEmailWithAttachments(List<String> toEmails, List<String> ccEmails, String subject, String messageBody, List<File> attachments) {
         try {
             System.out.println(toEmails);
             System.out.println("cc : "+ ccEmails);
@@ -163,7 +163,7 @@ public class EmailUtilities {
      * @param fileName A part of the filename to filter the files.
      * @return The latest file that matches the criteria, or null if no files found.
      */
-    public  File getLatestFile(String folderPath, String fileExtension, String fileName) {
+    public static File getLatestFile(String folderPath, String fileExtension, String fileName) {
         File folder = new File(folderPath);
         File[] files = folder.listFiles((dir, name) -> name.endsWith(fileExtension));
 
@@ -189,7 +189,7 @@ public class EmailUtilities {
      * @param directoryPath The path to the directory where folders are stored.
      * @return The latest folder, or null if no folders are found.
      */
-    public  File getLatestFolder(String directoryPath) {
+    public static File getLatestFolder(String directoryPath) {
         File[] folders = new File(directoryPath).listFiles(File::isDirectory);
         if (folders == null || folders.length == 0) {
             logger.warn("No folders found in directory: {}", directoryPath);
@@ -213,7 +213,7 @@ public class EmailUtilities {
      * @param folderPath The path to the folder.
      * @return A list of files in the folder.
      */
-    public  List<File> listFilesInFolder(String folderPath) {
+    public static List<File> listFilesInFolder(String folderPath) {
         File folder = new File(folderPath);
         File[] listOfFiles = folder.listFiles();
         List<File> fileList = new ArrayList<>();
