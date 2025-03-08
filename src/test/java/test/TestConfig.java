@@ -17,6 +17,11 @@ public class TestConfig extends BaseClass {
     ModuleService moduleService = new ModuleService();
     SynapseService synapseService = new SynapseService();
 
+    String isCarcass = PropertiesReader.isCarcass!= null ? PropertiesReader.isCarcass: "FALSE";
+    String isShutter = PropertiesReader.isShutter!= null ? PropertiesReader.isShutter : "FALSE";
+    String isInternals = PropertiesReader.isInternals!= null ? PropertiesReader.isInternals : "FALSE";
+    String isAccessories = PropertiesReader.isAccessories!= null? PropertiesReader.isAccessories : "FALSE";
+
 
     TestConfig(){
         response = roomService.getProjectDetails(projectID,token);

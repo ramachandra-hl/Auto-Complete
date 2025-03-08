@@ -137,7 +137,7 @@ public class BaseClass extends ApiService{
         } else if (status == ITestResult.FAILURE) {
             ExtentFactory.getInstance().getExtentTest().fail("Test Method " + testName + " Failed");
             ExtentFactory.getInstance().getExtentTest().log(Status.FAIL, result.getThrowable());
-            System.exit(1);
+          //  System.exit(1);
         } else if (status == ITestResult.SKIP) {
             ExtentFactory.getInstance().getExtentTest().skip("Test Method " + testName + " Skipped");
         }
