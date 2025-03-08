@@ -9,6 +9,8 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -21,7 +23,7 @@ import static io.restassured.RestAssured.given;
  * date manipulations, UUID generation, JSON file operations, and updates.
  */
 public class Utilities {
-
+   UpdateJsons updateJsons = new UpdateJsons();
     /**
      * Generates a random 7-digit number and returns it as a formatted string prefixed with "387".
      *
@@ -101,6 +103,12 @@ public class Utilities {
     public static String generateUniqueKeyAndID() {
         UUID uuid = UUID.randomUUID();
         return uuid.toString().replace("-", "");
+    }
+    public  static String getTodayDate(){
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
+        Date date = new Date();
+        String todayTime = simpleDateFormat.format(date);
+    return todayTime;
     }
 
     /**
@@ -263,33 +271,6 @@ public class Utilities {
             System.out.println(e);
         }
         return customZoneData;
-    }
-
-    public static JSONObject updatePositionForTransformUnitEntry(String paramsFilePath) {
-        JSONParser jsonParser = new JSONParser();
-        JSONObject updatedZoneData = null;
-
-        try {
-            // Read position data from the params file
-            FileReader paramsFileReader = new FileReader(paramsFilePath);
-            JSONObject paramsData = (JSONObject) jsonParser.parse(paramsFileReader);
-            JSONObject paramsPosition = (JSONObject) paramsData.get("position");
-
-            // Read the constant zone file
-            FileReader constantFileReader = new FileReader("payloads/transformUnitEntry.json");
-            updatedZoneData = (JSONObject) jsonParser.parse(constantFileReader);
-
-            // Update only the position in the constant file
-            updatedZoneData.put("position", paramsPosition);
-
-            // Write updated data back to the constant file
-            UpdateJsons.writeJsonFile("payloads/transformUnitEntry.json", updatedZoneData);
-
-        } catch (Exception e) {
-            System.out.println("Error while updating position: " + e.getMessage());
-        }
-
-        return updatedZoneData;
     }
 
 
@@ -659,6 +640,9 @@ public class Utilities {
     public static boolean isNonEmpty(Map<String, String> map, String key) {
         return map.containsKey(key) && map.get(key) != null && !map.get(key).trim().isEmpty();
     }
+    public static  String getValue(Map<String, String> map, String key) {
+        return map.containsKey(key) && map.get(key) != "" ? map.get(key) : null;
+    }
 
 
     public static void csvToProperties(String csvFilePath, String propertiesFile) throws IOException {
@@ -686,6 +670,32 @@ public class Utilities {
             // Write properties to the output file
             properties.store(writer, "Generated from CSV");
             System.out.println("Properties file created successfully: " + propertiesFile);
+        }
+    }
+
+    // Method to create a CSV file with dynamic headers (if not exists)
+    public  void createCSVReport(String[] headers,String filePath ) {
+        if (!Files.exists(Paths.get(filePath))) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
+                writer.write(String.join(",", headers)); // Write headers
+                writer.newLine();
+                System.out.println("Test report created with headers.");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    // Method to append test results to the CSV file
+    public  void appendTestResults(String[] testResults, String filepath) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filepath, true))) {
+
+                writer.write(String.join(",", testResults));
+                writer.newLine();
+
+            System.out.println("Test results added to report.");
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 

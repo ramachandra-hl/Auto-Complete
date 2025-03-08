@@ -6,6 +6,7 @@ import org.json.simple.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
+import utility.Utilities;
 
 import java.util.HashMap;
 import java.util.List;
@@ -102,7 +103,6 @@ public class RoomService  {
     public Response createRoom(String projectId, String floorId, Map<String, String> token, JSONObject data) {
         log.info("Creating room for project ID: {} and floor ID: {} with provided data.", projectId, floorId);
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", data, token);
-        System.out.println(response.asPrettyString());
         Assert.assertEquals(200, response.statusCode());
         log.info("Room created successfully.");
         return response;
@@ -197,66 +197,6 @@ public class RoomService  {
         return projectDetails;
     }
 
-    /**
-     * Helper method to create a room payload with the necessary data.
-     *
-     * @param key The unique identifier for the room.
-     * @param roomType The type of room (e.g., "LivingRoom", "Kitchen").
-     * @param roomName The name of the room.
-     * @return A map containing the room payload data.
-     */
-
-
-    private Map<String, Object> createRoomPayload(String key, String roomType, String roomName) {
-        Map<String, Object> payloadData = new HashMap<>();
-        payloadData.put("key", key);
-        payloadData.put("id", key);
-        payloadData.put("roomType", roomType);
-        if (roomName != null) {
-            payloadData.put("name", roomName);
-        }
-        return payloadData;
-    }
-
-    /**
-     * Creates a room of a specific type (e.g., LivingRoom, Kitchen) without a specified room name.
-     *
-     * @param projectId The project ID where the room will be created.
-     * @param floorId The floor ID where the room will be added.
-     * @param roomType The type of room (e.g., LivingRoom, Kitchen).
-     * @param token Authentication token for authorization.
-     * @return The ID of the created room.
-     */
-
-    public String createRoom(String projectId, String floorId, String roomType, Map<String, String> token) {
-        log.info("Creating room of type: {} with name: {} for project ID: {} and floor ID: {}", roomType, projectId, floorId);
-        String filepath2 = "payloads";
-        String jsonFile = "";
-        switch (roomType) {
-            case "LivingRoom":
-                jsonFile = filepath2 + "/livingRoom.json";
-                break;
-            case "Kitchen":
-                jsonFile = filepath2 + "/kitchenRoom.json";
-                break;
-
-            case "Bedroom":
-                jsonFile = filepath2 + "/bedRoom.json";
-                break;
-
-            case "Bathroom":
-                jsonFile = filepath2 + "/bathRoom.json";
-                break;
-        }
-        response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room",
-                jsonFile, token);
-        Assert.assertEquals(200, response.statusCode());
-        List<Map<String, String>> roomdetails = response.jsonPath().getList("rooms");
-        return roomdetails.get(0).get("id");
-
-    }
-
-
     public  Map<String, Object> createMultiRooms(int count, String roomType){
         Map<String, Object> updatedPayloads = new HashMap<>();
         int quotient = count / modulesInRoom;
@@ -275,4 +215,99 @@ public class RoomService  {
         }
         return updatedPayloads;
     }
+
+
+
+    public Map<String, Object> handleRoomCreation(String roomType, String projectID, String floorID, Map<String, String> zoneData, Map<String, String> token ) {
+        JSONArray wallPayLoad= updateWallKey(roomType);
+        JSONObject roomPayload = updateRoomDetails(roomType,wallPayLoad,roomType);
+        String roomId = null ;
+        String roomName = roomPayload.get("name").toString();
+        String customzonePath = getCustomZoneFilePathBasedOnZoneType(roomType);
+        Map<String, String> listOfRooms = new HashMap<>();
+        Map<String, Object> res = new HashMap<>();
+
+      JSONObject  customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
+        // Creating wall
+
+        Response wallResponse = createWall(projectID, floorID, token, wallPayLoad);
+        if (wallResponse.getStatusCode() == 200) {
+            log.info("Wall created successfully.");
+        } else {
+            log.error("Failed to create wall. Status code: " + wallResponse.getStatusCode());
+            return null;
+        }
+
+        // Creating room
+        log.info("Creating room for projectID: " + projectID + ", floorID: " + floorID);
+        Response roomRes = createRoom(projectID, floorID, token, roomPayload);
+        List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
+        boolean roomFound = false;
+
+        for (Map<String, Object> room : rooms) {
+            if (room.get("name").toString().equalsIgnoreCase(roomName)) {
+                roomId = (String) room.get("id");
+                res.put("roomId", roomId);
+                roomFound = true;
+            }
+        }
+
+        if (roomFound) {
+          log.info("Room created successfully with ID: " + roomId);
+            listOfRooms.put(roomType, roomId);
+            res.put("customZone", customZoneData);
+            res.put("listOfRooms", listOfRooms);
+            return res;
+        } else {
+           log.error("Room ID should not be null for room type: " + roomType);
+        }
+        return res;
+    }
+
+    public Map<String, Object> handleMultiRoomCreation(String roomType, int count, String projectID, String floorID,  Map<String, String> zoneData,Map<String, String> listOfRooms, Map<String, String> token) {
+        Map<String, Object> payloads = createMultiRooms(count, roomType);
+        JSONObject roomPayload = (JSONObject) payloads.get("roomPayload");
+        JSONArray wallPayload = (JSONArray) payloads.get("wallPayload");
+        JSONObject zonePayload = (JSONObject) payloads.get("customZonePayload");
+        String roomName = roomPayload.get("name").toString();
+        String roomId = null;
+        Map<String, Object> res = new HashMap<>();
+
+       JSONObject customZoneData = Utilities.updatePositionInCustomZone(zonePayload, zoneData);
+
+        // Creating wall
+        log.info("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
+        Response wallResponse = createWall(projectID, floorID, token, wallPayload);
+        if (wallResponse.getStatusCode() == 200) {
+            log.info("Wall created successfully.");
+        } else {
+            log.error("Failed to create wall. Status code: " + wallResponse.getStatusCode());
+            return null; // Exit if wall creation fails
+        }
+
+        // Creating room
+        log.info("Creating room for projectID: " + projectID + ", floorID: " + floorID);
+      Response  roomRes = createRoom(projectID, floorID, token, roomPayload);
+        List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
+        boolean roomFound = false;
+        for (Map<String, Object> room : rooms) {
+            if (room.get("name").toString().equalsIgnoreCase(roomName)) {
+                roomId = (String) room.get("id");
+                res.put("roomId", roomId);
+                roomFound = true;
+            }
+        }
+
+        if (roomFound) {
+            log.info("Room created successfully with ID: " + roomId);
+            listOfRooms.put(roomType, roomId);
+            res.put("customZone", customZoneData);
+            res.put("listOfRooms", listOfRooms);
+            return res;
+        } else {
+            log.error("Room ID should not be null for room type: " + roomType);
+        }
+        return res;
+    }
+
 }
