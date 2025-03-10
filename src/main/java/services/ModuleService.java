@@ -9,13 +9,12 @@ import org.testng.Assert;
 import utility.UpdateJsons;
 
 import java.io.IOException;
-import java.util.ArrayList;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import static configurator.ApiService.*;
-import static services.SynapseService.*;
 import static utility.PropertiesReader.baseURl;
 
 public class ModuleService {
@@ -63,9 +62,9 @@ public class ModuleService {
         String modulePayloadPath = "payloads/addModule.json";
         updateJsons.updatePayload(moduleData,modulePayloadPath);
 
-        System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
         if (response.getStatusCode() != 200) {
+            logger.debug(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
             logger.debug("Response: " + response.body().asPrettyString());
         }
         logger.info("Module with dimensions is successfully added");
@@ -94,11 +93,12 @@ public class ModuleService {
     }
 
     public Response addCustomZone(String projectId, String floorId, String roomId, JSONObject data, Map<String, String> token) {
-        System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
-        System.out.println(data);
+
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
         Assert.assertEquals(200, response.statusCode());
         if (response.getStatusCode() != 200) {
+          logger.debug(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone");
+           logger.debug(data);
             logger.debug("Response: " + response.body().asPrettyString());
         }
         logger.info("Custom zone is successfully added");
@@ -128,17 +128,25 @@ public class ModuleService {
         Response checkResponse = synapseService.checkWoodenSkirtingApplicable(categoryId, subCategoryId, zoneId, skirtingWidth, skirtingModuleId, moduleId);
         if (checkResponse.asPrettyString().equalsIgnoreCase("true")) {
             String payload = "{"
+                    + "\"skirtingType\":\"" + skirtingType + "\","
+                    + "\"leg\":{"
+                    + "\"height\":" + skirtingHeight
+                    + "},"
                     + "\"skirtingWidths\":[{"
                     + "\"moduleId\":\"" + skirtingModuleId + "\","
-                    + "\"dimension\":\"" + skirtingHeight + " X 18 X" + skirtingWidth + "\","
-                    + "\"position\":{\"x\":200,\"y\":54,\"z\":185.20949999999993},"
+                    + "\"dimension\":\"" + skirtingHeight + " X 18 X " + skirtingWidth + "\","
+                    + "\"position\":{\"x\":132,\"y\":64,\"z\":132.26000000000022},"
                     + "\"orientation\":{\"x\":0,\"y\":0,\"z\":1.5707963267948966}"
                     + "}],"
                     + "\"countertopDimensions\":[]"
                     + "}";
 
+
             updateSkirtingResponse = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitentry/" + zoneId + "/countertopskirting", payload, token);
+            System.out.println();
             Assert.assertEquals(200, updateSkirtingResponse.getStatusCode());
+            System.out.println(updateSkirtingResponse.asPrettyString());
+            System.out.println("skirting Updated" );
         }
         return updateSkirtingResponse;
     }
@@ -413,7 +421,6 @@ public class ModuleService {
 
         // Get color material data
         Response colorResponse = synapseService.getMaterialColor("shutter", frameCode);
-//        logger.info("Color response: {}", colorResponse.asPrettyString());
 
         // Extract the color data from the response
         List<Map<String, Object>> colours = colorResponse.jsonPath().getList("data.getColour");
