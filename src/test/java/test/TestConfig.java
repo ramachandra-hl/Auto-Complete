@@ -2,9 +2,12 @@ package test;
 
 import configurator.BaseClass;
 import io.restassured.response.Response;
+import org.json.simple.JSONObject;
 import services.*;
 import utility.PropertiesReader;
+import utility.Utilities;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public class TestConfig extends BaseClass {
@@ -16,6 +19,7 @@ public class TestConfig extends BaseClass {
     RoomService roomService = new RoomService();
     ModuleService moduleService = new ModuleService();
     SynapseService synapseService = new SynapseService();
+    Utilities utilities = new Utilities();
 
     String isCarcass = PropertiesReader.isCarcass!= null ? PropertiesReader.isCarcass: "FALSE";
     String isShutter = PropertiesReader.isShutter!= null ? PropertiesReader.isShutter : "FALSE";

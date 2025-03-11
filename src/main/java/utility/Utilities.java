@@ -3,6 +3,11 @@ package utility;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -10,6 +15,7 @@ import org.json.simple.parser.ParseException;
 
 import java.io.*;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
@@ -285,37 +291,6 @@ public class Utilities {
         return customZoneData;
     }
 
-    /**
-     * Handles updates to custom zones based on room category and additional zone data.
-     *
-     * @param roomCategory       The category of the room (e.g., Kitchen, LivingRoom, BedRoom).
-     * @param customZoneData     The existing custom zone data.
-     * @param additionalZoneData Additional data to update in the custom zone.
-     * @return The resulting custom zone data as a JSONObject.
-     */
-    public static JSONObject handleCustomZone(String roomCategory, JSONObject customZoneData, Map<String, String> additionalZoneData) {
-        JSONObject resultingCustomZone = null;
-        switch (roomCategory) {
-            case "Kitchen":
-            case "LivingRoom":
-                resultingCustomZone = updatePositionInModule(roomCategory, customZoneData, additionalZoneData);
-                break;
-            case "BedRoom":
-                break;
-            default:
-                break;
-        }
-        return resultingCustomZone;
-    }
-
-    /**
-     * Updates the position in a module for a given room category, adjusting the X and Z values based on boundaries.
-     *
-     * @param roomCategory       The category of the room (e.g., Kitchen, LivingRoom).
-     * @param customZoneData     The existing custom zone data.
-     * @param additionalZoneData Additional data to update in the custom zone.
-     * @return The updated custom zone data as a JSONObject.
-     */
     public static JSONObject updatePositionInModule(String roomCategory, JSONObject customZoneData, Map<String, String> additionalZoneData) {
         JSONObject currentCustomZoneData = null;
         try {
@@ -698,5 +673,109 @@ public class Utilities {
             e.printStackTrace();
         }
     }
+
+    // Method to append test results to CSV file
+    public void appendTestResultsToCSV(List<String> values, String filePath) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
+            writer.write(String.join(",", values)); // Write values as a new row
+            writer.newLine();
+            System.out.println("Test results added to the report.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+        // Method to append test results with headers
+        public void appendTestResultsWithHeaders(String[] headers, List<String> values, String filePath) {
+            try {
+                Path path = Paths.get(filePath);
+
+                // Check if the file exists
+                if (!Files.exists(path)) {
+                    System.out.println("File doesn't exist. Creating a new file with headers.");
+                    createCSVReport(headers, filePath);
+                    appendTestResults(values, filePath); // Append the values in the new file
+                    return;
+                }
+
+                // Read the existing CSV file
+                List<String> lines = Files.readAllLines(path);
+
+                // If file is empty, create the header and add the values
+                if (lines.isEmpty()) {
+                    createCSVReport(headers, filePath);
+                    appendTestResults(values, filePath);
+                    return;
+                }
+
+                // Parse existing header
+                String existingHeader = lines.get(0);
+                String[] existingHeadersArray = existingHeader.split(",");
+
+                // Prepare the row with existing headers
+                StringBuilder row = new StringBuilder();
+
+                // Loop over each header to see if it's already in the file
+                for (String header : headers) {
+                    // Check if the header exists
+                    int index = Arrays.asList(existingHeadersArray).indexOf(header);
+                    if (index >= 0) {
+                        // If header exists, append the corresponding value from the array
+                        row.append(values.get(index)).append(",");
+                    } else {
+                        // If header does not exist, add a new column with the value
+                        row.append(values.get(Arrays.asList(headers).indexOf(header))).append(",");
+                        // Add the new header to the existing headers (this is done only once)
+                        if (lines.size() == 1) {
+                            String newHeader = existingHeader + "," + header;
+                            try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) {
+                                writer.write(newHeader); // Append the new header to the first line
+                                writer.newLine();
+                                lines.add(newHeader);  // Update in memory
+                            }
+                        }
+                    }
+                }
+                // Remove trailing comma and add a new line
+                row.setLength(row.length() - 1);
+                appendTestResults(Collections.singletonList(row.toString()), filePath); // Call appendTestResults with a single row
+
+                System.out.println("Test results added to the report.");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+
+    public  void convertCSVToExcel(String csvFile, String excelFile) throws IOException {
+        // Create a workbook and a sheet
+        Workbook workbook = new XSSFWorkbook();
+        Sheet sheet = workbook.createSheet("Sheet1");
+
+        // Read the CSV file
+        try (BufferedReader br = new BufferedReader(new FileReader(csvFile))) {
+            String line;
+            int rowNum = 0;
+
+            // Read each line of the CSV file and add it to the Excel sheet
+            while ((line = br.readLine()) != null) {
+                String[] values = line.split(",");  // Assuming CSV is comma-separated
+                Row row = sheet.createRow(rowNum++);
+                for (int i = 0; i < values.length; i++) {
+                    Cell cell = row.createCell(i);
+                    cell.setCellValue(values[i]);
+                }
+            }
+        }
+
+        // Write the Excel file to disk
+        try (FileOutputStream fileOut = new FileOutputStream(excelFile)) {
+            workbook.write(fileOut);
+        } finally {
+            workbook.close();
+        }
+    }
+
 
 }
