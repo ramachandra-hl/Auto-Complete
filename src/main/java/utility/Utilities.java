@@ -675,7 +675,7 @@ public class Utilities {
     }
 
     // Method to append test results to CSV file
-    public void appendTestResults(List<String> values, String filePath) {
+    public void appendTestResultsToCSV(List<String> values, String filePath) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
             writer.write(String.join(",", values)); // Write values as a new row
             writer.newLine();
