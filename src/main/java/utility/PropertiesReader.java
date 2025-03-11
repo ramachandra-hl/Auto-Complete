@@ -26,7 +26,7 @@ public class PropertiesReader extends BaseClass {
     public static String isShutter = testData.get("isShutter");
     public static String isInternals = testData.get("isInternal");
     public static String isAccessories = testData.get("isAccessories");
-    public static String environment = testData.get("environment");
+    public static String environment = testData.get("projectEnvironment");
 
 
  static {
