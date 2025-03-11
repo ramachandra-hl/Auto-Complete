@@ -20,7 +20,7 @@ public class ModuleFillerAdder extends RoomModuleHandler {
     @Test(dataProvider = "RoomDetailsDataProvider")
     void fillerAddition(Map<String, String> roomDetails) throws IOException, ParseException, InterruptedException {
         // Create POJO from map
-        ModuleInputData moduleData = new ModuleInputData(roomDetails);
+        ModuleInputData moduleInputData = new ModuleInputData(roomDetails);
         // Room parameters
         roomConfigurationParams.put("roomType", moduleData.getRoomType());
         roomConfigurationParams.put("name", moduleData.getRoomName());
