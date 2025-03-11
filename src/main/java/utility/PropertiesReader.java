@@ -22,10 +22,10 @@ public class PropertiesReader extends BaseClass {
     public static String ccEmails = testData.get("ccEmails");
     public static String senderEmail = testData.get("senderEmail");
     public static String gmailPassword = testData.get("gmail.app.password");
-    public static String isCarcass = testData.get("isCarcass");
-    public static String isShutter = testData.get("isShutter");
-    public static String isInternals = testData.get("isInternal");
-    public static String isAccessories = testData.get("isAccessories");
+    public static String isCarcass = testData.get("isCarcassRequired");
+    public static String isShutter = testData.get("isShutterRequired");
+    public static String isInternals = testData.get("isInternalRequired");
+    public static String isAccessories = testData.get("isAccessoriesRequired");
     public static String environment = testData.get("projectEnvironment");
 
 
