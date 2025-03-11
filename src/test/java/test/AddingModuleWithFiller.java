@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 
-public class AddingModuleWithFiller extends RoomModuleHandler {
+public class ModuleFillerAdder extends RoomModuleHandler {
 
     String dataFilePath = System.getProperty("dataFile");
 
