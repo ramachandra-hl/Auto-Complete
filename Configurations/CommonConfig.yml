@@ -3,10 +3,7 @@ preProdBaseURL = https://sc-backend-dev-4.homelane.com
 preProdSynapseUrl= https://synapse-preprod.homelane.com
 preProdNucleusUrl= https://nucleus-api-preprod.homelane.com
 
-#------city Bengaluru=1,Delhi=2,Mumbai=3;Kolkata=4
 cityId=1
 
-prod = {
-  BaseURL =https://sc-backend-production.homelane.com
-SynapseUrl=https://nucleus-synapse-prod.homelane.com\
-  }
+prodBaseURL =https://sc-backend-production.homelane.com
+prodSynapseUrl=https://nucleus-synapse-prod.homelane.com
