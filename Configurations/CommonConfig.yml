@@ -1,9 +1,12 @@
-browser = chrome
-preProdBaseURL = https://sc-backend-dev-4.homelane.com
-preProdSynapseUrl= https://synapse-preprod.homelane.com
-preProdNucleusUrl= https://nucleus-api-preprod.homelane.com
+browser: "chrome"
+cityId: 1
+env: "HL"
+environments:
+  Preprod:
+    BaseURL: "https://sc-backend-dev-4.homelane.com"
+    SynapseUrl: "https://synapse-preprod.homelane.com"
+    NucleusUrl: "https://nucleus-api-preprod.homelane.com"
 
-cityId=1
-
-prodBaseURL =https://sc-backend-production.homelane.com
-prodSynapseUrl=https://nucleus-synapse-prod.homelane.com
+  Prod:
+    BaseURL: "https://sc-backend-production.homelane.com"
+    SynapseUrl: "https://nucleus-synapse-prod.homelane.com"
