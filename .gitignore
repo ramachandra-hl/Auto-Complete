@@ -30,6 +30,7 @@ replay_pid*
 /reports/CarcassReports/*
 /reports/ShutterReports/*
 /reports/RosterReports/*
+/reports/CategoriesReports/*
 
 /environmentalFiles/*
 
