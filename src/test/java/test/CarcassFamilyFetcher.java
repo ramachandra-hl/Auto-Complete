@@ -1,6 +1,7 @@
 package test;
 
 import PoJoModels.ModuleInputData;
+import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -19,12 +20,12 @@ public class CarcassFamilyFetcher extends RoomModuleHandler {
     List<Map<String, List<String>>> carcassDataList = new ArrayList<>();
 
     @Test(dataProvider = "DetailsList")
-    void processMultipleRoomTypes(Map<String, String> roomDetails) throws IOException {
+    void fetchCarcassFamilyForMultipleRoomTypes(Map<String, String> roomDetails) throws IOException {
         // Create POJO from map
         ModuleInputData moduleData = new ModuleInputData(roomDetails);
         Utilities utilities = new Utilities();
 
-        String filePath = "reports/CarcassReports/" + projectID;
+        String filePath = "reports/CarcassReports/" + projectID+".csv";
         // Room parameters
         roomConfigurationParams.put("roomType", moduleData.getRoomType());
         roomConfigurationParams.put("name", moduleData.getRoomName());
@@ -58,8 +59,12 @@ public class CarcassFamilyFetcher extends RoomModuleHandler {
         ArrayList<String> carcassFamilyNames = new ArrayList<>();
         csvHeaders.add("moduleName");
         csvHeaders.add("moduleId");
+        csvHeaders.add("categoryName");
+        csvHeaders.add("subCategoryName");
         carcassFamilyNames.add(moduleData.getModuleName());
         carcassFamilyNames.add(moduleData.getModuleId());
+        carcassFamilyNames.add(categoryInfo.get("categoryName"));
+        carcassFamilyNames.add(categoryInfo.get("subCategoryName"));
 
         Map<String, List<String>> csvDataMap = new HashMap<>();
         int count = 1;
@@ -77,7 +82,7 @@ public class CarcassFamilyFetcher extends RoomModuleHandler {
         headerArray = csvHeaders.toArray(headerArray);
         utilities.appendTestResultsWithHeaders(headerArray, carcassFamilyNames, filePath);
 
-        utilities.convertCSVToExcel(filePath, "reports/CarcassReports/excel/" + projectID);
+        utilities.convertCSVToExcel(filePath, "reports/CarcassReports/excel/" + projectID+".xlsx");
     }
 
     private void updateData(List<Map<String, List<String>>> data, String filePath) {
