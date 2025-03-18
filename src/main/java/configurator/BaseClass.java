@@ -26,33 +26,31 @@ public class BaseClass extends ApiService{
 
     private static final Logger log = LogManager.getLogger(BaseClass.class);
     public static ExtentTest extentTest;
-    protected static HashMap<String, Object> testData = new HashMap<>();
+    public static HashMap<String, Object> testData = new HashMap<>();
 
-    String env = "";
+    String customerType = "";
     String citycode = "";
 
     public BaseClass(){
-        addToTestDataFromYml("Configurations/CommonConfig.yml", testData);
+        addToTestDataFromYml("Configurations/standardConfigurations.yml", testData);
         try {
             String filePath = System.getProperty("configFile");
             if (filePath != null) {
-                csvToProperties(filePath, "Configurations/config2.properties");
+                csvToProperties(filePath, "Configurations/userConfigurations.properties");
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        addToTestDataFromProperties("Configurations/config2.properties",testData);
-        env = (String) testData.get("env");
+        addToTestDataFromProperties("Configurations/userConfigurations.properties",testData);
+        customerType = (String) testData.get("customerType");
       citycode = String.valueOf(testData.get("cityId"));
-        switch (env) {
-            case "doowup":
-                addToTestDataFromProperties("Configurations/doowUp.properties", testData);
-                break;
+        switch (customerType) {
             case "HL":
-                addToTestDataFromProperties("Configurations/HL.properties", testData);
+            case "LUXE":
+                addToTestDataFromYml("Configurations/hl_config.yml", testData);
                 break;
-            case "LUXE" :
-                addToTestDataFromProperties("Configurations/LUXE.properties", testData);
+            case "HFN" :
+                addToTestDataFromYml("Configurations/hfn_config.yml", testData);
                 break;
         }
 
@@ -61,7 +59,7 @@ public class BaseClass extends ApiService{
                 addToTestDataFromProperties("CityConfigureData/Bengaluru.properties", testData);
                 break;
             case "2":
-                addToTestDataFromProperties("CityConfigureData/Delhi.properties", testData);
+                addToTestDataFromProperties("CityConfigureData/chennai.properties", testData);
                 break;
             case "3":
                 addToTestDataFromProperties("CityConfigureData/Mumbai.properties", testData);
