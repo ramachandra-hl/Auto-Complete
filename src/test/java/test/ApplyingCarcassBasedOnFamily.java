@@ -1,6 +1,7 @@
 package test;
 
 import PoJoModels.ModuleInputData;
+import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.json.simple.parser.ParseException;
 import org.testng.Assert;
@@ -24,7 +25,7 @@ public class ApplyingCarcassBasedOnFamily extends RoomModuleHandler {
 
         // Define headers for CSV report
         String[] headers = {"S.no", "ModuleName", "moduleId", "CarcassName", "CarcassId", "colourId", "status"};
-        String filePath = "reports/CarcassReports/" + projectID + "-" + Utilities.getTodayDate();
+        String filePath = "reports/CarcassReports/" + projectID + "-" + Utilities.getTodayDate()+".csv";
         utilities.createCSVReport(headers, filePath);
 
         // Room parameters
@@ -80,7 +81,7 @@ public class ApplyingCarcassBasedOnFamily extends RoomModuleHandler {
                 Map<String, String> carcassDataMap = createCarcassDataMap(carcassCode, carcassName, carcassColourId, carcassColourImage, carcassColourName, carcassMaterialId);
 
                 // Apply carcass material to the module
-                Response applyCarcassMaterialResponse = moduleService.applyCarcasMaterial(projectID, floorID, currentRoomId, currentZoneId, carcassDataMap, token);
+                Response applyCarcassMaterialResponse = moduleService.applyCarcassMaterial(projectID, floorID, currentRoomId, currentZoneId, carcassDataMap, token);
 
                 // Assert that the response status code is 200
                 Assert.assertEquals(applyCarcassMaterialResponse.getStatusCode(), 200, "Failed to apply carcass material.");

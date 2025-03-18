@@ -1,6 +1,7 @@
 package test;
 
 import PoJoModels.ModuleInputData;
+import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.json.simple.parser.ParseException;
 import org.testng.Assert;
@@ -19,13 +20,13 @@ public class ApplyShutterBasedOnFamily extends RoomModuleHandler {
     String filePath = System.getProperty("dataFile");
 
     @Test(dataProvider = "DetailsList")
-    void processMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException, InterruptedException {
+    void applyShutterForMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException, InterruptedException {
         // Create POJO from map
         ModuleInputData moduleData = new ModuleInputData(roomDetailsMap);
         Utilities utilities = new Utilities();
 
         String[] headers = {"S.no", "ModuleName", "moduleId", "shutterName", "shutterCoreCode", "shutterFinishCode", "colourId", "status"};
-        String reportFilePath = "reports/ShutterReports/" + projectID + "-" + Utilities.getTodayDate();
+        String reportFilePath = "reports/ShutterReports/" + projectID + "-" + Utilities.getTodayDate()+".csv";
         utilities.createCSVReport(headers, reportFilePath);
 
         // Room parameters

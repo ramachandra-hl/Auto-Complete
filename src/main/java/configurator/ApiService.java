@@ -133,6 +133,17 @@ public class ApiService {
                 .extract()
                 .response();
     }
+    public static Response invokePostRequestWithForm(String url, Map<String, String> payload, Map<String, String> token) {
+        return given()
+                .headers(token)
+                .contentType("application/json")
+                .formParams(payload)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
   public static   Response invokePostRequestFormDataAsUrlencoded(String url, Map<String, Object> formData) {
         // Create a POST request with URL-encoded form data and return the response
         return given()

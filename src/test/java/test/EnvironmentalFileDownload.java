@@ -1,6 +1,7 @@
 package test;
 
 
+import configurator.TestConfig;
 import org.testng.annotations.Test;
 import services.EnvironmentalService;
 

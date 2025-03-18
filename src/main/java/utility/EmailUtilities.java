@@ -20,7 +20,7 @@ public class EmailUtilities {
 
     static {
         try {
-            FileInputStream files = new FileInputStream("configurations/CommonConfig.properties");
+            FileInputStream files = new FileInputStream("configurations/userConfigurations.properties");
             prop.load(files);
             logger.info("Loaded Gmail configuration: {}", prop.getProperty("gmail"));
         } catch (IOException e) {

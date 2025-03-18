@@ -1,6 +1,7 @@
 package test;
 
 import PoJoModels.ModuleInputData;
+import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.json.simple.parser.ParseException;
 import org.testng.annotations.DataProvider;
@@ -151,7 +152,7 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
                     String wardrobeInternalId = moduleService.getWardrobeInternalId(internalResponse, internalId);
 
                     if (accessoryCode != null) {
-                        Response internAccessResponse = moduleService.addInternalAccesories(projectID, floorID, currentRoomId, categoryId, subCategoryId,
+                        Response internAccessResponse = moduleService.addInternalAccessories(projectID, floorID, currentRoomId, categoryId, subCategoryId,
                                 internalWidth, internalDepth, internalHeight, moduleObjectId, internalId, wardrobeInternalId, currentZoneId, accessoryCode, token);
                         if (internAccessResponse.getStatusCode() == 200) {
                             ReporterPass("Internal accessories added successfully.");
