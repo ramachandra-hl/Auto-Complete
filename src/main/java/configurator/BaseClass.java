@@ -56,15 +56,15 @@ public class BaseClass extends ApiService{
 
         switch (citycode) {
             case "1":
-                addToTestDataFromProperties("CityConfigureData/Bengaluru.properties", testData);
+                addToTestDataFromProperties("Configurations/CityData/Bengaluru.properties", testData);
                 break;
             case "2":
-                addToTestDataFromProperties("CityConfigureData/chennai.properties", testData);
+                addToTestDataFromProperties("Configurations/CityData/chennai.properties", testData);
                 break;
             case "3":
-                addToTestDataFromProperties("CityConfigureData/Mumbai.properties", testData);
+                addToTestDataFromProperties("Configurations/CityData/Mumbai.properties", testData);
             case "4":
-                addToTestDataFromProperties("CityConfigureData/Kolkata.properties", testData);
+                addToTestDataFromProperties("Configurations/CityData/Kolkata.properties", testData);
                 break;
 
         }

@@ -76,17 +76,49 @@ public class ApiService {
                 .response();
     }
 
-    public static Response invokePostRequestWithMapOfObjet(String url, Map<String, Object> formData, Map<String, String> headers) {
-         return RestAssured.given()
+    public static Response invokePostRequest(String url, Map<String, Object> formData,
+                                             Map<String, String> headerData, Map<String, String> cookeis) {
+
+        return given()
+                .headers(headerData)
+                .contentType("application/json")
+                .cookies(cookeis)
+                .body(formData)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response invokePostRequestWithMapOfObjet(String url, Map<String, Object> formData, Map<String, String> headers, Map<String,String> cookies ) {
+        return RestAssured.given()
                 .headers(headers)
+                .cookies(cookies)
                 .contentType(ContentType.URLENC)
                 .formParams(formData)
                 .post(url);
     }
 
-    public static Response invokePostRequestWithMultiPart(String url, Map<String, Object> formData, Map<String, String> headers) {
+    public static Response invokePostRequestWithMultiPart(String url, Map<Object, Object> formData) {
+        RequestSpecification request = given()
+                .contentType("multipart/form-data");
+        // Add each entry as a separate multiPart field
+        for (Map.Entry<Object, Object> entry : formData.entrySet()) {
+            request.multiPart((String) entry.getKey(), entry.getValue());
+        }
+        return request
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+
+
+    public static Response invokePostRequestWithMultiPart(String url, Map<String, Object> formData, Map<String, String> headers,Map<String, String> cookieData) {
         // Create a RestAssured request
-        var request = RestAssured.given().headers(headers).contentType(ContentType.MULTIPART);
+        var request = RestAssured.given().headers(headers).cookies(cookieData).contentType(ContentType.MULTIPART);
 
         // Iterate through the form data map
         for (Map.Entry<String, Object> entry : formData.entrySet()) {
@@ -285,15 +317,19 @@ public class ApiService {
                 .response();
     }
 
-    public static  Response invokeGetRequestWithQueryParams(String url, Map<String, String> queryParams) {
+    public static Response invokeGetRequestWithQueryParams(String url,Map<String, String> payLoad, Map<String, String> headers, Map<String, String> cookies) {
         return given()
-                .queryParams(queryParams)
+                .headers(headers)
+                .cookies(cookies)
+                .contentType("application/json")
+                .queryParams(payLoad)
                 .when()
                 .get(url)
                 .then()
                 .extract()
                 .response();
     }
+
 
     public static  Response invokeGetRequestWithHeadersAndQueryParams(String url, Map<String, String> headers, Map<String, String> queryParams) {
         return given()
