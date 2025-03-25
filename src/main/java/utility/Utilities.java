@@ -17,6 +17,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -75,7 +76,6 @@ public class Utilities {
     }
 
     /**
-     * Returns the date for tomorrow in the format "yyyy-MM-dd".
      *
      * @return A string representing tomorrow's date.
      */
@@ -395,6 +395,95 @@ public class Utilities {
         return stringBuilder.toString();
     }
 
+    public static String convertDateToStringFormat() {
+        Date today = new Date();
+
+        // Extract day, month, and year
+        SimpleDateFormat dayFormat = new SimpleDateFormat("d");
+        SimpleDateFormat monthFormat = new SimpleDateFormat("MM");
+        SimpleDateFormat yearFormat = new SimpleDateFormat("yy"); // Only last two digits of year
+
+        int day = Integer.parseInt(dayFormat.format(today));
+        int month = Integer.parseInt(monthFormat.format(today));
+        int year = Integer.parseInt(yearFormat.format(today));
+
+        // Mapping for months
+        String[] months = {
+                "", "january", "february", "march", "april", "may", "june",
+                "july", "august", "september", "october", "november", "december"
+        };
+
+        // Mapping for day numbers
+        String[] days = {
+                "", "first", "second", "third", "fourth", "fifth", "sixth", "seventh",
+                "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth",
+                "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth",
+                "twentyfirst", "twentysecond", "twentythird", "twentyfourth", "twentyfifth",
+                "twentysixth", "twentyseventh", "twentyeighth", "twentyninth", "thirtieth",
+                "thirtyfirst"
+        };
+
+        // Convert year to words
+        Map<Character, String> numberWords = new HashMap<>();
+        numberWords.put('0', "zero");
+        numberWords.put('1', "one");
+        numberWords.put('2', "two");
+        numberWords.put('3', "three");
+        numberWords.put('4', "four");
+        numberWords.put('5', "five");
+        numberWords.put('6', "six");
+        numberWords.put('7', "seven");
+        numberWords.put('8', "eight");
+        numberWords.put('9', "nine");
+
+        StringBuilder yearInWords = new StringBuilder();
+        for (char digit : String.valueOf(year).toCharArray()) {
+            yearInWords.append(numberWords.get(digit));
+        }
+        // Construct final output
+        return days[day] + months[month] + yearInWords.toString();
+    }
+
+    public static String convert(int number) {
+        String[] ones = {"", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
+                "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"};
+
+        String[] tens = {"", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"};
+
+        final String[] thousands = {"", "Thousand"};
+
+        if (number == 0) {
+            return "Zero";
+        }
+
+        String result = "";
+
+        // Check for thousands
+        if (number >= 1000) {
+            result += ones[number / 1000] + " Thousand ";
+            number %= 1000;
+        }
+
+        // Check for hundreds
+        if (number >= 100) {
+            result += ones[number / 100] + " Hundred ";
+            number %= 100;
+        }
+
+        // Check for tens and ones
+        if (number >= 20) {
+            result += tens[number / 10] + " ";
+            number %= 10;
+        }
+
+        // Add ones place
+        if (number > 0) {
+            result += ones[number];
+        }
+
+        return result.trim(); // Trim to remove extra spaces
+    }
+
     public static JSONArray updateWallKey(String roomType) {
         JSONParser jsonParser = new JSONParser();
         String filePath = getWallPathBasedOnRoomType(roomType);
@@ -690,56 +779,54 @@ public class Utilities {
         public void appendTestResultsWithHeaders(String[] headers, List<String> values, String filePath) {
             try {
                 Path path = Paths.get(filePath);
+                boolean fileExists = Files.exists(path);
 
-                // Check if the file exists
-                if (!Files.exists(path)) {
-                    System.out.println("File doesn't exist. Creating a new file with headers.");
-                    createCSVReport(headers, filePath);
-                    appendTestResults(values, filePath); // Append the values in the new file
-                    return;
+                List<String> lines = fileExists ? Files.readAllLines(path) : new ArrayList<>();
+                List<String> existingHeaders = lines.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(lines.get(0).split(",")));
+
+                // If the file does not exist, create it with headers
+                if (!fileExists) {
+                    Files.createFile(path);
+                    Files.write(path, Collections.singleton(String.join(",", headers)), StandardOpenOption.CREATE);
+                    existingHeaders = new ArrayList<>(Arrays.asList(headers));
+                    lines.add(String.join(",", headers));
                 }
 
-                // Read the existing CSV file
-                List<String> lines = Files.readAllLines(path);
-
-                // If file is empty, create the header and add the values
-                if (lines.isEmpty()) {
-                    createCSVReport(headers, filePath);
-                    appendTestResults(values, filePath);
-                    return;
-                }
-
-                // Parse existing header
-                String existingHeader = lines.get(0);
-                String[] existingHeadersArray = existingHeader.split(",");
-
-                // Prepare the row with existing headers
-                StringBuilder row = new StringBuilder();
-
-                // Loop over each header to see if it's already in the file
+                // Identify new headers and update the header row if needed
+                List<String> newHeaders = new ArrayList<>();
                 for (String header : headers) {
-                    // Check if the header exists
-                    int index = Arrays.asList(existingHeadersArray).indexOf(header);
-                    if (index >= 0) {
-                        // If header exists, append the corresponding value from the array
-                        row.append(values.get(index)).append(",");
-                    } else {
-                        // If header does not exist, add a new column with the value
-                        row.append(values.get(Arrays.asList(headers).indexOf(header))).append(",");
-                        // Add the new header to the existing headers (this is done only once)
-                        if (lines.size() == 1) {
-                            String newHeader = existingHeader + "," + header;
-                            try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) {
-                                writer.write(newHeader); // Append the new header to the first line
-                                writer.newLine();
-                                lines.add(newHeader);  // Update in memory
-                            }
-                        }
+                    if (!existingHeaders.contains(header)) {
+                        newHeaders.add(header);
                     }
                 }
-                // Remove trailing comma and add a new line
-                row.setLength(row.length() - 1);
-                appendTestResults(Collections.singletonList(row.toString()), filePath); // Call appendTestResults with a single row
+
+                if (!newHeaders.isEmpty()) {
+                    existingHeaders.addAll(newHeaders);
+                    String updatedHeaderLine = String.join(",", existingHeaders);
+
+                    if (lines.isEmpty()) {
+                        lines.add(updatedHeaderLine); // Add header if file was empty
+                    } else {
+                        lines.set(0, updatedHeaderLine); // Update existing header line
+                    }
+
+                    Files.write(path, lines, StandardOpenOption.TRUNCATE_EXISTING); // Overwrite only headers, keep existing data
+                }
+
+                // Prepare the row with existing and new headers
+                Map<String, String> valueMap = new HashMap<>();
+                for (int i = 0; i < headers.length; i++) {
+                    valueMap.put(headers[i], values.size() > i ? values.get(i) : ""); // Prevent IndexOutOfBoundsException
+                }
+
+                StringBuilder row = new StringBuilder();
+                for (String header : existingHeaders) {
+                    row.append(valueMap.getOrDefault(header, "")).append(",");
+                }
+                row.setLength(row.length() - 1); // Remove trailing comma
+
+                // Append the row
+                Files.write(path, Collections.singleton(row.toString()), StandardOpenOption.APPEND, StandardOpenOption.CREATE);
 
                 System.out.println("Test results added to the report.");
             } catch (IOException e) {
@@ -774,6 +861,31 @@ public class Utilities {
             workbook.write(fileOut);
         } finally {
             workbook.close();
+        }
+    }
+
+    public void updateProperty(String key, String newValue) {
+        // Define the properties file path
+        String propertiesFilePath = "Configurations/userConfigurations.properties";
+
+        // Load the existing properties
+        Properties properties = new Properties();
+        try (FileInputStream inputStream = new FileInputStream(propertiesFilePath)) {
+            // Load the properties file
+            properties.load(inputStream);
+
+            // Update the property with the new value
+            properties.setProperty(key, newValue);
+
+            // Save the updated properties to the file
+            try (FileOutputStream outputStream = new FileOutputStream(propertiesFilePath)) {
+                properties.store(outputStream, "Updated property " + key);
+            }
+
+            System.out.println("Property updated successfully!");
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Error occurred while updating the properties file.");
         }
     }
 

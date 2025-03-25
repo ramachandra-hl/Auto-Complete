@@ -1,4 +1,4 @@
-package test;
+package configurator;
 
 import io.restassured.response.Response;
 import org.json.simple.JSONObject;
@@ -7,23 +7,24 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static utility.PropertiesReader.*;
+import static utility.PropertiesReader.modulesInRoom;
 import static utility.Utilities.updatePositionInModule;
 
 public class RoomModuleHandler extends TestConfig {
-    Map<String, String> roomRegistry = new HashMap<>();
-    Map<String, JSONObject> customZonesDataRegistry = new HashMap<>();
-    JSONObject currentCustomZoneData;
-    Map<String, Integer> roomTypeCounts = new HashMap<>();
-    Map<String, String> roomConfigurationParams = new HashMap<>();
-    String dimension = null;
-    String moduleObjectId = null;
-    String currentRoomId = null;
-    String currentZoneId = null;
-    List<String> shutterObjectId = null;
-    String assetObjectId = null;
+    public Map<String, String> roomRegistry = new HashMap<>();
+    public Map<String, JSONObject> customZonesDataRegistry = new HashMap<>();
+    public JSONObject currentCustomZoneData;
+    public Map<String, Integer> roomTypeCounts = new HashMap<>();
+    public Map<String, String> roomConfigurationParams = new HashMap<>();
+    public String dimension = null;
+    public String moduleObjectId = null;
+    public String currentRoomId = null;
+    public String currentZoneId = null;
+    public List<String> shutterObjectId = null;
+    public String assetObjectId = null;
+
     public void handleRoomAndModule(String roomType, Map<String, String> zoneDetails, String moduleId,
-                                     String moduleWidth, String moduleDepth, String moduleHeight) {
+                                    String moduleWidth, String moduleDepth, String moduleHeight) {
 
         // Initialize and update room type counter
         roomTypeCounts.putIfAbsent(roomType, 0);
@@ -65,12 +66,12 @@ public class RoomModuleHandler extends TestConfig {
             moduleWidth = moduleDimensions.get("width");
             moduleHeight = moduleDimensions.get("height");
             moduleDepth = moduleDimensions.get("depth");
-            dimension = moduleWidth +" X "+moduleDepth+" X "+moduleHeight;
+            dimension = moduleWidth + " X " + moduleDepth + " X " + moduleHeight;
         } else {
             ReporterInfo("Checking module dimensions for module ID: " + moduleId);
             boolean isValidDimensions = synapseService.checkModuleDimension(moduleId, moduleWidth, moduleDepth, moduleHeight);
             if (isValidDimensions) {
-                dimension = moduleWidth +" X "+moduleDepth+" X "+moduleHeight;
+                dimension = moduleWidth + " X " + moduleDepth + " X " + moduleHeight;
                 ReporterPass("Module dimensions verified successfully.");
             } else {
                 ReporterFail("Module dimensions do not match.");

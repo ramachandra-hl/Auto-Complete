@@ -17,6 +17,8 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
+import org.yaml.snakeyaml.Yaml;
+import java.io.FileInputStream;
 
 import static utility.Utilities.csvToProperties;
 
@@ -24,53 +26,51 @@ public class BaseClass extends ApiService{
 
     private static final Logger log = LogManager.getLogger(BaseClass.class);
     public static ExtentTest extentTest;
-    protected static HashMap<String, String> testData = new HashMap<>();
+    public static HashMap<String, Object> testData = new HashMap<>();
 
-    String env = "";
+    String customerType = "";
     String citycode = "";
 
     public BaseClass(){
-        addToTestData("Configurations/CommonConfig.properties", testData);
+        addToTestDataFromYml("Configurations/standardConfigurations.yml", testData);
         try {
             String filePath = System.getProperty("configFile");
             if (filePath != null) {
-                csvToProperties(filePath, "Configurations/config2.properties");
+                csvToProperties(filePath, "Configurations/userConfigurations.properties");
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        addToTestData("Configurations/config2.properties",testData);
-        env = testData.get("environment");
-      citycode = testData.get("cityId");
-        switch (env) {
-            case "doowup":
-                addToTestData("Configurations/doowUp.properties", testData);
-                break;
+        addToTestDataFromProperties("Configurations/userConfigurations.properties",testData);
+        customerType = (String) testData.get("customerType");
+      citycode = String.valueOf(testData.get("cityId"));
+        switch (customerType) {
             case "HL":
-                addToTestData("Configurations/HL.properties", testData);
+            case "LUXE":
+                addToTestDataFromYml("Configurations/hl_config.yml", testData);
                 break;
-            case "LUXE" :
-                addToTestData("Configurations/LUXE.properties", testData);
+            case "HFN" :
+                addToTestDataFromYml("Configurations/hfn_config.yml", testData);
                 break;
         }
 
         switch (citycode) {
             case "1":
-                addToTestData("CityConfigureData/Bengaluru.properties", testData);
+                addToTestDataFromProperties("CityConfigureData/Bengaluru.properties", testData);
                 break;
             case "2":
-                addToTestData("CityConfigureData/Delhi.properties", testData);
+                addToTestDataFromProperties("CityConfigureData/chennai.properties", testData);
                 break;
             case "3":
-                addToTestData("CityConfigureData/Mumbai.properties", testData);
+                addToTestDataFromProperties("CityConfigureData/Mumbai.properties", testData);
             case "4":
-                addToTestData("CityConfigureData/Kolkata.properties", testData);
+                addToTestDataFromProperties("CityConfigureData/Kolkata.properties", testData);
                 break;
 
         }
     }
 
-    public void addToTestData(String fileName, Map<String, String> testData) {
+    public void addToTestDataFromProperties(String fileName, Map<String, Object> testData) {
         Properties prop = new Properties();
         try  {
             FileReader reader = new FileReader(new File(fileName));
@@ -86,6 +86,22 @@ public class BaseClass extends ApiService{
             log.error("Failed to read " + fileName + ": " + e.getMessage(), e);
         }
     }
+
+        public void addToTestDataFromYml(String fileName, Map<String, Object> testData) {
+            Yaml yaml = new Yaml();
+            try (FileInputStream inputStream = new FileInputStream(fileName)) {
+                // Load YAML data from file
+                Map<String, Object> yamlData = yaml.load(inputStream);
+
+                // Add the parsed YAML data to the testData map
+                if (yamlData != null) {
+                    testData.putAll(yamlData);
+                }
+            } catch (IOException e) {
+                log.error("Failed to read " + fileName + ": " + e.getMessage(), e);
+            }
+        }
+
 
     public void ReporterCommon(String str, Level logLevel, Status status) {
         if (str == null) {

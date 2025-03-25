@@ -1,5 +1,6 @@
 package test;
 
+import configurator.TestConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.annotations.Test;
@@ -10,7 +11,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import static utility.EmailUtilities.*;
 import static utility.PropertiesReader.*;
 
 public class SentEmail extends TestConfig {

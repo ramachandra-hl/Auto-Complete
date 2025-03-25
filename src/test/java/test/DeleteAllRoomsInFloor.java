@@ -1,12 +1,8 @@
 package test;
 
+import configurator.TestConfig;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
 
 public class DeleteAllRoomsInFloor extends TestConfig {
 

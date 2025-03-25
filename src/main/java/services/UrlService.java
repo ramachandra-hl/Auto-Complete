@@ -29,15 +29,8 @@ public class UrlService {
         Map<String, String> payload = new HashMap<>();
         payload.put("projectId", projectID);
 
-        // Log the payload
-        logger.debug("Payload for request: {}", payload);
-
         // Send the POST request with cookies and the payload
         Response response = invokePostRequestWithCookies(url, payload, cookiesMap);
-
-        // Log the response status and body
-        logger.debug("Response status code: {}", response.statusCode());
-        logger.debug("Response body: {}", response.asPrettyString());
 
         // Check if the response status code is 200 (OK), if not throw an exception
         if (response.statusCode() != 200) {
@@ -60,9 +53,6 @@ public class UrlService {
         // Split the URL by "/" and extract the last part (the token)
         String[] parts = url.split("/");
         String token = parts[parts.length - 1];
-
-        // Log the extracted token
-        logger.debug("Extracted SpaceCraft token: {}", token);
 
         // Return the extracted token
         return token;
