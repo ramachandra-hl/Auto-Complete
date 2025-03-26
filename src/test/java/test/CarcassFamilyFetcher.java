@@ -1,12 +1,12 @@
 package test;
 
-import PoJoModels.ModuleInputData;
+import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import utility.ReadDataFromCSV;
-import utility.Utilities;
+import utils.ReadDataFromCSV;
+import utils.Utilities;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -22,21 +22,26 @@ public class CarcassFamilyFetcher extends RoomModuleHandler {
     @Test(dataProvider = "DetailsList")
     void fetchCarcassFamilyForMultipleRoomTypes(Map<String, String> roomDetails) throws IOException {
         // Create POJO from map
-        ModuleInputData moduleData = new ModuleInputData(roomDetails);
+        ModuleInputData moduleInputData = new ModuleInputData(roomDetails);
         Utilities utilities = new Utilities();
 
         String filePath = "reports/CarcassReports/" + projectID+".csv";
         // Room parameters
-        roomConfigurationParams.put("roomType", moduleData.getRoomType());
-        roomConfigurationParams.put("name", moduleData.getRoomName());
+        String roomTypeFromInput = moduleInputData.getRoomType();
+        String roomType = (roomTypeFromInput != null)
+                ? roomTypeFromInput.substring(0, 1).toUpperCase() + roomTypeFromInput.substring(1).toLowerCase()
+                : null;
+
+        roomConfigurationParams.put("roomType", roomType);
+        roomConfigurationParams.put("name", moduleInputData.getRoomName());
 
         // Fetch category details using moduleId
-        Map<String, String> categoryInfo = synapseService.getCategoryDetails(moduleData.getModuleId());
+        Map<String, String> categoryInfo = synapseService.getCategoryDetails(moduleInputData.getModuleId());
         String categoryId = categoryInfo.get("categoryId");
         String subCategoryId = categoryInfo.get("subCategoryId");
 
         // If roomType is null, assign the default roomType from category details
-        String roomType = moduleData.getRoomType();
+
         if (roomType == null) {
             roomType = categoryInfo.get("roomType");
         }
@@ -47,11 +52,11 @@ public class CarcassFamilyFetcher extends RoomModuleHandler {
         zoneInfo.put("subCategoryId", subCategoryId);
         zoneInfo.put("categoryName", categoryInfo.get("categoryName"));
         zoneInfo.put("subCategoryName", categoryInfo.get("subCategoryName"));
-        zoneInfo.put("moduleName", moduleData.getModuleName());
+        zoneInfo.put("moduleName", moduleInputData.getModuleName());
 
-        handleRoomAndModule(roomType, zoneInfo, moduleData.getModuleId(), moduleData.getWidth(), moduleData.getDepth(), moduleData.getHeight());
+        handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
 
-        Response getZoneDataRes = synapseService.getZoneData(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleData.getModuleId());
+        Response getZoneDataRes = synapseService.getZoneData(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleInputData.getModuleId());
         List<Map<String, String>> carcassFamilyData = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlCarcasses").get(0);
 
         String header = "carcassFamily";
@@ -61,8 +66,8 @@ public class CarcassFamilyFetcher extends RoomModuleHandler {
         csvHeaders.add("moduleId");
         csvHeaders.add("categoryName");
         csvHeaders.add("subCategoryName");
-        carcassFamilyNames.add(moduleData.getModuleName());
-        carcassFamilyNames.add(moduleData.getModuleId());
+        carcassFamilyNames.add(moduleInputData.getModuleName());
+        carcassFamilyNames.add(moduleInputData.getModuleId());
         carcassFamilyNames.add(categoryInfo.get("categoryName"));
         carcassFamilyNames.add(categoryInfo.get("subCategoryName"));
 

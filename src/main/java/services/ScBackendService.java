@@ -10,10 +10,10 @@ import java.util.Map;
 
 import static configurator.ApiService.invokeGetRequest;
 import static configurator.ApiService.invokePostRequest;
-import static utility.PropertiesReader.baseURl;
+import static utils.PropertiesReader.baseURl;
 
-public class SpaceCraftBackEndService {
-    private static final Logger logger = LogManager.getLogger(SpaceCraftBackEndService.class);
+public class ScBackendService {
+    private static final Logger logger = LogManager.getLogger(ScBackendService.class);
 
 
     public void endMeeting(String projectId, Map<String,String> token){
@@ -30,9 +30,10 @@ public class SpaceCraftBackEndService {
 
     public Map<String, Object> getCustomerDetailsViaProjectId(String projectId, Map<String,String> token){
         Response response = invokeGetRequest(baseURl+"/api/v1.0/project/"+projectId, token);
-        Map<String, Object> retrunData = new HashMap<>();
-        retrunData.putAll(response.jsonPath().getMap("customer"));
-        retrunData.putAll(response.jsonPath().getMap("dp"));
-    return retrunData ;
+
+        Map<String, Object> returnData = new HashMap<>();
+        returnData.putAll(response.jsonPath().getMap("customer"));
+        returnData.putAll(response.jsonPath().getMap("dp"));
+    return returnData ;
     }
 }

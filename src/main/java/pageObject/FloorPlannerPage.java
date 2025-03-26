@@ -19,8 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static utility.PropertiesReader.projectID;
-import static utility.PropertiesReader.token;
+import static utils.PropertiesReader.projectID;
 
 public class FloorPlannerPage extends UIBaseClass {
     public WebDriver driver;
@@ -242,7 +241,7 @@ public FloorPlannerPage(){};
 
     public List<Map<String, String>>  getRoomDetails(){
         RoomService roomService = new RoomService();
-        Map<String, String> token = addingHeader(new UrlService().getSpaceCraftToken());
+        Map<String, String> token = buildAuthorizationHeader(new UrlService().getSpaceCraftToken());
         Response projectRes =  roomService.getProjectDetails(projectID,token);
         List<Map<String, Object>> rooms = (List<Map<String, Object>>) projectRes.jsonPath().getList("floors.rooms").get(0);
         List<Map<String, String>> roomsData = new ArrayList<>();

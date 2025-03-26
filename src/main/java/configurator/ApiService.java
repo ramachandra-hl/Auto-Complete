@@ -3,7 +3,6 @@ package configurator;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import io.restassured.specification.MultiPartSpecification;
 import io.restassured.specification.RequestSpecification;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -353,7 +352,7 @@ public class ApiService {
                 .response();
     }
 
-    protected Map<String, String> addingHeader(String token) {
+    protected Map<String, String> buildAuthorizationHeader(String token) {
         HashMap<String, String> headerData = new HashMap<String, String>();
         headerData.put("Authorization", token);
         return headerData;

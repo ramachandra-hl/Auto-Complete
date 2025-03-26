@@ -7,7 +7,7 @@ import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import payloadHelper.ModuleServicePayloadHelper;
-import utility.UpdateJsons;
+import utils.UpdateJsons;
 
 import java.io.IOException;
 
@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 import static configurator.ApiService.*;
-import static utility.PropertiesReader.baseURl;
+import static utils.PropertiesReader.baseURl;
 
 public class ModuleService {
     private static final Logger logger = LogManager.getLogger(ModuleService.class);

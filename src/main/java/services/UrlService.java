@@ -7,8 +7,8 @@ import org.slf4j.LoggerFactory;
 import java.util.HashMap;
 import java.util.Map;
 
-import static utility.PropertiesReader.*;
-import static utility.PropertiesReader.projectID;
+import static utils.PropertiesReader.*;
+import static utils.PropertiesReader.projectID;
 
 public class UrlService {
 

@@ -1,4 +1,4 @@
-package PoJoModels;
+package models;
 
 import java.util.*;
 
@@ -32,7 +32,6 @@ public class ModuleInputData {
         return map.containsKey(key) && !map.get(key).isEmpty() ? map.get(key) : null;
     }
 
-    // Constructor
     public ModuleInputData(Map<String, String> roomDetails) {
         this.roomType = getValue(roomDetails, "Room Type");
         this.roomName = getValue(roomDetails, "Room Name");

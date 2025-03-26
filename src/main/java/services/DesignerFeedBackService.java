@@ -7,7 +7,7 @@ import org.testng.Assert;
 import payloadHelper.DesignerFeedBackPayloadHelper;
 
 import static configurator.ApiService.*;
-import static utility.PropertiesReader.*;
+import static utils.PropertiesReader.*;
 
 public class DesignerFeedBackService {
     private static final Logger log = LoggerFactory.getLogger(DesignerFeedBackService.class);
@@ -42,10 +42,10 @@ public class DesignerFeedBackService {
     }
 
     public void updateDesignerFeedBack(String userId,String dpId){
-        DesignerFeedBackService designerFeedBackService = new DesignerFeedBackService();
-        designerFeedBackService.updateFeedBackSet1(userId,dpId);
-        designerFeedBackService.updateFeedBackSet2(userId,dpId);
-        designerFeedBackService.updateFeedBackSet3(userId,dpId);
-        designerFeedBackService.updateFeedbackStatus(userId,dpId);
+
+        updateFeedBackSet1(userId,dpId);
+        updateFeedBackSet2(userId,dpId);
+        updateFeedBackSet3(userId,dpId);
+        updateFeedbackStatus(userId,dpId);
     }
 }

@@ -1,12 +1,13 @@
 package test;
 
-import PoJoModels.ModuleInputData;
+import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.json.simple.parser.ParseException;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import utility.ReadDataFromCSV;
+import utils.ReadDataFromCSV;
+
 import java.io.IOException;
 import java.util.*;
 
@@ -16,26 +17,25 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
     String filePath = System.getProperty("dataFile");
 
     @Test(dataProvider = "DetailsList")
-    void processMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException, InterruptedException {
-        // Create POJO from map
+    void processMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException {
+
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
-        // Room parameters
-        // Room parameters
-        roomConfigurationParams.put("roomType", moduleInputData.getRoomType());
+        String roomTypeFromInput = moduleInputData.getRoomType();
+        String roomType = (roomTypeFromInput != null)
+                ? roomTypeFromInput.substring(0, 1).toUpperCase() + roomTypeFromInput.substring(1).toLowerCase()
+                : null;
+
+        roomConfigurationParams.put("roomType", roomType);
         roomConfigurationParams.put("name", moduleInputData.getRoomName());
 
-        // Fetch category details using moduleId
         Map<String, String> categoryInfo = synapseService.getCategoryDetails(moduleInputData.getModuleId());
         String categoryId = categoryInfo.get("categoryId");
         String subCategoryId = categoryInfo.get("subCategoryId");
 
-        // If roomType is null, assign the default roomType from category details
-        String roomType = moduleInputData.getRoomType();
         if (roomType == null) {
             roomType = categoryInfo.get("roomType");
         }
 
-        // Create Zone Info Map
         Map<String, String> zoneInfo = new HashMap<>();
         zoneInfo.put("categoryId", categoryId);
         zoneInfo.put("subCategoryId", subCategoryId);
@@ -43,16 +43,11 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
         zoneInfo.put("subCategoryName", categoryInfo.get("subCategoryName"));
         zoneInfo.put("moduleName", moduleInputData.getModuleName());
 
-        // Handle room and module configuration
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
-
-
-
-        applyCarcassForModule( roomType,categoryId,subCategoryId,moduleInputData.getModuleId(),
+        applyCarcassForModule(roomType, categoryId, subCategoryId, moduleInputData.getModuleId(),
                 moduleInputData.getCarcassCode(),
                 moduleObjectId, moduleInputData.getCarcassColour()
         );
-
         addAccessoriesToKitchenModule(
                 categoryId, subCategoryId, moduleObjectId, shutterObjectId,
                 moduleInputData.getModuleId(), dimension, moduleInputData.getAccessoryCode(), roomType
@@ -63,21 +58,17 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
                 shutterObjectId, moduleInputData.getShutterDetailsList(), roomType,
                 dimension, moduleInputData.getShutterCategory()
         );
-
         processWardrobeComponents(
                 moduleInputData.getModuleId(), categoryId, subCategoryId, moduleObjectId,
                 moduleInputData.getInternalId(), moduleInputData.getInternalWidth(),
                 moduleInputData.getInternalDepth(), moduleInputData.getInternalHeight(),
                 moduleInputData.getAccessoryCode(), roomType
         );
-
     }
-
-
-    public void applyCarcassForModule(String roomType, String categoryId, String subCategoryId,String moduleId, String carcassCode, String moduleObjectId, String carcassColour) {
+    public void applyCarcassForModule(String roomType, String categoryId, String subCategoryId, String moduleId, String carcassCode, String moduleObjectId, String carcassColour) {
         if (isCarcass.equalsIgnoreCase("TRUE")) {
-            System.out.println("colour "+carcassColour);
-            Response carcassResponse = moduleService.applyCarcass(projectID, floorID, currentRoomId, currentZoneId,roomType,categoryId,subCategoryId,moduleId,dimension, carcassCode, moduleObjectId, carcassColour, token);
+            System.out.println("colour " + carcassColour);
+            Response carcassResponse = moduleService.applyCarcass(projectID, floorID, currentRoomId, currentZoneId, roomType, categoryId, subCategoryId, moduleId, dimension, carcassCode, moduleObjectId, carcassColour, token);
             if (carcassResponse.getStatusCode() == 200) {
                 ReporterPass("Carcass applied successfully.");
             } else {
@@ -85,11 +76,10 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
             }
         }
     }
-
     public void addAccessoriesToKitchenModule(String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectId, String moduleId,
-                                   String dimension, String accessoryCode, String roomType) {
+                                              String dimension, String accessoryCode, String roomType) {
         if (roomType.equalsIgnoreCase("Kitchen") && isAccessories.equalsIgnoreCase("TRUE")) {
-            Response response = moduleService.addAccessories(projectID, floorID, currentRoomId, currentZoneId,"Kitchen", categoryId, subCategoryId,
+            Response response = moduleService.addAccessories(projectID, floorID, currentRoomId, currentZoneId, "Kitchen", categoryId, subCategoryId,
                     moduleObjectId, shutterObjectId, moduleId, dimension, accessoryCode, token);
             if (response.getStatusCode() == 200) {
                 ReporterPass("Accessories added Successfully");
@@ -99,25 +89,22 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
         }
     }
 
-    public void applyShutterForModule( String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId,
-                                List<Map<String ,String>> shutterDetailsList, String roomType, String dimension, String shutterCategory) throws IOException, ParseException {
+    public void applyShutterForModule(String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId,
+                                      List<Map<String, String>> shutterDetailsList, String roomType, String dimension, String shutterCategory) throws IOException, ParseException {
         Response shutterResponse = null;
         if (isShutter.equalsIgnoreCase("TRUE")) {
             switch (shutterCategory) {
                 case "WOODEN":
-                    shutterResponse = moduleService.applyShutter(projectID, floorID,currentRoomId, currentZoneId, categoryId, subCategoryId,
+                    shutterResponse = moduleService.applyShutter(projectID, floorID, currentRoomId, currentZoneId, categoryId, subCategoryId,
                             moduleId, moduleObjectId, shutterObjectId, shutterDetailsList, roomType, dimension, token);
                     break;
-
                 case "ALUMINIUM":
                     shutterResponse = moduleService.multiPartShutter(projectID, floorID, currentRoomId, currentZoneId, moduleObjectId, shutterDetailsList, token);
                     break;
-
                 default:
                     ReporterFail("Unknown shutter category: " + shutterCategory);
                     return;
             }
-
             if (shutterResponse != null && shutterResponse.getStatusCode() == 200) {
                 ReporterPass("Shutter applied successfully.");
             } else if (shutterResponse != null) {
@@ -128,11 +115,11 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
         }
     }
 
-    public void processWardrobeComponents( String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String internalId,
+    public void processWardrobeComponents(String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String internalId,
                                           String internalWidth, String internalDepth, String internalHeight, String accessoryCode, String roomType) {
         if (roomType.equalsIgnoreCase("LivingRoom") && isInternals.equalsIgnoreCase("TRUE")) {
             Response internalResponse = null;
-            System.out.println("internalId "+internalId);
+            System.out.println("internalId " + internalId);
             if (internalId != null) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
                 Map<String, String> internalDetails = synapseService.getInternalDetails(internalId);
@@ -181,7 +168,6 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
     }
 
 }
-
 
 
 

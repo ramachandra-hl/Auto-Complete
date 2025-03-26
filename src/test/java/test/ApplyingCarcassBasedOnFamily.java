@@ -1,14 +1,14 @@
 package test;
 
-import PoJoModels.ModuleInputData;
+import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import utility.ReadDataFromCSV;
-import utility.Utilities;
+import utils.ReadDataFromCSV;
+import utils.Utilities;
 
 import java.io.IOException;
 import java.util.*;
@@ -29,7 +29,12 @@ public class ApplyingCarcassBasedOnFamily extends RoomModuleHandler {
         utilities.createCSVReport(headers, filePath);
 
         // Room parameters
-        roomConfigurationParams.put("roomType", moduleInputData.getRoomType());
+        String roomTypeFromInput = moduleInputData.getRoomType();
+        String roomType = (roomTypeFromInput != null)
+                ? roomTypeFromInput.substring(0, 1).toUpperCase() + roomTypeFromInput.substring(1).toLowerCase()
+                : null;
+
+        roomConfigurationParams.put("roomType", roomType);
         roomConfigurationParams.put("name", moduleInputData.getRoomName());
 
         // Fetch category details using moduleId
@@ -38,7 +43,6 @@ public class ApplyingCarcassBasedOnFamily extends RoomModuleHandler {
         String subCategoryId = categoryInfo.get("subCategoryId");
 
         // If roomType is null, assign the default roomType from category details
-        String roomType = moduleInputData.getRoomType();
         if (roomType == null) {
             roomType = categoryInfo.get("roomType");
         }
