@@ -1,31 +1,31 @@
 package models;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class ModuleInputData {
-    private String roomType;
-    private String roomName;
-    private String moduleId;
-    private String moduleName;
-    private String width;
-    private String depth;
-    private String height;
-    private String carcassCode;
-    private String carcassName;
-    private String carcassColour;
-    private String shutterCategory;
-    private String internalWidth;
-    private String internalDepth;
-    private String internalHeight;
-    private String internalId;
-    private String section;
-    private String accessoryCode;
-    private String wardrobeInternalId;
-    private String skirtingType;
-    private String skirtingHeight;
-    private String skirtingModuleId;
-    private List<Map<String, String>> shutterDetailsList;
-    private String fillerId;
+    private final String roomType;
+    private final String roomName;
+    private final String moduleId;
+    private final String moduleName;
+    private final String width;
+    private final String depth;
+    private final String height;
+    private final String carcassCode;
+    private final String carcassColour;
+    private final String shutterCategory;
+    private final String internalWidth;
+    private final String internalDepth;
+    private final String internalHeight;
+    private final String internalId;
+    private final String section;
+    private final String accessoryCode;
+    private final String skirtingType;
+    private final String skirtingModuleId;
+    private final List<Map<String, String>> shutterDetailsList;
+    private final String fillerId;
 
     // Utility method to safely retrieve values
     private static String getValue(Map<String, String> map, String key) {
@@ -41,7 +41,6 @@ public class ModuleInputData {
         this.depth = getValue(roomDetails, "depth");
         this.height = getValue(roomDetails, "height");
         this.carcassCode = getValue(roomDetails, "CarcassCode");
-        this.carcassName = getValue(roomDetails, "CarcassName");
         this.carcassColour = getValue(roomDetails, "CarcassColourCode");
         this.shutterCategory = getValue(roomDetails, "ShutterCategory");
         this.internalWidth = getValue(roomDetails, "internalWidth");
@@ -50,11 +49,9 @@ public class ModuleInputData {
         this.internalId = getValue(roomDetails, "internalId");
         this.section = getValue(roomDetails, "section");
         this.accessoryCode = getValue(roomDetails, "accessoryCode");
-        this.wardrobeInternalId = getValue(roomDetails, "wardrobeInternalId");
         this.skirtingType = getValue(roomDetails, "skirtingType");
-        this.skirtingHeight = getValue(roomDetails, "skirtingHeight");
         this.skirtingModuleId = getValue(roomDetails, "skirtingModuleId");
-        this.fillerId=getValue(roomDetails, "fillerId");
+        this.fillerId = getValue(roomDetails, "fillerId");
 
         // Extract shutter details dynamically
         this.shutterDetailsList = new ArrayList<>();
@@ -73,29 +70,85 @@ public class ModuleInputData {
     }
 
 
-        // Getters
-        public String getRoomType() { return roomType; }
-        public String getRoomName() { return roomName; }
-        public String getModuleId() { return moduleId; }
-        public String getModuleName() { return moduleName; }
-        public String getWidth() { return width; }
-        public String getDepth() { return depth; }
-        public String getHeight() { return height; }
-        public String getCarcassCode() { return carcassCode; }
-        public String getCarcassName() { return carcassName; }
-        public String getCarcassColour() { return carcassColour; }
-        public String getShutterCategory() { return shutterCategory; }
-        public String getInternalWidth() { return internalWidth; }
-        public String getInternalDepth() { return internalDepth; }
-        public String getInternalHeight() { return internalHeight; }
-        public String getInternalId() { return internalId; }
-        public String getSection() { return section; }
-        public String getAccessoryCode() { return accessoryCode; }
-        public String getWardrobeInternalId() { return wardrobeInternalId; }
-        public String getSkirtingType() { return skirtingType; }
-        public String getSkirtingHeight() { return skirtingHeight; }
-        public String getSkirtingModuleId() { return skirtingModuleId; }
-        public List<Map<String, String>> getShutterDetailsList() { return shutterDetailsList; }
-        public String getFillerId(){ return fillerId;}
+    // Getters
+    public String getRoomType() {
+        return roomType;
+    }
+
+    public String getRoomName() {
+        return roomName;
+    }
+
+    public String getModuleId() {
+        return moduleId;
+    }
+
+    public String getModuleName() {
+        return moduleName;
+    }
+
+    public String getWidth() {
+        return width;
+    }
+
+    public String getDepth() {
+        return depth;
+    }
+
+    public String getHeight() {
+        return height;
+    }
+
+    public String getCarcassCode() {
+        return carcassCode;
+    }
+
+    public String getCarcassColour() {
+        return carcassColour;
+    }
+
+    public String getShutterCategory() {
+        return shutterCategory;
+    }
+
+    public String getInternalWidth() {
+        return internalWidth;
+    }
+
+    public String getInternalDepth() {
+        return internalDepth;
+    }
+
+    public String getInternalHeight() {
+        return internalHeight;
+    }
+
+    public String getInternalId() {
+        return internalId;
+    }
+
+    public String getSection() {
+        return section;
+    }
+
+    public String getAccessoryCode() {
+        return accessoryCode;
+    }
+
+    public String getSkirtingType() {
+        return skirtingType;
+    }
+
+    public String getSkirtingModuleId() {
+        return skirtingModuleId;
+    }
+
+    public List<Map<String, String>> getShutterDetailsList() {
+        return shutterDetailsList;
+    }
+
+    public String getFillerId() {
+        return fillerId;
+    }
 }
 

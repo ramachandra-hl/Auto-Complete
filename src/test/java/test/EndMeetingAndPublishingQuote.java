@@ -5,9 +5,6 @@ import org.testng.annotations.Test;
 import services.DesignerFeedBackService;
 import services.RoasterService;
 
-import java.util.Map;
-
-
 public class EndMeetingAndPublishingQuote extends TestConfig {
     DesignerFeedBackService designerFeedBackService = new DesignerFeedBackService();
     RoasterService roasterService = new RoasterService();

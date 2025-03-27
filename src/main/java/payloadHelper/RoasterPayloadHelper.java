@@ -1,20 +1,22 @@
 package payloadHelper;
+
 import utils.Utilities;
 
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
-import static utils.PropertiesReader.*;
-import static utils.Utilities.*;
+import static utils.PropertiesReader.dp_email;
+import static utils.PropertiesReader.logged_in_user_id;
+import static utils.Utilities.convertDateToStringFormat;
 
 public class RoasterPayloadHelper {
 
-    public  Map<String, Object> getCustomerAndPropertyDetailsPayload(String email, int count, Map<String, Object> testData) {
+    public Map<String, Object> getCustomerAndPropertyDetailsPayload(String email, int count, Map<String, Object> testData) {
 
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
-        body.put("name", "TestHl_"+convertDateToStringFormat() +count);
+        body.put("name", "TestHl_" + convertDateToStringFormat() + count);
         body.put("email", email);
         body.put("mobile", Utilities.getValidPhoneNumber());
         body.put("city", testData.get("city"));
@@ -45,7 +47,7 @@ public class RoasterPayloadHelper {
         return body;
     }
 
-    public  Map<String, Object> getPropertyRequirementsPayload(String SFLeadId, Map<String, Object> testData) {
+    public Map<String, Object> getPropertyRequirementsPayload(String SFLeadId, Map<String, Object> testData) {
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "requirements-form");
         body.put("lead_id", SFLeadId);
@@ -59,7 +61,7 @@ public class RoasterPayloadHelper {
         return body;
     }
 
-    public static Map<String, Object> getTimelineDetailsPayload(String SFLeadId) {
+    public  Map<String, Object> getTimelineDetailsPayload(String SFLeadId) {
         Map<String, Object> formData = new HashMap<>();
         formData.put("from_name", "timelines-form");
         formData.put("lead_id", SFLeadId);
@@ -67,7 +69,7 @@ public class RoasterPayloadHelper {
         return formData;
     }
 
-    public  Map<String, Object> getAppointmentDetailsPayload(String SFLeadId, String appointmentVenue) {
+    public Map<String, Object> getAppointmentDetailsPayload(String SFLeadId, String appointmentVenue) {
         Map<String, Object> formData = new HashMap<>();
         formData.put("from_name", "appointments-form");
         formData.put("appointment_venue", appointmentVenue);
@@ -103,17 +105,17 @@ public class RoasterPayloadHelper {
     }
 
 
-    public  String customerDetailsPayload(String userId, String email, Map<String, Object> testData) {
+    public String customerDetailsPayload(String userId, String email, Map<String, Object> testData) {
         return "{\n" +
-                "\"user_id\": \""+userId+"\",\n" +
-                "\"email\": \""+email+"\",\n" +
-                "\"dp_email\": \""+dp_email+"\",\n" +
+                "\"user_id\": \"" + userId + "\",\n" +
+                "\"email\": \"" + email + "\",\n" +
+                "\"dp_email\": \"" + dp_email + "\",\n" +
                 "\"property_type\": \"Apartment\",\n" +
                 "\"property_config\": \"2 BHK\",\n" +
                 "\"built_up\": \"3\",\n" +
                 "\"move_in_date\": \"2025-03-20T18:30:00.000Z\",\n" +
-                "\"city\": \""+testData.get("property_city")+"\",\n" +
-                "\"address\": \""+testData.get("address")+"\",\n" +
+                "\"city\": \"" + testData.get("property_city") + "\",\n" +
+                "\"address\": \"" + testData.get("address") + "\",\n" +
                 "\"checkInFlag\": false,\n" +
                 "\"isPro\": \"1\",\n" +
                 "\"autoCreateProject\": false,\n" +
@@ -121,7 +123,7 @@ public class RoasterPayloadHelper {
                 "}";
     }
 
-    public  String convertHLtoLUXEPayload(String userId, String customerId) {
+    public String convertHLtoLUXEPayload(String userId, String customerId) {
         return "{\n" +
                 "\"user_id\":\"" + userId + "\",\n" +
                 "\"custType\":\"Luxe\",\n" +
@@ -130,7 +132,7 @@ public class RoasterPayloadHelper {
                 "}";
     }
 
-    public  String paymentForConvertHLtoLUXEPayload(String userId) {
+    public String paymentForConvertHLtoLUXEPayload(String userId) {
         return "{\n" +
                 "\"user_id\":\"" + userId + "\",\n" +
                 "\"type\":\"Cash\",\n" +
@@ -147,7 +149,7 @@ public class RoasterPayloadHelper {
                 "}";
     }
 
-    public  String getVerifyOTPPayload(String userId,String otp) {
+    public String getVerifyOTPPayload(String userId, String otp) {
         return "{\n" +
                 "\"cust_id\":\"" + userId + "\",\n" +
                 "\"action\":\"verify\",\n" +
@@ -155,7 +157,7 @@ public class RoasterPayloadHelper {
                 "}";
     }
 
-    public  Map<String, Object> getMarkDepositedPayload(){
+    public Map<String, Object> getMarkDepositedPayload() {
         Map<String, Object> formData = new HashMap<>();
         formData.put("deposit_date", Utilities.getTodayDate());
         formData.put("ref_number", "123456789");
@@ -165,14 +167,14 @@ public class RoasterPayloadHelper {
         return formData;
     }
 
-    public  String getSendOTPPayload(String userId) {
+    public String getSendOTPPayload(String userId) {
         return "{\n" +
                 "\"cust_id\":\"" + userId + "\",\n" +
                 "\"action\":\"send\"\n" +
                 "}";
     }
 
-    public  String CheckInStatusPayload(String userId) {
+    public String CheckInStatusPayload(String userId) {
         return "{\n" +
                 "  \"time\": \"2025-03-11T10:49:00.525Z\",\n" +
                 "  \"user_id\": \"" + userId + "\",\n" +
@@ -182,11 +184,7 @@ public class RoasterPayloadHelper {
                 "}";
     }
 
-    public String getGenerateTokenPayload(){
-        return  "{\n" + "  \"email\": \"C3vLYLpTEEhlR2G2qUG2h1RTBrMJ6MyagfArxDrVLuQ=\",\n" + "  \"password\": \"95WDhzw6gOx205niKuZwQQ==\"\n" + "}";
-    }
-
-    public Map<String, Object> getSendFirstMeetingEmailPayload(String customerId){
+    public Map<String, Object> getSendFirstMeetingEmailPayload(String customerId) {
         Map<String, Object> formParams = new HashMap<>();
         formParams.put("customerID", customerId);
         formParams.put("additional_note", "NA");

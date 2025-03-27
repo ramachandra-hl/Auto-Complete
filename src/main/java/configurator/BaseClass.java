@@ -2,7 +2,6 @@ package configurator;
 
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
-import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.ITestContext;
@@ -26,8 +25,8 @@ public class BaseClass extends ApiService {
     public static ExtentTest extentTest;
     public static HashMap<String, Object> testData = new HashMap<>();
 
-    static String customerType = "";
-    static String citycode = "";
+    static String customerType;
+    static String citycode;
 
 
     static {
@@ -83,17 +82,17 @@ public class BaseClass extends ApiService {
     public static void addToTestDataFromProperties(String fileName, Map<String, Object> testData) {
         Properties prop = new Properties();
         try {
-            FileReader reader = new FileReader(new File(fileName));
+            FileReader reader = new FileReader(fileName);
             if (reader.ready()) {
                 prop.load(reader);
                 for (String name : prop.stringPropertyNames()) {
                     testData.put(name, prop.getProperty(name));
                 }
             } else {
-                log.warn("Test Data File not present: " + fileName);
+                log.warn("Test Data File not present: {}", fileName);
             }
         } catch (IOException e) {
-            log.error("Failed to read " + fileName + ": " + e.getMessage(), e);
+            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
         }
     }
 
@@ -105,40 +104,36 @@ public class BaseClass extends ApiService {
                 testData.putAll(yamlData);
             }
         } catch (IOException e) {
-            log.error("Failed to read " + fileName + ": " + e.getMessage(), e);
+            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
         }
     }
 
 
-    public void ReporterCommon(String message, Level logLevel, Status status) {
+    public void ReporterCommon(String message, Status status) {
         if (message == null) {
             message = "No message provided";
         }
-        log.info("Reporting: " + message);
+        log.info("Reporting: {}", message);
         ExtentFactory.getInstance().getExtentTest().log(status, message);
     }
 
     public void ReporterPass(String str) {
-        ReporterCommon(str, Level.INFO, Status.PASS);
-    }
-
-    public void ReporterWarning(String str) {
-        ReporterCommon(str, Level.WARN, Status.WARNING);
+        ReporterCommon(str, Status.PASS);
     }
 
     public void ReporterInfo(String str) {
         if (str == null) {
             str = "No message provided";
         }
-        ReporterCommon(str, Level.INFO, Status.PASS);
+        ReporterCommon(str, Status.PASS);
     }
 
     public void ReporterFail(String str) {
-        ReporterCommon(str, Level.ERROR, Status.FAIL);
+        ReporterCommon(str, Status.FAIL);
     }
 
     @BeforeSuite
-    public void beforeSuite() throws IOException {
+    public void beforeSuite()  {
         initializeGlobalVariables();
         GlobalVariables.extentReports = ExtentManager.setupExtentReport();
     }
@@ -146,7 +141,7 @@ public class BaseClass extends ApiService {
     @BeforeMethod
     public void beforeMethod(ITestContext context, Method method) {
         String methodName = method.getName();
-        log.info(methodName + " Test Method started");
+        log.info("{} Test Method started", methodName);
         extentTest = GlobalVariables.extentReports.createTest(methodName);
         ExtentFactory.getInstance().setExtentTest(extentTest);
     }
@@ -172,7 +167,7 @@ public class BaseClass extends ApiService {
         GlobalVariables.extentReports.setSystemInfo("Executed By", GlobalVariables.executedBy);
         GlobalVariables.extentReports.setSystemInfo("Environment", "PRODUCTION");
 
-        if (!GlobalVariables.deviceType.toLowerCase().equals("desktop")) {
+        if (!GlobalVariables.deviceType.equalsIgnoreCase("desktop")) {
             GlobalVariables.extentReports.setSystemInfo("Device Name",
                     GlobalVariables.configProperties.getProperty("deviceName"));
         }

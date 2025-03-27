@@ -3,7 +3,6 @@ package test;
 import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
-import org.json.simple.parser.ParseException;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utils.ReadDataFromCSV;
@@ -19,7 +18,7 @@ public class ModuleFillerAdder extends RoomModuleHandler {
     String dataFilePath = System.getProperty("dataFile");
 
     @Test(dataProvider = "RoomDetailsDataProvider")
-    void fillerAddition(Map<String, String> roomDetails) throws IOException, ParseException, InterruptedException {
+    void fillerAddition(Map<String, String> roomDetails)  {
         // Create POJO from map
         ModuleInputData moduleInputData = new ModuleInputData(roomDetails);
         // Room parameters

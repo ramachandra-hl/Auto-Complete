@@ -52,9 +52,8 @@ public class UrlService {
 
         // Split the URL by "/" and extract the last part (the token)
         String[] parts = url.split("/");
-        String token = parts[parts.length - 1];
 
         // Return the extracted token
-        return token;
+        return parts[parts.length - 1];
     }
 }

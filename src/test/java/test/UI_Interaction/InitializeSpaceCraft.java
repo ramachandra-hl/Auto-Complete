@@ -17,6 +17,7 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.List;
@@ -64,7 +65,7 @@ public class InitializeSpaceCraft extends UIBaseClass {
 
         // Prepare the output file
         String outputFilePath = "2DImageLinks.txt";
-        Files.deleteIfExists(Paths.get(outputFilePath)); // Delete file if it exists
+            Files.deleteIfExists(Paths.get(outputFilePath)); // Delete file if it exists
         Files.createFile(Paths.get(outputFilePath));    // Create a new empty file
 
         List<Map<String, String>> roomsData = floorPlannerPage.getRoomDetails();

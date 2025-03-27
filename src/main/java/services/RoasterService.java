@@ -34,7 +34,6 @@ public class RoasterService extends BaseClass {
 
 
     public Map<String, String> createProject(int count) throws InterruptedException {
-        String projectId = "";
         Map<String, String> customerDetails = doCreateProLead("TestHl" + Utilities.getValidPhoneNumber() + "@yopmail.com", count);
         String userId = customerDetails.get("userId");
         String customerId = customerDetails.get("customerId");

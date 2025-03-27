@@ -45,49 +45,21 @@ public class RoomService  {
         return response;
 
     }
-    /**
-     * Creates a wall for a specific project and floor using a JSON file containing wall data.
-     *
-     * @param projectId The project ID in which the wall will be created.
-     * @param floorId The floor ID where the wall will be added.
-     * @param token A map containing authentication tokens for the request.
-     * @param fileName The name of the file containing the wall data.
-     * @return The response containing the wall creation status.
-     */
-
-    public Response createWall(String projectId, String floorId, Map<String, String> token, String fileName) {
-        log.info("Creating wall for project ID: {} and floor ID: {} using file: {}", projectId, floorId, fileName);
-        response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", fileName, token);
-        Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
-        log.info("Wall created successfully.");
-        return response;
-    }
-
 
     /**
      * Creates a wall for a specific project and floor using a provided JSON array as payload.
      *
      * @param projectId The project ID in which the wall will be created.
-     * @param floorId The floor ID where the wall will be added.
-     * @param token A map containing authentication tokens for the request.
-     * @param data The wall data as a JSONArray.
-     * @return The response containing the wall creation status.
+     * @param floorId   The floor ID where the wall will be added.
+     * @param token     A map containing authentication tokens for the request.
+     * @param data      The wall data as a JSONArray.
      */
 
-    public Response createWall(String projectId, String floorId, Map<String, String> token, JSONArray data) {
+    public void createWall(String projectId, String floorId, Map<String, String> token, JSONArray data) {
         log.info("Creating wall for project ID: {} and floor ID: {} with provided data.", projectId, floorId);
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", data, token);
         Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
         log.info("Wall created successfully.");
-        return response;
-    }
-
-    public Response createRoom(String projectId, String floorId, Map<String, String> token, String fileName) {
-        log.info("Creating room for project ID: {} and floor ID: {} using file: {}", projectId, floorId, fileName);
-        Response Roomresponse = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", fileName, token);
-        Assert.assertEquals(200, Roomresponse.statusCode(), Roomresponse.asPrettyString());
-        log.info("Room created successfully.");
-        return Roomresponse;
     }
 
 
@@ -162,7 +134,8 @@ public class RoomService  {
         Response projectDetails = getProjectDetails(projectId, headers);
 
         // Extract room IDs
-        List<String> roomIds = (List<String>) projectDetails.jsonPath().getList("floors.rooms.id").get(0);        // Extract wall IDs
+        List<String> roomIds = (List<String>) projectDetails.jsonPath().getList("floors.rooms.id").getFirst();
+        // Extract wall IDs
         Set<Object> wallIds = projectDetails.jsonPath().getMap("floors.floorWalls[0]").keySet();
 
         // Delete rooms if found
@@ -180,7 +153,7 @@ public class RoomService  {
         }
 
         // Prepare to delete walls
-        if (wallIds != null && !wallIds.isEmpty()) {
+        if (!wallIds.isEmpty()) {
             JSONArray jsonArray = new JSONArray();
             for (Object wallId : wallIds) {
                 jsonArray.add(wallId.toString());
@@ -231,16 +204,8 @@ public class RoomService  {
         JSONObject  customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
         // Creating wall
 
-        Response wallResponse = createWall(projectID, floorID, token, wallPayLoad);
-        if (wallResponse.getStatusCode() == 200) {
-            log.info("Wall created successfully.");
-        } else {
-            log.error("Failed to create wall. Status code: " + wallResponse.getStatusCode());
-            return null;
-        }
-
+        createWall(projectID, floorID, token, wallPayLoad);
         // Creating room
-        log.info("Creating room for projectID: " + projectID + ", floorID: " + floorID);
         Response roomRes = createRoom(projectID, floorID, token, roomPayload);
         List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
         boolean roomFound = false;
@@ -254,13 +219,10 @@ public class RoomService  {
         }
 
         if (roomFound) {
-            log.info("Room created successfully with ID: " + roomId);
             listOfRooms.put(roomType, roomId);
             res.put("customZone", customZoneData);
             res.put("listOfRooms", listOfRooms);
             return res;
-        } else {
-            log.error("Room ID should not be null for room type: " + roomType);
         }
         return res;
     }
@@ -277,17 +239,7 @@ public class RoomService  {
         JSONObject customZoneData = Utilities.updatePositionInCustomZone(zonePayload, zoneData);
 
         // Creating wall
-        log.info("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
-        Response wallResponse = createWall(projectID, floorID, token, wallPayload);
-        if (wallResponse.getStatusCode() == 200) {
-            log.info("Wall created successfully.");
-        } else {
-            log.error("Failed to create wall. Status code: " + wallResponse.getStatusCode());
-            return null; // Exit if wall creation fails
-        }
-
-        // Creating room
-        log.info("Creating room for projectID: " + projectID + ", floorID: " + floorID);
+       createWall(projectID, floorID, token, wallPayload);
         Response  roomRes = createRoom(projectID, floorID, token, roomPayload);
         List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
         boolean roomFound = false;
@@ -300,13 +252,10 @@ public class RoomService  {
         }
 
         if (roomFound) {
-            log.info("Room created successfully with ID: " + roomId);
             listOfRooms.put(roomType, roomId);
             res.put("customZone", customZoneData);
             res.put("listOfRooms", listOfRooms);
             return res;
-        } else {
-            log.error("Room ID should not be null for room type: " + roomType);
         }
         return res;
     }

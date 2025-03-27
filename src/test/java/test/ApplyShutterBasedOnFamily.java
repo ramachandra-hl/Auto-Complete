@@ -3,7 +3,6 @@ package test;
 import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
-import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -20,7 +19,7 @@ public class ApplyShutterBasedOnFamily extends RoomModuleHandler {
     String filePath = System.getProperty("dataFile");
 
     @Test(dataProvider = "DetailsList")
-    void applyShutterForMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException, InterruptedException {
+    void applyShutterForMultipleRoomTypes(Map<String, String> roomDetailsMap) {
         // Create POJO from map
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         Utilities utilities = new Utilities();
@@ -62,7 +61,7 @@ public class ApplyShutterBasedOnFamily extends RoomModuleHandler {
 
         // Get Zone Data and Process Shutters
         Response getZoneDataRes = synapseService.getZoneData(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleInputData.getModuleId());
-        List<Map<String, String>> shutterGaphqils = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").get(0);
+        List<Map<String, String>> shutterGaphqils = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").getFirst();
         List<String> coreNames = new ArrayList<>();
         int count = 0;
 

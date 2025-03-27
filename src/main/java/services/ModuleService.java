@@ -4,12 +4,9 @@ import io.restassured.response.Response;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.json.simple.JSONObject;
-import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import payloadHelper.ModuleServicePayloadHelper;
 import utils.UpdateJsons;
-
-import java.io.IOException;
 
 import java.util.HashMap;
 import java.util.List;
@@ -21,17 +18,10 @@ import static utils.PropertiesReader.baseURl;
 public class ModuleService {
     private static final Logger logger = LogManager.getLogger(ModuleService.class);
     UpdateJsons updateJsons = new UpdateJsons();
-    ModuleServicePayloadHelper moduleServicePayloadHelper  = new ModuleServicePayloadHelper();
+    ModuleServicePayloadHelper moduleServicePayloadHelper = new ModuleServicePayloadHelper();
     Response response;
-  SynapseService synapseService = new SynapseService();
+    SynapseService synapseService = new SynapseService();
 
-    public Response addModule(String projectId, String floorId, String roomId, String zoneID, String moduleID, String fileName, Map<String, String> token) {
-        System.out.println(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID);
-        response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, fileName, token);
-        Assert.assertEquals(200, response.statusCode(),response.asPrettyString());
-        logger.info("Module is successfully added");
-        return response;
-    }
 
     public Response addModule(String projectId, String floorId, String roomId, String zoneID, String moduleID, String width, String depth, String height, Map<String, String> token) {
         Map<String, String> moduleData = new HashMap<>();
@@ -39,33 +29,18 @@ public class ModuleService {
         moduleData.put("depth", depth);
         moduleData.put("height", height);
         String modulePayloadPath = "payloads/addModule.json";
-        updateJsons.updatePayload(moduleData,modulePayloadPath);
+        updateJsons.updatePayload(moduleData, modulePayloadPath);
 
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
-        Assert.assertEquals(200, response.statusCode(),response.asPrettyString());
+        Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
         logger.info("Module with dimensions is successfully added");
-        return response;
-    }
-
-
-    public Response deleteModule(String projectId, String floorId, String roomId, String unitEntryID, String fileName, Map<String, String> token) {
-        response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitEntry/" + unitEntryID + "/module", fileName, token);
-        Assert.assertEquals(200, response.statusCode(),response.asPrettyString());
-        logger.info("Module is successfully deleted");
-        return response;
-    }
-
-    public Response addCustomZone(String projectId, String floorId, String roomId, String filename, Map<String, String> token) {
-        response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", filename, token);
-        Assert.assertEquals(200, response.statusCode(),response.asPrettyString());
-        logger.info("Custom zone is successfully added");
         return response;
     }
 
     public Response addCustomZone(String projectId, String floorId, String roomId, JSONObject data, Map<String, String> token) {
 
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/customzone", data, token);
-        Assert.assertEquals(200, response.statusCode(),response.asPrettyString());
+        Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
         logger.info("Custom zone is successfully added");
         return response;
     }
@@ -75,9 +50,9 @@ public class ModuleService {
     }
 
     public void updateDimension(String projectId, String floorId, String roomId, String unitEntryId, String width, String length, String height, Map<String, String> token) {
-        String payload = moduleServicePayloadHelper.dimensionPayLoad(width,length,height);
+        String payload = moduleServicePayloadHelper.dimensionPayLoad(width, length, height);
         response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/dimension", payload, token);
-        Assert.assertEquals(200, response.getStatusCode(),response.asPrettyString());
+        Assert.assertEquals(200, response.getStatusCode(), response.asPrettyString());
     }
 
 
@@ -85,22 +60,22 @@ public class ModuleService {
         Response updateSkirtingResponse = null;
         Response checkResponse = synapseService.checkWoodenSkirtingApplicable(categoryId, subCategoryId, zoneId, skirtingWidth, skirtingModuleId, moduleId);
         if (checkResponse.asPrettyString().equalsIgnoreCase("true")) {
-            String payload = moduleServicePayloadHelper.counterTOpSkirtingPayload(skirtingType,skirtingHeight,skirtingWidth,skirtingModuleId);
+            String payload = moduleServicePayloadHelper.counterTOpSkirtingPayload(skirtingType, skirtingHeight, skirtingWidth, skirtingModuleId);
             updateSkirtingResponse = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitentry/" + zoneId + "/countertopskirting", payload, token);
-            Assert.assertEquals(200, updateSkirtingResponse.getStatusCode(),updateSkirtingResponse.asPrettyString());
-            System.out.println("skirting Updated" );
+            Assert.assertEquals(200, updateSkirtingResponse.getStatusCode(), updateSkirtingResponse.asPrettyString());
+            System.out.println("skirting Updated");
         }
         return updateSkirtingResponse;
     }
 
 
-    public Response applyCarcass(String projectId, String floorId, String roomId, String zoneId,String roomType, String categoryId,String subCategoryId,String moduleId,String dimension, String carcassCode, String moduleObjectId, String carcassColourId, Map<String, String> token) {
-        Response getZoneDataRes =  synapseService.getZoneData(roomType,zoneId,categoryId,subCategoryId,dimension,moduleId);
-        List<Map<String, String> >carcassData = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlCarcasses").get(0);
+    public Response applyCarcass(String projectId, String floorId, String roomId, String zoneId, String roomType, String categoryId, String subCategoryId, String moduleId, String dimension, String carcassCode, String moduleObjectId, String carcassColourId, Map<String, String> token) {
+        Response getZoneDataRes = synapseService.getZoneData(roomType, zoneId, categoryId, subCategoryId, dimension, moduleId);
+        List<Map<String, String>> carcassData = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlCarcasses").getFirst();
         String carcassName = "";
-        for (Map<String,String> carcass : carcassData){
-            if (carcass.get("carcassCode").equalsIgnoreCase(carcassCode)){
-                carcassName=carcass.get("carcassName");
+        for (Map<String, String> carcass : carcassData) {
+            if (carcass.get("carcassCode").equalsIgnoreCase(carcassCode)) {
+                carcassName = carcass.get("carcassName");
             }
         }
 
@@ -138,26 +113,26 @@ public class ModuleService {
 
 
     public Response applyShutterMaterial(String projectId, String floorId, String roomId, String uId, Map<String, Object> payloadData, List<String> shutterObjectId, Map<String, String> token) {
-        String payload = moduleServicePayloadHelper.shutterMaterialPayload(payloadData,shutterObjectId);
+        String payload = moduleServicePayloadHelper.shutterMaterialPayload(payloadData, shutterObjectId);
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia", payload, token);
         Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
 
-    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId, List<Map<String, String>> shutterDetails, String roomType, String dimension, Map<String, String> token) throws IOException, ParseException {
+    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId, List<Map<String, String>> shutterDetails, String roomType, String dimension, Map<String, String> token)  {
 
         Response applyShutteraterialResponse = null;
-        String shutterCoreCode = shutterDetails.get(0).get("ShutterCoreCode");
-        String shutterFinishCode = shutterDetails.get(0).get("ShutterFinishCode");
-        String shutterCategory = shutterDetails.get(0).get("ShutterCategory");
-        String shutterColourCode = shutterDetails.get(0).get("ShutterColourCode");
+        String shutterCoreCode = shutterDetails.getFirst().get("ShutterCoreCode");
+        String shutterFinishCode = shutterDetails.getFirst().get("ShutterFinishCode");
+        String shutterCategory = shutterDetails.getFirst().get("ShutterCategory");
+        String shutterColourCode = shutterDetails.getFirst().get("ShutterColourCode");
 
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
             Response res = synapseService.getZoneData(roomType, uid, categoryId, subCategoryId, dimension, moduleId);
             // Extracting each list of materials
             System.out.println(res.asPrettyString());
-            List<Map<String, String>> woodenShutterMaterials = (List<Map<String, String>>) res.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").get(0);
-             String shutterCoreName = "";
+            List<Map<String, String>> woodenShutterMaterials = (List<Map<String, String>>) res.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").getFirst();
+            String shutterCoreName = "";
             String shutterFinishName = "";
             for (Map<String, String> shutterDetail : woodenShutterMaterials) {
                 if (shutterDetail.get("shutterCoreCode").equals(shutterCoreCode) && shutterDetail.get("shutterFinishCode").equals(shutterFinishCode)) {
@@ -195,7 +170,7 @@ public class ModuleService {
 
 
     public Response replaceInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
-        String payload =moduleServicePayloadHelper.replaceInternalPayload(moduleId,categoryId,subCategoryId,moduleObjectId, internalId,dimension, section);
+        String payload = moduleServicePayloadHelper.replaceInternalPayload(moduleId, categoryId, subCategoryId, moduleObjectId, internalId, dimension, section);
         response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEntryId + "/replaceModules", payload, token);
         System.out.println(response.asPrettyString());
         Assert.assertEquals(response.statusCode(), 200);
@@ -231,11 +206,11 @@ public class ModuleService {
 
             response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntry/" + unitEntryId + "/module/" + moduleObjectId + "/wardrobeInternal/" + wardrobeInternalId + "/wardrobeInternalAccessory", payload, token);
 
-            Assert.assertEquals(response.getStatusCode(), 200,response.asPrettyString());
+            Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
             logger.info("Internal accessories successfully added.");
             return response;
         } else {
-            logger.warn("Internal accessory code not applicable: " + internalCode);
+            logger.warn("Internal accessory code not applicable: {}", internalCode);
             return null;
         }
     }
@@ -305,10 +280,10 @@ public class ModuleService {
         }
 
         // Construct the payload
-        String payload = moduleServicePayloadHelper.aluminiumShutterPayLoad( moduleObjectId,  shutterIdsJson, frameCode,  frameColorCode, frameColorName, frameColourImage, frameMaterialId);
+        String payload = moduleServicePayloadHelper.aluminiumShutterPayLoad(moduleObjectId, shutterIdsJson, frameCode, frameColorCode, frameColorName, frameColourImage, frameMaterialId);
 
-            Response res = invokePostRequest(url, payload, token);
-        Assert.assertEquals(200, res.getStatusCode(),res.asPrettyString());
+        Response res = invokePostRequest(url, payload, token);
+        Assert.assertEquals(200, res.getStatusCode(), res.asPrettyString());
 
         // Extract data for shutters dynamically
         Map<String, Map<String, Object>> shutterDataMap = new HashMap<>();
@@ -317,8 +292,6 @@ public class ModuleService {
 
             String responseShutterId = res.jsonPath().getString(shutterPath + ".objectId");
             String name = res.jsonPath().getString(shutterPath + ".name");
-            List<Map<String, Object>> panels = res.jsonPath().getList(shutterPath + ".panels");
-
             // Store the extracted data for each shutter side
             Map<String, Object> shutterDetails = new HashMap<>();
             shutterDetails.put("shutterId", responseShutterId);
@@ -340,7 +313,7 @@ public class ModuleService {
                                      Map<String, String> token) {
 
         Response res;
-        Map<String, Object> shuttersData = new HashMap<>();
+        Map<String, Object> shuttersData;
         Map<String, String> shutterIds = new HashMap<>();
         String frameCode = "";
         String frameFinishCode = "";
@@ -427,8 +400,8 @@ public class ModuleService {
         return response;
     }
 
-    public Map<String, String> getAccessories(String roomType,String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension, String accesoryCode) {
-        Response response = synapseService.getZoneData(roomType,zoneId, categoryId, subCategoryId, moduleId, dimension);
+    public Map<String, String> getAccessories(String roomType, String zoneId, String categoryId, String subCategoryId, String moduleId, String dimension, String accesoryCode) {
+        Response response = synapseService.getZoneData(roomType, zoneId, categoryId, subCategoryId, moduleId, dimension);
         List<Map<String, Object>> cabinetAccessories = response.jsonPath().getList("data.getZoneData.graphqlModules[0].cabinetAccessories");
         List<Map<String, Object>> shutterAccessories = response.jsonPath().getList("data.getZoneData.graphqlModules[0].shuttersWithAccessories");
         Map<String, String> accessoriesData = new HashMap<>();
@@ -469,7 +442,6 @@ public class ModuleService {
         }
         return accessoriesData;
     }
-
 
 
     public Response addInternalComponent(String projectId, String floorId, String roomId,

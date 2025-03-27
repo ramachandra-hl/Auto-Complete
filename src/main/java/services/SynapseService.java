@@ -150,29 +150,9 @@ public class SynapseService {
         log.info("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, midWidth, maxDepth, maxHeight);
         return dimension;
     }
-
-    /**
-     * Fetches all shutters based on category, subcategory, and module ID.
-     *
-     * @param categoryId The ID of the category.
-     * @param subCategoryId The ID of the subcategory.
-     * @param moduleId The ID of the module.
-     * @return The response containing all shutters from the GraphQL API.
-     */
-    public  Response getAllShutters(String categoryId, String subCategoryId, String moduleId) {
-        log.info("Fetching all shutters for categoryId: {}, subCategoryId: {}, moduleId: {}", categoryId, subCategoryId, moduleId);
-        // Send the POST request for shutters
-        Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getAllShuttersPayload(categoryId,subCategoryId,moduleId));
-        log.info("Received response for all shutters: Status code {}", response.getStatusCode());
-        return response;
-    }
     public  Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId,Map<String, List<String>> params) {
-        log.info("Fetching zone data for roomType: {}, zoneId: {}, categoryId: {}, subCategoryId: {}", roomType, zoneId, categoryId, subCategoryId);
-
-
         // Send the POST request for zone data
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getZoneDataPayload(roomType,zoneId,categoryId,subCategoryId,params));
-        log.info("Received response for zone data: Status code {}", response.getStatusCode());
         Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
@@ -187,23 +167,6 @@ public class SynapseService {
         log.info("Received response for zone data: Status code {}", response.getStatusCode());
             Assert.assertEquals(200, response.getStatusCode());
             return response;
-    }
-
-
-
-    /**
-     * Fetches multi-part shutter details based on module, dimension, city, category, and subcategory.
-     *
-     * @param moduleId The ID of the module.
-     * @param dimension The dimension for the shutter.
-     * @param categoryId The ID of the category.
-     * @param subCategoryId The ID of the subcategory.
-     * @return The response containing multi-part shutter details.
-     */
-    public  Response getMultiPartShutter(String moduleId, String dimension,String categoryId, String subCategoryId) {
-        Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.MultiPartShutterPayload(moduleId,dimension,categoryId,subCategoryId));
-        System.out.println(response);
-        return response;
     }
 
     public  Response  getShutterFamily(){

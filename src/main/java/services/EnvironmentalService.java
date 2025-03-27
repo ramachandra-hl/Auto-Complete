@@ -1,25 +1,20 @@
 package services;
 
 import io.restassured.response.Response;
-import org.json.simple.JSONObject;
+import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.json.simple.JSONObject;
 import org.testng.Assert;
-import org.apache.commons.io.FileUtils;
 import utils.PropertiesReader;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static configurator.ApiService.invokeGetRequestWithHeaders;
 import static configurator.ApiService.invokePostRequest;
@@ -66,7 +61,7 @@ public class EnvironmentalService {
         for (Map.Entry<String, Object> entry : data.entrySet()) {
             String key = entry.getKey();
             Object value = entry.getValue();
-            if (value instanceof Object) {
+            if (value != null) {
                 byte[] byteArray = convertJsonObjectToBytes(new JSONObject((Map) value));
                 saveFile(key, "csv", byteArray);
             }
@@ -113,40 +108,33 @@ public class EnvironmentalService {
 
     // A method that decides which file to download based on the type passed
     public Response downloadByType(String type, String projectId, Map<String, String> token) {
-        switch (type.toLowerCase()) {
-            case "cutlist":
-                return downloadCutlist(projectId, token);
-            case "pricepayload":
-                return downloadPricePayLoad(projectId, token);
-            case "boq":
-                return downloadBOQ(projectId, token);
-            case "detailedprice":
-                return downloadDetailedPrice(projectId, token);
-            case "basicprice":
-                return downloadBasicPrice(projectId, token);
-            case "packagelist":
-                return downloadPackageList(projectId, token);
-            case "edgebandreport":
-                return downloadEdgeBandReport(projectId, token);
-            default:
-                logger.error("Invalid download type: " + type);
+        return switch (type.toLowerCase()) {
+            case "cutlist" -> downloadCutlist(projectId, token);
+            case "pricepayload" -> downloadPricePayLoad(projectId, token);
+            case "boq" -> downloadBOQ(projectId, token);
+            case "detailedprice" -> downloadDetailedPrice(projectId, token);
+            case "basicprice" -> downloadBasicPrice(projectId, token);
+            case "packagelist" -> downloadPackageList(projectId, token);
+            case "edgebandreport" -> downloadEdgeBandReport(projectId, token);
+            default -> {
+                logger.error("Invalid download type: {}", type);
                 throw new IllegalArgumentException("Invalid download type: " + type);
-        }
+            }
+        };
     }
 
     // Batch download of multiple types of files
-    public List<Response> downloadByType(List<String> types, String projectId, Map<String, String> token) {
+    public void downloadByType(List<String> types, String projectId, Map<String, String> token) {
         List<Response> responses = new ArrayList<>();
         for (String type : types) {
             try {
                 Response response = downloadByType(type, projectId, token);
                 responses.add(response);
-                logger.info("Downloaded type: " + type);
+                logger.info("Downloaded type: {}", type);
             } catch (IllegalArgumentException e) {
-                logger.error("Error: Invalid download type - " + type);
+                logger.error("Error: Invalid download type - {}", type);
             }
         }
-        return responses;
     }
 
     // Helper method to save the file to disk
@@ -154,38 +142,9 @@ public class EnvironmentalService {
         File downloadFile = new File(folderName + "/" + fileName + "." + extension);
         try {
             FileUtils.writeByteArrayToFile(downloadFile, fileContent);
-            logger.info(extension.toUpperCase() + " file saved at: " + downloadFile.getAbsolutePath());
+            logger.info("{} file saved at: {}", extension.toUpperCase(), downloadFile.getAbsolutePath());
         } catch (IOException e) {
-            logger.error("Error saving " + extension + " file: " + e.getMessage());
-        }
-    }
-
-    // Helper method to extract byte arrays from the response
-    private List<byte[]> extractMultipleFiles(Response response) {
-        List<byte[]> files = new ArrayList<>();
-        files.add(response.asByteArray());
-        return files;
-    }
-
-    // Static method to delete all files in a given directory
-    public static void deleteAllFiles(String directoryPath) {
-        Path directory = Paths.get(directoryPath);
-
-        if (!Files.exists(directory)) {
-            logger.warn("Directory does not exist: " + directoryPath);
-            return;
-        }
-
-        try {
-            DirectoryStream<Path> directoryStream = Files.newDirectoryStream(directory);
-            for (Path path : directoryStream) {
-                if (Files.isRegularFile(path)) {
-                    Files.delete(path);
-                    logger.info("Deleted file: " + path.getFileName());
-                }
-            }
-        } catch (IOException e) {
-            logger.error("Error deleting files: " + e.getMessage());
+            logger.error("Error saving {} file: {}", extension, e.getMessage());
         }
     }
 
@@ -205,12 +164,12 @@ public class EnvironmentalService {
         // Create the folder if it doesn't exist
         if (!folder.exists()) {
             if (folder.mkdir()) {
-                logger.info("Folder '" + folderName + "' created successfully.");
+                logger.info("Folder '{}' created successfully.", folderName);
             } else {
-                logger.error("Failed to create folder '" + folderName + "'.");
+                logger.error("Failed to create folder '{}'.", folderName);
             }
         } else {
-            logger.warn("Folder '" + folderName + "' already exists.");
+            logger.warn("Folder '{}' already exists.", folderName);
         }
     }
 
@@ -221,24 +180,24 @@ public class EnvironmentalService {
         if (folder.exists() && folder.isDirectory()) {
             try {
                 deleteFolderRecursively(folder.toPath());
-                logger.info("Folder '" + folderName + "' deleted successfully.");
+                logger.info("Folder '{}' deleted successfully.", folderName);
             } catch (IOException e) {
-                logger.error("Failed to delete folder '" + folderName + "'. Error: " + e.getMessage());
+                logger.error("Failed to delete folder '{}'. Error: {}", folderName, e.getMessage());
             }
         } else {
-            logger.warn("Folder '" + folderName + "' does not exist or is not a directory.");
+            logger.warn("Folder '{}' does not exist or is not a directory.", folderName);
         }
     }
 
     // Recursively deletes a folder and its contents
     private static void deleteFolderRecursively(Path folderPath) throws IOException {
         Files.walk(folderPath)
-                .sorted((path1, path2) -> path2.compareTo(path1)) // Reverse order to delete files first
+                .sorted(Comparator.reverseOrder()) // Reverse order to delete files first
                 .forEach(path -> {
                     try {
                         Files.delete(path);
                     } catch (IOException e) {
-                        logger.error("Error deleting path: " + path + " - " + e.getMessage());
+                        logger.error("Error deleting path: {} - {}", path, e.getMessage());
                     }
                 });
     }

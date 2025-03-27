@@ -3,7 +3,6 @@ package test;
 import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
-import org.json.simple.parser.ParseException;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utils.ReadDataFromCSV;
@@ -17,7 +16,7 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
     String filePath = System.getProperty("dataFile");
 
     @Test(dataProvider = "DetailsList")
-    void processMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException {
+    void processMultipleRoomTypes(Map<String, String> roomDetailsMap)  {
 
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         String roomTypeFromInput = moduleInputData.getRoomType();
@@ -90,8 +89,8 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
     }
 
     public void applyShutterForModule(String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId,
-                                      List<Map<String, String>> shutterDetailsList, String roomType, String dimension, String shutterCategory) throws IOException, ParseException {
-        Response shutterResponse = null;
+                                      List<Map<String, String>> shutterDetailsList, String roomType, String dimension, String shutterCategory)  {
+        Response shutterResponse;
         if (isShutter.equalsIgnoreCase("TRUE")) {
             switch (shutterCategory) {
                 case "WOODEN":
@@ -118,7 +117,7 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
     public void processWardrobeComponents(String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String internalId,
                                           String internalWidth, String internalDepth, String internalHeight, String accessoryCode, String roomType) {
         if (roomType.equalsIgnoreCase("LivingRoom") && isInternals.equalsIgnoreCase("TRUE")) {
-            Response internalResponse = null;
+            Response internalResponse;
             System.out.println("internalId " + internalId);
             if (internalId != null) {
                 ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);

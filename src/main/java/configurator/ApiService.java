@@ -125,17 +125,20 @@ public class ApiService {
             Object value = entry.getValue();
 
             // If the value is a File (for file uploads), use multiPart for file
-            if (value instanceof File) {
-                request.multiPart(key, (File) value);
-            } else if (value instanceof String) {
-                // If the value is a String, use multiPart for regular form fields
-                request.multiPart(key, (String) value);
-            } else if (value instanceof Integer) {
-                // If the value is an Integer, convert to String and use multiPart
-                request.multiPart(key, value.toString());
-            } else {
-                // If it's some other type, just convert it to a String and send it
-                request.multiPart(key, value.toString());
+            switch (value) {
+                case File file -> request.multiPart(key, file);
+                case String s ->
+                    // If the value is a String, use multiPart for regular form fields
+                        request.multiPart(key, s);
+                case Integer ignored ->
+                    // If the value is an Integer, convert to String and use multiPart
+                        request.multiPart(key, value.toString());
+                case null, default ->
+                    // If it's some other type, just convert it to a String and send it
+                {
+                    assert value != null;
+                    request.multiPart(key, value.toString());
+                }
             }
         }
 
@@ -164,17 +167,6 @@ public class ApiService {
                 .extract()
                 .response();
     }
-    public static Response invokePostRequestWithForm(String url, Map<String, String> payload, Map<String, String> token) {
-        return given()
-                .headers(token)
-                .contentType("application/json")
-                .formParams(payload)
-                .when()
-                .post(url)
-                .then()
-                .extract()
-                .response();
-    }
   public static   Response invokePostRequestFormDataAsUrlencoded(String url, Map<String, Object> formData) {
         // Create a POST request with URL-encoded form data and return the response
         return given()
@@ -185,27 +177,6 @@ public class ApiService {
                 .extract()
                 .response();
     }
-    public static Response invokePutRequest(String url, Map<String, String> headers) {
-        return given()
-                .headers(headers)
-                .when()
-                .put(url)
-                .then()
-                .extract()
-                .response();
-    }
-
-    public static Response invokePutRequest(String url,JSONObject payload, Map<String, String> headers) {
-        return given()
-                .headers(headers)
-                .body(payload)
-                .when()
-                .put(url)
-                .then()
-                .extract()
-                .response();
-    }
-
     public static Response invokePutRequest(String url, String jsonPayload, Map<String, String> headers) {
         return given()
                 .headers(headers)
@@ -217,30 +188,6 @@ public class ApiService {
                 .extract()
                 .response();
     }
-    public static Response invokePutRequest(String url, File jsonPayload, Map<String, String> headers) {
-        return given()
-                .headers(headers)
-                .contentType("application/json")
-                .body(jsonPayload)
-                .when()
-                .put(url)
-                .then()
-                .extract()
-                .response();
-    }
-
-    public static Response invokePatchRequest(String url, String jsonPayload, Map<String, String> headers) {
-        return given()
-                .headers(headers)
-                .contentType("application/json")
-                .body(jsonPayload)
-                .when()
-                .patch(url)
-                .then()
-                .extract()
-                .response();
-    }
-
     public static Response invokeDeleteRequest(String url,  Map<String, String> headers) {
         return given()
                 .headers(headers)
@@ -252,17 +199,6 @@ public class ApiService {
                 .response();
     }
 
-    public static Response invokeDeleteRequest(String url, String jsonPayload, Map<String, String> headers) {
-        return given()
-                .headers(headers)
-                .contentType("application/json")
-                .body(jsonPayload)
-                .when()
-                .delete(url)
-                .then()
-                .extract()
-                .response();
-    }
     public static Response invokeDeleteRequest(String url, JSONArray jsonPayload, Map<String, String> headers) {
         return given()
                 .headers(headers)
@@ -305,17 +241,6 @@ public class ApiService {
                 .response();
     }
 
-    public static  Response invokeGetRequestWithCookies(String url, Map<String, String> headers, Map<String, String> cookies) {
-        return given()
-                .headers(headers)
-                .cookies(cookies)
-                .when()
-                .get(url)
-                .then()
-                .extract()
-                .response();
-    }
-
     public static Response invokeGetRequestWithQueryParams(String url,Map<String, String> payLoad, Map<String, String> headers, Map<String, String> cookies) {
         return given()
                 .headers(headers)
@@ -329,33 +254,10 @@ public class ApiService {
                 .response();
     }
 
-
-    public static  Response invokeGetRequestWithHeadersAndQueryParams(String url, Map<String, String> headers, Map<String, String> queryParams) {
-        return given()
-                .headers(headers)
-                .queryParams(queryParams)
-                .when()
-                .get(url)
-                .then()
-                .extract()
-                .response();
-    }
-
-    public static  Response invokePostGraphqlQuery(String url, String query) {
-        return given()
-                .contentType("application/json")
-                .body(query)
-                .when()
-                .post(url)
-                .then()
-                .extract()
-                .response();
-    }
-
     protected Map<String, String> buildAuthorizationHeader(String token) {
-        HashMap<String, String> headerData = new HashMap<String, String>();
-        headerData.put("Authorization", token);
-        return headerData;
+        HashMap<String, String> headerData1 = new HashMap<>();
+        headerData1.put("Authorization", token);
+        return headerData1;
     }
 
     public static Response invokePostRequestWithCookies(String url,Map<String, String> payLoad, Map<String, String> cookies) {
@@ -366,18 +268,6 @@ public class ApiService {
                 .body(payLoad)
                 .when()
                 .post(url)
-                .then()
-                .extract()
-                .response();
-    }
-
-    public static Response invokeGetRequestWithQueryParams(String url,Map<String, String> payLoad, Map<String, String> headers) {
-        return given()
-                .headers(headers)
-                .contentType("application/json")
-                .queryParams(payLoad)
-                .when()
-                .get(url)
                 .then()
                 .extract()
                 .response();

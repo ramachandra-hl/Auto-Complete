@@ -3,7 +3,6 @@ package test;
 import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
-import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -18,7 +17,7 @@ public class ApplyingCarcassBasedOnFamily extends RoomModuleHandler {
     String filePath = System.getProperty("dataFile");
 
     @Test(dataProvider = "DetailsList")
-    void applyCarcassMaterialToModules(Map<String, String> roomDetailsMap) throws IOException, ParseException, InterruptedException {
+    void applyCarcassMaterialToModules(Map<String, String> roomDetailsMap)  {
         // Create POJO from map
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         Utilities utilities = new Utilities();
@@ -60,7 +59,7 @@ public class ApplyingCarcassBasedOnFamily extends RoomModuleHandler {
 
         // Get zone data for carcasses
         Response getZoneDataRes = synapseService.getZoneData(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleInputData.getModuleId());
-        List<Map<String, String>> carcassData = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlCarcasses").get(0);
+        List<Map<String, String>> carcassData = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlCarcasses").getFirst();
 
         int count = 0;
         // Process each carcass

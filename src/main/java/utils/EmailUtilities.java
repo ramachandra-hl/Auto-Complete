@@ -29,79 +29,6 @@ public class EmailUtilities {
     }
 
     /**
-     * Sends a basic email to a recipient with a subject and message body.
-     *
-     * @param recipient The email address of the recipient.
-     * @param subject The subject of the email.
-     * @param messageBody The body content of the email.
-     * @throws EmailException If an error occurs while sending the email.
-     */
-    public  void sendEmail(String recipient, String subject, String messageBody) throws EmailException {
-        try {
-            logger.info("Preparing to send email to {}", recipient);
-
-            // Create a simple email object
-            Email email = new SimpleEmail();
-            email.setHostName("smtp.gmail.com");
-            email.setSmtpPort(465);
-            email.setAuthenticator(new DefaultAuthenticator(prop.getProperty("gmail"), prop.getProperty("gmail.app.password")));
-            email.setSSLOnConnect(true);
-            email.setFrom(prop.getProperty("gmail"));
-            email.setSubject(subject);
-            email.setMsg(messageBody);
-            email.addTo(recipient);
-
-            // Send the email
-            logger.info("Sending email...");
-            email.send();
-            logger.info("Email sent successfully to {}", recipient);
-        } catch (EmailException e) {
-            logger.error("Error sending email to {}: {}", recipient, e.getMessage());
-            throw e;
-        }
-    }
-
-    /**
-     * Sends an email with a single attachment.
-     *
-     * @param toEmail The recipient's email address.
-     * @param subject The subject of the email.
-     * @param messageBody The body content of the email.
-     * @param attachmentPath The file to be attached to the email.
-     */
-    public  void sendEmailWithAttachment(String toEmail, String subject, String messageBody, File attachmentPath) {
-        try {
-            logger.info("Preparing to send email with attachment to {}", toEmail);
-
-            // Create an email attachment object
-            EmailAttachment attachment = new EmailAttachment();
-            attachment.setPath(attachmentPath.getAbsolutePath());
-            attachment.setDisposition(EmailAttachment.ATTACHMENT);
-            attachment.setDescription("File attachment");
-            attachment.setName(attachmentPath.getName());
-
-            // Create a multi-part email object
-            MultiPartEmail email = new MultiPartEmail();
-            email.setHostName("smtp.gmail.com");
-            email.setSmtpPort(465);
-            email.setAuthentication(prop.getProperty("gmail"), prop.getProperty("gmail.app.password"));
-            email.setSSLOnConnect(true);
-            email.setFrom(prop.getProperty("gmail"));
-            email.addTo(toEmail);
-            email.setSubject(subject);
-            email.setMsg(messageBody);
-            email.attach(attachment);
-
-            // Send the email
-            logger.info("Sending email with attachment...");
-            email.send();
-            logger.info("Email sent successfully with attachment to {}", toEmail);
-        } catch (EmailException e) {
-            logger.error("Error sending email with attachment to {}: {}", toEmail, e.getMessage());
-        }
-    }
-
-    /**
      * Sends an email with multiple attachments and multiple recipients (To and CC).
      *
      * @param toEmails A list of recipient email addresses (To).
@@ -116,7 +43,6 @@ public class EmailUtilities {
             System.out.println("cc : "+ ccEmails);
             logger.info("Preparing to send email with multiple attachments.");
 
-            // Create a multi-part email object
             MultiPartEmail email = new MultiPartEmail();
             email.setHostName("smtp.gmail.com");
             email.setSmtpPort(465);
@@ -154,35 +80,6 @@ public class EmailUtilities {
             logger.error("Error sending email with multiple attachments: {}", e.getMessage());
         }
     }
-
-    /**
-     * Retrieves the latest file from a folder based on file extension and filename.
-     *
-     * @param folderPath The path to the folder where files are stored.
-     * @param fileExtension The file extension (e.g., .txt, .jpg).
-     * @param fileName A part of the filename to filter the files.
-     * @return The latest file that matches the criteria, or null if no files found.
-     */
-    public  File getLatestFile(String folderPath, String fileExtension, String fileName) {
-        File folder = new File(folderPath);
-        File[] files = folder.listFiles((dir, name) -> name.endsWith(fileExtension));
-
-        if (files == null || files.length == 0) {
-            logger.warn("No files found in folder: {}", folderPath);
-            return null;
-        }
-
-        File latestFile = files[0];
-        for (File file : files) {
-            if (file.lastModified() > latestFile.lastModified() && file.getName().contains(fileName)) {
-                latestFile = file;
-            }
-        }
-
-        logger.info("Latest file found: {}", latestFile.getName());
-        return latestFile;
-    }
-
     /**
      * Retrieves the latest folder from a directory based on the last modified timestamp.
      *

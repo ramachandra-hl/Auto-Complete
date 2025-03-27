@@ -21,7 +21,6 @@ public class PropertiesReader extends BaseClass {
     public static String projectID = (String) testData.getOrDefault("projectID", "");
     public static String floorID = (String) testData.getOrDefault("floorID", "");
     public static String token = (String) testData.getOrDefault("token", "");
-    public static String nucleusUrl = (String) testData.getOrDefault("nucleusUrl", "");
     public static String priceVersion = (String) testData.getOrDefault("priceVersion", "");
     public static String orderProfileType = (String) testData.getOrDefault("orderProfileType", "");
     public static String browser = (String) testData.getOrDefault("browser", "");

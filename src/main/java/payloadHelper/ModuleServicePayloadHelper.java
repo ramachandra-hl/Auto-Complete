@@ -1,7 +1,6 @@
 package payloadHelper;
 
 import io.restassured.response.Response;
-import services.ModuleService;
 import services.SynapseService;
 
 import java.util.HashMap;
@@ -41,7 +40,7 @@ public class ModuleServicePayloadHelper {
     }
 
     public String shutterMaterialPayload(Map<String, Object> payloadData, List<String> shutterObjectId) {
-        String str = "";
+        StringBuilder str = new StringBuilder();
         String coreCode = (String) payloadData.get("shutterCoreCode");
         String coreName = (String) payloadData.get("shutterCoreName");
         String finishCode = (String) payloadData.get("shutterFinishCode");
@@ -49,7 +48,7 @@ public class ModuleServicePayloadHelper {
         String shutterColourCode = (String) payloadData.get("shutterColourCode");
         String colourNam = (String) payloadData.get("shutterColourName");
         String materialId = (String) payloadData.get("shutterMaterialIdMaterialId");
-        Map<String, String> subDesignDetails =getShutterFamilyDetails(finishCode);
+        Map<String, String> subDesignDetails = getShutterFamilyDetails(finishCode);
         String designCode = subDesignDetails.get("designCode");
         String subDesignId = subDesignDetails.get("subDesignId");
         String subDesignName = subDesignDetails.get("subDesignName");
@@ -57,30 +56,11 @@ public class ModuleServicePayloadHelper {
         int total = shutterObjectId.size();
         for (String sI : shutterObjectId) {
             count++;
-            str += "                {\r\n"
-                    + "                    \"shutterObjectId\": \"" + sI + "\",\r\n"
-                    + "                    \"coreCode\": \"" + coreCode + "\",\r\n"
-                    + "                    \"coreName\": \"" + coreName + "\",\r\n"
-                    + "                    \"finishCode\": \"" + finishCode + "\",\r\n"
-                    + "                    \"finishName\": \"" + finishName + "\",\r\n"
-                    + "                    \"colourCode\": \"" + shutterColourCode + "\",\r\n"
-                    + "                    \"colourName\": \"" + colourNam + "\",\r\n"
-                    + "                    \"materialId\": \"" + materialId + "\",\r\n"
-                    + "                    \"glassAnnotation\": null,\r\n"
-                    + "                    \"glassColorCode\": null,\r\n"
-                    + "                    \"glassColorName\": null,\r\n"
-                    + "                    \"glassColourImage\": null,\r\n"
-                    + "                    \"glassMaterialId\": null,\r\n"
-                    + "                    \"glassMaterialName\": null,\r\n"
-                    + "                    \"mirrorData\": null,\r\n"
-                    + "                    \"designCode\": \"" + designCode + "\",\r\n"
-                    + "                    \"subDesignName\": \"" + subDesignName + "\",\r\n"
-                    + "                    \"subDesignId\": \"" + subDesignId + "\"\r\n"
-                    + "                }\r\n";
+            str.append("                {\r\n" + "                    \"shutterObjectId\": \"").append(sI).append("\",\r\n").append("                    \"coreCode\": \"").append(coreCode).append("\",\r\n").append("                    \"coreName\": \"").append(coreName).append("\",\r\n").append("                    \"finishCode\": \"").append(finishCode).append("\",\r\n").append("                    \"finishName\": \"").append(finishName).append("\",\r\n").append("                    \"colourCode\": \"").append(shutterColourCode).append("\",\r\n").append("                    \"colourName\": \"").append(colourNam).append("\",\r\n").append("                    \"materialId\": \"").append(materialId).append("\",\r\n").append("                    \"glassAnnotation\": null,\r\n").append("                    \"glassColorCode\": null,\r\n").append("                    \"glassColorName\": null,\r\n").append("                    \"glassColourImage\": null,\r\n").append("                    \"glassMaterialId\": null,\r\n").append("                    \"glassMaterialName\": null,\r\n").append("                    \"mirrorData\": null,\r\n").append("                    \"designCode\": \"").append(designCode).append("\",\r\n").append("                    \"subDesignName\": \"").append(subDesignName).append("\",\r\n").append("                    \"subDesignId\": \"").append(subDesignId).append("\"\r\n").append("                }\r\n");
             if (count < total) {
-                str += ",\r\n";
+                str.append(",\r\n");
             } else {
-                str += "\r\n";
+                str.append("\r\n");
             }
         }
         String subPayload = str.substring(0, str.length() - 1);
@@ -129,9 +109,9 @@ public class ModuleServicePayloadHelper {
                 "}";
     }
 
-    public String aluminiumShutterPayLoad(String moduleObjectId, StringBuilder shutterIdsJson,String frameCode, String frameColorCode,String frameColorName,String frameColourImage, String frameMaterialId){
+    public String aluminiumShutterPayLoad(String moduleObjectId, StringBuilder shutterIdsJson, String frameCode, String frameColorCode, String frameColorName, String frameColourImage, String frameMaterialId) {
         // Construct the payload
-       return  "[{" +
+        return "[{" +
                 "\"moduleId\":\"" + moduleObjectId + "\"," +
                 "\"isSectionEnabled\":{}," +
                 "\"shutterIds\":{" + shutterIdsJson + "}," +
@@ -147,11 +127,11 @@ public class ModuleServicePayloadHelper {
                 "}]";
     }
 
-    public  String getMultiPartShutterPayload(String moduleObjectId, String shutterCategory,
-                                                    String frameCode, String frameColorName, String frameColorCode,
-                                                    String frameColourImage, String frameMaterialId,
-                                                    String shutterObjectIdLeft, String frameNameLeft,
-                                                    String shutterObjectIdRight, String frameNameRight) {
+    public String getMultiPartShutterPayload(String moduleObjectId, String shutterCategory,
+                                             String frameCode, String frameColorName, String frameColorCode,
+                                             String frameColourImage, String frameMaterialId,
+                                             String shutterObjectIdLeft, String frameNameLeft,
+                                             String shutterObjectIdRight, String frameNameRight) {
 
         StringBuilder json = new StringBuilder("{\n" +
                 "    \"modules\": [\n" +
@@ -200,17 +180,18 @@ public class ModuleServicePayloadHelper {
 
         return json.toString();
     }
-    public  String getAddAccessoriesPayload(String moduleObjectId, List<String> shutterObjectIds, Map<String, String> accessoryData) {
-        String requestBody = "";
+
+    public String getAddAccessoriesPayload(String moduleObjectId, List<String> shutterObjectIds, Map<String, String> accessoryData) {
+        StringBuilder requestBody;
 
         if (accessoryData.get("cabinateCode") != null) {
-            requestBody = "{\n" +
+            requestBody = new StringBuilder("{\n" +
                     "  \"modules\": [\n" +
                     "    {\n" +
                     "      \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
                     "      \"shutterAccessories\": [\n" +
                     "        {\n" +
-                    "          \"shutterObjectId\": \"" + (shutterObjectIds != null && !shutterObjectIds.isEmpty() ? shutterObjectIds.get(0) : "") + "\",\n" +
+                    "          \"shutterObjectId\": \"" + (shutterObjectIds != null && !shutterObjectIds.isEmpty() ? shutterObjectIds.getFirst() : "") + "\",\n" +
                     "          \"accessory\": {},\n" +
                     "          \"addOnAccessories\": [],\n" +
                     "          \"cutleryAccessories\": []\n" +
@@ -234,59 +215,43 @@ public class ModuleServicePayloadHelper {
                     "      ]\n" +
                     "    }\n" +
                     "  ]\n" +
-                    "}";
+                    "}");
         } else {
-            requestBody = "{\n" +
+            requestBody = new StringBuilder("{\n" +
                     "  \"modules\": [\n" +
                     "    {\n" +
                     "      \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
-                    "      \"shutterAccessories\": [\n";
+                    "      \"shutterAccessories\": [\n");
 
             boolean isFirstShutter = true;
             for (String shutterObjectId : shutterObjectIds) {
                 if (isFirstShutter) {
-                    requestBody += "      {\n" +
-                            "        \"shutterObjectId\": \"" + shutterObjectId + "\",\n" +
-                            "        \"accessory\": {\n" +
-                            "          \"code\": \"" + accessoryData.get("shutterCode") + "\",\n" +
-                            "          \"name\": \"" + accessoryData.get("shutterName") + "\",\n" +
-                            "          \"quantity\": 1,\n" +
-                            "          \"enabled\": " + accessoryData.get("shutterIsEnabled") + ",\n" +
-                            "          \"image\": \"" + accessoryData.get("shutterImgUrl") + "\",\n" +
-                            "          \"htcMotion\": \"" + accessoryData.get("shutterHtcMotion") + "\",\n" +
-                            "          \"htcMake\": \"" + accessoryData.get("shutterHtcMake") + "\",\n" +
-                            "          \"softClose\": " + accessoryData.get("shutterIsEnabled") + "\n" +
-                            "        },\n" +
-                            "        \"addOnAccessories\": [],\n" +
-                            "        \"cutleryAccessories\": []\n" +
-                            "      },\n";
+                    requestBody.append("      {\n" + "        \"shutterObjectId\": \"").append(shutterObjectId).append("\",\n").append("        \"accessory\": {\n").append("          \"code\": \"").append(accessoryData.get("shutterCode")).append("\",\n").append("          \"name\": \"").append(accessoryData.get("shutterName")).append("\",\n").append("          \"quantity\": 1,\n").append("          \"enabled\": ").append(accessoryData.get("shutterIsEnabled")).append(",\n").append("          \"image\": \"").append(accessoryData.get("shutterImgUrl")).append("\",\n").append("          \"htcMotion\": \"").append(accessoryData.get("shutterHtcMotion")).append("\",\n").append("          \"htcMake\": \"").append(accessoryData.get("shutterHtcMake")).append("\",\n").append("          \"softClose\": ").append(accessoryData.get("shutterIsEnabled")).append("\n").append("        },\n").append("        \"addOnAccessories\": [],\n").append("        \"cutleryAccessories\": []\n").append("      },\n");
                     isFirstShutter = false;
                 } else {
-                    requestBody += "      {\n" +
-                            "        \"shutterObjectId\": \"" + shutterObjectId + "\",\n" +
-                            "        \"accessory\": {},\n" +
-                            "        \"addOnAccessories\": [],\n" +
-                            "        \"cutleryAccessories\": []\n" +
-                            "      },\n";
+                    requestBody.append("      {\n" + "        \"shutterObjectId\": \"").append(shutterObjectId).append("\",\n").append("        \"accessory\": {},\n").append("        \"addOnAccessories\": [],\n").append("        \"cutleryAccessories\": []\n").append("      },\n");
                 }
             }
 
-            if (shutterObjectIds.size() > 0) {
-                requestBody = requestBody.substring(0, requestBody.length() - 2);
+            if (!shutterObjectIds.isEmpty()) {
+                requestBody = new StringBuilder(requestBody.substring(0, requestBody.length() - 2));
             }
 
-            requestBody += "\n      ],\n" +
-                    "      \"cabinetAccessories\": []\n" +
-                    "    }\n" +
-                    "  ]\n" +
-                    "}\n";
+            requestBody.append("""
+                    
+                          ],
+                          "cabinetAccessories": []
+                        }
+                      ]
+                    }
+                    """);
         }
 
-        return requestBody;
+        return requestBody.toString();
     }
 
-    public  String getAddInternalComponentPayload(String moduleObjectId, String dimension,
-                                                        String internalId, String section, String height) {
+    public String getAddInternalComponentPayload(String moduleObjectId, String dimension,
+                                                 String internalId, String section, String height) {
         return "{\n" +
                 "  \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
                 "  \"internals\": [\n" +

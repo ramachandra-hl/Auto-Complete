@@ -1,8 +1,9 @@
 package utils;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -30,7 +31,8 @@ import static io.restassured.RestAssured.given;
  * date manipulations, UUID generation, JSON file operations, and updates.
  */
 public class Utilities {
-   UpdateJsons updateJsons = new UpdateJsons();
+    private static final Logger log = LogManager.getLogger(Utilities.class);
+
     /**
      * Generates a random 7-digit number and returns it as a formatted string prefixed with "387".
      *
@@ -71,8 +73,7 @@ public class Utilities {
         req.body(payload);
         req.contentType("text/plain");
         Response res = req.post("https://website-preprod-node.homelane.com/api/v1/validatePhone").then().extract().response();
-        boolean isValid = (boolean) res.jsonPath().getMap("data").get("valid");
-        return isValid;
+        return (boolean) res.jsonPath().getMap("data").get("valid");
     }
 
     /**
@@ -113,72 +114,15 @@ public class Utilities {
     public  static String getTodayDate(){
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
         Date date = new Date();
-        String todayTime = simpleDateFormat.format(date);
-    return todayTime;
+        return simpleDateFormat.format(date);
     }
 
-    /**
-     * Saves a Map object to a JSON file with pretty-print formatting.
-     *
-     * @param filename The name of the JSON file.
-     * @param dataMap  The map of data to be written to the JSON file.
-     */
-    public static void saveMapToJson(String filename, Map<String, Object> dataMap) {
-        ObjectMapper objectMapper = new ObjectMapper();
-        try {
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File(filename), dataMap);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * Generates a UUID and returns it as a string.
-     *
-     * @return A new UUID in string format.
-     */
-    public static String generateUUID() {
-        return UUID.randomUUID().toString();
-    }
-
-    /**
-     * Updates wall data by adjusting the x-coordinate of the endpoints by adding a given width.
-     *
-     * @param width The width to be added to the x-coordinates of the walls.
-     * @return A new JSONArray with updated wall data.
-     */
-    public static JSONArray updateWallDataInXAxis(int width) {
-        JSONParser jsonParser = new JSONParser();
-        String filePath = "payloads/wall.json";
-        try {
-            JSONArray newWallData = new JSONArray();
-            FileReader readerWall = new FileReader(filePath);
-            JSONArray wallData = (JSONArray) jsonParser.parse(readerWall);
-            wallData.forEach(value -> {
-                JSONObject eachWall = (JSONObject) value;
-                String uniqueKey = generateUniqueKeyAndID();
-                eachWall.put("key", uniqueKey);
-                JSONObject endPoint = (JSONObject) eachWall.get("endPoint");
-                JSONObject startPoint = (JSONObject) eachWall.get("startPoint");
-                double x = Double.parseDouble(endPoint.get("x").toString());
-                double xs = Double.parseDouble(startPoint.get("x").toString());
-                endPoint.put("x", x + width);
-                startPoint.put("x", xs + width);
-                newWallData.add(eachWall);
-            });
-            return newWallData;
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    /**
+   /**
      * Updates room details and assigns a unique key, then adds the provided wall data.
      *
      * @param roomName A roomName contains updatedRoomName.
      * @param walls       A JSONArray containing wall data.
      * @return The updated room data as a JSONObject.
-     * @throws IOException If there is an issue reading the room JSON file.
      */
     public static JSONObject updateRoomDetails(String roomName, JSONArray walls, String roomType)  {
         JSONParser jsonParser = new JSONParser();
@@ -201,7 +145,7 @@ public class Utilities {
             roomData.put("boundaryWalls", boundaries);
             updatedRoomData = roomData;
         } catch (Exception e) {
-            System.out.println(e);
+            log.error("e: ", e);
         }
         return updatedRoomData;
     }
@@ -222,13 +166,10 @@ public class Utilities {
             customZoneData = (JSONObject) jsonParser.parse(readerRoom);
             JSONObject boundaries = (JSONObject) customZoneData.get("position");
             long currentX = (long) boundaries.get("x");
-            long currentZ = (long) boundaries.get("z");
             boundaries.put("x", currentX + position);
-            for (Map.Entry<String, String> entry : zoneData.entrySet()) {
-                customZoneData.put(entry.getKey(), entry.getValue());
-            }
+            customZoneData.putAll(zoneData);
         } catch (Exception e) {
-            System.out.println(e);
+            log.error("e: ", e);
         }
         return customZoneData;
     }
@@ -244,11 +185,9 @@ public class Utilities {
         JSONObject customZoneData = null;
         try {
             customZoneData = customzone;
-            for (Map.Entry<String, String> entry : zoneData.entrySet()) {
-                customZoneData.put(entry.getKey(), entry.getValue());
-            }
+            customZoneData.putAll(zoneData);
         } catch (Exception e) {
-            System.out.println(e);
+            log.error("e: ", e);
         }
         return customZoneData;
     }
@@ -274,7 +213,7 @@ public class Utilities {
                 }
             }
         } catch (Exception e) {
-            System.out.println(e);
+            log.error("e: ", e);
         }
         return customZoneData;
     }
@@ -302,7 +241,6 @@ public class Utilities {
             Number currentPositionZ = (Number) positionBounds.get("z");
             double[] targetPositionValues = getTargetValues(roomCategory);
             double maxBoundaryX = targetPositionValues[0];
-            double maxBoundaryZ = targetPositionValues[1];
             double minBoundaryX = targetPositionValues[2];
             double newPositionX = currentPositionX.longValue() + 2000;
             if (newPositionX > (maxBoundaryX - 500)) {
@@ -315,43 +253,15 @@ public class Utilities {
             String moduleName = additionalZoneData.get("moduleName");
             for (Map.Entry<String, String> zoneDataEntry : additionalZoneData.entrySet()) {
                 if (zoneDataEntry.getKey().equalsIgnoreCase("moduleName")){
-                    currentCustomZoneData.put("zoneName", String.valueOf(prevoiusZoneCount+1)+"_"+moduleName);
+                    currentCustomZoneData.put("zoneName", prevoiusZoneCount + 1 +"_"+moduleName);
                 }else {
                     currentCustomZoneData.put(zoneDataEntry.getKey(), zoneDataEntry.getValue());
                 }
             }
         } catch (Exception e) {
-            System.out.println(e);
+            log.error("e: ", e);
         }
         return currentCustomZoneData;
-    }
-
-
-    public static JSONObject updateUnitPosition(String roomType, JSONObject zoneData) {
-        JSONObject updatedZoneData = null;
-        try {
-            updatedZoneData = zoneData;
-            JSONObject position = (JSONObject) updatedZoneData.get("position");
-
-            Number currentX = (Number) position.get("x");
-            Number currentZ = (Number) position.get("z");
-
-            double[] boundaryLimits = getTargetValues(roomType);
-            double maxX = boundaryLimits[0];
-            double maxZ = boundaryLimits[1];
-            double minX = boundaryLimits[2];
-
-            double newX = currentX.longValue() + 2000;
-            if (newX > (maxX - 500)) {
-                long newZ = currentZ.longValue() + 2000;
-                newX = (minX + 1500);
-                position.put("z", newZ);
-            }
-        } catch (Exception e) {
-            System.out.println("Error updating unit position: " + e.getMessage());
-        }
-        System.out.println("updated transform data "+updatedZoneData);
-        return updatedZoneData;
     }
 
 
@@ -368,7 +278,7 @@ public class Utilities {
         try {
             FileReader wallFileReader = new FileReader(wallFilePath);
             JSONArray wallDataArray = (JSONArray) jsonParser.parse(wallFileReader);
-            JSONObject firstWallObject = (JSONObject) wallDataArray.get(0);
+            JSONObject firstWallObject = (JSONObject) wallDataArray.getFirst();
             double startPointY = ((Number) ((JSONObject) firstWallObject.get("startPoint")).get("y")).doubleValue();
             double endPointX = ((Number) ((JSONObject) firstWallObject.get("endPoint")).get("x")).doubleValue();
             double startPointX = ((Number) ((JSONObject) firstWallObject.get("startPoint")).get("x")).doubleValue();
@@ -441,7 +351,7 @@ public class Utilities {
             yearInWords.append(numberWords.get(digit));
         }
         // Construct final output
-        return days[day] + months[month] + yearInWords.toString();
+        return days[day] + months[month] + yearInWords;
     }
 
     public static String convert(int number) {
@@ -449,8 +359,6 @@ public class Utilities {
                 "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"};
 
         String[] tens = {"", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"};
-
-        final String[] thousands = {"", "Thousand"};
 
         if (number == 0) {
             return "Zero";
@@ -550,16 +458,8 @@ public class Utilities {
             // Get the position bounds and update the Z value
             JSONObject positionBounds = (JSONObject) zoneData.get("position");
             Number currentPositionZ = (Number) positionBounds.get("z");
-            Number currentPositionx = (Number) positionBounds.get("z");
-            JSONObject walls = (JSONObject) wallPayload.get(0);
-            JSONObject firstWall = (JSONObject) walls.get("startPoint");
-            Number startingPointTopCornerY = (Number) firstWall.get("y");
-            Number startingPointTopCornerX = (Number) firstWall.get("x");
             positionBounds.put("z", currentPositionZ.doubleValue());
-           // positionBounds.put("x", startingPointTopCornerX.doubleValue());
-//            positionBounds.put("z", startingPointTopCornerX.doubleValue() - distance);
 
-            // Update the zoneData with the new position
             updatedCustomZone.putAll(zoneData);  // Adding all key-value pairs from zoneData
             updatedCustomZone.put("position", positionBounds);
 
@@ -570,142 +470,54 @@ public class Utilities {
         return updatedCustomZone;
     }
 
-    public static JSONObject updateZonePositionZ(int distance) {
-        String filePath = "payloads/transformUnitEntry.json";
-        JSONParser jsonParser = new JSONParser();
-        JSONObject updatedZoneData = new JSONObject();  // Initialize updatedZoneData
-
-        try {
-            FileReader zoneFileReader = new FileReader(filePath);
-            JSONObject zoneData = (JSONObject) jsonParser.parse(zoneFileReader);
-
-            // Get the position and update the Z value
-            JSONObject position = (JSONObject) zoneData.get("position");
-            Number currentZ = (Number) position.get("z");
-            position.put("z", currentZ.doubleValue()+ distance);
-
-            // Update zoneData with the new position
-            updatedZoneData.putAll(zoneData);  // Adding all key-value pairs from zoneData
-            updatedZoneData.put("position", position);
-
-        } catch (Exception e) {
-            System.out.println("Error while updating zone Z position: " + e);
-        }
-
-        return updatedZoneData;
-    }
-
-
     public static String getWallPathBasedOnRoomType(String roomType) {
         String filePath = "";
         System.out.println(roomType);
-        switch (roomType.toLowerCase()) {
-            case "livingroom":
-                filePath = "payloads/livingRoomWall.json";
-                break;
-            case "kitchen":
-                filePath = "payloads/kitchenWall.json";
-                break;
-            case "bedroom":
-                filePath = "payloads/bedRoomWall.json";
-                break;
-            case "bathroom":
-                filePath = "payloads/bathRoomWall.json";
-                break;
-            case "deckokitchen":
-                filePath = "payloads/DeckoKitchenWall.json";
-                break;
-            case "deckolivingroom":
-                  filePath = "payloads/DeckoLivingRoomWall.json";
-                break;
-            case "deckobedroom":
-                 filePath = "payloads/DeckoBedRoomWall.json";
-                break;
-            case "deckobathroom":
-                filePath = "payloads/DeckoBathRoomWall.json";
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid room type: " + roomType);
-        }
+        filePath = switch (roomType.toLowerCase()) {
+            case "livingroom" -> "payloads/livingRoomWall.json";
+            case "kitchen" -> "payloads/kitchenWall.json";
+            case "bedroom" -> "payloads/bedRoomWall.json";
+            case "bathroom" -> "payloads/bathRoomWall.json";
+            case "deckokitchen" -> "payloads/DeckoKitchenWall.json";
+            case "deckolivingroom" -> "payloads/DeckoLivingRoomWall.json";
+            case "deckobedroom" -> "payloads/DeckoBedRoomWall.json";
+            case "deckobathroom" -> "payloads/DeckoBathRoomWall.json";
+            default -> throw new IllegalArgumentException("Invalid room type: " + roomType);
+        };
 
         return filePath;
     }
 
     public static String getRoomPathBasedOnRoomType(String roomType) {
-        String roomPath = "";
-
-        switch (roomType.toLowerCase()) {
-            case "livingroom":
-                roomPath = "payloads/livingRoom.json";
-                break;
-            case "kitchen":
-                roomPath = "payloads/kitchenRoom.json";
-                break;
-            case "bedroom":
-                roomPath = "payloads/bedRoom.json";
-                break;
-            case "bathroom":
-                roomPath = "payloads/bathRoom.json";
-                break;
-            case "deckokitchen":
-                roomPath = "payloads/DeckoKitchen.json";
-                break;
-            case "deckolivingroom":
-                roomPath = "payloads/DeckoLivingRoom.json";
-                break;
-            case "deckobedroom":
-                roomPath = "payloads/DeckoBedRoom.json";
-                break;
-            case "deckobathroom":
-                roomPath = "payloads/DeckoBathRoom.json";
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid room type: " + roomType);
-        }
+        String roomPath = switch (roomType.toLowerCase()) {
+            case "livingroom" -> "payloads/livingRoom.json";
+            case "kitchen" -> "payloads/kitchenRoom.json";
+            case "bedroom" -> "payloads/bedRoom.json";
+            case "bathroom" -> "payloads/bathRoom.json";
+            case "deckokitchen" -> "payloads/DeckoKitchen.json";
+            case "deckolivingroom" -> "payloads/DeckoLivingRoom.json";
+            case "deckobedroom" -> "payloads/DeckoBedRoom.json";
+            case "deckobathroom" -> "payloads/DeckoBathRoom.json";
+            default -> throw new IllegalArgumentException("Invalid room type: " + roomType);
+        };
 
         return roomPath;
     }
 
     public static String getCustomZoneFilePathBasedOnZoneType(String roomType) {
-        String filePath = "";
-
-        switch (roomType.toLowerCase()) {
-            case "livingroom":
-                filePath = "payloads/livingCustomZone.json";
-                break;
-            case "kitchen":
-                filePath = "payloads/kitchenCustomZone.json";
-                break;
-            case "bedroom":
-                filePath = "payloads/bedRoomCustomZone.json";
-                break;
-            case "bathroom":
-                filePath = "payloads/bathRoomCustomZone.json";
-                break;
-            case "deckokitchen":
-                filePath = "payloads/DeckoKitchenCustomZone.json";
-                break;
-            case "deckolivingroom":
-                 filePath = "payloads/DeckoLivingCustomZone.json";
-                break;
-            case "deckobedroom":
-                 filePath = "payloads/DeckoBedRoomCustomZone.json";
-                break;
-             case "deckobathroom":
-                 filePath ="payloads/DeckoBathRoomCustomZone.json";
-                 break;
-            default:
-                throw new IllegalArgumentException("Invalid zone type: " + roomType);
-        }
+        String filePath = switch (roomType.toLowerCase()) {
+            case "livingroom" -> "payloads/livingCustomZone.json";
+            case "kitchen" -> "payloads/kitchenCustomZone.json";
+            case "bedroom" -> "payloads/bedRoomCustomZone.json";
+            case "bathroom" -> "payloads/bathRoomCustomZone.json";
+            case "deckokitchen" -> "payloads/DeckoKitchenCustomZone.json";
+            case "deckolivingroom" -> "payloads/DeckoLivingCustomZone.json";
+            case "deckobedroom" -> "payloads/DeckoBedRoomCustomZone.json";
+            case "deckobathroom" -> "payloads/DeckoBathRoomCustomZone.json";
+            default -> throw new IllegalArgumentException("Invalid zone type: " + roomType);
+        };
 
         return filePath;
-    }
-
-    public static boolean isNonEmpty(Map<String, String> map, String key) {
-        return map.containsKey(key) && map.get(key) != null && !map.get(key).trim().isEmpty();
-    }
-    public static  String getValue(Map<String, String> map, String key) {
-        return map.containsKey(key) && map.get(key) != "" ? map.get(key) : null;
     }
 
 
@@ -782,7 +594,7 @@ public class Utilities {
                 boolean fileExists = Files.exists(path);
 
                 List<String> lines = fileExists ? Files.readAllLines(path) : new ArrayList<>();
-                List<String> existingHeaders = lines.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(lines.get(0).split(",")));
+                List<String> existingHeaders = lines.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(lines.getFirst().split(",")));
 
                 // If the file does not exist, create it with headers
                 if (!fileExists) {
@@ -863,31 +675,5 @@ public class Utilities {
             workbook.close();
         }
     }
-
-    public void updateProperty(String key, String newValue) {
-        // Define the properties file path
-        String propertiesFilePath = "Configurations/userConfigurations.properties";
-
-        // Load the existing properties
-        Properties properties = new Properties();
-        try (FileInputStream inputStream = new FileInputStream(propertiesFilePath)) {
-            // Load the properties file
-            properties.load(inputStream);
-
-            // Update the property with the new value
-            properties.setProperty(key, newValue);
-
-            // Save the updated properties to the file
-            try (FileOutputStream outputStream = new FileOutputStream(propertiesFilePath)) {
-                properties.store(outputStream, "Updated property " + key);
-            }
-
-            System.out.println("Property updated successfully!");
-        } catch (IOException e) {
-            e.printStackTrace();
-            System.out.println("Error occurred while updating the properties file.");
-        }
-    }
-
 
 }
