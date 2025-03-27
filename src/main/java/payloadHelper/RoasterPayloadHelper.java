@@ -14,7 +14,7 @@ public class RoasterPayloadHelper {
 
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
-        body.put("name", "TestHl_"+convertDateToStringFormat() +convert(count));
+        body.put("name", "TestHl_"+convertDateToStringFormat() +count);
         body.put("email", email);
         body.put("mobile", Utilities.getValidPhoneNumber());
         body.put("city", testData.get("city"));
@@ -55,7 +55,7 @@ public class RoasterPayloadHelper {
         body.put("lose_furniture", "No");
         body.put("hds", "0");
         body.put("budget_range", "1.5L - 4L");
-        body.put("postal_code", testData.get("pincode2"));
+        body.put("postal_code", testData.get("pincode"));
         return body;
     }
 
@@ -83,18 +83,18 @@ public class RoasterPayloadHelper {
         dataMap.put("userID", userId);
         dataMap.put("logged_in_user_id", logged_in_user_id);
         dataMap.put("customer_address", testData.get("customer_address"));
-        dataMap.put("google_address", testData.get("google_address"));
+        dataMap.put("google_address", testData.get("customer_address"));
         dataMap.put("latitude", testData.get("latitude"));
         dataMap.put("longitude", testData.get("longitude"));
-        dataMap.put("address", testData.get("address"));
+        dataMap.put("address", testData.get("customer_address"));
         dataMap.put("name", testData.get("project_name"));
         dataMap.put("project_unique_id", Utilities.generateRandomString(15));
         dataMap.put("location_type", "Site Visit");
         dataMap.put("city_id", testData.get("city"));
         dataMap.put("ins_city_id", testData.get("city"));
-        dataMap.put("ins_city", testData.get("ins_city"));
-        dataMap.put("user_ins_city", testData.get("user_ins_city"));
-        dataMap.put("pincode2", testData.get("pincode2"));
+        dataMap.put("ins_city", testData.get("property_city"));
+        dataMap.put("user_ins_city", testData.get("property_city"));
+        dataMap.put("pincode2", testData.get("pincode"));
         dataMap.put("insShowroom", testData.get("appointment_venue"));
         dataMap.put("project_name", testData.get("project_name"));
         dataMap.put("flat_house_no", 11);
