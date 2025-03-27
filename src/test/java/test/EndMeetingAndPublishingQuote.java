@@ -9,26 +9,20 @@ import java.util.Map;
 
 
 public class EndMeetingAndPublishingQuote extends TestConfig {
+    DesignerFeedBackService designerFeedBackService = new DesignerFeedBackService();
+    RoasterService roasterService = new RoasterService();
 
     @Test
-    public void EndMeetingAndPublishingQuote() throws InterruptedException {
-        Thread.sleep(12000);
-        Map<String, Object> customerDetails  =spaceCraftBackEndService.getCustomerDetailsViaProjectId(projectID, token);
+    public void meetingEndAndPublishingQuote() throws InterruptedException {
 
-        String userId = (String) customerDetails.get("userId");
-        String dp_email = (String) customerDetails.get("email");
-        String customerId = (String) customerDetails.get("customerId");
-        RoasterService roasterService = new RoasterService();
-        DesignerFeedBackService designerFeedBackService = new DesignerFeedBackService();
-        // Update designer feedback
-        designerFeedBackService.updateDesignerFeedBack(userId, dp_email);
-        // End the meeting
-        spaceCraftBackEndService.endMeeting(projectID, token);
-        // Send first meeting email
+        Thread.sleep(5000);
+        System.out.println(projectID);
+
+        designerFeedBackService.updateDesignerFeedBack(userId, dpEmail);
+        scBackendService.endMeeting(projectID, token);
         roasterService.sendFirstMeetingEmail(customerId);
-
-        // Create a new version of the quote
-        spaceCraftBackEndService.getPrice(projectID);
+        scBackendService.getPrice(projectID);
         roasterService.sendCreateVersionRequest(projectID, token);
+
     }
 }

@@ -1,4 +1,4 @@
-package utility;
+package utils;
 
 import org.apache.commons.mail.*;
 import org.slf4j.Logger;
@@ -6,12 +6,12 @@ import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.util.*;
-import static utility.PropertiesReader.*;
+import static utils.PropertiesReader.*;
 
 /**
  * Utility class for sending emails using Gmail's SMTP server.
  * Supports sending basic emails, emails with single or multiple attachments,
- * and utility methods to work with files in a directory.
+ * and utils methods to work with files in a directory.
  */
 public class EmailUtilities {
 

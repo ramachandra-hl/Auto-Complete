@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="Sample Test Suite" verbose="1" >
-<test name="Sample Test">
+<test name="Creating Lead From Roster">
     <classes>
-        <class name="test.RosterTest"/>
-        <class name="test.RoomConfigurationWithModuleAddition"/>
-        <class name="test.EndMeetingAndPublishingQuote"/>
+        <class name="test.CreateMultipleLeadsFromTheRoster"/>
     </classes>
 </test>
 </suite>

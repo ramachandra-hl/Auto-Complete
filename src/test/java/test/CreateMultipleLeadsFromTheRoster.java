@@ -5,8 +5,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.annotations.Test;
 import services.RoasterService;
-import utility.PropertiesReader;
-import utility.Utilities;
+import utils.PropertiesReader;
+import utils.Utilities;
+
 import java.util.Map;
 
 public class CreateMultipleLeadsFromTheRoster extends BaseClass {
@@ -16,10 +17,10 @@ public class CreateMultipleLeadsFromTheRoster extends BaseClass {
     public void testCreateMultipleLeads() {
         RoasterService roasterService = new RoasterService();
         Utilities utilities = new Utilities();
-        int leadCount = PropertiesReader.leadCount; // Fetch lead count at runtime
+        int leadCount = PropertiesReader.leadCount;
 
-        String[] headers = {"S.no", "customer_Id", "projectID", "roasterUrl"};
-        String filePath = "reports/RosterReports/roasterLeads_" + Utilities.getTodayDate() + ".csv";
+        String[] headers = {"S.no", "customer_Id", "projectID"};
+        String filePath = "reports/LeadCreationReports/roasterLeads_" + Utilities.getTodayDate() + ".csv";
         utilities.createCSVReport(headers, filePath);
 
         logger.info("Starting the creation of {} leads...", leadCount);
@@ -27,8 +28,9 @@ public class CreateMultipleLeadsFromTheRoster extends BaseClass {
         for (int i = 1; i <= leadCount; i++) {
             try {
                 Map<String, String> projectDetails = roasterService.createProject(i);
+
                 if (projectDetails != null && projectDetails.containsKey("customerId") && projectDetails.containsKey("projectId")) {
-                    String[] resultData = {String.valueOf(i), projectDetails.get("customerId"), projectDetails.get("projectId"), projectDetails.get("roasterUrl")};
+                    String[] resultData = {String.valueOf(i), projectDetails.get("customerId"), projectDetails.get("projectId")};
                     utilities.appendTestResults(resultData, filePath);
                     logger.info("Lead {} created successfully: {}", i, projectDetails);
                 } else {

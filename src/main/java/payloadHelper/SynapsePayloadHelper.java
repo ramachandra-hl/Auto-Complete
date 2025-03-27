@@ -1,6 +1,6 @@
 package payloadHelper;
 
-import static utility.PropertiesReader.*;
+import static utils.PropertiesReader.*;
 
 import java.util.List;
 import java.util.Map;

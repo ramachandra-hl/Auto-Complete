@@ -1,16 +1,17 @@
 package payloadHelper;
-import utility.Utilities;
+import utils.Utilities;
 
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
-import static utility.PropertiesReader.*;
-import static utility.Utilities.*;
+import static utils.PropertiesReader.*;
+import static utils.Utilities.*;
 
 public class RoasterPayloadHelper {
 
     public  Map<String, Object> getCustomerAndPropertyDetailsPayload(String email, int count, Map<String, Object> testData) {
+
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
         body.put("name", "TestHl_"+convertDateToStringFormat() +convert(count));
@@ -159,7 +160,7 @@ public class RoasterPayloadHelper {
         formData.put("deposit_date", Utilities.getTodayDate());
         formData.put("ref_number", "123456789");
         formData.put("service_type", "1");
-        File file = new File("Configurations/CityData/HomeLane_Luxe_Ack_Slip_773_isLuxe=1.pdf");
+        File file = new File("Configurations/PaymentSlips/HomeLane_Luxe_Ack_Slip_773_isLuxe=1.pdf");
         formData.put("file_upload", file);
         return formData;
     }

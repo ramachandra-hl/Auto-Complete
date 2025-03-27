@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 import static configurator.ApiService.*;
-import static utility.PropertiesReader.*;
+import static utils.PropertiesReader.*;
 
 public class SynapseService {
     private static final Logger log = LoggerFactory.getLogger(SynapseService.class);
@@ -124,7 +124,6 @@ public class SynapseService {
      */
     public Map<String, String> getModuleDimension(String moduleId) {
         log.info("Fetching module dimensions for moduleId: {}", moduleId);
-        // Make a GET request to retrieve the module data
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId);
        String midWidth;
        int minWidth = Integer.parseInt(res.jsonPath().getString("minWidth"));
@@ -220,35 +219,48 @@ public class SynapseService {
     }
 
 
-    public   Map<String, String> getCategoryDetails(String moduleId){
-      Response response = invokeGetRequest(synapseUrl+"/category/module/"+moduleId);
-      Map<String, String> categoryDetails =  new HashMap<>();
-      Assert.assertEquals(200, response.getStatusCode());
+    public Map<String, String> getCategoryDetails(String moduleId) {
+        Response response = invokeGetRequest(synapseUrl + "/category/module/" + moduleId);
+        Map<String, String> categoryDetails = new HashMap<>();
+        Assert.assertEquals(200, response.getStatusCode());
+
         String categoryId = response.jsonPath().getString("[0].categoryId");
         String categoryName = response.jsonPath().getString("[0].categoryName");
         String subCategoryId = response.jsonPath().getString("[0].subCategoryId");
         String subCategoryName = response.jsonPath().getString("[0].subCategoryName");
+
         categoryDetails.put("categoryId", categoryId);
         categoryDetails.put("categoryName", categoryName);
         categoryDetails.put("subCategoryId", subCategoryId);
         categoryDetails.put("subCategoryName", subCategoryName);
+
         List<String> roomTypes = response.jsonPath().getList("[0].roomTypes");
-        String roomType = null;
-        for (String room : roomTypes){
-            if (room.equalsIgnoreCase("LIVINGROOM_ELEMENTAL")){
-              roomType = "DeckoLivingRoom";
-            }
-          else if (room.equalsIgnoreCase("LIVINGROOM") ){
-                roomType = "Livingroom";
+
+        // Pick the first available room type from the list
+        for (String room : roomTypes) {
+            String mappedRoomType = ROOM_TYPE_MAPPING.get(room);
+            if (mappedRoomType != null) {
+                categoryDetails.put("roomType", mappedRoomType);
+                break;  // Stop after the first match
             }
         }
-        if (roomType != null){
-            categoryDetails.put("roomType", roomType);
-        }else{
-            categoryDetails.put("roomType", roomTypes.get(0).toLowerCase());
-        }
+
         return categoryDetails;
     }
+
+    // Room type mapping stored statically for better performance
+    private static final Map<String, String> ROOM_TYPE_MAPPING = new HashMap<>();
+    static {
+        ROOM_TYPE_MAPPING.put("BEDROOM", "Bedroom");
+        ROOM_TYPE_MAPPING.put("BEDROOM_ELEMENTAL", "Deckobedroom");
+        ROOM_TYPE_MAPPING.put("LIVINGROOM", "Livingroom");
+        ROOM_TYPE_MAPPING.put("LIVINGROOM_ELEMENTAL", "Deckolivingroom");
+        ROOM_TYPE_MAPPING.put("KITCHEN", "Kitchen");
+        ROOM_TYPE_MAPPING.put("KITCHEN_ELEMENTAL", "Deckokitchen");
+        ROOM_TYPE_MAPPING.put("BATHROOM", "Bathroom");
+        ROOM_TYPE_MAPPING.put("BATHROOM_ELEMENTAL", "Deckobathroom");
+    }
+
 
     public Map<String, String> getInternalDetails(String internalModuleId){
         Map<String, String> internalDetails = new HashMap<>();

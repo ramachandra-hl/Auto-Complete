@@ -4,14 +4,14 @@ import configurator.TestConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.annotations.Test;
-import utility.EmailUtilities;
-import utility.PropertiesReader;
+import utils.EmailUtilities;
+import utils.PropertiesReader;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import static utility.PropertiesReader.*;
+import static utils.PropertiesReader.*;
 
 public class SentEmail extends TestConfig {
     private static final Logger logger = LoggerFactory.getLogger(SentEmail.class);

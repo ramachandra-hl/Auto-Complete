@@ -1,4 +1,4 @@
-package utility;
+package utils;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
@@ -26,7 +26,7 @@ import java.util.*;
 import static io.restassured.RestAssured.given;
 
 /**
- * A utility class that provides common functions for handling random numbers, phone number validation,
+ * A utils class that provides common functions for handling random numbers, phone number validation,
  * date manipulations, UUID generation, JSON file operations, and updates.
  */
 public class Utilities {

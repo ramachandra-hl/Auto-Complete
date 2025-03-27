@@ -1,4 +1,4 @@
-package utility;
+package utils;
 
 import io.restassured.response.Response;
 import org.json.simple.JSONArray;

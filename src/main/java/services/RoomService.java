@@ -6,7 +6,7 @@ import org.json.simple.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
-import utility.Utilities;
+import utils.Utilities;
 
 import java.util.HashMap;
 import java.util.List;
@@ -15,9 +15,9 @@ import java.util.Set;
 
 import static configurator.ApiService.*;
 
-import static utility.PropertiesReader.baseURl;
-import static utility.PropertiesReader.modulesInRoom;
-import static utility.Utilities.*;
+import static utils.PropertiesReader.baseURl;
+import static utils.PropertiesReader.modulesInRoom;
+import static utils.Utilities.*;
 
 
 /**
@@ -25,6 +25,7 @@ import static utility.Utilities.*;
  * This includes operations for retrieving project details, creating and deleting rooms and walls.
  */
 public class RoomService  {
+    Map<String, String> listOfRooms = new HashMap<>();
     protected final static Logger log = LoggerFactory.getLogger(RoomService.class);
     Response response;
 
@@ -83,7 +84,7 @@ public class RoomService  {
 
     public Response createRoom(String projectId, String floorId, Map<String, String> token, String fileName) {
         log.info("Creating room for project ID: {} and floor ID: {} using file: {}", projectId, floorId, fileName);
-         Response Roomresponse = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", fileName, token);
+        Response Roomresponse = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", fileName, token);
         Assert.assertEquals(200, Roomresponse.statusCode(), Roomresponse.asPrettyString());
         log.info("Room created successfully.");
         return Roomresponse;
@@ -224,10 +225,10 @@ public class RoomService  {
         String roomId = null ;
         String roomName = roomPayload.get("name").toString();
         String customzonePath = getCustomZoneFilePathBasedOnZoneType(roomType);
-        Map<String, String> listOfRooms = new HashMap<>();
+
         Map<String, Object> res = new HashMap<>();
 
-      JSONObject  customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
+        JSONObject  customZoneData = Utilities.updatePositionInCustomZone(customzonePath, zoneData);
         // Creating wall
 
         Response wallResponse = createWall(projectID, floorID, token, wallPayLoad);
@@ -253,13 +254,13 @@ public class RoomService  {
         }
 
         if (roomFound) {
-          log.info("Room created successfully with ID: " + roomId);
+            log.info("Room created successfully with ID: " + roomId);
             listOfRooms.put(roomType, roomId);
             res.put("customZone", customZoneData);
             res.put("listOfRooms", listOfRooms);
             return res;
         } else {
-           log.error("Room ID should not be null for room type: " + roomType);
+            log.error("Room ID should not be null for room type: " + roomType);
         }
         return res;
     }
@@ -273,7 +274,7 @@ public class RoomService  {
         String roomId = null;
         Map<String, Object> res = new HashMap<>();
 
-       JSONObject customZoneData = Utilities.updatePositionInCustomZone(zonePayload, zoneData);
+        JSONObject customZoneData = Utilities.updatePositionInCustomZone(zonePayload, zoneData);
 
         // Creating wall
         log.info("Creating wall for projectID: " + projectID + ", floorID: " + floorID);
@@ -287,7 +288,7 @@ public class RoomService  {
 
         // Creating room
         log.info("Creating room for projectID: " + projectID + ", floorID: " + floorID);
-      Response  roomRes = createRoom(projectID, floorID, token, roomPayload);
+        Response  roomRes = createRoom(projectID, floorID, token, roomPayload);
         List<Map<String, Object>> rooms = roomRes.jsonPath().getList("rooms");
         boolean roomFound = false;
         for (Map<String, Object> room : rooms) {

@@ -1,14 +1,14 @@
 package test;
 
-import PoJoModels.ModuleInputData;
+import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.json.simple.parser.ParseException;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import utility.ReadDataFromCSV;
-import utility.Utilities;
+import utils.ReadDataFromCSV;
+import utils.Utilities;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -22,7 +22,7 @@ public class ApplyShutterBasedOnFamily extends RoomModuleHandler {
     @Test(dataProvider = "DetailsList")
     void applyShutterForMultipleRoomTypes(Map<String, String> roomDetailsMap) throws IOException, ParseException, InterruptedException {
         // Create POJO from map
-        ModuleInputData moduleData = new ModuleInputData(roomDetailsMap);
+        ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         Utilities utilities = new Utilities();
 
         String[] headers = {"S.no", "ModuleName", "moduleId", "shutterName", "shutterCoreCode", "shutterFinishCode", "colourId", "status"};
@@ -30,16 +30,21 @@ public class ApplyShutterBasedOnFamily extends RoomModuleHandler {
         utilities.createCSVReport(headers, reportFilePath);
 
         // Room parameters
-        roomConfigurationParams.put("roomType", moduleData.getRoomType());
-        roomConfigurationParams.put("name", moduleData.getRoomName());
+        String roomTypeFromInput = moduleInputData.getRoomType();
+        String roomType = (roomTypeFromInput != null)
+                ? roomTypeFromInput.substring(0, 1).toUpperCase() + roomTypeFromInput.substring(1).toLowerCase()
+                : null;
+
+        roomConfigurationParams.put("roomType", roomType);
+        roomConfigurationParams.put("name", moduleInputData.getRoomName());
 
         // Fetch category details using moduleId
-        Map<String, String> categoryInfo = synapseService.getCategoryDetails(moduleData.getModuleId());
+        Map<String, String> categoryInfo = synapseService.getCategoryDetails(moduleInputData.getModuleId());
         String categoryId = categoryInfo.get("categoryId");
         String subCategoryId = categoryInfo.get("subCategoryId");
 
         // If roomType is null, assign the default roomType from category details
-        String roomType = moduleData.getRoomType();
+
         if (roomType == null) {
             roomType = categoryInfo.get("roomType");
         }
@@ -50,13 +55,13 @@ public class ApplyShutterBasedOnFamily extends RoomModuleHandler {
         zoneInfo.put("subCategoryId", subCategoryId);
         zoneInfo.put("categoryName", categoryInfo.get("categoryName"));
         zoneInfo.put("subCategoryName", categoryInfo.get("subCategoryName"));
-        zoneInfo.put("moduleName", moduleData.getModuleName());
+        zoneInfo.put("moduleName", moduleInputData.getModuleName());
 
         // Handle Room and Module Creation
-        handleRoomAndModule(roomType, zoneInfo, moduleData.getModuleId(), moduleData.getWidth(), moduleData.getDepth(), moduleData.getHeight());
+        handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
 
         // Get Zone Data and Process Shutters
-        Response getZoneDataRes = synapseService.getZoneData(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleData.getModuleId());
+        Response getZoneDataRes = synapseService.getZoneData(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleInputData.getModuleId());
         List<Map<String, String>> shutterGaphqils = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").get(0);
         List<String> coreNames = new ArrayList<>();
         int count = 0;
@@ -92,12 +97,12 @@ public class ApplyShutterBasedOnFamily extends RoomModuleHandler {
                 Response applyShutterMaterialResponse = moduleService.applyShutterMaterial(projectID, floorID, currentRoomId, currentZoneId, shutterMap, shutterObjectId, token);
 
                 // Validate Response and Log Results
-                Assert.assertEquals(applyShutterMaterialResponse.getStatusCode(), 200, "Failed to apply shutter material for module: " + moduleData.getModuleName());
-                String[] resultData = {String.valueOf(count), moduleData.getModuleName(), moduleData.getModuleId(), shutter.get("shutterCoreCode"), shutterCoreName, shutter.get("shutterFinishCode"), String.valueOf(applyShutterMaterialResponse.getStatusCode())};
+                Assert.assertEquals(applyShutterMaterialResponse.getStatusCode(), 200, "Failed to apply shutter material for module: " + moduleInputData.getModuleName());
+                String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), shutter.get("shutterCoreCode"), shutterCoreName, shutter.get("shutterFinishCode"), String.valueOf(applyShutterMaterialResponse.getStatusCode())};
                 utilities.appendTestResults(resultData, reportFilePath);
 
                 // Handle Room and Module Again
-                handleRoomAndModule(roomType, zoneInfo, moduleData.getModuleId(), moduleData.getWidth(), moduleData.getDepth(), moduleData.getHeight());
+                handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
             }
         }
     }

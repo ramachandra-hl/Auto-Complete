@@ -23,8 +23,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static utility.PropertiesReader.projectID;
-import static utility.PropertiesReader.TwoddRequired;
+import static utils.PropertiesReader.projectID;
+import static utils.PropertiesReader.TwoddRequired;
 
 public class InitializeSpaceCraft extends UIBaseClass {
     public String floorPlannerUrl;

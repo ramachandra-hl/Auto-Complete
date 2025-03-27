@@ -1,4 +1,4 @@
-package utility;
+package utils;
 
 import configurator.BaseClass;
 import java.util.Map;
