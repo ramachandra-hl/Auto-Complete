@@ -20,11 +20,9 @@ public class RoasterService extends BaseClass {
 
     RoasterPayloadHelper rosterPayloadHelper = new RoasterPayloadHelper();
     static Map<String, String>cookiesData =  getCookieData(dp_email,dp_password);
-    Map<String, String> financeCookieData = getCookieData(finance_dp, finance_Password);
+         Map<String, String> financeCookieData ;
     static String token = cookiesData.get("django_access_token");
-    // Returns the common headers to be used for making requests.
     public static Map<String, String> commonHeaders() {
-        // Initialize a map to hold the headers.
         Map<String, String> headers = new HashMap<>();
         headers.put("accept-language", "en-US,en;q=0.9");
         headers.put("authorization", "Bearer " + token);
@@ -39,6 +37,7 @@ public class RoasterService extends BaseClass {
         String customerId = customerDetails.get("customerId");
         String env = (String) testData.get("customerType");
         if (env.equals("LUXE")) {
+            financeCookieData = getCookieData(finance_dp, finance_Password);
             convertHLtoLUXE(userId, customerId);
             String pd_id = paymentForConvertHLtoLUXE(userId);
             markDeposited(pd_id);
@@ -47,39 +46,28 @@ public class RoasterService extends BaseClass {
         return customerDetails;
     }
 
-    // This method creates a new lead by calling several helper methods.
     public Map<String, String> doCreateProLead(String email, int count) throws InterruptedException {
-        // Initialize a map to store user data.
         Map<String, String> userData = new HashMap<>();
 
-        // Generate customer details and store them in a map.
-        Map<String, String> customerDetails = leadGen(email, count);
 
-        // Extract userId from customer details.
+        Map<String, String> customerDetails = leadGen(email, count);
         String userId = customerDetails.get("userId");
 
         String hashedEmail =  getUserData(userId);
         updateAddress(userId);
-        //   Generate project details and store them in the userData map.
         Map<String, String> projectDetails = updateCustomerDetails(userId, hashedEmail);
         verifyOTP(userId);
         updateCheckInStatus(userId);
-        String ScUrl =   lauchProject(projectDetails.get("project_id"));
-        // Populate userData with project and customer details.
         userData.put("projectId", projectDetails.get("project_id"));
         userData.put("floorId", projectDetails.get("floor_id"));
         userData.put("userId", userId);
         userData.put("customerId", customerDetails.get("customerId"));
         userData.put("email", email);
-        userData.put("ScUrl", ScUrl);
-        userData.put("roasterUrl", roasterBaseUrl+"/v2/customerDetails/"+userId);
 
-        // Return the user data.
         return userData;
     }
 
     public Map<String, String> leadGen(String email, int count)  {
-        // Save the initial lead data and retrieve the SFLeadId.
         Map<String, String> customerDetails = setCustomerAndPropertyDetails(email, count);
         String id = customerDetails.get("SFLeadId");
         String userId = setRequirements(id);
@@ -90,25 +78,19 @@ public class RoasterService extends BaseClass {
         return customerDetails;
     }
 
-    // This method saves the first set of lead details.
     public Map<String, String> setCustomerAndPropertyDetails(String email, int count) {
         log.log(Level.INFO, "Submitting customer-details-form");
-        // Invoke the POST request to save the lead and check the response.
         Response res = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/apis/leads/save_lead_new", rosterPayloadHelper.getCustomerAndPropertyDetailsPayload(email,count,testData), commonHeaders(),cookiesData);
         Assert.assertEquals(200, res.getStatusCode(), res.asPrettyString());
-
-        // Extract the SFLeadId and customerId from the response and return as a map.
         Map<String, String> customerDetails = new HashMap<>();
         String SFLeadId = res.jsonPath().getString("data.sf_lead_id");
         String customerId = res.jsonPath().getString("data.customer_id");
         customerDetails.put("SFLeadId", SFLeadId);
         customerDetails.put("customerId", customerId);
 
-        // Return the customer details.
         return customerDetails;
     }
 
-    // This method saves the property details for a lead.
     public String setRequirements(String SFLeadId) {
         log.log(Level.INFO, "Submitting property-details-form");
         Response res = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/apis/leads/save_lead_new", rosterPayloadHelper.getPropertyRequirementsPayload(SFLeadId,testData), commonHeaders(),cookiesData);
@@ -116,14 +98,12 @@ public class RoasterService extends BaseClass {
         return res.jsonPath().get("data.user_id");
     }
 
-    // This method saves the timeline details for a lead.
     public void setTimelineDetails(String SFLeadId) {
         log.log(Level.INFO, "Submitting timelines-form");
         response = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/apis/leads/save_lead_new", rosterPayloadHelper.getTimelineDetailsPayload(SFLeadId), commonHeaders(),cookiesData);
         Assert.assertEquals(200, response.getStatusCode(), response.asPrettyString());
     }
 
-    // This method saves the appointment details for a lead.
     public void setAppointmentDetails(String SFLeadId) {
         log.log(Level.INFO, "Submitting appointment-form");
         response = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/apis/leads/save_lead_new", rosterPayloadHelper.getAppointmentDetailsPayload(SFLeadId,appointment_venue), commonHeaders(),cookiesData);

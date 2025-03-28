@@ -11,28 +11,16 @@ import static utils.PropertiesReader.*;
 import static utils.PropertiesReader.projectID;
 
 public class UrlService {
-
-    // Logger setup
     protected final static Logger logger = LoggerFactory.getLogger(UrlService.class);
 
-    /**
-     * Sends a POST request to the /security/testUrl endpoint and logs the response.
-     *
-     * @return The response body as a String.
-     */
     public String getUrlSpaceCraft() {
-        // Build the full URL by concatenating the base URL and endpoint
         String url = baseURl + "/security/testUrl";
 
-        // Set up the cookies and payload (empty cookies and projectID in the payload)
         Map<String, String> cookiesMap = new HashMap<>();
         Map<String, String> payload = new HashMap<>();
         payload.put("projectId", projectID);
 
-        // Send the POST request with cookies and the payload
         Response response = invokePostRequestWithCookies(url, payload, cookiesMap);
-
-        // Check if the response status code is 200 (OK), if not throw an exception
         if (response.statusCode() != 200) {
             logger.error("Failed to initialize: {}", response.asString());
             throw new RuntimeException("Failed to initialize: " + response.asString());
@@ -41,19 +29,9 @@ public class UrlService {
         return response.asPrettyString();
     }
 
-    /**
-     * Extracts the SpaceCraft token from the URL response.
-     *
-     * @return The token extracted from the URL.
-     */
     public String getSpaceCraftToken() {
-        // Get the URL from the getUrlSpaceCraft() method
         String url = getUrlSpaceCraft();
-
-        // Split the URL by "/" and extract the last part (the token)
         String[] parts = url.split("/");
-
-        // Return the extracted token
         return parts[parts.length - 1];
     }
 }

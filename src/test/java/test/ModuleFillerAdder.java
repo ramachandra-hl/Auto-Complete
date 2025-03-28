@@ -19,9 +19,7 @@ public class ModuleFillerAdder extends RoomModuleHandler {
 
     @Test(dataProvider = "RoomDetailsDataProvider")
     void fillerAddition(Map<String, String> roomDetails)  {
-        // Create POJO from map
         ModuleInputData moduleInputData = new ModuleInputData(roomDetails);
-        // Room parameters
         String roomTypeFromInput = moduleInputData.getRoomType();
         String roomType = (roomTypeFromInput != null)
                 ? roomTypeFromInput.substring(0, 1).toUpperCase() + roomTypeFromInput.substring(1).toLowerCase()
@@ -30,18 +28,14 @@ public class ModuleFillerAdder extends RoomModuleHandler {
         roomConfigurationParams.put("roomType", roomType);
         roomConfigurationParams.put("name", moduleInputData.getRoomName());
 
-        // Fetch category details using moduleId
         Map<String, String> categoryInfo = synapseService.getCategoryDetails(moduleInputData.getModuleId());
         String categoryId = categoryInfo.get("categoryId");
         String subCategoryId = categoryInfo.get("subCategoryId");
-
-        // If roomType is null, assign the default roomType from category details
 
         if (roomType == null) {
             roomType = categoryInfo.get("roomType");
         }
 
-        // Create Zone Info Map
         Map<String, String> zoneInfo = new HashMap<>();
         zoneInfo.put("categoryId", categoryId);
         zoneInfo.put("subCategoryId", subCategoryId);

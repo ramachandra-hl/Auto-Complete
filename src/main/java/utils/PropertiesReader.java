@@ -43,11 +43,8 @@ public class PropertiesReader extends BaseClass {
     public static Map<String, Object> environments = (Map<String, Object>) testData.get("projectEnvironments");
     public static Map<String, Object> login_Credential = (Map<String, Object>) testData.get("login_Credential");
     public static Map<String, String> preprod = getSubMap(environments, "Preprod");
-    /**
-     * Initializes environment-specific variables dynamically.
-     *
-     * @param env The target environment (e.g., "prod", "preProd").
-     */
+
+
     private static void initializeEnvironment(String env) {
         Map<String, String> envData = getSubMap(environments, env);
         Map<String, String> loginData = getSubMap(login_Credential, env);
@@ -68,7 +65,6 @@ public class PropertiesReader extends BaseClass {
         appointment_venue = String.valueOf(testData.getOrDefault(env + "Appointment_venue", ""));
     }
 
-    // Static block to initialize the environment configuration
     static {
         if (environment != null && !environment.isEmpty()) {
             initializeEnvironment(environment);

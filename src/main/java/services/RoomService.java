@@ -19,23 +19,10 @@ import static utils.PropertiesReader.baseURl;
 import static utils.PropertiesReader.modulesInRoom;
 import static utils.Utilities.*;
 
-
-/**
- * RoomService provides an API to manage project details, rooms, and walls.
- * This includes operations for retrieving project details, creating and deleting rooms and walls.
- */
 public class RoomService  {
     Map<String, String> listOfRooms = new HashMap<>();
     protected final static Logger log = LoggerFactory.getLogger(RoomService.class);
     Response response;
-
-    /**
-     * Retrieves the details of a project based on the provided project ID.
-     *
-     * @param projectId The project ID for which details are being fetched.
-     * @param token A map containing authentication tokens for the request.
-     * @return The response containing project details.
-     */
 
     public Response getProjectDetails(String projectId, Map<String, String> token) {
         log.info("Fetching project details for project ID: {}", projectId);
@@ -45,33 +32,12 @@ public class RoomService  {
         return response;
 
     }
-
-    /**
-     * Creates a wall for a specific project and floor using a provided JSON array as payload.
-     *
-     * @param projectId The project ID in which the wall will be created.
-     * @param floorId   The floor ID where the wall will be added.
-     * @param token     A map containing authentication tokens for the request.
-     * @param data      The wall data as a JSONArray.
-     */
-
     public void createWall(String projectId, String floorId, Map<String, String> token, JSONArray data) {
         log.info("Creating wall for project ID: {} and floor ID: {} with provided data.", projectId, floorId);
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", data, token);
         Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
         log.info("Wall created successfully.");
     }
-
-
-    /**
-     * Creates a room for a specific project and floor using a provided JSON object as payload.
-     *
-     * @param projectId The project ID in which the room will be created.
-     * @param floorId The floor ID where the room will be added.
-     * @param token Authentication token for authorization.
-     * @param data The room data as a JSONObject.
-     * @return The response containing the room creation status.
-     */
 
     public Response createRoom(String projectId, String floorId, Map<String, String> token, JSONObject data) {
         log.info("Creating room for project ID: {} and floor ID: {} with provided data.", projectId, floorId);
@@ -81,16 +47,6 @@ public class RoomService  {
         return response;
     }
 
-    /**
-     * Deletes a specific room from a project and floor based on the provided room ID.
-     *
-     * @param projectId The project ID from which the room will be deleted.
-     * @param floorId The floor ID from which the room will be deleted.
-     * @param roomId The ID of the room to be deleted.
-     * @param token Authentication token for authorization.
-     * @return The response containing the room deletion status.
-     */
-
     public Response deleteRoom(String projectId, String floorId, String roomId, Map<String, String> token) {
         log.info("Deleting room with ID: {} from project ID: {} and floor ID: {}", roomId, projectId, floorId);
         response = invokeDeleteRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId, token);
@@ -99,16 +55,6 @@ public class RoomService  {
         return response;
     }
 
-    /**
-     * Deletes walls from a specific project and floor using the provided payload.
-     *
-     * @param projectId The project ID from which the walls will be deleted.
-     * @param floorId The floor ID from which the walls will be deleted.
-     * @param payload The list of wall IDs to be deleted.
-     * @param token Authentication token for authorization.
-     * @return The response containing the wall deletion status.
-     */
-
     public Response deleteWall(String projectId, String floorId, JSONArray payload, Map<String, String> token) {
         log.info("Deleting walls for project ID: {} and floor ID: {}", projectId, floorId);
         response = invokeDeleteRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", payload, token);
@@ -116,16 +62,6 @@ public class RoomService  {
         log.info("Walls deleted successfully.");
         return response;
     }
-
-    /**
-     * Deletes all rooms and walls from a project and floor.
-     * This method retrieves the project details, extracts the room and wall IDs, and then deletes them.
-     *
-     * @param projectId The project ID from which rooms and walls will be deleted.
-     * @param floorId The floor ID from which rooms and walls will be deleted.
-     * @param headers The headers for the request, including the authentication token.
-     * @return The response containing the status of room and wall deletion.
-     */
 
     public Response deleteAllRoomsAndWalls(String projectId, String floorId, Map<String, String> headers) {
 

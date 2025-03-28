@@ -116,33 +116,26 @@ public class ApiService {
 
 
     public static Response invokePostRequestWithMultiPart(String url, Map<String, Object> formData, Map<String, String> headers,Map<String, String> cookieData) {
-        // Create a RestAssured request
         var request = RestAssured.given().headers(headers).cookies(cookieData).contentType(ContentType.MULTIPART);
 
-        // Iterate through the form data map
         for (Map.Entry<String, Object> entry : formData.entrySet()) {
             String key = entry.getKey();
             Object value = entry.getValue();
 
-            // If the value is a File (for file uploads), use multiPart for file
+
             switch (value) {
                 case File file -> request.multiPart(key, file);
                 case String s ->
-                    // If the value is a String, use multiPart for regular form fields
                         request.multiPart(key, s);
                 case Integer ignored ->
-                    // If the value is an Integer, convert to String and use multiPart
                         request.multiPart(key, value.toString());
                 case null, default ->
-                    // If it's some other type, just convert it to a String and send it
                 {
                     assert value != null;
                     request.multiPart(key, value.toString());
                 }
             }
         }
-
-        // Send the POST request and return the response
         return request.post(url);
     }
     public static Response invokePostRequest(String url, String payload) {

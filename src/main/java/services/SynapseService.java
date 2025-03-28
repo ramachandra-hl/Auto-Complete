@@ -16,13 +16,7 @@ import static utils.PropertiesReader.*;
 public class SynapseService {
     private static final Logger log = LoggerFactory.getLogger(SynapseService.class);
     SynapsePayloadHelper synapsePayloadHelper = new SynapsePayloadHelper();
-    /**
-     * Fetches material color details for a given material type, city, and material ID.
-     *
-     * @param materialType The type of the material.
-     * @param materialId The ID of the material.
-     * @return The response from the GraphQL API with the material color details.
-     */
+
     public  Response getMaterialColor(String materialType, String materialId) {
      log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, cityId, materialId);
         // Send the POST request to fetch the material color data
@@ -34,16 +28,6 @@ public class SynapseService {
         return response;
     }
 
-    /**
-     * Fetches internal details based on module, dimension, section, category, and subcategory.
-     *
-     * @param moduleId The ID of the module.
-     * @param dimension The dimension of the internal.
-     * @param applicableSection The section where the internal is applicable.
-     * @param categoryId The ID of the category.
-     * @param subcategoryId The ID of the subcategory.
-     * @return The response containing internal details from the GraphQL API.
-     */
     public  Response getInternalsQuery(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
         log.info("Fetching internals query for moduleId: {}, dimension: {}, applicableSection: {}, categoryId: {}, subcategoryId: {}",
                 moduleId, dimension, applicableSection, categoryId, subcategoryId);
@@ -55,22 +39,11 @@ public class SynapseService {
         return response;
     }
 
-    /**
-     * Fetches accessory details based on internal ID, category, subcategory, and dimensions.
-     *
-     * @param internalId The ID of the internal component.
-     * @param categoryId The ID of the category.
-     * @param subcategoryId The ID of the subcategory.
-     * @param width The width of the accessory.
-     * @param depth The depth of the accessory.
-     * @param height The height of the accessory.
-     * @return The response containing accessory details.
-     */
+
     public  Response getAccDetails(String internalId, String categoryId, String subcategoryId, String width, String depth, String height) {
         log.info("Fetching accessory details for internalId: {}, categoryId: {}, subcategoryId: {}, dimensions: {}/{}/{}",
                 internalId, categoryId, subcategoryId, width, depth, height);
 
-        // Build the URL with dynamic parameters
         String url = synapseUrl + "/wardrobe/internal/" + internalId +
                 "/category/" + categoryId +
                 "/subcategory/" + subcategoryId +
@@ -79,35 +52,22 @@ public class SynapseService {
                 "/" + height +
                 "?orderProfileType=" + orderProfileType;
 
-        // Send a GET request for accessory details
         Response response = invokeGetRequest(url);
         log.info("Received response for accessory details: Status code {}", response.getStatusCode());
         Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
 
-    /**
-     * Checks if the module has a dimension that matches the given width, depth, and height.
-     *
-     * @param moduleId The ID of the module.
-     * @param width The width to check.
-     * @param depth The depth to check.
-     * @param height The height to check.
-     * @return true if the dimension exists, false otherwise.
-     */
     public boolean checkModuleDimension(String moduleId, String width, String depth, String height) {
         log.info("Checking module dimensions for moduleId: {}", moduleId);
-        // Make a GET request to retrieve the dimensions for the module
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId + "/dimensions");
         List<Map<String, Object>> dimensions = res.jsonPath().getList("data");
 
-        // Iterate through the list of dimensions to find a match
         for (Map<String, Object> dimension : dimensions) {
             String dimWidth = dimension.get("width").toString();
             String dimDepth = dimension.get("depth").toString();
             String dimHeight = dimension.get("height").toString();
 
-            // Compare the provided dimensions with the module's dimensions
             if (dimWidth.equals(width) && dimDepth.equals(depth) && dimHeight.equals(height)) {
                 return true;
             }
@@ -116,12 +76,6 @@ public class SynapseService {
         return false;
     }
 
-    /**
-     * Fetches the minimum dimensions (width, depth, and height) for a module.
-     *
-     * @param moduleId The ID of the module.
-     * @return A map containing the minimum dimensions (width, depth, height).
-     */
     public Map<String, String> getModuleDimension(String moduleId) {
         log.info("Fetching module dimensions for moduleId: {}", moduleId);
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId);
@@ -142,7 +96,6 @@ public class SynapseService {
             }
         }
 
-        // Store dimensions in a map and return
         Map<String, String> dimension = new HashMap<>();
         dimension.put("width", midWidth);
         dimension.put("depth", maxDepth);
@@ -151,7 +104,6 @@ public class SynapseService {
         return dimension;
     }
     public  Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId,Map<String, List<String>> params) {
-        // Send the POST request for zone data
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getZoneDataPayload(roomType,zoneId,categoryId,subCategoryId,params));
         Assert.assertEquals(200, response.getStatusCode());
         return response;
@@ -161,7 +113,6 @@ public class SynapseService {
     public  Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
             log.info("Fetching zone data for roomType: {}, zoneId: {}, categoryId: {}, subCategoryId: {}", roomType, zoneId, categoryId, subCategoryId);
 
-
         // Send the POST request for zone data
         Response response = invokePostRequest(synapseUrl + "/graphql",  synapsePayloadHelper.getZoneDataPayload(roomType,zoneId,categoryId,subCategoryId,dimension,moduleId));
         log.info("Received response for zone data: Status code {}", response.getStatusCode());
@@ -170,10 +121,7 @@ public class SynapseService {
     }
 
     public  Response  getShutterFamily(){
-        Response response = invokeGetRequest(synapseUrl + "/materials/shutter/families/design");
-        // Print the response for debugging
-        System.out.println("url : " + synapseUrl + "/graphql");
-        return response;
+        return invokeGetRequest(synapseUrl + "/materials/shutter/families/design");
     }
 
     public  Response checkWoodenSkirtingApplicable(String categoryId, String subCategoryId, String zoneId, String moduleWidth, String skirtingModuleId, String moduleId) {
@@ -199,12 +147,11 @@ public class SynapseService {
 
         List<String> roomTypes = response.jsonPath().getList("[0].roomTypes");
 
-        // Pick the first available room type from the list
         for (String room : roomTypes) {
             String mappedRoomType = ROOM_TYPE_MAPPING.get(room);
             if (mappedRoomType != null) {
                 categoryDetails.put("roomType", mappedRoomType);
-                break;  // Stop after the first match
+                break;
             }
         }
 
@@ -235,7 +182,6 @@ public class SynapseService {
         String height = response.jsonPath().getString("height.min");
         String applicableSections = response.jsonPath().getString("applicableSections");
 
-        // Convert to Double to avoid format exception
         double widthValue = Double.parseDouble(width);
         double depthValue = Double.parseDouble(depth);
         double heightValue = Double.parseDouble(height);

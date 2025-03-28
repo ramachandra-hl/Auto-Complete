@@ -26,29 +26,15 @@ import java.util.*;
 
 import static io.restassured.RestAssured.given;
 
-/**
- * A utils class that provides common functions for handling random numbers, phone number validation,
- * date manipulations, UUID generation, JSON file operations, and updates.
- */
 public class Utilities {
     private static final Logger log = LogManager.getLogger(Utilities.class);
 
-    /**
-     * Generates a random 7-digit number and returns it as a formatted string prefixed with "387".
-     *
-     * @return A randomly generated phone number with the "387" prefix and 6 random digits.
-     */
     public static String getRandomnumber() {
         Random rnd = new Random();
         int number = rnd.nextInt(9999999);
         return "387" + String.format("%06d", number);
     }
 
-    /**
-     * Generates a valid phone number by repeatedly generating random numbers until a valid one is found.
-     *
-     * @return A valid phone number.
-     */
     public static String getValidPhoneNumber() {
         String num = "";
         for (int i = 0; i < 100; i++) {
@@ -59,12 +45,6 @@ public class Utilities {
         return num;
     }
 
-    /**
-     * Validates a phone number by sending it to a validation API and checking the response.
-     *
-     * @param phNum The phone number to validate.
-     * @return True if the phone number is valid, false otherwise.
-     */
     public static boolean validatePhoneNumber(String phNum) {
         RequestSpecification req = given();
         String payload = "{\"phone\":\"" + phNum + "\",\"country\":\"IN\"}";
@@ -76,10 +56,6 @@ public class Utilities {
         return (boolean) res.jsonPath().getMap("data").get("valid");
     }
 
-    /**
-     *
-     * @return A string representing tomorrow's date.
-     */
     public static String getTomorrowDate() {
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
         Date date = new Date();
@@ -90,11 +66,6 @@ public class Utilities {
         return formatter.format(date);
     }
 
-    /**
-     * Returns the date that is two months in the future from today, in the format "yyyy-MM-dd".
-     *
-     * @return A string representing the date two months from today.
-     */
     public static String getDateTwoMonthsInTheFuture() {
         LocalDate today = LocalDate.now();
         LocalDate twoMonthsLater = today.plusMonths(2);
@@ -102,28 +73,17 @@ public class Utilities {
         return twoMonthsLater.format(formatter);
     }
 
-    /**
-     * Generates a unique key and ID using UUID and returns it as a string.
-     *
-     * @return A unique identifier without hyphens.
-     */
     public static String generateUniqueKeyAndID() {
         UUID uuid = UUID.randomUUID();
         return uuid.toString().replace("-", "");
     }
+
     public  static String getTodayDate(){
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
         Date date = new Date();
         return simpleDateFormat.format(date);
     }
 
-   /**
-     * Updates room details and assigns a unique key, then adds the provided wall data.
-     *
-     * @param roomName A roomName contains updatedRoomName.
-     * @param walls       A JSONArray containing wall data.
-     * @return The updated room data as a JSONObject.
-     */
     public static JSONObject updateRoomDetails(String roomName, JSONArray walls, String roomType)  {
         JSONParser jsonParser = new JSONParser();
         String uniqueKey = generateUniqueKeyAndID();
@@ -150,13 +110,6 @@ public class Utilities {
         return updatedRoomData;
     }
 
-    /**
-     * Updates position data in a module with the provided position and zone data.
-     *
-     * @param position The position value to update.
-     * @param zoneData A map containing zone data to update.
-     * @return The updated custom zone data as a JSONObject.
-     */
     public static JSONObject updatePositionInModule(int position, Map<String, String> zoneData) {
         JSONParser jsonParser = new JSONParser();
         String filePath = "payloads/customZone.json";
@@ -174,13 +127,6 @@ public class Utilities {
         return customZoneData;
     }
 
-    /**
-     * Updates position data in a custom zone based on the provided custom zone and zone data.
-     *
-     * @param customzone The existing custom zone data as a JSONObject.
-     * @param zoneData   A map containing the zone data to update.
-     * @return The updated custom zone data as a JSONObject.
-     */
     public static JSONObject updatePositionInModule(JSONObject customzone, Map<String, String> zoneData) {
         JSONObject customZoneData = null;
         try {
@@ -192,13 +138,6 @@ public class Utilities {
         return customZoneData;
     }
 
-    /**
-     * Updates the position of a custom zone based on a given file path and zone data.
-     *
-     * @param filePath The path to the custom zone JSON file.
-     * @param zoneData A map containing the zone data to update.
-     * @return The updated custom zone data as a JSONObject.
-     */
     public static JSONObject updatePositionInCustomZone(String filePath, Map<String, String> zoneData) {
         JSONParser jsonParser = new JSONParser();
         JSONObject customZoneData = null;
@@ -265,12 +204,6 @@ public class Utilities {
     }
 
 
-    /**
-     * Retrieves the target boundary values for a given room category.
-     *
-     * @param roomCategory The category of the room (e.g., Kitchen, LivingRoom).
-     * @return An array containing boundary values [maxBoundaryX, maxBoundaryZ, minBoundaryX].
-     */
     public static double[] getTargetValues(String roomCategory) {
         String wallFilePath = getWallPathBasedOnRoomType(roomCategory);
 
@@ -308,7 +241,6 @@ public class Utilities {
     public static String convertDateToStringFormat() {
         Date today = new Date();
 
-        // Extract day, month, and year
         SimpleDateFormat dayFormat = new SimpleDateFormat("d");
         SimpleDateFormat monthFormat = new SimpleDateFormat("MM");
         SimpleDateFormat yearFormat = new SimpleDateFormat("yy"); // Only last two digits of year
@@ -350,7 +282,6 @@ public class Utilities {
         for (char digit : String.valueOf(year).toCharArray()) {
             yearInWords.append(numberWords.get(digit));
         }
-        // Construct final output
         return days[day] + months[month] + yearInWords;
     }
 
@@ -363,33 +294,24 @@ public class Utilities {
         if (number == 0) {
             return "Zero";
         }
-
         String result = "";
 
-        // Check for thousands
         if (number >= 1000) {
             result += ones[number / 1000] + " Thousand ";
             number %= 1000;
         }
-
-        // Check for hundreds
         if (number >= 100) {
             result += ones[number / 100] + " Hundred ";
             number %= 100;
         }
-
-        // Check for tens and ones
         if (number >= 20) {
             result += tens[number / 10] + " ";
             number %= 10;
         }
-
-        // Add ones place
         if (number > 0) {
             result += ones[number];
         }
-
-        return result.trim(); // Trim to remove extra spaces
+        return result.trim();
     }
 
     public static JSONArray updateWallKey(String roomType) {
@@ -400,7 +322,6 @@ public class Utilities {
             FileReader readerWall = new FileReader(filePath);
             JSONArray wallData = (JSONArray) jsonParser.parse(readerWall);
 
-            // Process each wall data
             wallData.forEach(value -> {
                 JSONObject eachWall = (JSONObject) value;
                 String uniqueKey = Utilities.generateUniqueKeyAndID();
@@ -416,20 +337,17 @@ public class Utilities {
 
     public static JSONArray updateWallDataInYAxis(int width, String roomType) {
         JSONParser jsonParser = new JSONParser();
-        String filePath = getWallPathBasedOnRoomType(roomType);  // Get the file path based on room type
-
+        String filePath = getWallPathBasedOnRoomType(roomType);
         try {
             JSONArray newWallData = new JSONArray();
             FileReader readerWall = new FileReader(filePath);
             JSONArray wallData = (JSONArray) jsonParser.parse(readerWall);
 
-            // Process each wall data
             wallData.forEach(value -> {
                 JSONObject eachWall = (JSONObject) value;
                 String uniqueKey = Utilities.generateUniqueKeyAndID();
                 eachWall.put("key", uniqueKey);
 
-                // Update Y-axis data for each wall
                 JSONObject endPoint = (JSONObject) eachWall.get("endPoint");
                 JSONObject startPoint = (JSONObject) eachWall.get("startPoint");
                 double y = Double.parseDouble(endPoint.get("y").toString());
@@ -455,24 +373,22 @@ public class Utilities {
             FileReader readerCustomZone = new FileReader(filePath);
             JSONObject zoneData = (JSONObject) jsonParser.parse(readerCustomZone);
 
-            // Get the position bounds and update the Z value
             JSONObject positionBounds = (JSONObject) zoneData.get("position");
             Number currentPositionZ = (Number) positionBounds.get("z");
             positionBounds.put("z", currentPositionZ.doubleValue());
 
-            updatedCustomZone.putAll(zoneData);  // Adding all key-value pairs from zoneData
+            updatedCustomZone.putAll(zoneData);
             updatedCustomZone.put("position", positionBounds);
 
         } catch (Exception e) {
-            System.out.println("Error while updating zone Z value: " + e);
+            log.info("Error while updating zone Z value: {}", String.valueOf(e));
         }
 
         return updatedCustomZone;
     }
 
     public static String getWallPathBasedOnRoomType(String roomType) {
-        String filePath = "";
-        System.out.println(roomType);
+        String filePath;
         filePath = switch (roomType.toLowerCase()) {
             case "livingroom" -> "payloads/livingRoomWall.json";
             case "kitchen" -> "payloads/kitchenWall.json";
@@ -489,7 +405,8 @@ public class Utilities {
     }
 
     public static String getRoomPathBasedOnRoomType(String roomType) {
-        String roomPath = switch (roomType.toLowerCase()) {
+
+        return switch (roomType.toLowerCase()) {
             case "livingroom" -> "payloads/livingRoom.json";
             case "kitchen" -> "payloads/kitchenRoom.json";
             case "bedroom" -> "payloads/bedRoom.json";
@@ -500,12 +417,11 @@ public class Utilities {
             case "deckobathroom" -> "payloads/DeckoBathRoom.json";
             default -> throw new IllegalArgumentException("Invalid room type: " + roomType);
         };
-
-        return roomPath;
     }
 
     public static String getCustomZoneFilePathBasedOnZoneType(String roomType) {
-        String filePath = switch (roomType.toLowerCase()) {
+
+        return switch (roomType.toLowerCase()) {
             case "livingroom" -> "payloads/livingCustomZone.json";
             case "kitchen" -> "payloads/kitchenCustomZone.json";
             case "bedroom" -> "payloads/bedRoomCustomZone.json";
@@ -516,8 +432,6 @@ public class Utilities {
             case "deckobathroom" -> "payloads/DeckoBathRoomCustomZone.json";
             default -> throw new IllegalArgumentException("Invalid zone type: " + roomType);
         };
-
-        return filePath;
     }
 
 
@@ -529,31 +443,25 @@ public class Utilities {
 
             String line;
             while ((line = br.readLine()) != null) {
-                // Split the CSV line by commas (adjust the delimiter if necessary)
                 String[] keyValue = line.split(",", 2);
 
                 if (keyValue.length == 2) {
                     String key = keyValue[0].trim();
                     String value = keyValue[1].trim();
-
-                    // Add the key-value pair to the properties object
                     properties.setProperty(key, value);
                 } else {
                     System.err.println("Invalid line in CSV: " + line);
                 }
             }
-
-            // Write properties to the output file
             properties.store(writer, "Generated from CSV");
             System.out.println("Properties file created successfully: " + propertiesFile);
         }
     }
 
-    // Method to create a CSV file with dynamic headers (if not exists)
     public  void createCSVReport(String[] headers,String filePath ) {
         if (!Files.exists(Paths.get(filePath))) {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
-                writer.write(String.join(",", headers)); // Write headers
+                writer.write(String.join(",", headers));
                 writer.newLine();
                 System.out.println("Test report created with headers.");
             } catch (IOException e) {
@@ -562,7 +470,6 @@ public class Utilities {
         }
     }
 
-    // Method to append test results to the CSV file
     public  void appendTestResults(String[] testResults, String filepath) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filepath, true))) {
 
@@ -575,19 +482,16 @@ public class Utilities {
         }
     }
 
-    // Method to append test results to CSV file
     public void appendTestResultsToCSV(List<String> values, String filePath) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
             writer.write(String.join(",", values)); // Write values as a new row
             writer.newLine();
-            System.out.println("Test results added to the report.");
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
 
-        // Method to append test results with headers
         public void appendTestResultsWithHeaders(String[] headers, List<String> values, String filePath) {
             try {
                 Path path = Paths.get(filePath);
@@ -596,7 +500,6 @@ public class Utilities {
                 List<String> lines = fileExists ? Files.readAllLines(path) : new ArrayList<>();
                 List<String> existingHeaders = lines.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(lines.getFirst().split(",")));
 
-                // If the file does not exist, create it with headers
                 if (!fileExists) {
                     Files.createFile(path);
                     Files.write(path, Collections.singleton(String.join(",", headers)), StandardOpenOption.CREATE);
@@ -604,43 +507,34 @@ public class Utilities {
                     lines.add(String.join(",", headers));
                 }
 
-                // Identify new headers and update the header row if needed
                 List<String> newHeaders = new ArrayList<>();
                 for (String header : headers) {
                     if (!existingHeaders.contains(header)) {
                         newHeaders.add(header);
                     }
                 }
-
                 if (!newHeaders.isEmpty()) {
                     existingHeaders.addAll(newHeaders);
                     String updatedHeaderLine = String.join(",", existingHeaders);
-
                     if (lines.isEmpty()) {
-                        lines.add(updatedHeaderLine); // Add header if file was empty
+                        lines.add(updatedHeaderLine);
                     } else {
-                        lines.set(0, updatedHeaderLine); // Update existing header line
+                        lines.set(0, updatedHeaderLine);
                     }
-
-                    Files.write(path, lines, StandardOpenOption.TRUNCATE_EXISTING); // Overwrite only headers, keep existing data
+                    Files.write(path, lines, StandardOpenOption.TRUNCATE_EXISTING);
                 }
 
-                // Prepare the row with existing and new headers
                 Map<String, String> valueMap = new HashMap<>();
                 for (int i = 0; i < headers.length; i++) {
-                    valueMap.put(headers[i], values.size() > i ? values.get(i) : ""); // Prevent IndexOutOfBoundsException
+                    valueMap.put(headers[i], values.size() > i ? values.get(i) : "");
                 }
 
                 StringBuilder row = new StringBuilder();
                 for (String header : existingHeaders) {
                     row.append(valueMap.getOrDefault(header, "")).append(",");
                 }
-                row.setLength(row.length() - 1); // Remove trailing comma
-
-                // Append the row
+                row.setLength(row.length() - 1);
                 Files.write(path, Collections.singleton(row.toString()), StandardOpenOption.APPEND, StandardOpenOption.CREATE);
-
-                System.out.println("Test results added to the report.");
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -648,18 +542,15 @@ public class Utilities {
 
 
     public  void convertCSVToExcel(String csvFile, String excelFile) throws IOException {
-        // Create a workbook and a sheet
         Workbook workbook = new XSSFWorkbook();
         Sheet sheet = workbook.createSheet("Sheet1");
 
-        // Read the CSV file
         try (BufferedReader br = new BufferedReader(new FileReader(csvFile))) {
             String line;
             int rowNum = 0;
 
-            // Read each line of the CSV file and add it to the Excel sheet
             while ((line = br.readLine()) != null) {
-                String[] values = line.split(",");  // Assuming CSV is comma-separated
+                String[] values = line.split(",");
                 Row row = sheet.createRow(rowNum++);
                 for (int i = 0; i < values.length; i++) {
                     Cell cell = row.createCell(i);
@@ -668,7 +559,6 @@ public class Utilities {
             }
         }
 
-        // Write the Excel file to disk
         try (FileOutputStream fileOut = new FileOutputStream(excelFile)) {
             workbook.write(fileOut);
         } finally {

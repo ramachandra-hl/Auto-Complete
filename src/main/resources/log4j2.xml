@@ -18,8 +18,6 @@
         <Root level="debug">
             <AppenderRef ref="File" />
             <AppenderRef ref="Console" />
-            <!-- Use FLOW to trace down exact method sending the msg -->
-            <!-- <AppenderRef ref="FLOW" /> -->
         </Root>
     </Loggers>
 </Configuration>

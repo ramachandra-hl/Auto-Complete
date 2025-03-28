@@ -139,11 +139,10 @@ public class ModuleServicePayloadHelper {
                 "            \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
                 "            \"shutterCategory\": \"" + shutterCategory + "\"");
 
-        // Only add multipartShutters if at least one shutter exists
         if (shutterObjectIdLeft != null || shutterObjectIdRight != null) {
             json.append(",\n            \"multipartShutters\": {");
 
-            boolean hasLeft = false; // To track if LEFT section exists
+            boolean hasLeft = false;
             if (shutterObjectIdLeft != null) {
                 json.append("\n                \"LEFT\": {\n")
                         .append("                    \"shutterObjectId\": \"").append(shutterObjectIdLeft).append("\",\n")
@@ -155,12 +154,12 @@ public class ModuleServicePayloadHelper {
                         .append("                    \"frameMaterialId\": \"").append(frameMaterialId).append("\",\n")
                         .append("                    \"panels\": []\n")
                         .append("                }");
-                hasLeft = true; // Mark LEFT as added
+                hasLeft = true;
             }
 
             if (shutterObjectIdRight != null) {
                 if (hasLeft) {
-                    json.append(","); // Add comma only if LEFT exists
+                    json.append(",");
                 }
                 json.append("\n                \"RIGHT\": {\n")
                         .append("                    \"shutterObjectId\": \"").append(shutterObjectIdRight).append("\",\n")

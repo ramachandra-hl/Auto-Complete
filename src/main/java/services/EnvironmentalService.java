@@ -25,7 +25,6 @@ public class EnvironmentalService {
     private static final Logger logger = LogManager.getLogger(EnvironmentalService.class);
     static String folderName;
 
-    // Constructor creates the folder for saving files
     public EnvironmentalService() {
         deleteCreatedFolder();
         createFolder();
@@ -33,7 +32,6 @@ public class EnvironmentalService {
 
     Response response;
 
-    // Download methods for different file types
     public Response downloadCutlist(String projectId, Map<String, String> token) {
         response = invokeGetRequestWithHeaders(baseURl + "/d2m/validation/cutlist/" + projectId, token);
         Assert.assertEquals(200, response.statusCode());
@@ -106,7 +104,6 @@ public class EnvironmentalService {
         return response;
     }
 
-    // A method that decides which file to download based on the type passed
     public Response downloadByType(String type, String projectId, Map<String, String> token) {
         return switch (type.toLowerCase()) {
             case "cutlist" -> downloadCutlist(projectId, token);
@@ -123,7 +120,6 @@ public class EnvironmentalService {
         };
     }
 
-    // Batch download of multiple types of files
     public void downloadByType(List<String> types, String projectId, Map<String, String> token) {
         List<Response> responses = new ArrayList<>();
         for (String type : types) {
@@ -137,7 +133,6 @@ public class EnvironmentalService {
         }
     }
 
-    // Helper method to save the file to disk
     public void saveFile(String fileName, String extension, byte[] fileContent) {
         File downloadFile = new File(folderName + "/" + fileName + "." + extension);
         try {
@@ -148,12 +143,10 @@ public class EnvironmentalService {
         }
     }
 
-    // Converts a JSONObject into a byte array for saving
     public static byte[] convertJsonObjectToBytes(JSONObject jsonObject) {
         return jsonObject.toString().getBytes(StandardCharsets.UTF_8);
     }
 
-    // Creates a folder for saving downloaded files, named based on the project ID and current date-time
     public static void createFolder() {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
         Date date = new Date();
@@ -189,7 +182,6 @@ public class EnvironmentalService {
         }
     }
 
-    // Recursively deletes a folder and its contents
     private static void deleteFolderRecursively(Path folderPath) throws IOException {
         Files.walk(folderPath)
                 .sorted(Comparator.reverseOrder()) // Reverse order to delete files first

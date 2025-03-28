@@ -129,8 +129,6 @@ public class ModuleService {
 
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
             Response res = synapseService.getZoneData(roomType, uid, categoryId, subCategoryId, dimension, moduleId);
-            // Extracting each list of materials
-            System.out.println(res.asPrettyString());
             List<Map<String, String>> woodenShutterMaterials = (List<Map<String, String>>) res.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").getFirst();
             String shutterCoreName = "";
             String shutterFinishName = "";

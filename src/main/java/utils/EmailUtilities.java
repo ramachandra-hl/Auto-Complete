@@ -8,11 +8,6 @@ import java.io.*;
 import java.util.*;
 import static utils.PropertiesReader.*;
 
-/**
- * Utility class for sending emails using Gmail's SMTP server.
- * Supports sending basic emails, emails with single or multiple attachments,
- * and utils methods to work with files in a directory.
- */
 public class EmailUtilities {
 
     private static final Logger logger = LoggerFactory.getLogger(EmailUtilities.class);
@@ -28,15 +23,6 @@ public class EmailUtilities {
         }
     }
 
-    /**
-     * Sends an email with multiple attachments and multiple recipients (To and CC).
-     *
-     * @param toEmails A list of recipient email addresses (To).
-     * @param ccEmails A list of email addresses to be added in CC.
-     * @param subject The subject of the email.
-     * @param messageBody The body content of the email.
-     * @param attachments A list of files to be attached to the email.
-     */
     public  void sendEmailWithAttachments(List<String> toEmails, List<String> ccEmails, String subject, String messageBody, List<File> attachments) {
         try {
             System.out.println(toEmails);
@@ -50,7 +36,6 @@ public class EmailUtilities {
             email.setSSLOnConnect(true);
             email.setFrom(senderEmail);
 
-            // Add multiple "To" recipients
             for (String toEmail : toEmails) {
                 email.addTo(toEmail);
             }
@@ -61,7 +46,6 @@ public class EmailUtilities {
             email.setSubject(subject);
             email.setMsg(messageBody);
 
-            // Attach all files in the list
             for (File attachmentPath : attachments) {
                 EmailAttachment attachment = new EmailAttachment();
                 attachment.setPath(attachmentPath.getAbsolutePath());
@@ -72,7 +56,6 @@ public class EmailUtilities {
                 email.attach(attachment);
             }
 
-            // Send the email
             logger.info("Sending email with multiple attachments...");
             email.send();
             logger.info("Email sent successfully with multiple attachments!");
@@ -80,12 +63,7 @@ public class EmailUtilities {
             logger.error("Error sending email with multiple attachments: {}", e.getMessage());
         }
     }
-    /**
-     * Retrieves the latest folder from a directory based on the last modified timestamp.
-     *
-     * @param directoryPath The path to the directory where folders are stored.
-     * @return The latest folder, or null if no folders are found.
-     */
+
     public  File getLatestFolder(String directoryPath) {
         File[] folders = new File(directoryPath).listFiles(File::isDirectory);
         if (folders == null || folders.length == 0) {
@@ -104,12 +82,6 @@ public class EmailUtilities {
         return latestFolder;
     }
 
-    /**
-     * Lists all files in a specified folder.
-     *
-     * @param folderPath The path to the folder.
-     * @return A list of files in the folder.
-     */
     public  List<File> listFilesInFolder(String folderPath) {
         File folder = new File(folderPath);
         File[] listOfFiles = folder.listFiles();
