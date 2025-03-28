@@ -8,10 +8,9 @@ import utils.Utilities;
 import java.util.Map;
 
 public class TestConfig extends BaseClass {
-    // Store necessary variables
+
     public static String projectID;
     public static String floorID;
-
     public static String userId;
     public static String dpEmail;
     public static String customerId;

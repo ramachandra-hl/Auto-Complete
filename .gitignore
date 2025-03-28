@@ -31,6 +31,7 @@ replay_pid*
 /reports/ShutterReports/*
 /reports/LeadCreationReports/*
 /reports/CategoriesReports/*
+!/reports/**/.gitkeep
 
 /environmentalFiles/*
 

@@ -20,14 +20,13 @@ public class RoasterService extends BaseClass {
 
     RoasterPayloadHelper rosterPayloadHelper = new RoasterPayloadHelper();
     static Map<String, String>cookiesData =  getCookieData(dp_email,dp_password);
-    Map<String, String> financeCookieData = getCookieData(finance_dp, finance_Password);
+         Map<String, String> financeCookieData ;
     static String token = cookiesData.get("django_access_token");
-    // Returns the common headers to be used for making requests.
     public static Map<String, String> commonHeaders() {
-        // Initialize a map to hold the headers.
         Map<String, String> headers = new HashMap<>();
         headers.put("accept-language", "en-US,en;q=0.9");
         headers.put("authorization", "Bearer " + token);
+
         return headers;
     }
 
@@ -38,6 +37,7 @@ public class RoasterService extends BaseClass {
         String customerId = customerDetails.get("customerId");
         String env = (String) testData.get("customerType");
         if (env.equals("LUXE")) {
+            financeCookieData = getCookieData(finance_dp, finance_Password);
             convertHLtoLUXE(userId, customerId);
             String pd_id = paymentForConvertHLtoLUXE(userId);
             markDeposited(pd_id);
@@ -48,8 +48,11 @@ public class RoasterService extends BaseClass {
 
     public Map<String, String> doCreateProLead(String email, int count) throws InterruptedException {
         Map<String, String> userData = new HashMap<>();
+
+
         Map<String, String> customerDetails = leadGen(email, count);
         String userId = customerDetails.get("userId");
+
         String hashedEmail =  getUserData(userId);
         updateAddress(userId);
         Map<String, String> projectDetails = updateCustomerDetails(userId, hashedEmail);
@@ -79,7 +82,6 @@ public class RoasterService extends BaseClass {
         log.log(Level.INFO, "Submitting customer-details-form");
         Response res = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/apis/leads/save_lead_new", rosterPayloadHelper.getCustomerAndPropertyDetailsPayload(email,count,testData), commonHeaders(),cookiesData);
         Assert.assertEquals(200, res.getStatusCode(), res.asPrettyString());
-
         Map<String, String> customerDetails = new HashMap<>();
         String SFLeadId = res.jsonPath().getString("data.sf_lead_id");
         String customerId = res.jsonPath().getString("data.customer_id");
@@ -121,7 +123,6 @@ public class RoasterService extends BaseClass {
         response = invokePostRequest(roasterBaseUrl + "/apis/quote/updateCustomerDetails",rosterPayloadHelper.customerDetailsPayload(userId,email,testData) , commonHeaders());
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
         String project_id = response.jsonPath().getString("SC_project_creation_response.projectId");
-
         String floor_id = response.jsonPath().getString("SC_project_creation_response.selectedFloorId");
         result.put("project_id", project_id);
         result.put("floor_id", floor_id);
@@ -144,6 +145,7 @@ public class RoasterService extends BaseClass {
     public void markDeposited(String pd_id) {
         String url = roasterBaseUrl + "/collections/mark_deposited/" + pd_id;
 
+        // Prepare headers as a Map
         Map<String, String> headers = new HashMap<>();
         headers.put("accept", "*/*");
         headers.put("accept-language", "en-US,en;q=0.9");
@@ -219,8 +221,6 @@ public class RoasterService extends BaseClass {
     }
 
     public static Map<String, String> getCookieData(String dpEmail, String dpPwd) {
-
-        System.out.println(" dpEmail"+dpEmail+ "  dpPwd "+dpPwd);
         log.log(Level.INFO, "------Authorizing Api Access------");
         HashMap<Object, Object> formParams = new HashMap<>();
         formParams.put("email", dpEmail);
@@ -237,4 +237,5 @@ public class RoasterService extends BaseClass {
         cookiesData.put("django_access_token", dnjToken);
         return cookiesData;
     }
+
 }

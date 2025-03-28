@@ -5,7 +5,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import static configurator.ApiService.invokeGetRequest;
@@ -26,14 +25,5 @@ public class ScBackendService {
         Response response = invokeGetRequest(baseURl +"/price/"+projectId);
         Assert.assertEquals(200,response.getStatusCode(),response.asPrettyString());
         System.out.println(response.asPrettyString());
-    }
-
-    public Map<String, Object> getCustomerDetailsViaProjectId(String projectId, Map<String,String> token){
-        Response response = invokeGetRequest(baseURl+"/api/v1.0/project/"+projectId, token);
-
-        Map<String, Object> returnData = new HashMap<>();
-        returnData.putAll(response.jsonPath().getMap("customer"));
-        returnData.putAll(response.jsonPath().getMap("dp"));
-    return returnData ;
     }
 }
