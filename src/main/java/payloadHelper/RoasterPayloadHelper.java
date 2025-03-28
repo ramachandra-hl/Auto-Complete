@@ -8,6 +8,7 @@ import java.util.Map;
 
 import static utils.PropertiesReader.dp_email;
 import static utils.PropertiesReader.logged_in_user_id;
+import static utils.Utilities.convert;
 import static utils.Utilities.convertDateToStringFormat;
 
 public class RoasterPayloadHelper {
@@ -16,7 +17,7 @@ public class RoasterPayloadHelper {
 
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
-        body.put("name", "TestHl_" + convertDateToStringFormat() + count);
+        body.put("name", "TestHl_" + convertDateToStringFormat()+convert(count));
         body.put("email", email);
         body.put("mobile", Utilities.getValidPhoneNumber());
         body.put("city", testData.get("city"));

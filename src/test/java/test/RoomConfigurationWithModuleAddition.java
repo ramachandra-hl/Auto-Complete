@@ -155,7 +155,7 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
 
     @DataProvider(name = "DetailsList")
     public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/testData.csv";
+        String csvPath = "CSVinputs/testData1.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 

@@ -450,11 +450,11 @@ public class Utilities {
                     String value = keyValue[1].trim();
                     properties.setProperty(key, value);
                 } else {
-                    System.err.println("Invalid line in CSV: " + line);
+                    log.error("Invalid line in CSV: {}", line);
                 }
             }
             properties.store(writer, "Generated from CSV");
-            System.out.println("Properties file created successfully: " + propertiesFile);
+            log.info("Properties file created successfully: {}", propertiesFile);
         }
     }
 
@@ -463,7 +463,7 @@ public class Utilities {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
                 writer.write(String.join(",", headers));
                 writer.newLine();
-                System.out.println("Test report created with headers.");
+                log.info("Test report created with headers.");
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -476,7 +476,7 @@ public class Utilities {
                 writer.write(String.join(",", testResults));
                 writer.newLine();
 
-            System.out.println("Test results added to report.");
+            log.info("Test results added to report.");
         } catch (IOException e) {
             e.printStackTrace();
         }

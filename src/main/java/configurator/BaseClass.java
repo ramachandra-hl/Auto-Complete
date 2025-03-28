@@ -72,7 +72,6 @@ public class BaseClass extends ApiService {
             default -> null;
         };
         if (cityFile != null) {
-            System.out.println("cityFilePath -> " + cityFile);
             addToTestDataFromProperties(cityFile, testData);
         } else {
             log.warn("Unknown city code: {}", citycode);
