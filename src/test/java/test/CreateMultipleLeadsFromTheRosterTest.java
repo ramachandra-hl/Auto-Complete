@@ -7,11 +7,10 @@ import org.testng.annotations.Test;
 import services.RoasterService;
 import utils.PropertiesReader;
 import utils.Utilities;
-
 import java.util.Map;
 
-public class CreateMultipleLeadsFromTheRoster extends BaseClass {
-    private static final Logger logger = LogManager.getLogger(CreateMultipleLeadsFromTheRoster.class);
+public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
+    private static final Logger logger = LogManager.getLogger(CreateMultipleLeadsFromTheRosterTest.class);
 
     @Test
     public void testCreateMultipleLeads() {
@@ -40,7 +39,6 @@ public class CreateMultipleLeadsFromTheRoster extends BaseClass {
                 logger.error("Error while creating lead {}: {}", i, e.getMessage(), e);
             }
         }
-
         logger.info("Lead creation process completed. Check report: {}", filePath);
     }
 }

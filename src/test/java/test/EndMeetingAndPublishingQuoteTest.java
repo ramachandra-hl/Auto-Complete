@@ -5,13 +5,12 @@ import org.testng.annotations.Test;
 import services.DesignerFeedBackService;
 import services.RoasterService;
 
-public class EndMeetingAndPublishingQuote extends TestConfig {
+public class EndMeetingAndPublishingQuoteTest extends TestConfig {
     DesignerFeedBackService designerFeedBackService = new DesignerFeedBackService();
     RoasterService roasterService = new RoasterService();
 
     @Test
     public void meetingEndAndPublishingQuote() throws InterruptedException {
-
         Thread.sleep(5000);
         designerFeedBackService.updateDesignerFeedBack(userId, dpEmail);
         scBackendService.endMeeting(projectID, token);

@@ -1,0 +1,19 @@
+[
+  {
+    "moduleId": "4d2e28d9-56fb-401f-8a72-7f72a5ff00b9-0",
+    "isSectionEnabled": {},
+    "shutterIds": {
+      "LEFT": 10500,
+      "RIGHT": 10240
+    },
+    "frameData": {
+      "frameCode": "10017-10047",
+      "frameColorCode": "10301",
+      "frameColorName": "Silver",
+      "frameColourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/9af39478-ddd7-45fb-80a8-0c0feed1dff4",
+      "frameMaterialId": "224f53ac-19c9-45df-af96-9683f2a7010a",
+      "frameName": "Aluminium Profile With Lipping With Handle AlPro"
+    },
+    "selectedShutterDesign": ""
+  }
+]

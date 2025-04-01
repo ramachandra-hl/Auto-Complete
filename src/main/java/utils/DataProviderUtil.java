@@ -1,0 +1,32 @@
+package utils;
+
+import org.testng.annotations.DataProvider;
+import java.io.IOException;
+import java.util.*;
+
+public class DataProviderUtil {
+
+    @DataProvider(name = "KitchenModuleDataProvider")
+    public Object[][] kitchenModuleInputData() throws IOException {
+        String csvPath = "CSVinputs/kitchenInputData.csv";
+        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
+        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
+
+        return details.stream()
+                .map(map -> new Object[]{map})
+                .toArray(Object[][]::new);
+    }
+
+    @DataProvider(name = "MiscModuleDataProvider")
+    public Object[][] miscModuleInputData() throws IOException {
+        String csvPath = "CSVinputs/testData1.csv";
+        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
+        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
+
+        return details.stream()
+                .map(map -> new Object[]{map})
+                .toArray(Object[][]::new);
+    }
+
+
+}

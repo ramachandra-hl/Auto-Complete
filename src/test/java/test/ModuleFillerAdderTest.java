@@ -3,21 +3,17 @@ package test;
 import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import utils.ReadDataFromCSV;
-
-import java.io.IOException;
+import utils.DataProviderUtil;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 
-public class ModuleFillerAdder extends RoomModuleHandler {
+public class ModuleFillerAdderTest extends RoomModuleHandler {
 
     String dataFilePath = System.getProperty("dataFile");
 
-    @Test(dataProvider = "RoomDetailsDataProvider")
+    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
     void fillerAddition(Map<String, String> roomDetails)  {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetails);
         String roomTypeFromInput = moduleInputData.getRoomType();
@@ -63,12 +59,5 @@ public class ModuleFillerAdder extends RoomModuleHandler {
         }
     }
 
-    @DataProvider(name = "RoomDetailsDataProvider")
-    public Map[] provideRoomDetails() throws IOException {
-        String csvPath = "CSVinputs/testData1.csv";
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
-        List<Map<String, String>> roomDetailsList = csvReader.readCSVAsListOfMaps();
 
-        return roomDetailsList.toArray(new Map[0]);
-    }
 }

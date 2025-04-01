@@ -12,8 +12,8 @@ import java.util.List;
 
 import static utils.PropertiesReader.*;
 
-public class SentEmail extends TestConfig {
-    private static final Logger logger = LoggerFactory.getLogger(SentEmail.class);
+public class SentEmailTest extends TestConfig {
+    private static final Logger logger = LoggerFactory.getLogger(SentEmailTest.class);
    EmailUtilities emailUtilities = new EmailUtilities();
     @Test
     public void sendEmailWithAttachedFiles() {

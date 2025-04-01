@@ -4,7 +4,7 @@ import configurator.TestConfig;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
 
-public class DeleteAllRoomsInFloor extends TestConfig {
+public class DeleteAllRoomsInFloorTest extends TestConfig {
 
     @Test
     public void deleteRooms() {

@@ -145,7 +145,7 @@ public class ModuleServicePayloadHelper {
             boolean hasLeft = false;
             if (shutterObjectIdLeft != null) {
                 json.append("\n                \"LEFT\": {\n")
-                        .append("                    \"shutterObjectId\": \"").append(shutterObjectIdLeft).append("\",\n")
+                        .append("\"shutterObjectId\": \"").append(shutterObjectIdLeft).append("\",\n")
                         .append("                    \"frameName\": \"").append(frameNameLeft).append("\",\n")
                         .append("                    \"frameCode\": \"").append(frameCode).append("\",\n")
                         .append("                    \"frameColorName\": \"").append(frameColorName).append("\",\n")

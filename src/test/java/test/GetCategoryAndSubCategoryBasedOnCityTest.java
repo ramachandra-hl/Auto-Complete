@@ -11,7 +11,7 @@ import java.util.Map;
 
 import static utils.PropertiesReader.cityId;
 
-public class GetCategoryAndSubCategoryBasedOnCity extends TestConfig {
+public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
 
     private static final List<Map<String, String>> ROOM_TYPES = new ArrayList<>();
 
