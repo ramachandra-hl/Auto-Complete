@@ -8,7 +8,7 @@ import services.EnvironmentalService;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EnvironmentalFileDownload extends TestConfig {
+public class EnvironmentalFileDownloadTest extends TestConfig {
 
     @Test
     public void downloadEnvironmentalFiles() {

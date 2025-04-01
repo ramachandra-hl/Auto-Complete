@@ -3,23 +3,19 @@ package test;
 import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import utils.ReadDataFromCSV;
+import utils.DataProviderUtil;
 import utils.Utilities;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
-public class CarcassFamilyFetcher extends RoomModuleHandler {
+public class CarcassFamilyFetcherTest extends RoomModuleHandler {
 
     String dataFilePath = System.getProperty("dataFile");
     List<Map<String, List<String>>> carcassDataList = new ArrayList<>();
 
-    @Test(dataProvider = "DetailsList")
+    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
     void fetchCarcassFamilyForMultipleRoomTypes(Map<String, String> roomDetails) throws IOException {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetails);
         Utilities utilities = new Utilities();
@@ -84,18 +80,5 @@ public class CarcassFamilyFetcher extends RoomModuleHandler {
         utilities.appendTestResultsWithHeaders(headerArray, carcassFamilyNames, filePath);
 
         utilities.convertCSVToExcel(filePath, "reports/CarcassReports/excel/" + projectID+".xlsx");
-    }
-
-    @DataProvider(name = "DetailsList")
-    public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/testData1.csv";
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-
-        Map[] data = new Map[details.size()];
-        for (int i = 0; i < details.size(); i++) {
-            data[i] = details.get(i);
-        }
-        return data;
     }
 }

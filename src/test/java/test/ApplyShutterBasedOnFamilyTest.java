@@ -4,21 +4,18 @@ import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.testng.Assert;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import utils.ReadDataFromCSV;
+import utils.DataProviderUtil;
 import utils.Utilities;
-
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ApplyShutterBasedOnFamily extends RoomModuleHandler {
+public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
     String filePath = System.getProperty("dataFile");
 
-    @Test(dataProvider = "DetailsList")
+    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
     void applyShutterForMultipleRoomTypes(Map<String, String> roomDetailsMap) {
 
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
@@ -90,18 +87,5 @@ public class ApplyShutterBasedOnFamily extends RoomModuleHandler {
                 handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
             }
         }
-    }
-
-    @DataProvider(name = "DetailsList")
-    public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/testData1.csv";
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-
-        Map[] data = new Map[details.size()];
-        for (int i = 0; i < details.size(); i++) {
-            data[i] = details.get(i);
-        }
-        return data;
     }
 }

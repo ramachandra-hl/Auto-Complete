@@ -23,27 +23,32 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static io.restassured.RestAssured.given;
 
 public class Utilities {
     private static final Logger log = LogManager.getLogger(Utilities.class);
+    private static final Random random = new Random();
 
-    public static String getRandomnumber() {
-        Random rnd = new Random();
-        int number = rnd.nextInt(9999999);
+    public static String getRandomNumber() {
+        int number = random.nextInt(9999999);
         return "387" + String.format("%06d", number);
     }
 
+
     public static String getValidPhoneNumber() {
-        String num = "";
-        for (int i = 0; i < 100; i++) {
-            num = getRandomnumber();
-            if (validatePhoneNumber(num))
-                break;
+        int maxAttempts = 100;
+
+        for (int i = 0; i < maxAttempts; i++) {
+            String num = getRandomNumber();
+            if (validatePhoneNumber(num)) {
+                return num;
+            }
         }
-        return num;
+        throw new RuntimeException("Unable to generate a valid phone number after " + maxAttempts + " attempts.");
     }
+
 
     public static boolean validatePhoneNumber(String phNum) {
         RequestSpecification req = given();
@@ -78,94 +83,87 @@ public class Utilities {
         return uuid.toString().replace("-", "");
     }
 
-    public  static String getTodayDate(){
+    public static String getTodayDate() {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
         Date date = new Date();
         return simpleDateFormat.format(date);
     }
 
-    public static JSONObject updateRoomDetails(String roomName, JSONArray walls, String roomType)  {
+    public static JSONObject updateRoomDetails(String roomName, JSONArray walls, String roomType) {
         JSONParser jsonParser = new JSONParser();
         String uniqueKey = generateUniqueKeyAndID();
         String filePath = getRoomPathBasedOnRoomType(roomType);
         JSONObject updatedRoomData = null;
-        try {
-            FileReader readerRoom = new FileReader(filePath);
+
+        try (FileReader readerRoom = new FileReader(filePath)) {
             JSONObject roomData = (JSONObject) jsonParser.parse(readerRoom);
             JSONArray boundaries = (JSONArray) roomData.get("boundaryWalls");
             roomData.put("key", uniqueKey);
             roomData.put("id", uniqueKey);
-            roomData.put("name", roomName );
-            for (int i = 0; i < walls.size(); i++) {
+            roomData.put("name", roomName);
+
+            int minSize = Math.min(walls.size(), boundaries.size());
+            for (int i = 0; i < minSize; i++) {
                 JSONObject wall = (JSONObject) walls.get(i);
                 JSONObject keyItem = (JSONObject) boundaries.get(i);
                 String wallKey = (String) wall.get("key");
                 keyItem.put("key", wallKey);
             }
+
             roomData.put("boundaryWalls", boundaries);
             updatedRoomData = roomData;
+
+        } catch (FileNotFoundException e) {
+            log.error("Room file not found: {}", filePath, e);
+        } catch (IOException e) {
+            log.error("Error reading room file: {}", filePath, e);
         } catch (Exception e) {
-            log.error("e: ", e);
+            log.error("An unexpected error occurred: ", e);
         }
+
         return updatedRoomData;
     }
 
-    public static JSONObject updatePositionInModule(int position, Map<String, String> zoneData) {
-        JSONParser jsonParser = new JSONParser();
-        String filePath = "payloads/customZone.json";
-        JSONObject customZoneData = null;
-        try {
-            FileReader readerRoom = new FileReader(filePath);
-            customZoneData = (JSONObject) jsonParser.parse(readerRoom);
-            JSONObject boundaries = (JSONObject) customZoneData.get("position");
-            long currentX = (long) boundaries.get("x");
-            boundaries.put("x", currentX + position);
-            customZoneData.putAll(zoneData);
-        } catch (Exception e) {
-            log.error("e: ", e);
-        }
-        return customZoneData;
-    }
 
-    public static JSONObject updatePositionInModule(JSONObject customzone, Map<String, String> zoneData) {
-        JSONObject customZoneData = null;
-        try {
-            customZoneData = customzone;
-            customZoneData.putAll(zoneData);
-        } catch (Exception e) {
-            log.error("e: ", e);
-        }
-        return customZoneData;
-    }
 
     public static JSONObject updatePositionInCustomZone(String filePath, Map<String, String> zoneData) {
         JSONParser jsonParser = new JSONParser();
         JSONObject customZoneData = null;
-        try {
-            FileReader readerRoom = new FileReader(filePath);
+
+        try (FileReader readerRoom = new FileReader(filePath)) {
             customZoneData = (JSONObject) jsonParser.parse(readerRoom);
+
             for (Map.Entry<String, String> entry : zoneData.entrySet()) {
-                if (entry.getKey().equalsIgnoreCase("moduleName")){
-                    customZoneData.put("zoneName", "1_"+entry.getValue());
-                }else {
-                    customZoneData.put(entry.getKey(), entry.getValue());
+                String key = entry.getKey().trim();
+                String value = entry.getValue().trim();
+
+                if (key.equalsIgnoreCase("moduleName")) {
+                    customZoneData.put("zoneName", "1_" + value);
+                } else {
+                    customZoneData.put(key, value);
                 }
             }
+        } catch (FileNotFoundException e) {
+            log.error("CustomZoneFile not found: {}", filePath, e);
+        } catch (IOException e) {
+            log.error("Error reading file: {}", filePath, e);
         } catch (Exception e) {
-            log.error("e: ", e);
+            log.error("An unexpected error occurred: ", e);
         }
+
         return customZoneData;
     }
 
 
+
     public static JSONObject updatePositionInCustomZone(JSONObject customZoneData, Map<String, String> zoneData) {
         for (Map.Entry<String, String> entry : zoneData.entrySet()) {
-            if (entry.getKey().equalsIgnoreCase("moduleName")){
-                customZoneData.put("zoneName", "1_"+entry.getValue());
-            }else {
+            if (entry.getKey().equalsIgnoreCase("moduleName")) {
+                customZoneData.put("zoneName", "1_" + entry.getValue());
+            } else {
                 customZoneData.put(entry.getKey(), entry.getValue());
             }
-            }
+        }
         return customZoneData;
     }
 
@@ -191,9 +189,9 @@ public class Utilities {
             positionBounds.put("x", newPositionX);
             String moduleName = additionalZoneData.get("moduleName");
             for (Map.Entry<String, String> zoneDataEntry : additionalZoneData.entrySet()) {
-                if (zoneDataEntry.getKey().equalsIgnoreCase("moduleName")){
-                    currentCustomZoneData.put("zoneName", prevoiusZoneCount + 1 +"_"+moduleName);
-                }else {
+                if (zoneDataEntry.getKey().equalsIgnoreCase("moduleName")) {
+                    currentCustomZoneData.put("zoneName", prevoiusZoneCount + 1 + "_" + moduleName);
+                } else {
                     currentCustomZoneData.put(zoneDataEntry.getKey(), zoneDataEntry.getValue());
                 }
             }
@@ -225,18 +223,24 @@ public class Utilities {
         }
     }
 
+
     public static String generateRandomString(int length) {
-        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-        Random random = new Random();
+        if (length <= 0) return "";
+
         StringBuilder stringBuilder = new StringBuilder(length);
 
         for (int i = 0; i < length; i++) {
-            int index = random.nextInt(characters.length());
-            stringBuilder.append(characters.charAt(index));
+            int randomAscii;
+            if (ThreadLocalRandom.current().nextBoolean()) {
+                randomAscii = ThreadLocalRandom.current().nextInt(65, 91);
+            } else {
+                randomAscii = ThreadLocalRandom.current().nextInt(97, 123);
+            }
+            stringBuilder.append((char) randomAscii);
         }
-
         return stringBuilder.toString();
     }
+
 
     public static String convertDateToStringFormat() {
         Date today = new Date();
@@ -364,7 +368,7 @@ public class Utilities {
         }
     }
 
-    public static JSONObject updateZoneZValueBasedOnZoneType( JSONArray wallPayload, String roomType) {
+    public static JSONObject updateZoneZValueBasedOnZoneType(JSONArray wallPayload, String roomType) {
         String filePath = getCustomZoneFilePathBasedOnZoneType(roomType);
         JSONParser jsonParser = new JSONParser();
         JSONObject updatedCustomZone = new JSONObject();
@@ -390,14 +394,14 @@ public class Utilities {
     public static String getWallPathBasedOnRoomType(String roomType) {
         String filePath;
         filePath = switch (roomType.toLowerCase()) {
-            case "livingroom" -> "payloads/livingRoomWall.json";
-            case "kitchen" -> "payloads/kitchenWall.json";
-            case "bedroom" -> "payloads/bedRoomWall.json";
-            case "bathroom" -> "payloads/bathRoomWall.json";
-            case "deckokitchen" -> "payloads/DeckoKitchenWall.json";
-            case "deckolivingroom" -> "payloads/DeckoLivingRoomWall.json";
-            case "deckobedroom" -> "payloads/DeckoBedRoomWall.json";
-            case "deckobathroom" -> "payloads/DeckoBathRoomWall.json";
+            case "livingroom" -> "payloads/walls/livingRoomWall.json";
+            case "kitchen" -> "payloads/walls/kitchenWall.json";
+            case "bedroom" -> "payloads/walls/bedRoomWall.json";
+            case "bathroom" -> "payloads/walls/bathRoomWall.json";
+            case "deckokitchen" -> "payloads/walls/DeckoKitchenWall.json";
+            case "deckolivingroom" -> "payloads/walls/DeckoLivingRoomWall.json";
+            case "deckobedroom" -> "payloads/walls/DeckoBedRoomWall.json";
+            case "deckobathroom" -> "payloads/walls/DeckoBathRoomWall.json";
             default -> throw new IllegalArgumentException("Invalid room type: " + roomType);
         };
 
@@ -407,14 +411,14 @@ public class Utilities {
     public static String getRoomPathBasedOnRoomType(String roomType) {
 
         return switch (roomType.toLowerCase()) {
-            case "livingroom" -> "payloads/livingRoom.json";
-            case "kitchen" -> "payloads/kitchenRoom.json";
-            case "bedroom" -> "payloads/bedRoom.json";
-            case "bathroom" -> "payloads/bathRoom.json";
-            case "deckokitchen" -> "payloads/DeckoKitchen.json";
-            case "deckolivingroom" -> "payloads/DeckoLivingRoom.json";
-            case "deckobedroom" -> "payloads/DeckoBedRoom.json";
-            case "deckobathroom" -> "payloads/DeckoBathRoom.json";
+            case "livingroom" -> "payloads/rooms/livingRoom.json";
+            case "kitchen" -> "payloads/rooms/kitchenRoom.json";
+            case "bedroom" -> "payloads/rooms/bedRoom.json";
+            case "bathroom" -> "payloads/rooms/bathRoom.json";
+            case "deckokitchen" -> "payloads/rooms/DeckoKitchen.json";
+            case "deckolivingroom" -> "payloads/rooms/DeckoLivingRoom.json";
+            case "deckobedroom" -> "payloads/rooms/DeckoBedRoom.json";
+            case "deckobathroom" -> "payloads/rooms/DeckoBathRoom.json";
             default -> throw new IllegalArgumentException("Invalid room type: " + roomType);
         };
     }
@@ -422,14 +426,14 @@ public class Utilities {
     public static String getCustomZoneFilePathBasedOnZoneType(String roomType) {
 
         return switch (roomType.toLowerCase()) {
-            case "livingroom" -> "payloads/livingCustomZone.json";
-            case "kitchen" -> "payloads/kitchenCustomZone.json";
-            case "bedroom" -> "payloads/bedRoomCustomZone.json";
-            case "bathroom" -> "payloads/bathRoomCustomZone.json";
-            case "deckokitchen" -> "payloads/DeckoKitchenCustomZone.json";
-            case "deckolivingroom" -> "payloads/DeckoLivingCustomZone.json";
-            case "deckobedroom" -> "payloads/DeckoBedRoomCustomZone.json";
-            case "deckobathroom" -> "payloads/DeckoBathRoomCustomZone.json";
+            case "livingroom" -> "payloads/customZones/livingCustomZone.json";
+            case "kitchen" -> "payloads/customZones/kitchenCustomZone.json";
+            case "bedroom" -> "payloads/customZones/bedRoomCustomZone.json";
+            case "bathroom" -> "payloads/customZones/bathRoomCustomZone.json";
+            case "deckokitchen" -> "payloads/customZones/DeckoKitchenCustomZone.json";
+            case "deckolivingroom" -> "payloads/customZones/DeckoLivingCustomZone.json";
+            case "deckobedroom" -> "payloads/customZones/DeckoBedRoomCustomZone.json";
+            case "deckobathroom" -> "payloads/customZones/DeckoBathRoomCustomZone.json";
             default -> throw new IllegalArgumentException("Invalid zone type: " + roomType);
         };
     }
@@ -458,7 +462,7 @@ public class Utilities {
         }
     }
 
-    public  void createCSVReport(String[] headers,String filePath ) {
+    public void createCSVReport(String[] headers, String filePath) {
         if (!Files.exists(Paths.get(filePath))) {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
                 writer.write(String.join(",", headers));
@@ -470,11 +474,11 @@ public class Utilities {
         }
     }
 
-    public  void appendTestResults(String[] testResults, String filepath) {
+    public void appendTestResults(String[] testResults, String filepath) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filepath, true))) {
 
-                writer.write(String.join(",", testResults));
-                writer.newLine();
+            writer.write(String.join(",", testResults));
+            writer.newLine();
 
             log.info("Test results added to report.");
         } catch (IOException e) {
@@ -482,66 +486,56 @@ public class Utilities {
         }
     }
 
-    public void appendTestResultsToCSV(List<String> values, String filePath) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
-            writer.write(String.join(",", values)); // Write values as a new row
-            writer.newLine();
+    public void appendTestResultsWithHeaders(String[] headers, List<String> values, String filePath) {
+        try {
+            Path path = Paths.get(filePath);
+            boolean fileExists = Files.exists(path);
+
+            List<String> lines = fileExists ? Files.readAllLines(path) : new ArrayList<>();
+            List<String> existingHeaders = lines.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(lines.getFirst().split(",")));
+
+            if (!fileExists) {
+                Files.createFile(path);
+                Files.write(path, Collections.singleton(String.join(",", headers)), StandardOpenOption.CREATE);
+                existingHeaders = new ArrayList<>(Arrays.asList(headers));
+                lines.add(String.join(",", headers));
+            }
+
+            List<String> newHeaders = new ArrayList<>();
+            for (String header : headers) {
+                if (!existingHeaders.contains(header)) {
+                    newHeaders.add(header);
+                }
+            }
+            if (!newHeaders.isEmpty()) {
+                existingHeaders.addAll(newHeaders);
+                String updatedHeaderLine = String.join(",", existingHeaders);
+                if (lines.isEmpty()) {
+                    lines.add(updatedHeaderLine);
+                } else {
+                    lines.set(0, updatedHeaderLine);
+                }
+                Files.write(path, lines, StandardOpenOption.TRUNCATE_EXISTING);
+            }
+
+            Map<String, String> valueMap = new HashMap<>();
+            for (int i = 0; i < headers.length; i++) {
+                valueMap.put(headers[i], values.size() > i ? values.get(i) : "");
+            }
+
+            StringBuilder row = new StringBuilder();
+            for (String header : existingHeaders) {
+                row.append(valueMap.getOrDefault(header, "")).append(",");
+            }
+            row.setLength(row.length() - 1);
+            Files.write(path, Collections.singleton(row.toString()), StandardOpenOption.APPEND, StandardOpenOption.CREATE);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
 
-        public void appendTestResultsWithHeaders(String[] headers, List<String> values, String filePath) {
-            try {
-                Path path = Paths.get(filePath);
-                boolean fileExists = Files.exists(path);
-
-                List<String> lines = fileExists ? Files.readAllLines(path) : new ArrayList<>();
-                List<String> existingHeaders = lines.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(lines.getFirst().split(",")));
-
-                if (!fileExists) {
-                    Files.createFile(path);
-                    Files.write(path, Collections.singleton(String.join(",", headers)), StandardOpenOption.CREATE);
-                    existingHeaders = new ArrayList<>(Arrays.asList(headers));
-                    lines.add(String.join(",", headers));
-                }
-
-                List<String> newHeaders = new ArrayList<>();
-                for (String header : headers) {
-                    if (!existingHeaders.contains(header)) {
-                        newHeaders.add(header);
-                    }
-                }
-                if (!newHeaders.isEmpty()) {
-                    existingHeaders.addAll(newHeaders);
-                    String updatedHeaderLine = String.join(",", existingHeaders);
-                    if (lines.isEmpty()) {
-                        lines.add(updatedHeaderLine);
-                    } else {
-                        lines.set(0, updatedHeaderLine);
-                    }
-                    Files.write(path, lines, StandardOpenOption.TRUNCATE_EXISTING);
-                }
-
-                Map<String, String> valueMap = new HashMap<>();
-                for (int i = 0; i < headers.length; i++) {
-                    valueMap.put(headers[i], values.size() > i ? values.get(i) : "");
-                }
-
-                StringBuilder row = new StringBuilder();
-                for (String header : existingHeaders) {
-                    row.append(valueMap.getOrDefault(header, "")).append(",");
-                }
-                row.setLength(row.length() - 1);
-                Files.write(path, Collections.singleton(row.toString()), StandardOpenOption.APPEND, StandardOpenOption.CREATE);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-
-
-    public  void convertCSVToExcel(String csvFile, String excelFile) throws IOException {
+    public void convertCSVToExcel(String csvFile, String excelFile) throws IOException {
         Workbook workbook = new XSSFWorkbook();
         Sheet sheet = workbook.createSheet("Sheet1");
 

@@ -3,8 +3,8 @@
 <suite name="Sample Test Suite" verbose="1" >
     <test name="Modules addition and materials/Accessory Tagging ">
         <classes>
-            <class name="test.DeleteAllRoomsInFloor"/>
-            <class name="test.RoomConfigurationWithModuleAddition"/>
+            <class name="test.DeleteAllRoomsInFloorTest"/>
+            <class name="test.RoomConfigurationWithModuleAdditionTest"/>
 <!--           <class name="test.UI_Interaction.InitializeSpaceCraft"/>-->
         </classes>
     </test>

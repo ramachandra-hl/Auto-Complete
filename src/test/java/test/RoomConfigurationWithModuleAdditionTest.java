@@ -3,19 +3,16 @@ package test;
 import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import utils.ReadDataFromCSV;
-
-import java.io.IOException;
+import utils.DataProviderUtil;
 import java.util.*;
 
 
-public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
+public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
 
     String filePath = System.getProperty("dataFile");
 
-    @Test(dataProvider = "DetailsList")
+    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
     void processMultipleRoomTypes(Map<String, String> roomDetailsMap)  {
 
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
@@ -152,20 +149,6 @@ public class RoomConfigurationWithModuleAddition extends RoomModuleHandler {
             }
         }
     }
-
-    @DataProvider(name = "DetailsList")
-    public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/testData1.csv";
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-
-        Map[] data = new Map[details.size()];
-        for (int i = 0; i < details.size(); i++) {
-            data[i] = details.get(i);
-        }
-        return data;
-    }
-
 }
 
 

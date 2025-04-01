@@ -3,8 +3,8 @@
 <suite name="Sample Test Suite" verbose="1" >
     <test name="Sample Test">
         <classes>
-            <class name="test.EnvironmentalFileDownload"/>
-            <class name="test.SentEmail"/>
+            <class name="test.EnvironmentalFileDownloadTest"/>
+            <class name="test.SentEmailTest"/>
         </classes>
     </test>
 </suite>

@@ -26,6 +26,7 @@ public class RoomService  {
 
     public Response getProjectDetails(String projectId, Map<String, String> token) {
         log.info("Fetching project details for project ID: {}", projectId);
+        System.out.println(baseURl);
         response = invokeGetRequest(baseURl + "/api/v1.0/project/" + projectId, token);
         Assert.assertEquals(response.statusCode(), 200, response.body().asPrettyString());
         log.info("Project details retrieved successfully.");

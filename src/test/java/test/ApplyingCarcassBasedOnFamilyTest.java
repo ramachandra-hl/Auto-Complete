@@ -4,19 +4,16 @@ import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.testng.Assert;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import utils.ReadDataFromCSV;
+import utils.DataProviderUtil;
 import utils.Utilities;
-
-import java.io.IOException;
 import java.util.*;
 
-public class ApplyingCarcassBasedOnFamily extends RoomModuleHandler {
+public class ApplyingCarcassBasedOnFamilyTest extends RoomModuleHandler {
 
     String filePath = System.getProperty("dataFile");
 
-    @Test(dataProvider = "DetailsList")
+    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
     void applyCarcassMaterialToModules(Map<String, String> roomDetailsMap)  {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         Utilities utilities = new Utilities();
@@ -88,14 +85,5 @@ public class ApplyingCarcassBasedOnFamily extends RoomModuleHandler {
         carcassDataMap.put("carcassMaterialId", carcassMaterialId);
         carcassDataMap.put("moduleObjectId", moduleObjectId);
         return carcassDataMap;
-    }
-
-    @DataProvider(name = "DetailsList")
-    public Map[] DataProvider() throws IOException {
-        String csvPath = "CSVinputs/testData1.csv";
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-
-        return details.toArray(new Map[0]);
     }
 }
