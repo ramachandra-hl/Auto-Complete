@@ -158,7 +158,7 @@ public class Utilities {
 
         try (FileReader readerRoom = new FileReader(filePath)) {
             customZoneData = (JSONObject) jsonParser.parse(readerRoom);
-
+            System.out.println(customZoneData);
             for (Map.Entry<String, String> entry : zoneData.entrySet()) {
                 String key = entry.getKey().trim();
                 String value = entry.getValue().trim();
@@ -429,6 +429,8 @@ public class Utilities {
             case "deckolivingroom" -> "payloads/walls/DeckoLivingRoomWall.json";
             case "deckobedroom" -> "payloads/walls/DeckoBedRoomWall.json";
             case "deckobathroom" -> "payloads/walls/DeckoBathRoomWall.json";
+            case "gola" -> "payloads/walls/GolaKitchenWall.json";
+            case "gp"   -> "payloads/walls/GPKitchenWall.json";
             default -> throw new IllegalArgumentException("Invalid room type: " + roomType);
         };
 
@@ -446,6 +448,8 @@ public class Utilities {
             case "deckolivingroom" -> "payloads/rooms/DeckoLivingRoom.json";
             case "deckobedroom" -> "payloads/rooms/DeckoBedRoom.json";
             case "deckobathroom" -> "payloads/rooms/DeckoBathRoom.json";
+            case "gola" -> "payloads/rooms/GolaKitchenRoom.json";
+            case "gp"   -> "payloads/rooms/GPKitchenRoom.json";
             default -> throw new IllegalArgumentException("Invalid room type: " + roomType);
         };
     }
@@ -461,6 +465,8 @@ public class Utilities {
             case "deckolivingroom" -> "payloads/customZones/DeckoLivingCustomZone.json";
             case "deckobedroom" -> "payloads/customZones/DeckoBedRoomCustomZone.json";
             case "deckobathroom" -> "payloads/customZones/DeckoBathRoomCustomZone.json";
+            case "gola" -> "payloads/customZones/GolaKitchenCustomZone.json";
+            case "gp"   -> "payloads/customZones/GPKitchenCustomZone.json";
             default -> throw new IllegalArgumentException("Invalid zone type: " + roomType);
         };
     }

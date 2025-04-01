@@ -88,6 +88,7 @@ public class RoomModuleHandler extends TestConfig {
             currentRoomId = roomRegistry.get(roomName);
             currentCustomZoneData = updatePositionInModule(roomType, customZonesDataRegistry.get(roomName), zoneDetails);
         } else {
+            System.out.println("roomType : "+roomType);
             Map<String, Object> singleRoomResponse = roomService.handleRoomCreation(roomType,roomName, projectID, floorID, zoneDetails, token);
             currentCustomZoneData = (JSONObject) singleRoomResponse.get("customZone");
             roomRegistry = (Map<String, String>) singleRoomResponse.get("listOfRooms");

@@ -22,6 +22,7 @@ public class RoomService  {
     Map<String, String> listOfRooms = new HashMap<>();
     protected final static Logger log = LoggerFactory.getLogger(RoomService.class);
     Response response;
+    ScBackendService scBackendService = new ScBackendService();
 
     public Response getProjectDetails(String projectId, Map<String, String> token) {
         log.info("Fetching project details for project ID: {}", projectId);
@@ -198,7 +199,7 @@ public class RoomService  {
     }
 
     public void convertGolaOrGP(String profileType, String projectId,String floorId, String roomId,Map<String,String> token){
-      new ScBackendService().convertRoomSetting(profileType,projectId,floorId,roomId,token);
+        scBackendService.convertRoomSetting(profileType,projectId,floorId,roomId,token);
     }
 
 }
