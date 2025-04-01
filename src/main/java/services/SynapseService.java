@@ -198,4 +198,15 @@ public class SynapseService {
         Assert.assertEquals(200,response.getStatusCode(), response.asPrettyString());
         return response;
     }
+
+    public String getModuleProfileById(String moduleId){
+        Response res =  invokeGetRequest(synapseUrl + "/modules/" + moduleId);
+        String type = null;
+        if (res.jsonPath().getBoolean("isGola")){
+            type = "Gola";
+        }else if (res.jsonPath().getBoolean("isGProfile")){
+            type="GP";
+        }
+        return type;
+    }
 }

@@ -124,7 +124,33 @@ public class Utilities {
         return updatedRoomData;
     }
 
+    public static JSONObject updatePositionInModule(int position, Map<String, String> zoneData) {
+        JSONParser jsonParser = new JSONParser();
+        String filePath = "payloads/customZone.json";
+        JSONObject customZoneData = null;
+        try {
+            FileReader readerRoom = new FileReader(filePath);
+            customZoneData = (JSONObject) jsonParser.parse(readerRoom);
+            JSONObject boundaries = (JSONObject) customZoneData.get("position");
+            long currentX = (long) boundaries.get("x");
+            boundaries.put("x", currentX + position);
+            customZoneData.putAll(zoneData);
+        } catch (Exception e) {
+            log.error("e: ", e);
+        }
+        return customZoneData;
+    }
 
+    public static JSONObject updatePositionInModule(JSONObject customzone, Map<String, String> zoneData) {
+        JSONObject customZoneData = null;
+        try {
+            customZoneData = customzone;
+            customZoneData.putAll(zoneData);
+        } catch (Exception e) {
+            log.error("e: ", e);
+        }
+        return customZoneData;
+    }
 
     public static JSONObject updatePositionInCustomZone(String filePath, Map<String, String> zoneData) {
         JSONParser jsonParser = new JSONParser();
@@ -238,6 +264,7 @@ public class Utilities {
             }
             stringBuilder.append((char) randomAscii);
         }
+
         return stringBuilder.toString();
     }
 

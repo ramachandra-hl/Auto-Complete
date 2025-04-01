@@ -4,11 +4,10 @@ import io.restassured.response.Response;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
-
 import java.util.Map;
 
-import static configurator.ApiService.invokeGetRequest;
-import static configurator.ApiService.invokePostRequest;
+import static configurator.ApiService.*;
+import static configurator.BaseClass.log;
 import static utils.PropertiesReader.baseURl;
 
 public class ScBackendService {
@@ -25,5 +24,20 @@ public class ScBackendService {
         Response response = invokeGetRequest(baseURl +"/price/"+projectId);
         Assert.assertEquals(200,response.getStatusCode(),response.asPrettyString());
         System.out.println(response.asPrettyString());
+    }
+
+    public  void convertRoomSetting(String roomSettingType, String pID, String fId, String rId,Map<String,String> token) {
+        if (roomSettingType!= null&&roomSettingType.equalsIgnoreCase("Gola")) {
+            Response  response = invokePutRequestWithFile(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId
+                    + "/settings/golaAndLoft","payloads/Gola.json",token);
+            Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
+            log.info("Converting Room setting to Gola");
+        } else if (roomSettingType!= null && roomSettingType.equalsIgnoreCase("gp")) {
+          Response  response = invokePutRequestWithFile(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId
+                    + "/settings/golaAndLoft","payloads/G_Profile.json",token);
+            log.info("Converting Room setting to GP");
+            Assert.assertEquals(response.statusCode(), 200);
+
+        }
     }
 }

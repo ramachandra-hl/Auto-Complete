@@ -15,8 +15,7 @@ import java.util.Set;
 
 import static configurator.ApiService.*;
 
-import static utils.PropertiesReader.baseURl;
-import static utils.PropertiesReader.modulesInRoom;
+import static utils.PropertiesReader.*;
 import static utils.Utilities.*;
 
 public class RoomService  {
@@ -108,14 +107,14 @@ public class RoomService  {
         return projectDetails;
     }
 
-    public  Map<String, Object> createMultiRooms(int count, String roomType){
+    public  Map<String, Object> createMultiRooms(int count, String roomType,String roomName){
         Map<String, Object> updatedPayloads = new HashMap<>();
         int quotient = count / modulesInRoom;
         int remainder = count % modulesInRoom;
         if (remainder == 1){
             int width = 15000 * quotient;
             JSONArray updatedWallData  =updateWallDataInYAxis(width,roomType);
-            String roomName = roomType+quotient;
+            roomName+=quotient;
             JSONObject updateRoomData = updateRoomDetails(roomName,updatedWallData,roomType);
             JSONObject updatedCustomZone = updateZoneZValueBasedOnZoneType(updatedWallData,roomType);
             updatedPayloads.put("wallPayload", updatedWallData);
@@ -129,11 +128,11 @@ public class RoomService  {
 
 
 
-    public Map<String, Object> handleRoomCreation(String roomType, String projectID, String floorID, Map<String, String> zoneData, Map<String, String> token ) {
+    public Map<String, Object> handleRoomCreation(String roomType,String roomName, String projectID, String floorID, Map<String, String> zoneData, Map<String, String> token ) {
         JSONArray wallPayLoad= updateWallKey(roomType);
-        JSONObject roomPayload = updateRoomDetails(roomType,wallPayLoad,roomType);
+        JSONObject roomPayload = updateRoomDetails(roomName,wallPayLoad,roomType);
         String roomId = null ;
-        String roomName = roomPayload.get("name").toString();
+         roomName = roomPayload.get("name").toString();
         String customzonePath = getCustomZoneFilePathBasedOnZoneType(roomType);
 
         Map<String, Object> res = new HashMap<>();
@@ -156,7 +155,7 @@ public class RoomService  {
         }
 
         if (roomFound) {
-            listOfRooms.put(roomType, roomId);
+            listOfRooms.put(roomName, roomId);
             res.put("customZone", customZoneData);
             res.put("listOfRooms", listOfRooms);
             return res;
@@ -164,12 +163,13 @@ public class RoomService  {
         return res;
     }
 
-    public Map<String, Object> handleMultiRoomCreation(String roomType, int count, String projectID, String floorID,  Map<String, String> zoneData,Map<String, String> listOfRooms, Map<String, String> token) {
-        Map<String, Object> payloads = createMultiRooms(count, roomType);
+    public Map<String, Object> handleMultiRoomCreation(String roomType,String roomName, int count, String projectID, String floorID,  Map<String, String> zoneData,Map<String, String> listOfRooms, Map<String, String> token) {
+        System.out.println("roomType : "+ roomType);
+        Map<String, Object> payloads = createMultiRooms(count, roomType, roomName);
         JSONObject roomPayload = (JSONObject) payloads.get("roomPayload");
         JSONArray wallPayload = (JSONArray) payloads.get("wallPayload");
         JSONObject zonePayload = (JSONObject) payloads.get("customZonePayload");
-        String roomName = roomPayload.get("name").toString();
+         roomName = roomPayload.get("name").toString();
         String roomId = null;
         Map<String, Object> res = new HashMap<>();
 
@@ -189,12 +189,16 @@ public class RoomService  {
         }
 
         if (roomFound) {
-            listOfRooms.put(roomType, roomId);
+            listOfRooms.put(roomName, roomId);
             res.put("customZone", customZoneData);
             res.put("listOfRooms", listOfRooms);
             return res;
         }
         return res;
+    }
+
+    public void convertGolaOrGP(String profileType, String projectId,String floorId, String roomId,Map<String,String> token){
+      new ScBackendService().convertRoomSetting(profileType,projectId,floorId,roomId,token);
     }
 
 }
