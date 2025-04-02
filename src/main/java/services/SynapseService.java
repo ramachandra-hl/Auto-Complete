@@ -110,8 +110,17 @@ public class SynapseService {
         // Send the POST request for zone data
         Response response = invokePostRequest(synapseUrl + "/graphql",  synapsePayloadHelper.getZoneDataPayload(roomType,zoneId,categoryId,subCategoryId,dimension,moduleId));
         log.info("Received response for zone data: Status code {}", response.getStatusCode());
+        System.out.println(synapsePayloadHelper.getZoneDataPayload(roomType,zoneId,categoryId,subCategoryId,dimension,moduleId));
             Assert.assertEquals(200, response.getStatusCode());
             return response;
+    }
+
+    public  Response getWardrobeMaterialData(String moduleId, String categoryId, String subCategoryId) {
+
+        Response response = invokePostRequest(synapseUrl + "/graphql",  synapsePayloadHelper.getWardrobeMaterialPayload(moduleId,categoryId,subCategoryId));
+        log.info("Received response for wardrobeMaterial data: Status code {}", response.getStatusCode());
+        Assert.assertEquals(200, response.getStatusCode());
+        return response;
     }
 
     public  Response  getShutterFamily(){

@@ -13,6 +13,7 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import services.SynapseService;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -592,5 +593,18 @@ public class Utilities {
             workbook.close();
         }
     }
+
+    public static List<Map<String, String>> getCommonShutterMaterial(Response zoneResponse) {
+        List<Map<String, String>> shuttersWithAccessories = (List<Map<String, String>>) zoneResponse.jsonPath().getList("data.getZoneData.graphqlModules.shuttersWithAccessories").getFirst();
+        List<Map<String, String>> graphqlShutters = zoneResponse.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters");
+
+        for (Map<String, String> shuttersWithAccessory : shuttersWithAccessories) {
+            if (shuttersWithAccessory.get("shutterType").equalsIgnoreCase("INCT-25mm-v1")) {
+                return Collections.emptyList();
+            }
+        }
+        return graphqlShutters;
+    }
+
 
 }

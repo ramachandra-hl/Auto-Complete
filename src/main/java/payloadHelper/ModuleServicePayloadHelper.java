@@ -10,7 +10,7 @@ public class ModuleServicePayloadHelper {
   public static UpdateJsons updateJsons = new UpdateJsons();
     SynapseService synapseService = new SynapseService();
 
-    public static String carcassMaterialPayload(Map<String, String> payloadData) {
+    public  String carcassMaterialPayload(Map<String, String> payloadData) {
         Map<String, Object> rootMap = new HashMap<>();
         Map<String, Object> moduleMap = new HashMap<>();
         Map<String, Object> carcassMaterialMap = new HashMap<>();

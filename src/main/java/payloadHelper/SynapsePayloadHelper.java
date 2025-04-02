@@ -65,7 +65,7 @@ public class SynapsePayloadHelper {
         variables.put("roomType", roomType);
         variables.put("zoneId", zoneId);
         variables.put("categoryId", categoryId);
-        variables.put("subcategoryId", subCategoryId);
+        variables.put("subCategoryId", subCategoryId);
         variables.put("moduleIds", moduleIdsPayload);
         variables.put("priceVersion", priceVersion);
         variables.put("completeData", true);
@@ -113,6 +113,25 @@ public class SynapsePayloadHelper {
         variables.put("cityId", cityId);
         updateData.put("variables", variables);
         filePath = "payloads/graphql/multipartShutter.json";
+        return updateJsons.updatePayloadFromMap(filePath, updateData);
+    }
+
+    public  String getWardrobeMaterialPayload(String moduleId, String categoryId, String subCategoryId) {
+       variables.put("moduleId", moduleId);
+        variables.put("categoryId", categoryId);
+        variables.put("subCategoryId", subCategoryId);
+        variables.put("cityId", cityId);
+        variables.put("finishId", "");
+        variables.put("xpDoowupInHL", true);
+        variables.put("orderProfileType", orderProfileType);
+        variables.put("priceVersion", priceVersion);
+        variables.put("paymentStage", "0");
+        variables.put("projectCreationDate", "1733715255413");
+        variables.put("isElemental", false);
+        variables.put("elementalType", "");
+        variables.put("orderBookingDate", null);
+        updateData.put("variables", variables);
+        filePath = "payloads/graphql/wardrobeMaterials.json";
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 }
