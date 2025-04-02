@@ -103,12 +103,6 @@ public class SynapseService {
         log.info("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, midWidth, maxDepth, maxHeight);
         return dimension;
     }
-    public  Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId,Map<String, List<String>> params) {
-        Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getZoneDataPayload(roomType,zoneId,categoryId,subCategoryId,params));
-        Assert.assertEquals(200, response.getStatusCode());
-        return response;
-    }
-
 
     public  Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
             log.info("Fetching zone data for roomType: {}, zoneId: {}, categoryId: {}, subCategoryId: {}", roomType, zoneId, categoryId, subCategoryId);
