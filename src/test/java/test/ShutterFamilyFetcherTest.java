@@ -15,6 +15,9 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
 
     String filePath = System.getProperty("dataFile");
     String filePath1 ="reports/ShutterReports/"+ projectID + ".csv";
+    int baseSize;
+    List<Map<String, List<String>>> carcassDataList = new ArrayList<>();
+
 
     @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
     void applyShutterForMultipleRoomTypes(Map<String, String> roomDetailsMap) {
@@ -63,6 +66,8 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
         shutterFamilyNames.add(moduleInputData.getModuleId());
         shutterFamilyNames.add(categoryInfo.get("categoryName"));
         shutterFamilyNames.add(categoryInfo.get("subCategoryName"));
+        System.out.println(group25Materials);
+        baseSize = shutterFamilyNames.size(); // Store initial size
 
         for (Map<String, String> shuttersWithAccessory : shuttersWithAccessories) {
             csvHeaders.add("component");
@@ -79,6 +84,8 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
     private void addShutterMaterials(Map<String, String> item, List<Map<String, String>> primaryMaterials,
                                      List<Map<String, String>> secondaryMaterials, ArrayList<String> shutterFamilyNames,
                                      ArrayList<String> csvHeaders, String header) {
+
+        System.out.println(shutterFamilyNames.size() +"familySize");
         List<Map<String, String>> materialList = new ArrayList<>();
         String checkPoint = item.getOrDefault("shutterType", null);
         if (checkPoint == null){
@@ -87,15 +94,27 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
         }else {
             materialList = item.get("shutterType").equalsIgnoreCase("INCT-25mm-v1") ? primaryMaterials : secondaryMaterials;
         }
+        Map<String, List<String>> csvDataMap = new HashMap<>();
         int count = 1;
         for (Map<String, String> material : materialList) {
             shutterFamilyNames.add(material.get("shutterFinishName") + " on " + material.get("shutterCoreName"));
             csvHeaders.add(header + count);
             count++;
         }
+
+        csvDataMap.put("headers", csvHeaders);
+        csvDataMap.put("data", shutterFamilyNames);
+        carcassDataList.add(csvDataMap);
+
         String[] headerArray = new String[csvHeaders.size()];
         headerArray = csvHeaders.toArray(headerArray);
+
         utilities.appendTestResultsWithHeaders(headerArray, shutterFamilyNames, filePath1);
+        if (shutterFamilyNames.size() > baseSize) {
+            shutterFamilyNames.subList(baseSize, shutterFamilyNames.size()).clear();
+            csvHeaders.subList(baseSize, csvHeaders.size()).clear();
+
+        }
 
     }
 }
