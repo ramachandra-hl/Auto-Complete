@@ -1,0 +1,39 @@
+# =============================
+# 💼 Lead Creation Time Requirements
+# -----------------------------
+Used for creating leads with dynamic data (mobile/email/customer info).
+
+✅ Update leadCount to create No. of leads.
+✅ Update lastExecutionCount only if needed for uniqueness
+✅ Change cityId/cityCode where customers belongs
+✅ Update customerGmailStartingPrefix or mobileNo prefix if format needs to change
+✅ Change projectEnvironment to 'preProd' or 'prod' based on where you're running
+
+
+# =============================
+# 🧱 Module Addition Time Requirement
+# -----------------------------
+Used for adding modules into canvas with specific requirements.
+
+✅ Update projectID for working directly on project
+✅ Change modulesInRoom to add maximum modules in particular Room
+✅ Toggle TRUE/FALSE for different module layers as needed
+
+
+# =============================
+# 🧾 Synapse Time Requirement
+# -----------------------------
+Used when validating SKU prices and order profiles with backend systems.
+
+✅ Update priceVersion when a new pricing rollout happens
+✅ Change orderProfileType only if testing a new flow (e.g., HOMELANE,LUXE,DEALER)
+
+
+# =============================
+# 📧 Email Configuration
+# -----------------------------
+Used to send final reports to stakeholders after execution.
+
+✅ Modify toEmails / ccEmails for different recipients
+✅ Customize emailContent and subject per ticket
+✅ Change senderEmail only if using a different Gmail account

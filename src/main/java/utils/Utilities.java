@@ -332,15 +332,15 @@ public class Utilities {
         String result = "";
 
         if (number >= 1000) {
-            result += ones[number / 1000] + " Thousand ";
+            result += ones[number / 1000] + "Thousand";
             number %= 1000;
         }
         if (number >= 100) {
-            result += ones[number / 100] + " Hundred ";
+            result += ones[number / 100] + "Hundred";
             number %= 100;
         }
         if (number >= 20) {
-            result += tens[number / 10] + " ";
+            result += tens[number / 10];
             number %= 10;
         }
         if (number > 0) {
@@ -624,7 +624,7 @@ public class Utilities {
                 props.store(fos, "Updated property: " + propertyName);
             }
 
-            log.info("Property updated: {} = {}", propertyName, propertyValue);
+            log.info("Property updated✅: {} = {}", propertyName, propertyValue);
         } catch (IOException e) {
             log.error("Failed to update property: {}", e.getMessage());
         }

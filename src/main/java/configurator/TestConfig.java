@@ -11,8 +11,8 @@ public class TestConfig extends BaseClass {
 
     public static String projectID;
     public static String floorID;
-    public static String userId;
-    public static String dpEmail;
+    public static String user_id;
+    public static String dp_id;
     public static String customerId;
 
     Response response;
@@ -43,8 +43,8 @@ public class TestConfig extends BaseClass {
             floorID = response.jsonPath().getString("selectedFloorId");
 
             // Extract user details from API response
-            userId = response.jsonPath().getString("customer.userId");
-            dpEmail = response.jsonPath().getString("dp.email");
+            user_id = response.jsonPath().getString("customer.userId");
+            dp_id = response.jsonPath().getString("dp.email");
             customerId = response.jsonPath().getString("customer.customerId");
 
         } else {

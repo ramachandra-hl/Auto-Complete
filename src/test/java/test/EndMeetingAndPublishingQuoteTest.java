@@ -12,7 +12,7 @@ public class EndMeetingAndPublishingQuoteTest extends TestConfig {
     @Test
     public void meetingEndAndPublishingQuote() throws InterruptedException {
         Thread.sleep(5000);
-        designerFeedBackService.updateDesignerFeedBack(userId, dpEmail);
+        designerFeedBackService.updateDesignerFeedBack(user_id, dp_id);
         scBackendService.endMeeting(projectID, token);
         roasterService.sendFirstMeetingEmail(customerId);
         scBackendService.getPrice(projectID);
