@@ -38,8 +38,8 @@ public class PropertiesReader extends BaseClass {
     public static String isInternals = (String) testData.getOrDefault("isInternalRequired", "");
     public static String isAccessories = (String) testData.getOrDefault("isAccessoriesRequired", "");
     public static String environment = (String) testData.getOrDefault("projectEnvironment", "");
-    public static String mobile2digitPrefix= (String) testData.getOrDefault("mobile2digitPrefix", "");
-    public static String customerGmailPrefix = (String) testData.getOrDefault("customerGmailPrefix", "");
+    public static String mobileNoStarting2digitPrefix = (String) testData.getOrDefault("mobileNoStarting2digitPrefix", "");
+    public static String customerGmailStartingPrefix = (String) testData.getOrDefault("customerGmailStartingPrefix", "");
     public static String gmailDomain = (String) testData.getOrDefault("gmailDomain", "");
     public static int lastExecutionCount = Integer.parseInt((String) testData.getOrDefault("lastExecutionCount", ""));
 

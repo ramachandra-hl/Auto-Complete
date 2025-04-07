@@ -20,7 +20,7 @@ public class RoasterPayloadHelper {
 
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
-        body.put("name", customerGmailPrefix+convertDateToStringFormat()+convert(count));
+        body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
         body.put("email", email);
         body.put("mobile", mobileNumber);
         body.put("city", testData.get("city"));

@@ -34,8 +34,8 @@ public class RoasterService extends BaseClass {
 
     public Map<String, String> createProject(int count) throws InterruptedException {
         String formattedCount  = String.format("%02d", count);
-        String mobileNumber = mobile2digitPrefix+formatCurrentDate("ddMMyy")+formattedCount;
-        String email = customerGmailPrefix + mobileNumber + gmailDomain;
+        String mobileNumber = mobileNoStarting2digitPrefix +formatCurrentDate("ddMMyy")+formattedCount;
+        String email = customerGmailStartingPrefix + mobileNumber + gmailDomain;
         Map<String, String> customerDetails = doCreateProLead(mobileNumber,email , count);
         String userId = customerDetails.get("userId");
         String customerId = customerDetails.get("customerId");

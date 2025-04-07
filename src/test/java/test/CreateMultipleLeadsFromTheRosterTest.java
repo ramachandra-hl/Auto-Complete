@@ -6,6 +6,7 @@ import org.apache.logging.log4j.Logger;
 import org.testng.annotations.Test;
 import services.RoasterService;
 import utils.Utilities;
+
 import java.util.Map;
 
 import static utils.PropertiesReader.*;
@@ -20,37 +21,33 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     public void testCreateMultipleLeads() {
         RoasterService roasterService = new RoasterService();
         Utilities utilities = new Utilities();
-        int startingCount = lastExecutionCount + 1;
-
-        if (leadCount <= lastExecutionCount) {
-            logger.error("Invalid input: 'leadCount' ({}) should be greater than 'lastExecutionCount' ({}).", leadCount, lastExecutionCount);
-            return;
-        }
+        int startingLeadCount = lastExecutionCount + 1;
+        int endingLeadCount = lastExecutionCount + leadCount;
 
         String[] headers = {"S.no", "customer_Id", "projectID"};
-        String filePath = "reports/LeadCreationReports/" + environment + "_" + formatCurrentDate("ddMMyy") + "_" + startingCount + "-" + leadCount + ".csv";
+        String filePath = "reports/LeadCreationReports/" + environment + "_" + formatCurrentDate("ddMMyy") + "_" + startingLeadCount + "-" + endingLeadCount + ".csv";
         utilities.createCSVReport(headers, filePath);
 
-        logger.info("Starting the creation of {} leads from count {} to {}...", (leadCount - startingCount + 1), startingCount, leadCount);
+        logger.info("Starting the creation of {} leads from count {} to {}.", leadCount, startingLeadCount, endingLeadCount);
 
-        for (int i = startingCount; i <= leadCount; i++) {
+        for (int i = startingLeadCount; i <= endingLeadCount; i++) {
             try {
                 Map<String, String> projectDetails = roasterService.createProject(i);
 
                 if (projectDetails != null && projectDetails.containsKey("customerId") && projectDetails.containsKey("projectId")) {
                     String[] resultData = {String.valueOf(i), projectDetails.get("customerId"), projectDetails.get("projectId")};
                     utilities.appendTestResults(resultData, filePath);
-                    logger.info("Lead {} created successfully: {}", i, projectDetails);
+                    logger.info("Lead {} created successfully✅: {}", i, projectDetails);
                 } else {
-                    logger.warn("Lead {} creation failed: Invalid response from createProject()", i);
+                    logger.warn("Lead {} creation failed❌: Invalid response from createProject()", i);
                 }
             } catch (Exception e) {
-                logger.error("Error while creating lead {}: {}", i, e.getMessage(), e);
+                logger.error("Error while creating lead 🛑 {} : {}", i, e.getMessage(), e);
             }
         }
 
         logger.info("Lead creation process completed. Check report: {}", filePath);
-        updateProperty("Configurations/userConfigurations.properties", "lastExecutionCount", String.valueOf(leadCount));
+        updateProperty("Configurations/userConfigurations.properties", "lastExecutionCount", String.valueOf(endingLeadCount));
     }
 
 }
