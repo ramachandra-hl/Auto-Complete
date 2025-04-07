@@ -13,7 +13,6 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
-import services.SynapseService;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -37,6 +36,10 @@ public class Utilities {
         return "387" + String.format("%06d", number);
     }
 
+    public static String formatCurrentDate(String pattern) {
+        SimpleDateFormat formatter = new SimpleDateFormat(pattern);
+        return formatter.format(new Date());
+    }
 
     public static String getValidPhoneNumber() {
         int maxAttempts = 100;
@@ -275,7 +278,7 @@ public class Utilities {
 
         SimpleDateFormat dayFormat = new SimpleDateFormat("d");
         SimpleDateFormat monthFormat = new SimpleDateFormat("MM");
-        SimpleDateFormat yearFormat = new SimpleDateFormat("yy"); // Only last two digits of year
+        SimpleDateFormat yearFormat = new SimpleDateFormat("yy");
 
         int day = Integer.parseInt(dayFormat.format(today));
         int month = Integer.parseInt(monthFormat.format(today));
@@ -283,8 +286,8 @@ public class Utilities {
 
         // Mapping for months
         String[] months = {
-                "", "january", "february", "march", "april", "may", "june",
-                "july", "august", "september", "october", "november", "december"
+                "", "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
         };
 
         // Mapping for day numbers
@@ -604,6 +607,27 @@ public class Utilities {
             }
         }
         return graphqlShutters;
+    }
+
+    public static void updateProperty(String filePath, String propertyName, String propertyValue) {
+        Properties props = new Properties();
+        File file = new File(filePath);
+
+        try (FileInputStream fis = file.exists() ? new FileInputStream(file) : null) {
+            if (fis != null) {
+                props.load(fis);
+            }
+
+            props.setProperty(propertyName, propertyValue);
+
+            try (FileOutputStream fos = new FileOutputStream(file)) {
+                props.store(fos, "Updated property: " + propertyName);
+            }
+
+            log.info("Property updated: {} = {}", propertyName, propertyValue);
+        } catch (IOException e) {
+            log.error("Failed to update property: {}", e.getMessage());
+        }
     }
 
 

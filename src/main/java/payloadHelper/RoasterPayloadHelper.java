@@ -1,25 +1,28 @@
 package payloadHelper;
 
+import utils.UpdateJsons;
 import utils.Utilities;
 
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
-import static utils.PropertiesReader.dp_email;
-import static utils.PropertiesReader.logged_in_user_id;
+import static utils.PropertiesReader.*;
 import static utils.Utilities.convert;
 import static utils.Utilities.convertDateToStringFormat;
 
 public class RoasterPayloadHelper {
+    UpdateJsons updateJsons = new UpdateJsons();
+    Map<String, Object> updateData = new HashMap<>();
+    String filePath;
 
-    public Map<String, Object> getCustomerAndPropertyDetailsPayload(String email, int count, Map<String, Object> testData) {
+    public Map<String, Object> getCustomerAndPropertyDetailsPayload(String mobileNumber,String email, int count, Map<String, Object> testData) {
 
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
-        body.put("name", "hltest_"+convertDateToStringFormat()+convert(count));
+        body.put("name", customerGmailPrefix+convertDateToStringFormat()+convert(count));
         body.put("email", email);
-        body.put("mobile", Utilities.getValidPhoneNumber());
+        body.put("mobile", mobileNumber);
         body.put("city", testData.get("city"));
         body.put("primary_language", "English");
         body.put("secondary_language", "Hindi");
@@ -81,7 +84,7 @@ public class RoasterPayloadHelper {
         return formData;
     }
 
-    public static Map<String, Object> getUpdateAddressPayload(String userId, Map<String, Object> testData) {
+    public  Map<String, Object> getUpdateAddressPayload(String userId, Map<String, Object> testData) {
         Map<String, Object> dataMap = new HashMap<>();
         dataMap.put("userID", userId);
         dataMap.put("logged_in_user_id", logged_in_user_id);
@@ -107,21 +110,14 @@ public class RoasterPayloadHelper {
 
 
     public String customerDetailsPayload(String userId, String email, Map<String, Object> testData) {
-        return "{\n" +
-                "\"user_id\": \"" + userId + "\",\n" +
-                "\"email\": \"" + email + "\",\n" +
-                "\"dp_email\": \"" + dp_email + "\",\n" +
-                "\"property_type\": \"Apartment\",\n" +
-                "\"property_config\": \"2 BHK\",\n" +
-                "\"built_up\": \"3\",\n" +
-                "\"move_in_date\": \"2025-03-20T18:30:00.000Z\",\n" +
-                "\"city\": \"" + testData.get("property_city") + "\",\n" +
-                "\"address\": \"" + testData.get("address") + "\",\n" +
-                "\"checkInFlag\": false,\n" +
-                "\"isPro\": \"1\",\n" +
-                "\"autoCreateProject\": false,\n" +
-                "\"possession\": 1\n" +
-                "}";
+
+        updateData.put("user_id", userId);
+        updateData.put("email", email);
+        updateData.put("dp_email", dp_email);
+        updateData.put("city", testData.get("property_city"));
+        updateData.put("address",testData.get("address"));
+        filePath = "payloads/lunchScpro/updateCustomerDetails.json";
+        return  updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 
     public String convertHLtoLUXEPayload(String userId, String customerId) {

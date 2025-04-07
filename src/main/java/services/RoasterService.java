@@ -8,10 +8,11 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 import payloadHelper.RoasterPayloadHelper;
-import utils.Utilities;
 import java.util.HashMap;
 import java.util.Map;
 import static utils.PropertiesReader.*;
+import static utils.Utilities.formatCurrentDate;
+
 
 public class RoasterService extends BaseClass {
 
@@ -32,7 +33,10 @@ public class RoasterService extends BaseClass {
 
 
     public Map<String, String> createProject(int count) throws InterruptedException {
-        Map<String, String> customerDetails = doCreateProLead("TestHl" + Utilities.getValidPhoneNumber() + "@yopmail.com", count);
+        String formattedCount  = String.format("%02d", count);
+        String mobileNumber = mobile2digitPrefix+formatCurrentDate("ddMMyy")+formattedCount;
+        String email = customerGmailPrefix + mobileNumber + gmailDomain;
+        Map<String, String> customerDetails = doCreateProLead(mobileNumber,email , count);
         String userId = customerDetails.get("userId");
         String customerId = customerDetails.get("customerId");
         String env = (String) testData.get("customerType");
@@ -46,11 +50,10 @@ public class RoasterService extends BaseClass {
         return customerDetails;
     }
 
-    public Map<String, String> doCreateProLead(String email, int count) throws InterruptedException {
+    public Map<String, String> doCreateProLead(String mobileNumber,String email, int count) throws InterruptedException {
         Map<String, String> userData = new HashMap<>();
 
-
-        Map<String, String> customerDetails = leadGen(email, count);
+        Map<String, String> customerDetails = leadGen(mobileNumber,email, count);
         String userId = customerDetails.get("userId");
 
         String hashedEmail =  getUserData(userId);
@@ -67,8 +70,8 @@ public class RoasterService extends BaseClass {
         return userData;
     }
 
-    public Map<String, String> leadGen(String email, int count)  {
-        Map<String, String> customerDetails = setCustomerAndPropertyDetails(email, count);
+    public Map<String, String> leadGen(String mobileNumber,String email, int count)  {
+        Map<String, String> customerDetails = setCustomerAndPropertyDetails(mobileNumber,email, count);
         String id = customerDetails.get("SFLeadId");
         String userId = setRequirements(id);
         customerDetails.put("userId", userId);
@@ -78,9 +81,9 @@ public class RoasterService extends BaseClass {
         return customerDetails;
     }
 
-    public Map<String, String> setCustomerAndPropertyDetails(String email, int count) {
+    public Map<String, String> setCustomerAndPropertyDetails(String mobileNumber,String email, int count) {
         log.log(Level.INFO, "Submitting customer-details-form");
-        Response res = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/apis/leads/save_lead_new", rosterPayloadHelper.getCustomerAndPropertyDetailsPayload(email,count,testData), commonHeaders(),cookiesData);
+        Response res = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/apis/leads/save_lead_new", rosterPayloadHelper.getCustomerAndPropertyDetailsPayload(mobileNumber, email,count,testData), commonHeaders(),cookiesData);
         Assert.assertEquals(200, res.getStatusCode(), res.asPrettyString());
         Map<String, String> customerDetails = new HashMap<>();
         String SFLeadId = res.jsonPath().getString("data.sf_lead_id");
@@ -135,6 +138,12 @@ public class RoasterService extends BaseClass {
         Assert.assertEquals(200, response.getStatusCode());
     }
 
+    public static void main(String[] args) {
+      String pd =   new RoasterService().paymentForConvertHLtoLUXE("2077685");
+        new RoasterService().markDeposited(pd);
+
+    }
+
     public String paymentForConvertHLtoLUXE(String user_id) {
         String payload = rosterPayloadHelper.paymentForConvertHLtoLUXEPayload(user_id);
         response = invokePostRequest("https://rosters-v2-preprod-sap-cutover.homelane.com/api/v1/customerPayments/tempDetails/", payload, commonHeaders());
@@ -183,8 +192,7 @@ public class RoasterService extends BaseClass {
         payLoad.put("cust_id", userId);
         response = invokeGetRequestWithQueryParams(roasterBaseUrl+"/apis/Customer_detail_v2/get_customer_details/", payLoad, commonHeaders(),cookiesData);
         Assert.assertEquals(200, response.statusCode(),response.asPrettyString());
-        String hashedEmail = response.jsonPath().getString("data.customer_details.primary_email");
-        return  hashedEmail;
+        return response.jsonPath().getString("data.customer_details.primary_email");
     }
     public void verifyOTP(String userId){
         String otp = "0011";
@@ -217,7 +225,7 @@ public class RoasterService extends BaseClass {
 
     public void sendFirstMeetingEmail(String customerId) {
         String url = roasterBaseUrl + "/apis/iq/send_first_meeting_email";
-        Response res = invokePostRequestFormDataAsUrlencoded(url, rosterPayloadHelper.getSendFirstMeetingEmailPayload(customerId));
+        invokePostRequestFormDataAsUrlencoded(url, rosterPayloadHelper.getSendFirstMeetingEmailPayload(customerId));
     }
 
     public static Map<String, String> getCookieData(String dpEmail, String dpPwd) {
@@ -231,7 +239,7 @@ public class RoasterService extends BaseClass {
         String rToken = response.jsonPath().getString("rosterV2_access");
         String dnjToken = response.jsonPath().getString("django_access_token");
         String sessionId = response.getCookie("ci_session");
-        HashMap<String, String> cookiesData = new HashMap<String, String>();
+        HashMap<String, String> cookiesData = new HashMap<>();
         cookiesData.put("ci_session", sessionId);
         cookiesData.put("rosterV2_access", rToken);
         cookiesData.put("django_access_token", dnjToken);

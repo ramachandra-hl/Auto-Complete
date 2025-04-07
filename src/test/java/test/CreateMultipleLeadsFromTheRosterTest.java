@@ -5,9 +5,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.annotations.Test;
 import services.RoasterService;
-import utils.PropertiesReader;
 import utils.Utilities;
 import java.util.Map;
+
+import static utils.PropertiesReader.*;
+import static utils.Utilities.formatCurrentDate;
+import static utils.Utilities.updateProperty;
+
 
 public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     private static final Logger logger = LogManager.getLogger(CreateMultipleLeadsFromTheRosterTest.class);
@@ -16,15 +20,20 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     public void testCreateMultipleLeads() {
         RoasterService roasterService = new RoasterService();
         Utilities utilities = new Utilities();
-        int leadCount = PropertiesReader.leadCount;
+        int startingCount = lastExecutionCount + 1;
+
+        if (leadCount <= lastExecutionCount) {
+            logger.error("Invalid input: 'leadCount' ({}) should be greater than 'lastExecutionCount' ({}).", leadCount, lastExecutionCount);
+            return;
+        }
 
         String[] headers = {"S.no", "customer_Id", "projectID"};
-        String filePath = "reports/LeadCreationReports/roasterLeads_" + Utilities.getTodayDate() + ".csv";
+        String filePath = "reports/LeadCreationReports/" + environment + "_" + formatCurrentDate("ddMMyy") + "_" + startingCount + "-" + leadCount + ".csv";
         utilities.createCSVReport(headers, filePath);
 
-        logger.info("Starting the creation of {} leads...", leadCount);
+        logger.info("Starting the creation of {} leads from count {} to {}...", (leadCount - startingCount + 1), startingCount, leadCount);
 
-        for (int i = 1; i <= leadCount; i++) {
+        for (int i = startingCount; i <= leadCount; i++) {
             try {
                 Map<String, String> projectDetails = roasterService.createProject(i);
 
@@ -39,6 +48,9 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
                 logger.error("Error while creating lead {}: {}", i, e.getMessage(), e);
             }
         }
+
         logger.info("Lead creation process completed. Check report: {}", filePath);
+        updateProperty("Configurations/userConfigurations.properties", "lastExecutionCount", String.valueOf(leadCount));
     }
+
 }
