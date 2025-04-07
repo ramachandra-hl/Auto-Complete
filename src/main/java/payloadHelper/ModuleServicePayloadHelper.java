@@ -2,20 +2,50 @@ package payloadHelper;
 
 import io.restassured.response.Response;
 import services.SynapseService;
+import utils.UpdateJsons;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ModuleServicePayloadHelper {
-
+  public static UpdateJsons updateJsons = new UpdateJsons();
     SynapseService synapseService = new SynapseService();
 
-    public String carcassMaterialPayload(Map<String, String> payloadData) {
-        return "{\r\n" + "	\"modules\": [\r\n" + "		{\r\n" + "			\"moduleObjectId\": \"" + payloadData.get("moduleObjectId") + "\",\r\n" + "			\"carcassMaterial\": {\r\n" + "				\"carcassName\": \"" + payloadData.get("carcassName") + "\",\r\n" + "				\"carcassCode\": \"" + payloadData.get("carcassCode") + "\",\r\n" + "				\"carcassColourCode\": \"" + payloadData.get("carcassColourCode") + "\",\r\n" + "				\"carcassColourImage\": \"" + payloadData.get("carcassColourImage") + "\",\r\n" + "				\"carcassColourName\": \"" + payloadData.get("carcassColourName") + "\",\r\n" + "				\"carcassMaterialId\": \"" + payloadData.get("carcassMaterialId") + "\",\r\n" + "				\"carcassMirrorData\": {\r\n" + "					\"meshId\": null,\r\n" + "					\"position\": {\r\n" + "						\"x\": 0,\r\n" + "						\"y\": 0,\r\n" + "						\"z\": 0\r\n" + "					},\r\n" + "					\"rotation\": {\r\n" + "						\"x\": 0,\r\n" + "						\"y\": 0,\r\n" + "						\"z\": 0\r\n" + "					}\r\n" + "				}\r\n" + "			}\r\n" + "		}\r\n" + "	]\r\n" + "}";
+    public  String carcassMaterialPayload(Map<String, String> payloadData) {
+        Map<String, Object> rootMap = new HashMap<>();
+        Map<String, Object> moduleMap = new HashMap<>();
+        Map<String, Object> carcassMaterialMap = new HashMap<>();
+        Map<String, Object> carcassMirrorDataMap = new HashMap<>();
+        Map<String, Integer> positionMap = new HashMap<>();
+        Map<String, Integer> rotationMap = new HashMap<>();
+
+        positionMap.put("x", 0);
+        positionMap.put("y", 0);
+        positionMap.put("z", 0);
+
+        rotationMap.put("x", 0);
+        rotationMap.put("y", 0);
+        rotationMap.put("z", 0);
+
+        carcassMirrorDataMap.put("meshId", null);
+        carcassMirrorDataMap.put("position", positionMap);
+        carcassMirrorDataMap.put("rotation", rotationMap);
+
+        carcassMaterialMap.put("carcassName", payloadData.get("carcassName"));
+        carcassMaterialMap.put("carcassCode", payloadData.get("carcassCode"));
+        carcassMaterialMap.put("carcassColourCode", payloadData.get("carcassColourCode"));
+        carcassMaterialMap.put("carcassColourImage", payloadData.get("carcassColourImage"));
+        carcassMaterialMap.put("carcassColourName", payloadData.get("carcassColourName"));
+        carcassMaterialMap.put("carcassMaterialId", payloadData.get("carcassMaterialId"));
+        carcassMaterialMap.put("carcassMirrorData", carcassMirrorDataMap);
+
+        moduleMap.put("moduleObjectId", payloadData.get("moduleObjectId"));
+        moduleMap.put("carcassMaterial", carcassMaterialMap);
+
+        // Root JSON Structure
+        rootMap.put("modules", new Object[]{moduleMap});
+        return updateJsons.updatePayloadFromMap("payloads/material/carcass.json",rootMap);
 
     }
-
     public String dimensionPayLoad(String width, String length, String height) {
         return "{" +
                 "\"width\": " + width + "," +
@@ -39,38 +69,53 @@ public class ModuleServicePayloadHelper {
                 + "}";
     }
 
-    public String shutterMaterialPayload(Map<String, Object> payloadData, List<String> shutterObjectId) {
-        StringBuilder str = new StringBuilder();
-        String coreCode = (String) payloadData.get("shutterCoreCode");
-        String coreName = (String) payloadData.get("shutterCoreName");
-        String finishCode = (String) payloadData.get("shutterFinishCode");
-        String finishName = (String) payloadData.get("shutterFinishName");
-        String shutterColourCode = (String) payloadData.get("shutterColourCode");
-        String colourNam = (String) payloadData.get("shutterColourName");
-        String materialId = (String) payloadData.get("shutterMaterialIdMaterialId");
-        Map<String, String> subDesignDetails = getShutterFamilyDetails(finishCode);
-        String designCode = subDesignDetails.get("designCode");
-        String subDesignId = subDesignDetails.get("subDesignId");
-        String subDesignName = subDesignDetails.get("subDesignName");
-        int count = 0;
-        int total = shutterObjectId.size();
-        for (String sI : shutterObjectId) {
-            count++;
-            str.append("                {\r\n" + "                    \"shutterObjectId\": \"").append(sI).append("\",\r\n").append("                    \"coreCode\": \"").append(coreCode).append("\",\r\n").append("                    \"coreName\": \"").append(coreName).append("\",\r\n").append("                    \"finishCode\": \"").append(finishCode).append("\",\r\n").append("                    \"finishName\": \"").append(finishName).append("\",\r\n").append("                    \"colourCode\": \"").append(shutterColourCode).append("\",\r\n").append("                    \"colourName\": \"").append(colourNam).append("\",\r\n").append("                    \"materialId\": \"").append(materialId).append("\",\r\n").append("                    \"glassAnnotation\": null,\r\n").append("                    \"glassColorCode\": null,\r\n").append("                    \"glassColorName\": null,\r\n").append("                    \"glassColourImage\": null,\r\n").append("                    \"glassMaterialId\": null,\r\n").append("                    \"glassMaterialName\": null,\r\n").append("                    \"mirrorData\": null,\r\n").append("                    \"designCode\": \"").append(designCode).append("\",\r\n").append("                    \"subDesignName\": \"").append(subDesignName).append("\",\r\n").append("                    \"subDesignId\": \"").append(subDesignId).append("\"\r\n").append("                }\r\n");
-            if (count < total) {
-                str.append(",\r\n");
-            } else {
-                str.append("\r\n");
-            }
-        }
-        String subPayload = str.substring(0, str.length() - 1);
-        return "{\r\n" + "	\"modules\": [\r\n" + "		{\r\n" + "			\"moduleObjectId\": \"" + payloadData.get("moduleObjectId") + "\",\r\n" + "			\"shutterCategory\": \"" + payloadData.get("shutterCategory") + "\",\r\n" + "			\"updateGroupPanels\": true,\r\n"
-                + "			\"shutterMaterials\": [\r\n" + subPayload + "			]\r\n" + "		}\r\n" + "	]\r\n" + "}\r\n";
+    public String createShutterMaterialPayload(Map<String, Object> payloadData, List<String> shutterObjectIds) {
+        List<Map<String, Object>> shutterMaterials = new ArrayList<>();
 
+        Map<String, String> subDesignDetails = getShutterFamilyDetails((String) payloadData.get("shutterFinishCode"));
+
+        for (String shutterId : shutterObjectIds) {
+            Map<String, Object> shutterMaterial = new HashMap<>();
+            shutterMaterial.put("shutterObjectId", shutterId);
+            shutterMaterial.put("coreCode", payloadData.getOrDefault("shutterCoreCode",null));
+            shutterMaterial.put("coreName", payloadData.getOrDefault("shutterCoreName", null));
+            shutterMaterial.put("finishCode", payloadData.getOrDefault("shutterFinishCode", null));
+            shutterMaterial.put("finishName", payloadData.getOrDefault("shutterFinishName", null));
+            shutterMaterial.put("colourCode", payloadData.getOrDefault("shutterColourCode", null));
+            shutterMaterial.put("colourName", payloadData.getOrDefault("shutterColourName", null));
+           shutterMaterial.put("colourImage",payloadData.getOrDefault("shutterColourImage", null));
+            shutterMaterial.put("materialId", payloadData.getOrDefault("shutterMaterialId", null));
+
+            shutterMaterial.put("glassAnnotation", payloadData.getOrDefault("glassAnnotation", null));
+            shutterMaterial.put("glassColorCode", payloadData.getOrDefault("glassColorCode", null));
+            shutterMaterial.put("glassColorName", payloadData.getOrDefault("glassColorName", null));
+            shutterMaterial.put("glassColourImage", payloadData.getOrDefault("glassColourImage", null));
+            shutterMaterial.put("glassMaterialId", payloadData.getOrDefault("glassMaterialId", null));
+            shutterMaterial.put("glassMaterialName", payloadData.getOrDefault("glassMaterialName", null));
+            shutterMaterial.put("mirrorData", payloadData.getOrDefault("mirrorData", null));
+            shutterMaterial.put("ignoreSubDesignErrorCheck", false);
+
+            shutterMaterial.put("designCode", subDesignDetails.get("designCode"));
+            shutterMaterial.put("subDesignName", subDesignDetails.get("subDesignName"));
+            shutterMaterial.put("subDesignId", subDesignDetails.get("subDesignId"));
+
+            shutterMaterials.add(shutterMaterial);
+        }
+
+        Map<String, Object> module = new HashMap<>();
+        module.put("moduleObjectId", payloadData.get("moduleObjectId"));
+        module.put("shutterCategory", payloadData.get("shutterCategory"));
+        module.put("updateGroupPanels", true);
+        module.put("shutterMaterials", shutterMaterials);
+
+        Map<String, Object> finalPayload = new HashMap<>();
+        finalPayload.put("modules", Collections.singletonList(module));
+
+        return updateJsons.updatePayloadFromMap("payloads/material/shutterFascia.json",finalPayload);
     }
 
-    public Map<String, String> getShutterFamilyDetails(String familyVariantId) {
-        Response response = synapseService.getShutterFamily();
+    public  Map<String, String> getShutterFamilyDetails(String familyVariantId) {
+        Response response = synapseService.getShutterFamily() ;
         List<Map<String, Object>> shutterFamilyDetails = response.jsonPath().get();
 
         for (Map<String, Object> shutterFamily : shutterFamilyDetails) {
@@ -78,8 +123,8 @@ public class ModuleServicePayloadHelper {
             if (finishCode.equals(familyVariantId)) {
                 Map<String, String> result = new HashMap<>();
                 if (shutterFamily.get("subDesign") != null) {
-                    Map<String, String> subDesignData = (Map<String, String>) shutterFamily.get("subDesign");
-                    result.put("subDesignName", subDesignData.get("designName"));
+                    Map<String, Object> subDesignData = (Map<String, Object>) shutterFamily.get("subDesign");
+                    result.put("subDesignName", (String) subDesignData.get("designName"));
                     result.put("subDesignId", String.valueOf(subDesignData.get("designID")));
                     result.put("designCode", String.valueOf(shutterFamily.get("designCode")));
                 }
@@ -87,7 +132,7 @@ public class ModuleServicePayloadHelper {
             }
         }
 
-        return null;
+        return new HashMap<>();
     }
 
 

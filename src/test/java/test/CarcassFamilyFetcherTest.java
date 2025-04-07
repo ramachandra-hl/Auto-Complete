@@ -78,7 +78,5 @@ public class CarcassFamilyFetcherTest extends RoomModuleHandler {
         String[] headerArray = new String[csvHeaders.size()];
         headerArray = csvHeaders.toArray(headerArray);
         utilities.appendTestResultsWithHeaders(headerArray, carcassFamilyNames, filePath);
-
-        utilities.convertCSVToExcel(filePath, "reports/CarcassReports/excel/" + projectID+".xlsx");
     }
 }

@@ -36,6 +36,10 @@ public class Utilities {
         return "387" + String.format("%06d", number);
     }
 
+    public static String formatCurrentDate(String pattern) {
+        SimpleDateFormat formatter = new SimpleDateFormat(pattern);
+        return formatter.format(new Date());
+    }
 
     public static String getValidPhoneNumber() {
         int maxAttempts = 100;
@@ -124,7 +128,33 @@ public class Utilities {
         return updatedRoomData;
     }
 
+    public static JSONObject updatePositionInModule(int position, Map<String, String> zoneData) {
+        JSONParser jsonParser = new JSONParser();
+        String filePath = "payloads/customZone.json";
+        JSONObject customZoneData = null;
+        try {
+            FileReader readerRoom = new FileReader(filePath);
+            customZoneData = (JSONObject) jsonParser.parse(readerRoom);
+            JSONObject boundaries = (JSONObject) customZoneData.get("position");
+            long currentX = (long) boundaries.get("x");
+            boundaries.put("x", currentX + position);
+            customZoneData.putAll(zoneData);
+        } catch (Exception e) {
+            log.error("e: ", e);
+        }
+        return customZoneData;
+    }
 
+    public static JSONObject updatePositionInModule(JSONObject customzone, Map<String, String> zoneData) {
+        JSONObject customZoneData = null;
+        try {
+            customZoneData = customzone;
+            customZoneData.putAll(zoneData);
+        } catch (Exception e) {
+            log.error("e: ", e);
+        }
+        return customZoneData;
+    }
 
     public static JSONObject updatePositionInCustomZone(String filePath, Map<String, String> zoneData) {
         JSONParser jsonParser = new JSONParser();
@@ -132,7 +162,7 @@ public class Utilities {
 
         try (FileReader readerRoom = new FileReader(filePath)) {
             customZoneData = (JSONObject) jsonParser.parse(readerRoom);
-
+            System.out.println(customZoneData);
             for (Map.Entry<String, String> entry : zoneData.entrySet()) {
                 String key = entry.getKey().trim();
                 String value = entry.getValue().trim();
@@ -238,6 +268,7 @@ public class Utilities {
             }
             stringBuilder.append((char) randomAscii);
         }
+
         return stringBuilder.toString();
     }
 
@@ -247,7 +278,7 @@ public class Utilities {
 
         SimpleDateFormat dayFormat = new SimpleDateFormat("d");
         SimpleDateFormat monthFormat = new SimpleDateFormat("MM");
-        SimpleDateFormat yearFormat = new SimpleDateFormat("yy"); // Only last two digits of year
+        SimpleDateFormat yearFormat = new SimpleDateFormat("yy");
 
         int day = Integer.parseInt(dayFormat.format(today));
         int month = Integer.parseInt(monthFormat.format(today));
@@ -255,8 +286,8 @@ public class Utilities {
 
         // Mapping for months
         String[] months = {
-                "", "january", "february", "march", "april", "may", "june",
-                "july", "august", "september", "october", "november", "december"
+                "", "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
         };
 
         // Mapping for day numbers
@@ -402,6 +433,8 @@ public class Utilities {
             case "deckolivingroom" -> "payloads/walls/DeckoLivingRoomWall.json";
             case "deckobedroom" -> "payloads/walls/DeckoBedRoomWall.json";
             case "deckobathroom" -> "payloads/walls/DeckoBathRoomWall.json";
+            case "gola" -> "payloads/walls/GolaKitchenWall.json";
+            case "gp"   -> "payloads/walls/GPKitchenWall.json";
             default -> throw new IllegalArgumentException("Invalid room type: " + roomType);
         };
 
@@ -419,6 +452,8 @@ public class Utilities {
             case "deckolivingroom" -> "payloads/rooms/DeckoLivingRoom.json";
             case "deckobedroom" -> "payloads/rooms/DeckoBedRoom.json";
             case "deckobathroom" -> "payloads/rooms/DeckoBathRoom.json";
+            case "gola" -> "payloads/rooms/GolaKitchenRoom.json";
+            case "gp"   -> "payloads/rooms/GPKitchenRoom.json";
             default -> throw new IllegalArgumentException("Invalid room type: " + roomType);
         };
     }
@@ -434,6 +469,8 @@ public class Utilities {
             case "deckolivingroom" -> "payloads/customZones/DeckoLivingCustomZone.json";
             case "deckobedroom" -> "payloads/customZones/DeckoBedRoomCustomZone.json";
             case "deckobathroom" -> "payloads/customZones/DeckoBathRoomCustomZone.json";
+            case "gola" -> "payloads/customZones/GolaKitchenCustomZone.json";
+            case "gp"   -> "payloads/customZones/GPKitchenCustomZone.json";
             default -> throw new IllegalArgumentException("Invalid zone type: " + roomType);
         };
     }
@@ -559,5 +596,39 @@ public class Utilities {
             workbook.close();
         }
     }
+
+    public static List<Map<String, String>> getCommonShutterMaterial(Response zoneResponse) {
+        List<Map<String, String>> shuttersWithAccessories = (List<Map<String, String>>) zoneResponse.jsonPath().getList("data.getZoneData.graphqlModules.shuttersWithAccessories").getFirst();
+        List<Map<String, String>> graphqlShutters = zoneResponse.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters");
+
+        for (Map<String, String> shuttersWithAccessory : shuttersWithAccessories) {
+            if (shuttersWithAccessory.get("shutterType").equalsIgnoreCase("INCT-25mm-v1")) {
+                return Collections.emptyList();
+            }
+        }
+        return graphqlShutters;
+    }
+
+    public static void updateProperty(String filePath, String propertyName, String propertyValue) {
+        Properties props = new Properties();
+        File file = new File(filePath);
+
+        try (FileInputStream fis = file.exists() ? new FileInputStream(file) : null) {
+            if (fis != null) {
+                props.load(fis);
+            }
+
+            props.setProperty(propertyName, propertyValue);
+
+            try (FileOutputStream fos = new FileOutputStream(file)) {
+                props.store(fos, "Updated property: " + propertyName);
+            }
+
+            log.info("Property updated: {} = {}", propertyName, propertyValue);
+        } catch (IOException e) {
+            log.error("Failed to update property: {}", e.getMessage());
+        }
+    }
+
 
 }

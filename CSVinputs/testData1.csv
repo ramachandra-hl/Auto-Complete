@@ -1,23 +1,4 @@
-s.no,Room Type,Room Name,Furniture Type,categoryName,CategoryID,subCategoryName,SubCategoryID,Modulename,ModuleId,width,depth,height
-1,Kitchen,Kitchen,,,,,,,10002,600,560,750
-3,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Versa Hinge Wardrobe,10077,versa,10630,1000,560,2100
-7,LivingRoom,LivingRoo,Fitted Furniture,Wardrobe,10003,Flex Composite Floor-to-Ceiling,10101,Versa Flex Composite Shell 4,12675,1900,490,2650
-8,Livingroom,Livingroom,Fitted Furniture,Wardrobe,10003,Versa Floor-to-Ceiling,10100,Versa Floor,12650,1000,490,2100
-10,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,OB-WB,10033,600,560,700
-11,Kitchen,Kitchen,Fitted Furniture,Kitchen,10001,Floor Standing,10011,OB-WB,10033,600,560,700
-12,LivingRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Versa Hinge Wardrobe,10077,versa,10630,1000,560,2100
-13,LiVIngRoom,LivingRoom,Fitted Furniture,Wardrobe,10003,Versa Hinge Wardrobe,10077,versa,10630,1000,560,2100
-,,,,,,,,B2DR-430D-S,12817,,,
-,,,,,,,,B2DR-560D-S,12818,,,
-,,,,,,,,BO-S,12819,,,
-,,,,,,,,BO1VS-S,12820,,,
-,,,,,,,,BO1HS-S,12821,,,
-,,,,,,,,BO2HS-S,12822,,,
-,,,,,,,,B1S1DR-S,12825,,,
-,,,,,,,,B2S1DR-S,12826,,,
-,,,,,,,,B1DRPO-430D-S,12827,,,
-,,,,,,,,B2DRPO-430D-S,12828,,,
-,,,,,,,,B2DRPO-560D-S,12829,,,
-,,,,,,,,B3DR-S,12837,,,
-,,,,,,,,B4DR-S,12839,,,
-,,,,,,,,B5DR-S,12840,,,
+Modulename,ModuleId
+hw-1s,12739
+hw-25,12745
+studyUnit,12897

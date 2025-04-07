@@ -1,0 +1,30 @@
+{
+  "golaEnabled": false,
+  "loftEnabled": true,
+  "pushToOpenEnabled": true,
+  "hideAllLoftModules": false,
+  "closedVisible": true,
+  "existingClosedVisible": true,
+  "profileType": "G_PROFILE",
+  "profileMaterial": {
+    "colourCode": "12019",
+    "colourName": "G PROFILE 3MTR - BLACK",
+    "colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/790e71b6-8c18-464b-8144-fecbeaf3b355",
+    "materialId": "f9c752f0-3121-46df-bfea-6cb8a2eb4e84",
+    "colorProperties": {
+      "alphaTest": "0.0",
+      "color": "0a0a0a",
+      "colorPropertyId": "a8957739-b31a-4463-8d92-fb550d163608",
+      "emissive": "000000",
+      "envMapIntensity": "0.0",
+      "materialId": "f9c752f0-3121-46df-bfea-6cb8a2eb4e84",
+      "metalness": "1.0",
+      "opacity": "0.0",
+      "reflectivity": "0.0",
+      "roughness": "0.5",
+      "transparency": "false",
+      "__typename": "ColorProperties"
+    },
+    "type": "G_PROFILE"
+  }
+}

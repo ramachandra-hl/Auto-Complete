@@ -29,7 +29,7 @@ public class ModuleService {
         moduleData.put("depth", depth);
         moduleData.put("height", height);
         String modulePayloadPath = "payloads/addModule.json";
-        updateJsons.updatePayload(moduleData, modulePayloadPath);
+        updateJsons.updatePayloadFromMap(moduleData, modulePayloadPath);
 
         response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
         Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
@@ -113,7 +113,7 @@ public class ModuleService {
 
 
     public Response applyShutterMaterial(String projectId, String floorId, String roomId, String uId, Map<String, Object> payloadData, List<String> shutterObjectId, Map<String, String> token) {
-        String payload = moduleServicePayloadHelper.shutterMaterialPayload(payloadData, shutterObjectId);
+        String payload = moduleServicePayloadHelper.createShutterMaterialPayload(payloadData, shutterObjectId);
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia", payload, token);
         Assert.assertEquals(200, response.getStatusCode());
         return response;

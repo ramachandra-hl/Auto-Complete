@@ -233,6 +233,19 @@ public class ApiService {
                 .extract()
                 .response();
     }
+    public static Response invokePutRequestWithFile(String url, String filePath, Map<String, String> headers) {
+        File payload = new File(filePath);
+
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(payload)
+                .when()
+                .put(url)
+                .then()
+                .extract()
+                .response();
+    }
 
     public static Response invokeGetRequestWithQueryParams(String url,Map<String, String> payLoad, Map<String, String> headers, Map<String, String> cookies) {
         return given()

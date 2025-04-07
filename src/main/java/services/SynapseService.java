@@ -103,12 +103,6 @@ public class SynapseService {
         log.info("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, midWidth, maxDepth, maxHeight);
         return dimension;
     }
-    public  Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId,Map<String, List<String>> params) {
-        Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getZoneDataPayload(roomType,zoneId,categoryId,subCategoryId,params));
-        Assert.assertEquals(200, response.getStatusCode());
-        return response;
-    }
-
 
     public  Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
             log.info("Fetching zone data for roomType: {}, zoneId: {}, categoryId: {}, subCategoryId: {}", roomType, zoneId, categoryId, subCategoryId);
@@ -116,8 +110,17 @@ public class SynapseService {
         // Send the POST request for zone data
         Response response = invokePostRequest(synapseUrl + "/graphql",  synapsePayloadHelper.getZoneDataPayload(roomType,zoneId,categoryId,subCategoryId,dimension,moduleId));
         log.info("Received response for zone data: Status code {}", response.getStatusCode());
+        System.out.println(synapsePayloadHelper.getZoneDataPayload(roomType,zoneId,categoryId,subCategoryId,dimension,moduleId));
             Assert.assertEquals(200, response.getStatusCode());
             return response;
+    }
+
+    public  Response getWardrobeMaterialData(String moduleId, String categoryId, String subCategoryId) {
+
+        Response response = invokePostRequest(synapseUrl + "/graphql",  synapsePayloadHelper.getWardrobeMaterialPayload(moduleId,categoryId,subCategoryId));
+        log.info("Received response for wardrobeMaterial data: Status code {}", response.getStatusCode());
+        Assert.assertEquals(200, response.getStatusCode());
+        return response;
     }
 
     public  Response  getShutterFamily(){
@@ -197,5 +200,16 @@ public class SynapseService {
         Response response = invokePostRequest(synapseUrl+"/graphql",synapsePayloadHelper.getZoneCatalogPayload(roomType, elementalType));
         Assert.assertEquals(200,response.getStatusCode(), response.asPrettyString());
         return response;
+    }
+
+    public String getModuleProfileById(String moduleId){
+        Response res =  invokeGetRequest(synapseUrl + "/modules/" + moduleId);
+        String type = null;
+        if (res.jsonPath().getBoolean("isGola")){
+            type = "Gola";
+        }else if (res.jsonPath().getBoolean("isGProfile")){
+            type="GP";
+        }
+        return type;
     }
 }

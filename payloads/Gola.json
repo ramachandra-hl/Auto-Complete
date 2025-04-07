@@ -1,0 +1,30 @@
+{
+  "golaEnabled": true,
+  "loftEnabled": true,
+  "pushToOpenEnabled": true,
+  "hideAllLoftModules": false,
+  "closedVisible": true,
+  "existingClosedVisible": true,
+  "profileType": "GOLA",
+  "profileMaterial": {
+    "colourCode": "12173",
+    "colourName": "ROSE GOLD",
+    "colourImage": "https://d2sy33g84bb5i8.cloudfront.net/materials/662e177b-f2a5-4753-8fd5-b37202cfa3fb",
+    "materialId": "0c3ddf49-212b-485f-aafa-f76192ca1224",
+    "colorProperties": {
+      "alphaTest": "0.0",
+      "color": "b6451c",
+      "colorPropertyId": "16fd5de6-886a-49b5-aa9a-8833d0683f8e",
+      "emissive": "000000",
+      "envMapIntensity": "0.0",
+      "materialId": "0c3ddf49-212b-485f-aafa-f76192ca1224",
+      "metalness": "0.3",
+      "opacity": "0.0",
+      "reflectivity": "0.0",
+      "roughness": "0.3",
+      "transparency": "false",
+      "__typename": "ColorProperties"
+    },
+    "type": "GOLA"
+  }
+}

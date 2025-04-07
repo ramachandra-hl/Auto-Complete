@@ -31,16 +31,16 @@ public class RoomModuleHandler extends TestConfig {
     public String assetObjectId = null;
     public List<String> shutterObjectId = null;
 
-
-
     public void handleRoomAndModule(String roomType, Map<String, String> zoneDetails, String moduleId,
                                     String moduleWidth, String moduleDepth, String moduleHeight) {
+        String profileType = synapseService.getModuleProfileById(moduleId);
+        String roomName = profileType != null ? roomType + profileType : roomType;
 
-        updateRoomTypeCount(roomType);
-        if (shouldCreateNewRoom(roomType)) {
-            createNewRoom(roomType, zoneDetails);
+        updateRoomTypeCount(roomName);
+        if (shouldCreateNewRoom(roomName)) {
+            createNewRoom(roomType,roomName, profileType, zoneDetails);
         } else {
-            assignExistingRoom(roomType, zoneDetails);
+            assignExistingRoom(roomType,roomName, profileType, zoneDetails);
         }
 
         // Add custom zone
@@ -49,7 +49,7 @@ public class RoomModuleHandler extends TestConfig {
         if (customZoneResponse.getStatusCode() == 200) {
             currentZoneId = customZoneResponse.jsonPath().getString("objectId");
             ReporterPass("Custom zone added successfully with ID: " + currentZoneId);
-            customZonesDataRegistry.put(roomType, currentCustomZoneData);
+            customZonesDataRegistry.put(roomName, currentCustomZoneData);
         } else {
             ReporterFail("Failed to add custom zone. Status code: " + customZoneResponse.getStatusCode());
         }
@@ -60,41 +60,41 @@ public class RoomModuleHandler extends TestConfig {
         moduleHeight = updatedValues.get("height");
 
         addingModule(moduleId, moduleWidth, moduleDepth, moduleHeight);
-
     }
 
-    private void updateRoomTypeCount(String roomType) {
-        roomTypeCounts.merge(roomType, 1, Integer::sum);
+    private void updateRoomTypeCount(String roomName) {
+        roomTypeCounts.merge(roomName, 1, Integer::sum);
     }
 
-    private boolean shouldCreateNewRoom(String roomType) {
-        int count = roomTypeCounts.get(roomType);
+    private boolean shouldCreateNewRoom(String roomName) {
+        int count = roomTypeCounts.get(roomName);
         return count % modulesInRoom == 1 && count > modulesInRoom || modulesInRoom == 1;
     }
 
-    private void createNewRoom(String roomType, Map<String, String> zoneDetails) {
-
-        Map<String, Object> roomCreationResponse = roomService.handleMultiRoomCreation(roomType, roomTypeCounts.get(roomType),
+    private void createNewRoom(String roomType,String roomName, String profileType, Map<String, String> zoneDetails) {
+        roomType = checkProfileType(profileType) != null? checkProfileType(profileType) : roomType;
+        Map<String, Object> roomCreationResponse = roomService.handleMultiRoomCreation(roomType,roomName, roomTypeCounts.get(roomName),
                 projectID, floorID, zoneDetails,
                 roomRegistry, token);
         currentCustomZoneData = (JSONObject) roomCreationResponse.get("customZone");
         roomRegistry = (Map<String, String>) roomCreationResponse.get("listOfRooms");
         currentRoomId = roomCreationResponse.get("roomId").toString();
-
+        roomService.convertGolaOrGP(profileType, projectID, floorID, currentRoomId, token);
     }
 
-
-    private void assignExistingRoom(String roomType, Map<String, String> zoneDetails) {
-        if (roomRegistry.containsKey(roomType)) {
-            currentRoomId = roomRegistry.get(roomType);
-            currentCustomZoneData = updatePositionInModule(roomType, customZonesDataRegistry.get(roomType), zoneDetails);
+    private void assignExistingRoom(String roomType,String roomName, String profileType, Map<String, String> zoneDetails) {
+        roomType = checkProfileType(profileType) != null? checkProfileType(profileType) : roomType;
+        if (roomRegistry.containsKey(roomName)) {
+            currentRoomId = roomRegistry.get(roomName);
+            currentCustomZoneData = updatePositionInModule(roomType, customZonesDataRegistry.get(roomName), zoneDetails);
         } else {
-            Map<String, Object> singleRoomResponse = roomService.handleRoomCreation(roomType, projectID, floorID, zoneDetails, token);
+            System.out.println("roomType : "+roomType);
+            Map<String, Object> singleRoomResponse = roomService.handleRoomCreation(roomType,roomName, projectID, floorID, zoneDetails, token);
             currentCustomZoneData = (JSONObject) singleRoomResponse.get("customZone");
             roomRegistry = (Map<String, String>) singleRoomResponse.get("listOfRooms");
             currentRoomId = singleRoomResponse.get("roomId").toString();
         }
-
+        roomService.convertGolaOrGP(profileType, projectID, floorID, currentRoomId, token);
     }
 
     private Map<String, String> validateAndUpdateModuleDimensions(String moduleId, String moduleWidth, String moduleDepth, String moduleHeight) {
@@ -122,7 +122,6 @@ public class RoomModuleHandler extends TestConfig {
         return updatedDimensions;
     }
 
-
     private void addingModule(String moduleId, String moduleWidth, String moduleDepth, String moduleHeight) {
         Response response = moduleService.addModule(projectID, floorID, currentRoomId, currentZoneId, moduleId,
                 moduleWidth, moduleDepth, moduleHeight, token);
@@ -142,4 +141,14 @@ public class RoomModuleHandler extends TestConfig {
         shutterObjectId = response.jsonPath().get(SHUTTERS_ACCESSORY_ID);
         moduleService.updateDimension(projectID, floorID, currentRoomId, moduleObjectIdentifier, moduleWidth, moduleDepth, moduleHeight, token);
     }
+    private String checkProfileType(String profileType){
+
+        if (profileType != null && profileType.equalsIgnoreCase("gola")){
+          return profileType;
+        }else if (profileType != null && profileType.equalsIgnoreCase("gp")){
+            return profileType;
+        }
+        return null;
+    }
+
 }
