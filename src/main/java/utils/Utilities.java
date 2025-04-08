@@ -22,8 +22,10 @@ import java.nio.file.StandardOpenOption;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.regex.Pattern;
 
 import static io.restassured.RestAssured.given;
 
@@ -609,26 +611,72 @@ public class Utilities {
         return graphqlShutters;
     }
 
-    public static void updateProperty(String filePath, String propertyName, String propertyValue) {
-        Properties props = new Properties();
-        File file = new File(filePath);
+    public static void updateProperties(String filePath, Map<String, String> propertiesToUpdate) {
+        List<String> lines = new ArrayList<>();
+        Set<String> updatedKeys = new HashSet<>();
 
-        try (FileInputStream fis = file.exists() ? new FileInputStream(file) : null) {
-            if (fis != null) {
-                props.load(fis);
+        try {
+            Path path = Paths.get(filePath);
+            List<String> allLines = Files.readAllLines(path);
+
+            for (String line : allLines) {
+                String trimmedLine = line.trim();
+
+                // Skip blank or comment lines
+                if (trimmedLine.isEmpty() || trimmedLine.startsWith("#")) {
+                    lines.add(line);
+                    continue;
+                }
+
+                boolean updated = false;
+                for (Map.Entry<String, String> entry : propertiesToUpdate.entrySet()) {
+                    String key = entry.getKey();
+                    String value = entry.getValue();
+
+                    if (trimmedLine.matches("^" + Pattern.quote(key) + "\\s*=.*")) {
+                        // Preserve inline comment if exists
+                        String comment = "";
+                        int commentIndex = line.indexOf("#");
+                        if (commentIndex != -1) {
+                            comment = " " + line.substring(commentIndex).trim();
+                        }
+
+                        String updatedLine = key + "=" + value + comment;
+                        lines.add(updatedLine);
+                        updatedKeys.add(key);
+                        updated = true;
+                        break; // Only one property should match per line
+                    }
+                }
+
+                if (!updated) {
+                    lines.add(line);
+                }
             }
 
-            props.setProperty(propertyName, propertyValue);
-
-            try (FileOutputStream fos = new FileOutputStream(file)) {
-                props.store(fos, "Updated property: " + propertyName);
+            // Add missing properties
+            for (Map.Entry<String, String> entry : propertiesToUpdate.entrySet()) {
+                if (!updatedKeys.contains(entry.getKey())) {
+                    lines.add(entry.getKey() + "=" + entry.getValue());
+                }
             }
 
-            log.info("Property updated✅: {} = {}", propertyName, propertyValue);
+            Files.write(path, lines, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
+            log.info("Properties updated✅: {}", propertiesToUpdate);
+
         } catch (IOException e) {
-            log.error("Failed to update property: {}", e.getMessage());
+            log.error("Failed to update properties: {}", e.getMessage());
         }
     }
-
-
+    public static boolean isBeforeToday(String filedDate) {
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("ddMMyy");
+            LocalDate fileDateParsed = LocalDate.parse(filedDate, formatter);
+            LocalDate today = LocalDate.now();
+            return fileDateParsed.isBefore(today);
+        } catch (DateTimeParseException e) {
+            System.err.println("Invalid date format: " + filedDate);
+            return false;
+        }
+    }
 }

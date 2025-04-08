@@ -42,7 +42,7 @@ public class PropertiesReader extends BaseClass {
     public static String customerGmailStartingPrefix = (String) testData.getOrDefault("customerGmailStartingPrefix", "");
     public static String gmailDomain = (String) testData.getOrDefault("gmailDomain", "");
     public static int lastExecutionCount = Integer.parseInt((String) testData.getOrDefault("lastExecutionCount", ""));
-
+    public static String filedDate =(String) testData.getOrDefault("currentDate", "");
     // Environment Data Maps
     public static Map<String, Object> environments = (Map<String, Object>) testData.get("projectEnvironments");
     public static Map<String, Object> login_Credential = (Map<String, Object>) testData.get("login_Credential");
