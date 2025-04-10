@@ -22,13 +22,17 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     public void testCreateMultipleLeads() {
         RoasterService roasterService = new RoasterService();
         Utilities utilities = new Utilities();
-        int startingLeadCount = lastExecutionCount + 1;
-        int endingLeadCount = lastExecutionCount + leadCount;
+        int startingLeadCount;
+        int endingLeadCount;
         String filedDate = PropertiesReader.filedDate;
-        if (isBeforeToday(filedDate)){
+        if (isBeforeToday(filedDate) && filedDate != null){
             startingLeadCount=0;
-
+            endingLeadCount = leadCount;
+        }else {
+            startingLeadCount = lastExecutionCount + 1;
+            endingLeadCount = lastExecutionCount + leadCount;
         }
+
         String[] headers = {"S.no", "customer_Id", "projectID"};
         String filePath = "reports/LeadCreationReports/" + environment + "_" + formatCurrentDate("ddMMyy") + "_" + startingLeadCount + "-" + endingLeadCount + ".csv";
         utilities.createCSVReport(headers, filePath);
