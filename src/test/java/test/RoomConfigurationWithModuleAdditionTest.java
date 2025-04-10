@@ -40,115 +40,29 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
         zoneInfo.put("moduleName", moduleInputData.getModuleName());
 
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
-        applyCarcassForModule(roomType, categoryId, subCategoryId, moduleInputData.getModuleId(),
+
+     moduleService.applyCarcassForModule(projectID,floorID,currentRoomId,currentZoneId,roomType, categoryId, subCategoryId, moduleInputData.getModuleId(),
                 moduleInputData.getCarcassCode(),
-                moduleObjectId, moduleInputData.getCarcassColour()
+                moduleObjectId, moduleInputData.getCarcassColour(),dimension,isCarcass,token
         );
-        addAccessoriesToKitchenModule(
+       moduleService.addAccessoriesToKitchenModule(projectID,floorID,currentRoomId,currentZoneId,
                 categoryId, subCategoryId, moduleObjectId, shutterObjectId,
-                moduleInputData.getModuleId(), dimension, moduleInputData.getAccessoryCode(), roomType
+                moduleInputData.getModuleId(), dimension, moduleInputData.getAccessoryCode(), roomType,isAccessories,token
         );
 
-        applyShutterForModule(
+        moduleService.applyShutterForModule(projectID,floorID,currentRoomId,currentZoneId,
                 categoryId, subCategoryId, moduleInputData.getModuleId(), moduleObjectId,
                 shutterObjectId, moduleInputData.getShutterDetailsList(), roomType,
-                dimension, moduleInputData.getShutterCategory()
+                dimension, moduleInputData.getShutterCategory(),isShutter,token
         );
-        processWardrobeComponents(
+        moduleService.processWardrobeComponents(projectID,floorID,currentRoomId,currentZoneId,
                 moduleInputData.getModuleId(), categoryId, subCategoryId, moduleObjectId,
                 moduleInputData.getInternalId(), moduleInputData.getInternalWidth(),
                 moduleInputData.getInternalDepth(), moduleInputData.getInternalHeight(),
-                moduleInputData.getAccessoryCode(), roomType
+                moduleInputData.getAccessoryCode(), roomType,isInternals,token
         );
     }
-    public void applyCarcassForModule(String roomType, String categoryId, String subCategoryId, String moduleId, String carcassCode, String moduleObjectId, String carcassColour) {
-        if (isCarcass.equalsIgnoreCase("TRUE")) {
-            System.out.println("colour " + carcassColour);
-            Response carcassResponse = moduleService.applyCarcass(projectID, floorID, currentRoomId, currentZoneId, roomType, categoryId, subCategoryId, moduleId, dimension, carcassCode, moduleObjectId, carcassColour, token);
-            if (carcassResponse.getStatusCode() == 200) {
-                ReporterPass("Carcass applied successfully.");
-            } else {
-                ReporterFail("Failed to apply carcass. Status code: " + carcassResponse.getStatusCode());
-            }
-        }
-    }
-    public void addAccessoriesToKitchenModule(String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectId, String moduleId,
-                                              String dimension, String accessoryCode, String roomType) {
-        if (roomType.equalsIgnoreCase("Kitchen") && isAccessories.equalsIgnoreCase("TRUE")) {
-            Response response = moduleService.addAccessories(projectID, floorID, currentRoomId, currentZoneId, "Kitchen", categoryId, subCategoryId,
-                    moduleObjectId, shutterObjectId, moduleId, dimension, accessoryCode, token);
-            if (response.getStatusCode() == 200) {
-                ReporterPass("Accessories added Successfully");
-            } else {
-                ReporterFail("Failed to Add Accessories to the Module " + response.getStatusCode());
-            }
-        }
-    }
 
-    public void applyShutterForModule(String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId,
-                                      List<Map<String, String>> shutterDetailsList, String roomType, String dimension, String shutterCategory)  {
-        Response shutterResponse;
-        if (isShutter.equalsIgnoreCase("TRUE")) {
-            switch (shutterCategory) {
-                case "WOODEN":
-                    shutterResponse = moduleService.applyShutter(projectID, floorID, currentRoomId, currentZoneId, categoryId, subCategoryId,
-                            moduleId, moduleObjectId, shutterObjectId, shutterDetailsList, roomType, dimension, token);
-                    break;
-                case "ALUMINIUM":
-                    shutterResponse = moduleService.multiPartShutter(projectID, floorID, currentRoomId, currentZoneId, moduleObjectId, shutterDetailsList, token);
-                    break;
-                default:
-                    ReporterFail("Unknown shutter category: " + shutterCategory);
-                    return;
-            }
-            if (shutterResponse != null && shutterResponse.getStatusCode() == 200) {
-                ReporterPass("Shutter applied successfully.");
-            } else if (shutterResponse != null) {
-                ReporterFail("Failed to apply shutter. Status code: " + shutterResponse.getStatusCode());
-            } else {
-                ReporterFail("Shutter response is null. Please check the service.");
-            }
-        }
-    }
-
-    public void processWardrobeComponents(String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String internalId,
-                                          String internalWidth, String internalDepth, String internalHeight, String accessoryCode, String roomType) {
-        if (roomType.equalsIgnoreCase("LivingRoom") && isInternals.equalsIgnoreCase("TRUE")) {
-            Response internalResponse;
-            System.out.println("internalId " + internalId);
-            if (internalId != null) {
-                ReporterInfo("Handling wardrobe specific operations for module ID: " + moduleId);
-                Map<String, String> internalDetails = synapseService.getInternalDetails(internalId);
-                String section = internalDetails.get("applicableSections");
-                String sectionDimension = internalWidth + " X " + internalDepth + " X " + internalHeight;
-
-                if (subCategoryId.equals("10101") || subCategoryId.equals("10038") || subCategoryId.equals("10100") || subCategoryId.equals("10077")) {
-                    internalResponse = moduleService.addInternalComponent(projectID, floorID, currentRoomId, categoryId, subCategoryId, currentZoneId,
-                            moduleObjectId, moduleId, internalId, sectionDimension, section, token);
-                } else {
-                    internalResponse = moduleService.replaceInternalComponent(projectID, floorID, currentRoomId, moduleId, categoryId, categoryId,
-                            moduleObjectId, currentZoneId, internalId, section, sectionDimension, token);
-                }
-
-                if (internalResponse.getStatusCode() == 200) {
-                    ReporterPass("Internal component added successfully.");
-                    String wardrobeInternalId = moduleService.getWardrobeInternalId(internalResponse, internalId);
-
-                    if (accessoryCode != null) {
-                        Response internAccessResponse = moduleService.addInternalAccessories(projectID, floorID, currentRoomId, categoryId, subCategoryId,
-                                internalWidth, internalDepth, internalHeight, moduleObjectId, internalId, wardrobeInternalId, currentZoneId, accessoryCode, token);
-                        if (internAccessResponse.getStatusCode() == 200) {
-                            ReporterPass("Internal accessories added successfully.");
-                        } else {
-                            ReporterFail("Failed to add internal accessories. Status code: " + internAccessResponse.getStatusCode());
-                        }
-                    }
-                } else {
-                    ReporterFail("Failed to add internal component. Status code: " + internalResponse.getStatusCode());
-                }
-            }
-        }
-    }
 }
 
 
