@@ -26,7 +26,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         int endingLeadCount;
         String filedDate = PropertiesReader.filedDate;
         if (isBeforeToday(filedDate) && filedDate != null){
-            startingLeadCount=0;
+            startingLeadCount=1;
             endingLeadCount = leadCount;
         }else {
             startingLeadCount = lastExecutionCount + 1;
