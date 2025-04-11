@@ -46,28 +46,53 @@ public class ModuleServicePayloadHelper {
         return updateJsons.updatePayloadFromMap("payloads/material/carcass.json",rootMap);
 
     }
-    public String dimensionPayLoad(String width, String length, String height) {
-        return "{" +
-                "\"width\": " + width + "," +
-                "\"length\": " + length + "," +
-                "\"height\": " + height + "}";
+    public String dimensionPayload(String width, String length, String height) {
+        Map<String, Object> rootMap = new HashMap<>();
+        Map<String, Object> dimensionMap = new HashMap<>();
+
+        dimensionMap.put("width", width);
+        dimensionMap.put("length", length);
+        dimensionMap.put("height", height);
+
+        rootMap.put("dimension", dimensionMap);
+
+        return updateJsons.updatePayloadFromMap("payloads/material/dimension.json", rootMap);
     }
 
-    public String counterTOpSkirtingPayload(String skirtingType, String skirtingHeight, String skirtingWidth, String skirtingModuleId) {
-        return "{"
-                + "\"skirtingType\":\"" + skirtingType + "\","
-                + "\"leg\":{"
-                + "\"height\":" + skirtingHeight
-                + "},"
-                + "\"skirtingWidths\":[{"
-                + "\"moduleId\":\"" + skirtingModuleId + "\","
-                + "\"dimension\":\"" + skirtingHeight + " X 18 X " + skirtingWidth + "\","
-                + "\"position\":{\"x\":132,\"y\":64,\"z\":132.26000000000022},"
-                + "\"orientation\":{\"x\":0,\"y\":0,\"z\":1.5707963267948966}"
-                + "}],"
-                + "\"countertopDimensions\":[]"
-                + "}";
+
+    public String counterTopSkirtingPayload(String skirtingType, String skirtingHeight, String skirtingWidth, String skirtingModuleId) {
+        Map<String, Object> rootMap = new HashMap<>();
+
+        // leg height
+        Map<String, String> legMap = new HashMap<>();
+        legMap.put("height", skirtingHeight);
+
+        // skirtingWidths list
+        Map<String, Object> skirtingWidthEntry = new HashMap<>();
+        skirtingWidthEntry.put("moduleId", skirtingModuleId);
+        skirtingWidthEntry.put("dimension", skirtingHeight + " X 18 X " + skirtingWidth);
+
+        Map<String, Object> positionMap = new HashMap<>();
+        positionMap.put("x", 132);
+        positionMap.put("y", 64);
+        positionMap.put("z", 132.26000000000022);
+
+        Map<String, Object> orientationMap = new HashMap<>();
+        orientationMap.put("x", 0);
+        orientationMap.put("y", 0);
+        orientationMap.put("z", 1.5707963267948966);
+
+        skirtingWidthEntry.put("position", positionMap);
+        skirtingWidthEntry.put("orientation", orientationMap);
+
+        rootMap.put("skirtingType", skirtingType);
+        rootMap.put("leg", legMap);
+        rootMap.put("skirtingWidths", List.of(skirtingWidthEntry));
+        rootMap.put("countertopDimensions", new ArrayList<>());
+
+        return updateJsons.updatePayloadFromMap("payloads/material/counterTopSkirting.json", rootMap);
     }
+
 
     public String createShutterMaterialPayload(Map<String, Object> payloadData, List<String> shutterObjectIds) {
         List<Map<String, Object>> shutterMaterials = new ArrayList<>();
@@ -137,40 +162,51 @@ public class ModuleServicePayloadHelper {
 
 
     public String replaceInternalPayload(String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String internalId, String dimension, String section) {
-        return "{\n" +
-                "    \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
-                "    \"newModuleId\": " + moduleId + ",\n" +
-                "    \"categoryId\": " + categoryId + ",\n" +
-                "    \"subCategoryId\": " + subCategoryId + ",\n" +
-                "    \"isGola\": true,\n" +
-                "    \"internals\": [\n" +
-                "        {\n" +
-                "            \"internalId\": " + internalId + ",\n" +
-                "            \"section\": \"" + dimension + "\",\n" +
-                "            \"dimension\": \"" + section + "\"\n" +
-                "        }\n" +
-                "    ],\n" +
-                "    \"profileType\": null\n" +
-                "}";
+        Map<String, Object> rootMap = new HashMap<>();
+
+        rootMap.put("moduleObjectId", moduleObjectId);
+        rootMap.put("newModuleId", moduleId);
+        rootMap.put("categoryId", categoryId);
+        rootMap.put("subCategoryId", subCategoryId);
+        rootMap.put("isGola", true);
+        rootMap.put("profileType", null);
+
+        Map<String, Object> internalEntry = new HashMap<>();
+        internalEntry.put("internalId", internalId);
+        internalEntry.put("section", dimension);
+        internalEntry.put("dimension", section);
+
+        rootMap.put("internals", List.of(internalEntry));
+
+        return updateJsons.updatePayloadFromMap("payloads/material/replaceModule.json", rootMap);
     }
 
-    public String aluminiumShutterPayLoad(String moduleObjectId, StringBuilder shutterIdsJson, String frameCode, String frameColorCode, String frameColorName, String frameColourImage, String frameMaterialId) {
-        // Construct the payload
-        return "[{" +
-                "\"moduleId\":\"" + moduleObjectId + "\"," +
-                "\"isSectionEnabled\":{}," +
-                "\"shutterIds\":{" + shutterIdsJson + "}," +
-                "\"frameData\":{" +
-                "\"frameCode\":\"" + frameCode + "\"," +
-                "\"frameColorCode\":\"" + frameColorCode + "\"," +
-                "\"frameColorName\":\"" + frameColorName + "\"," +
-                "\"frameColourImage\":\"" + frameColourImage + "\"," +
-                "\"frameMaterialId\":\"" + frameMaterialId + "\"," +
-                "\"frameName\":\"Aluminium Profile With Lipping With Handle AlPro\"" +
-                "}," +
-                "\"selectedShutterDesign\":\"\"" +
-                "}]";
+
+    public String aluminiumShutterPayload(Map<String, String> payloadData, Map<String, Object> shutterIdsMap) {
+        Map<String, Object> frameDataMap = new HashMap<>();
+        Map<String, Object> moduleMap = new HashMap<>();
+
+        // Frame data
+        frameDataMap.put("frameCode", payloadData.get("frameCode"));
+        frameDataMap.put("frameColorCode", payloadData.get("frameColorCode"));
+        frameDataMap.put("frameColorName", payloadData.get("frameColorName"));
+        frameDataMap.put("frameColourImage", payloadData.get("frameColourImage"));
+        frameDataMap.put("frameMaterialId", payloadData.get("frameMaterialId"));
+        frameDataMap.put("frameName", "Aluminium Profile With Lipping With Handle AlPro");
+
+        // Module map
+        moduleMap.put("moduleId", payloadData.get("moduleObjectId"));
+        moduleMap.put("isSectionEnabled", new HashMap<>());
+        moduleMap.put("shutterIds", shutterIdsMap);
+        moduleMap.put("frameData", frameDataMap);
+        moduleMap.put("selectedShutterDesign", "");
+
+        List<Object> modules = new ArrayList<>();
+        modules.add(moduleMap);
+
+        return updateJsons.updatePayloadFromMap("payloads/material/aluminiumshutters.json", moduleMap);
     }
+
 
     public String getMultiPartShutterPayload(String moduleObjectId, String shutterCategory,
                                              String frameCode, String frameColorName, String frameColorCode,
@@ -178,138 +214,148 @@ public class ModuleServicePayloadHelper {
                                              String shutterObjectIdLeft, String frameNameLeft,
                                              String shutterObjectIdRight, String frameNameRight) {
 
-        StringBuilder json = new StringBuilder("{\n" +
-                "    \"modules\": [\n" +
-                "        {\n" +
-                "            \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
-                "            \"shutterCategory\": \"" + shutterCategory + "\"");
+        Map<String, Object> rootMap = new HashMap<>();
+        List<Map<String, Object>> modulesList = new ArrayList<>();
+        Map<String, Object> moduleMap = new HashMap<>();
 
-        if (shutterObjectIdLeft != null || shutterObjectIdRight != null) {
-            json.append(",\n            \"multipartShutters\": {");
+        moduleMap.put("moduleObjectId", moduleObjectId);
+        moduleMap.put("shutterCategory", shutterCategory);
 
-            boolean hasLeft = false;
-            if (shutterObjectIdLeft != null) {
-                json.append("\n                \"LEFT\": {\n")
-                        .append("\"shutterObjectId\": \"").append(shutterObjectIdLeft).append("\",\n")
-                        .append("                    \"frameName\": \"").append(frameNameLeft).append("\",\n")
-                        .append("                    \"frameCode\": \"").append(frameCode).append("\",\n")
-                        .append("                    \"frameColorName\": \"").append(frameColorName).append("\",\n")
-                        .append("                    \"frameColorCode\": \"").append(frameColorCode).append("\",\n")
-                        .append("                    \"frameColourImage\": \"").append(frameColourImage).append("\",\n")
-                        .append("                    \"frameMaterialId\": \"").append(frameMaterialId).append("\",\n")
-                        .append("                    \"panels\": []\n")
-                        .append("                }");
-                hasLeft = true;
-            }
+        Map<String, Object> multipartShuttersMap = new LinkedHashMap<>();
 
-            if (shutterObjectIdRight != null) {
-                if (hasLeft) {
-                    json.append(",");
-                }
-                json.append("\n                \"RIGHT\": {\n")
-                        .append("                    \"shutterObjectId\": \"").append(shutterObjectIdRight).append("\",\n")
-                        .append("                    \"frameName\": \"").append(frameNameRight).append("\",\n")
-                        .append("                    \"frameCode\": \"").append(frameCode).append("\",\n")
-                        .append("                    \"frameColorName\": \"").append(frameColorName).append("\",\n")
-                        .append("                    \"frameColorCode\": \"").append(frameColorCode).append("\",\n")
-                        .append("                    \"frameColourImage\": \"").append(frameColourImage).append("\",\n")
-                        .append("                    \"frameMaterialId\": \"").append(frameMaterialId).append("\",\n")
-                        .append("                    \"panels\": []\n")
-                        .append("                }");
-            }
-            json.append("\n            }"); // Close multipartShutters
+        if (shutterObjectIdLeft != null) {
+            Map<String, Object> leftMap = new HashMap<>();
+            leftMap.put("shutterObjectId", shutterObjectIdLeft);
+            leftMap.put("frameName", frameNameLeft);
+            leftMap.put("frameCode", frameCode);
+            leftMap.put("frameColorName", frameColorName);
+            leftMap.put("frameColorCode", frameColorCode);
+            leftMap.put("frameColourImage", frameColourImage);
+            leftMap.put("frameMaterialId", frameMaterialId);
+            leftMap.put("panels", new ArrayList<>());
+            multipartShuttersMap.put("LEFT", leftMap);
         }
 
-        json.append("\n        }\n    ]\n}");
+        if (shutterObjectIdRight != null) {
+            Map<String, Object> rightMap = new HashMap<>();
+            rightMap.put("shutterObjectId", shutterObjectIdRight);
+            rightMap.put("frameName", frameNameRight);
+            rightMap.put("frameCode", frameCode);
+            rightMap.put("frameColorName", frameColorName);
+            rightMap.put("frameColorCode", frameColorCode);
+            rightMap.put("frameColourImage", frameColourImage);
+            rightMap.put("frameMaterialId", frameMaterialId);
+            rightMap.put("panels", new ArrayList<>());
+            multipartShuttersMap.put("RIGHT", rightMap);
+        }
 
-        return json.toString();
+        if (!multipartShuttersMap.isEmpty()) {
+            moduleMap.put("multipartShutters", multipartShuttersMap);
+        }
+
+        modulesList.add(moduleMap);
+        rootMap.put("modules", modulesList);
+
+        return updateJsons.updatePayloadFromMap("payloads/shutter/multiPartShutter.json", rootMap);
     }
 
     public String getAddAccessoriesPayload(String moduleObjectId, List<String> shutterObjectIds, Map<String, String> accessoryData) {
-        StringBuilder requestBody;
+        Map<String, Object> payloadMap = new LinkedHashMap<>();
 
-        if (accessoryData.get("cabinateCode") != null) {
-            requestBody = new StringBuilder("{\n" +
-                    "  \"modules\": [\n" +
-                    "    {\n" +
-                    "      \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
-                    "      \"shutterAccessories\": [\n" +
-                    "        {\n" +
-                    "          \"shutterObjectId\": \"" + (shutterObjectIds != null && !shutterObjectIds.isEmpty() ? shutterObjectIds.getFirst() : "") + "\",\n" +
-                    "          \"accessory\": {},\n" +
-                    "          \"addOnAccessories\": [],\n" +
-                    "          \"cutleryAccessories\": []\n" +
-                    "        }\n" +
-                    "      ],\n" +
-                    "      \"cabinetAccessories\": [\n" +
-                    "        {\n" +
-                    "          \"accessory\": {\n" +
-                    "            \"code\": " + Integer.parseInt(accessoryData.get("cabinateCode")) + ",\n" +
-                    "            \"name\": \"" + accessoryData.get("cabinateName") + "\",\n" +
-                    "            \"quantity\": 1,\n" +
-                    "            \"enabled\": " + (accessoryData.get("cabinateIsEnabled") != null ? accessoryData.get("cabinateIsEnabled") : "false") + ",\n" +
-                    "            \"image\": \"" + accessoryData.get("cabinateImgUrl") + "\",\n" +
-                    "            \"htcMotion\": \"" + accessoryData.get("cabinateHtcMotion") + "\",\n" +
-                    "            \"htcMake\": \"" + accessoryData.get("cabinateHtcMake") + "\",\n" +
-                    "            \"softClose\": " + (accessoryData.get("cabinateIsEnabled") != null ? accessoryData.get("cabinateIsEnabled") : "false") + "\n" +
-                    "          },\n" +
-                    "          \"addOnAccessories\": [],\n" +
-                    "          \"cutleryAccessories\": []\n" +
-                    "        }\n" +
-                    "      ]\n" +
-                    "    }\n" +
-                    "  ]\n" +
-                    "}");
-        } else {
-            requestBody = new StringBuilder("{\n" +
-                    "  \"modules\": [\n" +
-                    "    {\n" +
-                    "      \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
-                    "      \"shutterAccessories\": [\n");
+        Map<String, Object> moduleMap = new LinkedHashMap<>();
+        moduleMap.put("moduleObjectId", moduleObjectId);
 
-            boolean isFirstShutter = true;
-            for (String shutterObjectId : shutterObjectIds) {
-                if (isFirstShutter) {
-                    requestBody.append("      {\n" + "        \"shutterObjectId\": \"").append(shutterObjectId).append("\",\n").append("        \"accessory\": {\n").append("          \"code\": \"").append(accessoryData.get("shutterCode")).append("\",\n").append("          \"name\": \"").append(accessoryData.get("shutterName")).append("\",\n").append("          \"quantity\": 1,\n").append("          \"enabled\": ").append(accessoryData.get("shutterIsEnabled")).append(",\n").append("          \"image\": \"").append(accessoryData.get("shutterImgUrl")).append("\",\n").append("          \"htcMotion\": \"").append(accessoryData.get("shutterHtcMotion")).append("\",\n").append("          \"htcMake\": \"").append(accessoryData.get("shutterHtcMake")).append("\",\n").append("          \"softClose\": ").append(accessoryData.get("shutterIsEnabled")).append("\n").append("        },\n").append("        \"addOnAccessories\": [],\n").append("        \"cutleryAccessories\": []\n").append("      },\n");
-                    isFirstShutter = false;
+        // Add shutter accessories
+        List<Map<String, Object>> shutterAccessories = new ArrayList<>();
+        if (shutterObjectIds != null && !shutterObjectIds.isEmpty()) {
+            for (int i = 0; i < shutterObjectIds.size(); i++) {
+                Map<String, Object> shutterAccessory = new LinkedHashMap<>();
+                shutterAccessory.put("shutterObjectId", shutterObjectIds.get(i));
+
+                if (i == 0 && accessoryData.containsKey("shutterCode")) {
+                    Map<String, Object> accessoryDetails = new LinkedHashMap<>();
+                    accessoryDetails.put("code", accessoryData.get("shutterCode"));
+                    accessoryDetails.put("name", accessoryData.get("shutterName"));
+                    accessoryDetails.put("quantity", 1);
+                    accessoryDetails.put("enabled", Boolean.parseBoolean(accessoryData.getOrDefault("shutterIsEnabled", "false")));
+                    accessoryDetails.put("image", accessoryData.get("shutterImgUrl"));
+                    accessoryDetails.put("htcMotion", accessoryData.get("shutterHtcMotion"));
+                    accessoryDetails.put("htcMake", accessoryData.get("shutterHtcMake"));
+                    accessoryDetails.put("softClose", Boolean.parseBoolean(accessoryData.getOrDefault("shutterIsEnabled", "false")));
+                    shutterAccessory.put("accessory", accessoryDetails);
                 } else {
-                    requestBody.append("      {\n" + "        \"shutterObjectId\": \"").append(shutterObjectId).append("\",\n").append("        \"accessory\": {},\n").append("        \"addOnAccessories\": [],\n").append("        \"cutleryAccessories\": []\n").append("      },\n");
+                    shutterAccessory.put("accessory", new LinkedHashMap<>());
                 }
-            }
 
-            if (!shutterObjectIds.isEmpty()) {
-                requestBody = new StringBuilder(requestBody.substring(0, requestBody.length() - 2));
+                shutterAccessory.put("addOnAccessories", new ArrayList<>());
+                shutterAccessory.put("cutleryAccessories", new ArrayList<>());
+                shutterAccessories.add(shutterAccessory);
             }
-
-            requestBody.append("""
-                    
-                          ],
-                          "cabinetAccessories": []
-                        }
-                      ]
-                    }
-                    """);
         }
+        moduleMap.put("shutterAccessories", shutterAccessories);
 
-        return requestBody.toString();
+        // Add cabinet accessories if present
+        List<Map<String, Object>> cabinetAccessories = new ArrayList<>();
+        if (accessoryData.get("cabinateCode") != null) {
+            Map<String, Object> cabinetAccessory = new LinkedHashMap<>();
+            Map<String, Object> accessoryDetails = new LinkedHashMap<>();
+            accessoryDetails.put("code", Integer.parseInt(accessoryData.get("cabinateCode")));
+            accessoryDetails.put("name", accessoryData.get("cabinateName"));
+            accessoryDetails.put("quantity", 1);
+            accessoryDetails.put("enabled", Boolean.parseBoolean(accessoryData.getOrDefault("cabinateIsEnabled", "false")));
+            accessoryDetails.put("image", accessoryData.get("cabinateImgUrl"));
+            accessoryDetails.put("htcMotion", accessoryData.get("cabinateHtcMotion"));
+            accessoryDetails.put("htcMake", accessoryData.get("cabinateHtcMake"));
+            accessoryDetails.put("softClose", Boolean.parseBoolean(accessoryData.getOrDefault("cabinateIsEnabled", "false")));
+
+            cabinetAccessory.put("accessory", accessoryDetails);
+            cabinetAccessory.put("addOnAccessories", new ArrayList<>());
+            cabinetAccessory.put("cutleryAccessories", new ArrayList<>());
+            cabinetAccessories.add(cabinetAccessory);
+        }
+        moduleMap.put("cabinetAccessories", cabinetAccessories);
+
+        // Final structure
+        List<Map<String, Object>> modules = new ArrayList<>();
+        modules.add(moduleMap);
+        payloadMap.put("modules", modules);
+
+        return updateJsons.updatePayloadFromMap("payloads/accessories/addAccessories.json", payloadMap);
     }
 
     public String getAddInternalComponentPayload(String moduleObjectId, String dimension,
                                                  String internalId, String section, String height) {
-        return "{\n" +
-                "  \"moduleObjectId\": \"" + moduleObjectId + "\",\n" +
-                "  \"internals\": [\n" +
-                "    {\n" +
-                "      \"dimension\": \"" + dimension + "\",\n" +
-                "      \"internalId\": " + internalId + ",\n" +
-                "      \"section\": \"" + section + "\",\n" +
-                "      \"height\": " + height + ",\n" +
-                "      \"internalProperty\": \"fixed\",\n" +
-                "      \"position\": { \"x\": 0, \"y\": 334, \"z\": 0 },\n" +
-                "      \"rotation\": { \"x\": 0, \"y\": 0, \"z\": 0 }\n" +
-                "    }\n" +
-                "  ]\n" +
-                "}";
+
+        Map<String, Object> rootMap = new HashMap<>();
+        rootMap.put("moduleObjectId", moduleObjectId);
+
+        Map<String, Object> internalMap = new LinkedHashMap<>();
+        internalMap.put("dimension", dimension);
+        internalMap.put("internalId", internalId);
+        internalMap.put("section", section);
+        internalMap.put("height", height);
+        internalMap.put("internalProperty", "fixed");
+
+        Map<String, Object> positionMap = new HashMap<>();
+        positionMap.put("x", 0);
+        positionMap.put("y", 334);
+        positionMap.put("z", 0);
+
+        Map<String, Object> rotationMap = new HashMap<>();
+        rotationMap.put("x", 0);
+        rotationMap.put("y", 0);
+        rotationMap.put("z", 0);
+
+        internalMap.put("position", positionMap);
+        internalMap.put("rotation", rotationMap);
+
+        List<Map<String, Object>> internalsList = new ArrayList<>();
+        internalsList.add(internalMap);
+
+        rootMap.put("internals", internalsList);
+
+        return updateJsons.updatePayloadFromMap("payloads/internal/addInternalComponent.json", rootMap);
     }
+
 
 }

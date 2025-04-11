@@ -50,7 +50,7 @@ public class ModuleService {
     }
 
     public void updateDimension(String projectId, String floorId, String roomId, String unitEntryId, String width, String length, String height, Map<String, String> token) {
-        String payload = moduleServicePayloadHelper.dimensionPayLoad(width, length, height);
+        String payload = moduleServicePayloadHelper.dimensionPayload(width, length, height);
         response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/dimension", payload, token);
         Assert.assertEquals(200, response.getStatusCode(), response.asPrettyString());
     }
@@ -60,7 +60,7 @@ public class ModuleService {
         Response updateSkirtingResponse = null;
         Response checkResponse = synapseService.checkWoodenSkirtingApplicable(categoryId, subCategoryId, zoneId, skirtingWidth, skirtingModuleId, moduleId);
         if (checkResponse.asPrettyString().equalsIgnoreCase("true")) {
-            String payload = moduleServicePayloadHelper.counterTOpSkirtingPayload(skirtingType, skirtingHeight, skirtingWidth, skirtingModuleId);
+            String payload = moduleServicePayloadHelper.counterTopSkirtingPayload(skirtingType, skirtingHeight, skirtingWidth, skirtingModuleId);
             updateSkirtingResponse = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/unitentry/" + zoneId + "/countertopskirting", payload, token);
             Assert.assertEquals(200, updateSkirtingResponse.getStatusCode(), updateSkirtingResponse.asPrettyString());
             System.out.println("skirting Updated");
