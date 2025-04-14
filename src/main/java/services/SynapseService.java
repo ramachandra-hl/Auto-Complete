@@ -76,6 +76,12 @@ public class SynapseService {
         return false;
     }
 
+    public Response multiPartShutterData(String moduleId,String categoryId,String subCategoryId,String dimension,String side){
+        Response res = invokePostRequest(synapseUrl+"/graphql",synapsePayloadHelper.MultiPartShutterPayload(moduleId,dimension,categoryId, subCategoryId, side));
+        Assert.assertEquals(res.getStatusCode(),200,res.asPrettyString());
+        return res;
+    }
+
     public Map<String, String> getModuleDimension(String moduleId) {
         log.info("Fetching module dimensions for moduleId: {}", moduleId);
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId);
@@ -211,5 +217,13 @@ public class SynapseService {
             type="GP";
         }
         return type;
+    }
+    public  Map<String,String> getModuleByInternalId(String internalId){
+        Response response = invokeGetRequest(synapseUrl+"/wardrobe/internal/"+internalId);
+        Map<String, Object> modules = (Map<String, Object>) response.jsonPath().getList("modules").get(0);
+        Map<String,String> returnData = new HashMap<>();
+        returnData.put("moduleID", String.valueOf((modules.get("moduleID"))));
+        returnData.put("moduleName",(String) modules.get("moduleName"));
+        return returnData;
     }
 }

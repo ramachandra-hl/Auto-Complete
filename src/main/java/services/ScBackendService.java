@@ -40,4 +40,11 @@ public class ScBackendService {
 
         }
     }
+
+    public Response getUnitEntryData(String projectId, String floorId, String roomId, String zoneId, Map<String,String> token){
+        Response res =  invokeGetRequest(baseURl+"/api/v1.0/project/"+projectId+"/floors/"+floorId+"/rooms/"+roomId+"/unitEntries/"+zoneId, token);
+        Assert.assertEquals(res.getStatusCode(),200,res.asPrettyString());
+        return res;
+
+    }
 }

@@ -5,13 +5,14 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.annotations.Test;
 import services.RoasterService;
+import utils.PropertiesReader;
 import utils.Utilities;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import static utils.PropertiesReader.*;
-import static utils.Utilities.formatCurrentDate;
-import static utils.Utilities.updateProperty;
+import static utils.Utilities.*;
 
 
 public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
@@ -21,8 +22,16 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     public void testCreateMultipleLeads() {
         RoasterService roasterService = new RoasterService();
         Utilities utilities = new Utilities();
-        int startingLeadCount = lastExecutionCount + 1;
-        int endingLeadCount = lastExecutionCount + leadCount;
+        int startingLeadCount;
+        int endingLeadCount;
+        String filedDate = PropertiesReader.filedDate;
+        if (isBeforeToday(filedDate) && filedDate != null){
+            startingLeadCount=1;
+            endingLeadCount = leadCount;
+        }else {
+            startingLeadCount = lastExecutionCount + 1;
+            endingLeadCount = lastExecutionCount + leadCount;
+        }
 
         String[] headers = {"S.no", "customer_Id", "projectID"};
         String filePath = "reports/LeadCreationReports/" + environment + "_" + formatCurrentDate("ddMMyy") + "_" + startingLeadCount + "-" + endingLeadCount + ".csv";
@@ -47,7 +56,12 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         }
 
         logger.info("Lead creation process completed. Check report: {}", filePath);
-        updateProperty("Configurations/userConfigurations.properties", "lastExecutionCount", String.valueOf(endingLeadCount));
+        Map<String, String> updates = new HashMap<>();
+        updates.put("lastExecutionCount", String.valueOf(endingLeadCount));
+        updates.put("currentDate", formatCurrentDate("ddMMyy"));
+
+        updateProperties("Configurations/userConfigurations.properties", updates);
+
     }
 
 }

@@ -1,6 +1,7 @@
 package utils;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -37,16 +38,27 @@ public class UpdateJsons {
             throw new RuntimeException("Error writing JSON to file: " + filepath, e);
         }
     }
-    public String updatePayloadFromMap(String filePath, Map<String, Object> updatedData)  {
+    public String updatePayloadFromMap(String filePath, Map<String, Object> updatedData) {
         JsonNode rootNode;
         try {
             rootNode = objectMapper.readTree(new File(filePath));
-            updateNode((ObjectNode) rootNode, updatedData);
+
+            if (rootNode.isObject()) {
+                updateNode((ObjectNode) rootNode, updatedData);
+            } else if (rootNode.isArray()) {
+                for (JsonNode item :  rootNode) {
+                    if (item.isObject()) {
+                        updateNode((ObjectNode) item, updatedData);
+                    }
+                }
+            } else {
+                throw new IllegalArgumentException("Unsupported root node type in JSON");
+            }
+
             return objectMapper.writeValueAsString(rootNode);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     private static void updateNode(ObjectNode node, Map<String, Object> updates) {
@@ -61,10 +73,21 @@ public class UpdateJsons {
                     node.set(key, objectMapper.valueToTree(value));
                 }
             } else if (value instanceof Iterable) {
-                node.set(key, objectMapper.valueToTree(value));
+                ArrayNode arrayNode = objectMapper.createArrayNode();
+                for (Object item : (Iterable<?>) value) {
+                    if (item instanceof Map) {
+                        ObjectNode childNode = objectMapper.createObjectNode();
+                        updateNode(childNode, (Map<String, Object>) item);
+                        arrayNode.add(childNode);
+                    } else {
+                        arrayNode.addPOJO(item);
+                    }
+                }
+                node.set(key, arrayNode);
             } else {
                 node.putPOJO(key, value);
             }
         }
     }
+
 }

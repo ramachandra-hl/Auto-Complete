@@ -82,9 +82,9 @@ public class SynapsePayloadHelper {
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 
-    public String MultiPartShutterPayload(String moduleId,String dimension, String categoryId,String subCategoryId){
+    public String MultiPartShutterPayload(String moduleId,String dimension, String categoryId,String subCategoryId, String side){
         variables.put("moduleId", moduleId);
-        variables.put("applicableSection","");
+        variables.put("applicableSection",side);
         variables.put("cityId", cityId);
         variables.put("categoryId", categoryId);
         variables.put("subCategoryId", subCategoryId);

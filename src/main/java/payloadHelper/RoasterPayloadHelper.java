@@ -101,7 +101,7 @@ public class RoasterPayloadHelper {
         dataMap.put("ins_city", testData.get("property_city"));
         dataMap.put("user_ins_city", testData.get("property_city"));
         dataMap.put("pincode2", testData.get("pincode"));
-        dataMap.put("insShowroom", testData.get("appointment_venue"));
+        dataMap.put("insShowroom", appointment_venue);
         dataMap.put("project_name", testData.get("project_name"));
         dataMap.put("flat_house_no", 11);
         dataMap.put("property_type", "Apartment");
@@ -121,38 +121,48 @@ public class RoasterPayloadHelper {
     }
 
     public String convertHLtoLUXEPayload(String userId, String customerId) {
-        return "{\n" +
-                "\"user_id\":\"" + userId + "\",\n" +
-                "\"custType\":\"Luxe\",\n" +
-                "\"customer_id\":\"" + customerId + "\",\n" +
-                "\"isProCust\":\"1\"\n" +
-                "}";
+        Map<String, Object> updateData = new HashMap<>();
+        updateData.put("user_id", userId);
+        updateData.put("custType", "Luxe");
+        updateData.put("customer_id", customerId);
+        updateData.put("isProCust", "1");
+
+        String filePath = "payloads/lunchScpro/convertHLtoLUXE.json"; // Assuming this JSON exists with placeholders
+        return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
+
 
     public String paymentForConvertHLtoLUXEPayload(String userId) {
-        return "{\n" +
-                "\"user_id\":\"" + userId + "\",\n" +
-                "\"type\":\"Cash\",\n" +
-                "\"update_data\": {\n" +
-                "  \"payment_id\":\"121\",\n" +
-                "  \"bank_name\":\"\",\n" +
-                "  \"amount\":25000,\n" +
-                "  \"gateway_txn_id\":\"\",\n" +
-                "  \"receipt_date\":\"\",\n" +
-                "  \"offline_bank_name\":\"\",\n" +
-                "  \"service_type\":1,\n" +
-                "  \"payment_type\":\"offline\"\n" +
-                "}\n" +
-                "}";
+        updateData.put("user_id", userId);
+        updateData.put("type", "Cash");
+
+        Map<String, Object> updateDataMap = new HashMap<>();
+        updateDataMap.put("payment_id", "121");
+        updateDataMap.put("bank_name", "");
+        updateDataMap.put("amount", 25000);
+        updateDataMap.put("gateway_txn_id", "");
+        updateDataMap.put("receipt_date", "");
+        updateDataMap.put("offline_bank_name", "");
+        updateDataMap.put("service_type", 1);
+        updateDataMap.put("payment_type", "offline");
+
+        updateData.put("update_data", updateDataMap);
+
+        filePath = "payloads/lunchScpro/paymentForConvertHLtoLUXE.json";
+        return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 
+
     public String getVerifyOTPPayload(String userId, String otp) {
-        return "{\n" +
-                "\"cust_id\":\"" + userId + "\",\n" +
-                "\"action\":\"verify\",\n" +
-                "\"otp\":\"" + otp + "\"\n" +
-                "}";
+        Map<String, Object> otpData = new HashMap<>();
+        otpData.put("cust_id", userId);
+        otpData.put("action", "verify");
+        otpData.put("otp", otp);
+
+        String filePath = "payloads/lunchScpro/verifyOtpPayload.json";
+        return updateJsons.updatePayloadFromMap(filePath, otpData);
     }
+
 
     public Map<String, Object> getMarkDepositedPayload() {
         Map<String, Object> formData = new HashMap<>();
@@ -165,21 +175,27 @@ public class RoasterPayloadHelper {
     }
 
     public String getSendOTPPayload(String userId) {
-        return "{\n" +
-                "\"cust_id\":\"" + userId + "\",\n" +
-                "\"action\":\"send\"\n" +
-                "}";
+        Map<String, Object> otpData = new HashMap<>();
+        otpData.put("cust_id", userId);
+        otpData.put("action", "send");
+
+        String filePath = "payloads/lunchScpro/sendOtpPayload.json";
+        return updateJsons.updatePayloadFromMap(filePath, otpData);
     }
 
+
     public String CheckInStatusPayload(String userId) {
-        return "{\n" +
-                "  \"time\": \"2025-03-11T10:49:00.525Z\",\n" +
-                "  \"user_id\": \"" + userId + "\",\n" +
-                "  \"type\": \"auto\",\n" +
-                "  \"meeting_type\": \"showroom\",\n" +
-                "  \"logged_in_id\": \"" + logged_in_user_id + "\"\n" +
-                "}";
+        Map<String, Object> checkInData = new HashMap<>();
+        checkInData.put("time", "2025-03-11T10:49:00.525Z");
+        checkInData.put("user_id", userId);
+        checkInData.put("type", "auto");
+        checkInData.put("meeting_type", "showroom");
+        checkInData.put("logged_in_id", logged_in_user_id);
+
+        String filePath = "payloads/lunchScpro/updateCheckinStatus.json";
+        return updateJsons.updatePayloadFromMap(filePath, checkInData);
     }
+
 
     public Map<String, Object> getSendFirstMeetingEmailPayload(String customerId) {
         Map<String, Object> formParams = new HashMap<>();
