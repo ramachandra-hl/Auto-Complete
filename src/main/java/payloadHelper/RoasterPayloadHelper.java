@@ -80,7 +80,9 @@ public class RoasterPayloadHelper {
     public Map<String, Object> getAppointmentDetailsPayload(String SFLeadId, String appointmentVenue) {
         Map<String, Object> formData = new HashMap<>();
         formData.put("from_name", "appointments-form");
-        formData.put("appointment_venue", appointmentVenue);
+        if (!customerType.equalsIgnoreCase("HFN")){
+            formData.put("appointment_venue", appointmentVenue);
+        }
         formData.put("lead_id", SFLeadId);
         formData.put("appointment_type", "Virtual Meeting");
         formData.put("appointment_date_and_time", Utilities.getTomorrowDate());
