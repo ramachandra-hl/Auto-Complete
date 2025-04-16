@@ -15,9 +15,9 @@ public class RoasterPayloadHelper {
     UpdateJsons updateJsons = new UpdateJsons();
     Map<String, Object> updateData = new HashMap<>();
     String filePath;
+    String customerType = (String) testData.get("customerType");;
 
     public Map<String, Object> getCustomerAndPropertyDetailsPayload(String mobileNumber,String email, int count, Map<String, Object> testData) {
-
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
         body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
@@ -46,7 +46,11 @@ public class RoasterPayloadHelper {
         body.put("property_conf", "1 BHK");
         body.put("possession_month", Utilities.getTomorrowDate());
         body.put("property_status", "New");
-        body.put("iron_man_id", testData.get("iron_man_id"));
+        if (customerType.equalsIgnoreCase("HFN")){
+            body.put("hfn_showroom",testData.get("hfn_showroom"));
+        }else {
+            body.put("iron_man_id", testData.get("iron_man_id"));
+        }
         body.put("email_id", email);
         return body;
     }
@@ -76,7 +80,9 @@ public class RoasterPayloadHelper {
     public Map<String, Object> getAppointmentDetailsPayload(String SFLeadId, String appointmentVenue) {
         Map<String, Object> formData = new HashMap<>();
         formData.put("from_name", "appointments-form");
-        formData.put("appointment_venue", appointmentVenue);
+        if (!customerType.equalsIgnoreCase("HFN")){
+            formData.put("appointment_venue", appointmentVenue);
+        }
         formData.put("lead_id", SFLeadId);
         formData.put("appointment_type", "Virtual Meeting");
         formData.put("appointment_date_and_time", Utilities.getTomorrowDate());
@@ -101,10 +107,17 @@ public class RoasterPayloadHelper {
         dataMap.put("ins_city", testData.get("property_city"));
         dataMap.put("user_ins_city", testData.get("property_city"));
         dataMap.put("pincode2", testData.get("pincode"));
-        dataMap.put("insShowroom", appointment_venue);
+        if (customerType.equalsIgnoreCase("HFN")){
+            dataMap.put("insShowroom", testData.get("hfn_showroom"));
+
+        }else {
+            dataMap.put("insShowroom", appointment_venue);
+        }
         dataMap.put("project_name", testData.get("project_name"));
         dataMap.put("flat_house_no", 11);
         dataMap.put("property_type", "Apartment");
+        dataMap.put("installStateId","1");
+        dataMap.put("del_plant_id", "40");
         return dataMap;
     }
 
@@ -115,7 +128,7 @@ public class RoasterPayloadHelper {
         updateData.put("email", email);
         updateData.put("dp_email", dp_email);
         updateData.put("city", testData.get("property_city"));
-        updateData.put("address",testData.get("address"));
+        updateData.put("address",testData.get("customer_address"));
         filePath = "payloads/lunchScpro/updateCustomerDetails.json";
         return  updateJsons.updatePayloadFromMap(filePath, updateData);
     }

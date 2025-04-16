@@ -65,10 +65,30 @@ public class BaseClass extends ApiService {
 
     private static void loadCityConfig(String citycode) {
         String cityFile = switch (citycode) {
-            case "1" -> "Configurations/CityData/Bengaluru.properties";
-            case "2" -> "Configurations/CityData/chennai.properties";
-            case "3" -> "Configurations/CityData/Mumbai.properties";
-            case "4" -> "Configurations/CityData/Kolkata.properties";
+            case "1" -> "Configurations/CitiesData/homelaneCitiesData/Bengaluru.properties";
+            case "2" -> "Configurations/CitiesData/homelaneCitiesData/chennai.properties";
+            case "3" -> "Configurations/CitiesData/homelaneCitiesData/Mumbai.properties";
+            case "4" -> "Configurations/CitiesData/homelaneCitiesData/Kolkata.properties";
+            case "5" -> "Configurations/CitiesData/homelaneCitiesData/Kochi.properties";
+            case "6" -> "Configurations/CitiesData/homelaneCitiesData/visakhapatnam.properties";
+            case "7" -> "Configurations/CitiesData/homelaneCitiesData/Delhi.properties";
+            case "8" -> "Configurations/CitiesData/homelaneCitiesData/Hydrabad.properties";
+            case "9" -> "Configurations/CitiesData/homelaneCitiesData/Gurgaon.properties";
+            case "10" -> "Configurations/CitiesData/homelaneCitiesData/Pune.properties";
+            case "11" -> "Configurations/CitiesData/homelaneCitiesData/thane.properties";
+            case "12" -> "Configurations/CitiesData/homelaneCitiesData/Lucknow.properties";
+            case "13" -> "Configurations/CitiesData/homelaneCitiesData/Mangalore.properties";
+            case "14" -> "Configurations/CitiesData/homelaneCitiesData/Mysore.properties";
+            case "15" -> "Configurations/CitiesData/homelaneCitiesData/Patna.properties";
+            case "16" -> "Configurations/CitiesData/FranchiseCitiesData/Thirupathi.properties";
+            case "17" -> "Configurations/CitiesData/FranchiseCitiesData/Guwahati.properties";
+            case "18" -> "Configurations/CitiesData/FranchiseCitiesData/Vijayawada.properties";
+            case "19" -> "Configurations/CitiesData/FranchiseCitiesData/Nizamabad.properties";
+            case "20" -> "Configurations/CitiesData/FranchiseCitiesData/Shivamogga.properties";
+            case "21" -> "Configurations/CitiesData/FranchiseCitiesData/Siliguri.properties";
+            case "22" -> "Configurations/CitiesData/FranchiseCitiesData/Trivendrum.properties";
+            case "23" -> "Configurations/CitiesData/FranchiseCitiesData/warangal.properties";
+            case "24" -> "Configurations/CitiesData/FranchiseCitiesData/Karimnagar.properties";
             default -> null;
         };
         if (cityFile != null) {

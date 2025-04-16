@@ -90,6 +90,21 @@ public class ApiService {
                 .response();
     }
 
+    public static Response invokePostRequest(String url, String formData,
+                                             Map<String, String> headerData, Map<String, String> cookeis) {
+
+        return given()
+                .headers(headerData)
+                .contentType("application/json")
+                .cookies(cookeis)
+                .body(formData)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+
     public static Response invokePostRequestWithMapOfObjet(String url, Map<String, Object> formData, Map<String, String> headers, Map<String,String> cookies ) {
         return RestAssured.given()
                 .headers(headers)

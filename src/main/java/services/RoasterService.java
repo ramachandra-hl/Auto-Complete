@@ -123,7 +123,7 @@ public class RoasterService extends BaseClass {
     public Map<String, String> updateCustomerDetails(String userId, String email) {
 
         Map<String, String> result = new HashMap<>();
-        response = invokePostRequest(roasterBaseUrl + "/apis/quote/updateCustomerDetails",rosterPayloadHelper.customerDetailsPayload(userId,email,testData) , commonHeaders());
+        response = invokePostRequest(roasterBaseUrl + "/apis/quote/updateCustomerDetails",rosterPayloadHelper.customerDetailsPayload(userId, email, testData), commonHeaders(),cookiesData);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
         String project_id = response.jsonPath().getString("SC_project_creation_response.projectId");
         String floor_id = response.jsonPath().getString("SC_project_creation_response.selectedFloorId");
@@ -136,12 +136,6 @@ public class RoasterService extends BaseClass {
         String payload = rosterPayloadHelper.convertHLtoLUXEPayload(userId,customerId);
         response = invokePostRequest(roasterBaseUrl + "/apis/Customer_detail_v2/updateCustomerTypeDetails", payload, commonHeaders());
         Assert.assertEquals(200, response.getStatusCode());
-    }
-
-    public static void main(String[] args) {
-      String pd =   new RoasterService().paymentForConvertHLtoLUXE("2077685");
-        new RoasterService().markDeposited(pd);
-
     }
 
     public String paymentForConvertHLtoLUXE(String user_id) {
