@@ -22,6 +22,7 @@ public class RoasterPayloadHelper {
         body.put("from_name", "customer-details-form");
         body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
         body.put("email", email);
+        body.put("country_code","91");
         body.put("mobile", mobileNumber);
         body.put("city", testData.get("city"));
         body.put("primary_language", "English");
