@@ -502,6 +502,9 @@ public class Utilities {
     }
 
     public void createCSVReport(String[] headers, String filePath) {
+        File file = new File(filePath);
+
+        file.getParentFile().mkdirs();
         if (!Files.exists(Paths.get(filePath))) {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
                 writer.write(String.join(",", headers));
@@ -614,7 +617,6 @@ public class Utilities {
     public static void updateProperties(String filePath, Map<String, String> propertiesToUpdate) {
         List<String> lines = new ArrayList<>();
         Set<String> updatedKeys = new HashSet<>();
-
         try {
             Path path = Paths.get(filePath);
             List<String> allLines = Files.readAllLines(path);
@@ -670,10 +672,10 @@ public class Utilities {
     }
     public static boolean isBeforeToday(String filedDate) {
         try {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("ddMMyy");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
             LocalDate fileDateParsed = LocalDate.parse(filedDate, formatter);
             LocalDate today = LocalDate.now();
-            return fileDateParsed.isBefore(today);
+            return fileDateParsed.isBefore(today) || fileDateParsed.isAfter(today);
         } catch (DateTimeParseException e) {
             System.err.println("Invalid date format: " + filedDate);
             return false;

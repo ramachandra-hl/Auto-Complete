@@ -16,7 +16,7 @@ public class PropertiesReader extends BaseClass {
     public static String finance_Password = null;
 
     // Test Data Variables
-    public static int leadCount = Integer.parseInt((String) testData.getOrDefault("leadCount", "0"));
+    public static int leadCount = Integer.parseInt((String) testData.getOrDefault("totalLeadsToCreate", "1"));
     public static String customerId = (String) testData.getOrDefault("customerId", "");
     public static String projectID = (String) testData.getOrDefault("projectID", "");
     public static String floorID = (String) testData.getOrDefault("floorID", "");
@@ -37,12 +37,12 @@ public class PropertiesReader extends BaseClass {
     public static String isShutter = (String) testData.getOrDefault("isShutterRequired", "");
     public static String isInternals = (String) testData.getOrDefault("isInternalRequired", "");
     public static String isAccessories = (String) testData.getOrDefault("isAccessoriesRequired", "");
-    public static String environment = (String) testData.getOrDefault("projectEnvironment", "");
+    public static String environment = (String) testData.getOrDefault("environment", "");
     public static String mobileNoStarting2digitPrefix = (String) testData.getOrDefault("mobileNoStarting2digitPrefix", "");
     public static String customerGmailStartingPrefix = (String) testData.getOrDefault("customerGmailStartingPrefix", "");
     public static String gmailDomain = (String) testData.getOrDefault("gmailDomain", "");
-    public static int lastExecutionCount = Integer.parseInt((String) testData.getOrDefault("lastExecutionCount", ""));
-    public static String filedDate =(String) testData.getOrDefault("currentDate", "");
+    public static int lastProcessedLeadIndex = Integer.parseInt((String) testData.getOrDefault("lastProcessedLeadIndex", ""));
+    public static String filedDate =(String) testData.getOrDefault("leadScriptRunDate", "");
     // Environment Data Maps
     public static Map<String, Object> environments = (Map<String, Object>) testData.get("projectEnvironments");
     public static Map<String, Object> login_Credential = (Map<String, Object>) testData.get("login_Credential");
