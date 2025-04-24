@@ -675,8 +675,7 @@ public class Utilities {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
             LocalDate fileDateParsed = LocalDate.parse(filedDate, formatter);
             LocalDate today = LocalDate.now();
-            System.out.println("This is date returing"+fileDateParsed.isBefore(today));
-            return fileDateParsed.isBefore(today);
+            return fileDateParsed.isBefore(today) || fileDateParsed.isAfter(today);
         } catch (DateTimeParseException e) {
             System.err.println("Invalid date format: " + filedDate);
             return false;
