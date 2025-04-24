@@ -3,6 +3,8 @@ package test;
 import configurator.BaseClass;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 import services.RoasterService;
 import utils.PropertiesReader;
@@ -18,19 +20,19 @@ import static utils.Utilities.*;
 public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     private static final Logger logger = LogManager.getLogger(CreateMultipleLeadsFromTheRosterTest.class);
 
+    @BeforeClass
+    public void checkingValidInput() {
+        if (!leadInputValidation()) {
+            throw new RuntimeException("Lead input validation failed. Aborting test execution.");
+        }
+    }
+
     @Test
     public void testCreateMultipleLeads() {
         RoasterService roasterService = new RoasterService();
         Utilities utilities = new Utilities();
-        int startingLeadCount;
-        int endingLeadCount;
-        String filedDate = PropertiesReader.filedDate;
-        if (filedDate == null || isBeforeToday(filedDate)) {
-            lastProcessedLeadIndex = 0;
-        }
-        startingLeadCount = lastProcessedLeadIndex + 1;
-        endingLeadCount = lastProcessedLeadIndex + leadCount;
-
+        int startingLeadCount = lastProcessedLeadIndex + 1;
+        int endingLeadCount = lastProcessedLeadIndex + leadCount;
 
         String[] headers = {"S.no", "customer_Id", "projectID"};
         String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("dd-MM-yyyy");
@@ -64,4 +66,27 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
     }
 
+    private boolean leadInputValidation() {
+        boolean isValid = true;
+
+        if (filedDate == null || isBeforeToday(filedDate)) {
+            lastProcessedLeadIndex = 0;
+        }
+        if ((leadCount + lastProcessedLeadIndex) >= 100) {
+            logger.error("❌ TotalLeadsToCreate should be less than 100. Please provide different mobileStarting prefix and lastProcessedLeadIndex reset to 0 Found: {}", leadCount + lastProcessedLeadIndex);
+            isValid = false;
+        }
+
+        try {
+            int prefix = Integer.parseInt(mobileNoStarting2digitPrefix);
+            if (prefix < 59 || prefix > 99) {
+                logger.error("❌ Invalid mobile number prefix. It must between 60-99. Found: {}", mobileNoStarting2digitPrefix);
+                isValid = false;
+            }
+        } catch (NumberFormatException e) {
+            logger.error("❌ Mobile number prefix is not a valid number: {}", mobileNoStarting2digitPrefix);
+            isValid = false;
+        }
+        return isValid;
+    }
 }
