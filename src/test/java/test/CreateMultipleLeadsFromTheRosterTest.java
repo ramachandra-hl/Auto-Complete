@@ -25,16 +25,17 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         int startingLeadCount;
         int endingLeadCount;
         String filedDate = PropertiesReader.filedDate;
-        if (isBeforeToday(filedDate) && filedDate != null){
-            startingLeadCount=1;
-            endingLeadCount = leadCount;
-        }else {
-            startingLeadCount = lastExecutionCount + 1;
-            endingLeadCount = lastExecutionCount + leadCount;
+        if (filedDate == null || isBeforeToday(filedDate)) {
+            lastProcessedLeadIndex = 0;
         }
+        startingLeadCount = lastProcessedLeadIndex + 1;
+        endingLeadCount = lastProcessedLeadIndex + leadCount;
+
 
         String[] headers = {"S.no", "customer_Id", "projectID"};
-        String filePath = "reports/LeadCreationReports/" + environment + "_" + formatCurrentDate("ddMMyy") + "_" + startingLeadCount + "-" + endingLeadCount + ".csv";
+        String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("dd-MM-yyyy");
+        String fileName = "Leads__" + startingLeadCount + "-" + endingLeadCount + ".csv";
+        String filePath = subFolder + "/" + fileName;
         utilities.createCSVReport(headers, filePath);
 
         logger.info("Starting the creation of {} leads from count {} to {}.", leadCount, startingLeadCount, endingLeadCount);
@@ -57,9 +58,8 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
         logger.info("Lead creation process completed. Check report: {}", filePath);
         Map<String, String> updates = new HashMap<>();
-        updates.put("lastExecutionCount", String.valueOf(endingLeadCount));
-        updates.put("currentDate", formatCurrentDate("ddMMyy"));
-
+        updates.put("lastProcessedLeadIndex", String.valueOf(endingLeadCount));
+        updates.put("leadScriptRunDate", formatCurrentDate("dd-MM-yyyy"));
         updateProperties("Configurations/userConfigurations.properties", updates);
 
     }
