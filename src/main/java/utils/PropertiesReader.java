@@ -24,7 +24,7 @@ public class PropertiesReader extends BaseClass {
     public static String priceVersion = (String) testData.getOrDefault("priceVersion", "");
     public static String orderProfileType = (String) testData.getOrDefault("orderProfileType", "");
     public static String browser = (String) testData.getOrDefault("browser", "");
-    public static String cityId = (String) testData.getOrDefault("cityCode", "");
+    public static String userSelectedCityProperty = (String) testData.getOrDefault("userSelectedCityProperty", "");
     public static String TwoddRequired = (String) testData.getOrDefault("2DDRequired", "");
     public static int modulesInRoom = Integer.parseInt((String) testData.getOrDefault("modulesInRoom", "0"));
     public static String emailSubject = (String) testData.getOrDefault("emailSubject", "");

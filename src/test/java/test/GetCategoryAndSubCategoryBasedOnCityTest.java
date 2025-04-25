@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static utils.PropertiesReader.cityId;
+import static utils.PropertiesReader.userSelectedCityProperty;
 
 public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
 
@@ -35,7 +35,7 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
 
     @Test
     public void getCategories() {
-        String filePath = "reports/CategoriesReports/" + cityId + ".csv";
+        String filePath = "reports/CategoriesReports/" + userSelectedCityProperty + ".csv";
 
         for (Map<String, String> roomType : ROOM_TYPES) {
             Response response = synapseService.getZoneCatalog(roomType.get("type"), roomType.get("elementalType"));
@@ -44,7 +44,7 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
             for (Map<String, Object> zoneCatalog : zoneCatalogs) {
                 List<String> headers = new ArrayList<>();
                 List<String> rowData = new ArrayList<>();
-                headers.add("cityId");
+                headers.add("userSelectedCityProperty");
                 headers.add("roomName");
                 headers.add("categoryName");
 
@@ -53,7 +53,7 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
 
                 for (Map<String, Object> subCategory : (List<Map<String, Object>>) zoneCatalog.get("subCategoryList")) {
                     if (isFirstEntry) {
-                        rowData.add(cityId);
+                        rowData.add(userSelectedCityProperty);
                         rowData.add(roomType.get("elementalType") + roomType.get("type"));
                         rowData.add((String) zoneCatalog.get("categoryName"));
                         isFirstEntry = false;
@@ -69,11 +69,11 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
                     if (roomType.get("type").equalsIgnoreCase("KITCHEN")) {
                         List<String> kitchenHeaders = new ArrayList<>();
                         List<String> kitchenRowData = new ArrayList<>();
-                        kitchenHeaders.add("cityId");
+                        kitchenHeaders.add("userSelectedCityProperty");
                         kitchenHeaders.add("roomName");
                         kitchenHeaders.add("categoryName");
 
-                        kitchenRowData.add(cityId);
+                        kitchenRowData.add(userSelectedCityProperty);
                         kitchenRowData.add(roomType.get("elementalType") + roomType.get("type"));
                         kitchenRowData.add((String) zoneCatalog.get("categoryName"));
                         kitchenRowData.add((String) subCategory.get("subCategoryName"));

@@ -116,6 +116,7 @@ public class RoasterService extends BaseClass {
     public void updateAddress(String userId) {
         log.log(Level.INFO, "Executing updateAddress Method");
         response = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/welcome/updateAddressToZohoAndLocalDB", rosterPayloadHelper.getUpdateAddressPayload(userId,testData), commonHeaders(),cookiesData);
+        System.out.println(response.asPrettyString());
         Assert.assertEquals(200, response.statusCode(),response.asPrettyString());
         log.log(Level.INFO, "Address Updated Sucessfully");
     }
