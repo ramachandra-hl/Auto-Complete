@@ -18,7 +18,7 @@ public class SynapseService {
     SynapsePayloadHelper synapsePayloadHelper = new SynapsePayloadHelper();
 
     public  Response getMaterialColor(String materialType, String materialId) {
-     log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, cityId, materialId);
+     log.info("Fetching material color for materialType: {}, cityId: {}, materialId: {}", materialType, userSelectedCityProperty, materialId);
         // Send the POST request to fetch the material color data
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getMaterialColorPayload(materialType,materialId));
         if (response.getStatusCode()!=200) {
