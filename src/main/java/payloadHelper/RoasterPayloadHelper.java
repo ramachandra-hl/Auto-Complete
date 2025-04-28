@@ -97,7 +97,7 @@ public class RoasterPayloadHelper {
         dataMap.put("logged_in_user_id", logged_in_user_id);
         dataMap.put("customer_address", testData.get("customer_address"));
         dataMap.put("google_address", testData.get("customer_address"));
-        dataMap.put("latitude", testData.get("latitude"));
+        dataMap.put("lattitude", testData.get("latitude"));
         dataMap.put("longitude", testData.get("longitude"));
         dataMap.put("address", testData.get("customer_address"));
         dataMap.put("name", testData.get("project_name"));
@@ -128,7 +128,7 @@ public class RoasterPayloadHelper {
         updateData.put("user_id", userId);
         updateData.put("email", email);
         updateData.put("dp_email", dp_email);
-        updateData.put("city", testData.get("property_city"));
+        updateData.put("city", testData.get("installation_city"));
         updateData.put("address",testData.get("customer_address"));
         filePath = "payloads/lunchScpro/updateCustomerDetails.json";
         return  updateJsons.updatePayloadFromMap(filePath, updateData);
