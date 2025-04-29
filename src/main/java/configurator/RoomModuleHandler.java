@@ -14,6 +14,7 @@ public class RoomModuleHandler extends TestConfig {
     public static final String OBJECT_ID = "objectId";
     public static final String MIQ_MODULES_OBJECT_ID = "miqModules[0].objectId";
     public static final String ASSETS_OBJECT_ID = "assets.objectId";
+    public static final String SHUTTERS_ACCESSORY = "miqModules[0].shuttersWithAccessory";
     public static final String SHUTTERS_ACCESSORY_ID = "miqModules[0].shuttersWithAccessory.objectId";
 
     public Map<String, String> roomRegistry = new HashMap<>();
@@ -30,6 +31,7 @@ public class RoomModuleHandler extends TestConfig {
     public String moduleObjectId = null;
     public String assetObjectId = null;
     public List<String> shutterObjectId = null;
+    public List<Map<String,String>> shutterAccesoriesData = null;
 
     public void handleRoomAndModule(String roomType, Map<String, String> zoneDetails, String moduleId,
                                     String moduleWidth, String moduleDepth, String moduleHeight) {
@@ -139,6 +141,7 @@ public class RoomModuleHandler extends TestConfig {
         moduleObjectId = response.jsonPath().getString(MIQ_MODULES_OBJECT_ID);
         assetObjectId = response.jsonPath().getString(ASSETS_OBJECT_ID);
         shutterObjectId = response.jsonPath().get(SHUTTERS_ACCESSORY_ID);
+        shutterAccesoriesData = response.jsonPath().get(SHUTTERS_ACCESSORY);
         moduleService.updateDimension(projectID, floorID, currentRoomId, moduleObjectIdentifier, moduleWidth, moduleDepth, moduleHeight, token);
     }
     private String checkProfileType(String profileType){
