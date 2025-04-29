@@ -7,7 +7,9 @@ import org.json.simple.JSONObject;
 import org.testng.Assert;
 import payloadHelper.ModuleServicePayloadHelper;
 import utils.UpdateJsons;
+import utils.Utilities;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -112,20 +114,22 @@ public class ModuleService {
     }
 
 
-    public Response applyShutterMaterial(String projectId, String floorId, String roomId, String uId, Map<String, Object> payloadData, List<String> shutterObjectId, Map<String, String> token) {
-        String payload = moduleServicePayloadHelper.createShutterMaterialPayload(payloadData, shutterObjectId);
+    public Response applyShutterMaterial(String projectId, String floorId, String roomId, String uId, Map<String, Object> payloadData, List<Map<String,String>> shutterAccessoriesData, Map<String, String> token) {
+        String payload = moduleServicePayloadHelper.createShutterMaterialPayload(payloadData, shutterAccessoriesData);
+        System.out.println(payload);
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia", payload, token);
         Assert.assertEquals(200, response.getStatusCode());
         return response;
     }
 
-    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId, List<Map<String, String>> shutterDetails, String roomType, String dimension, Map<String, String> token)  {
+    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<Map<String, String>> shutterObjectId, Map<String, String> shutterDetails, String roomType, String dimension, Map<String, String> token)  {
 
         Response applyShutteraterialResponse = null;
-        String shutterCoreCode = shutterDetails.getFirst().get("ShutterCoreCode");
-        String shutterFinishCode = shutterDetails.getFirst().get("ShutterFinishCode");
-        String shutterCategory = shutterDetails.getFirst().get("ShutterCategory");
-        String shutterColourCode = shutterDetails.getFirst().get("ShutterColourCode");
+        String shutterCoreCode = shutterDetails.get("ShutterCoreCode");
+        String shutterFinishCode = shutterDetails.get("ShutterFinishCode");
+        String shutterCategory = shutterDetails.get("ShutterCategory");
+        String shutterColourCode = shutterDetails.get("ShutterColourCode");
+        String component = shutterDetails.getOrDefault("component", null);
 
         if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
             Response res = synapseService.getZoneData(roomType, uid, categoryId, subCategoryId, dimension, moduleId);
@@ -173,6 +177,7 @@ public class ModuleService {
             shutterMap.put("designType", designType);
             shutterMap.put("finishType", finishType);
             shutterMap.put("finishCategory",finishCategory);
+            shutterMap.put("component", component);
 
             applyShutteraterialResponse = applyShutterMaterial(projectId, floorId, roomId, uid, shutterMap, shutterObjectId, token);
             Assert.assertEquals(200, applyShutteraterialResponse.getStatusCode());
@@ -319,26 +324,23 @@ public class ModuleService {
     }
 
     public Response multiPartShutter(String projectId, String floorId, String roomId, String unitEntryId,
-                                     String moduleObjectId, List<Map<String, String>> shutterDetailsList,
+                                     String moduleObjectId, Map<String, String> shutterDetailsList,
                                      Map<String, String> token) {
 
         Response res;
         Map<String, Object> shuttersData;
         Map<String, String> shutterIds = new HashMap<>();
-        String frameCode = "";
-        String frameFinishCode = "";
-        String shutterCategory = "";
-        String frameColorCode = "";
 
-        // Process shutter details
-        for (Map<String, String> shutterDetails : shutterDetailsList) {
-            frameCode = shutterDetails.get("ShutterCoreCode");
-            frameFinishCode = shutterDetails.get("ShutterFinishCode");
-            shutterCategory = shutterDetails.get("ShutterCategory");
-            frameColorCode = shutterDetails.get("ShutterColourCode");
-            String side = shutterDetails.get("ShutterSide");
-            shutterIds.put(side, frameCode);
-        }
+
+        String frameCode = shutterDetailsList.get("ShutterCoreCode");
+        String frameFinishCode = shutterDetailsList.get("ShutterFinishCode");
+        String shutterCategory = shutterDetailsList.get("ShutterCategory");
+        String frameColorCode = shutterDetailsList.get("ShutterColourCode");
+        String side = shutterDetailsList.get("ShutterSide");
+
+        shutterIds.put(side, frameCode);
+
+
 
         String url = baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId +
                 "/rooms/" + roomId + "/unitEntries/" + unitEntryId + "/material/multiPartShutter";
@@ -489,7 +491,7 @@ public class ModuleService {
             if (carcassResponse.getStatusCode() == 200) {
                 logger.info("Carcass applied successfully.");
             } else {
-                logger.error("Failed to apply carcass. Status code: " + carcassResponse.getStatusCode());
+                logger.error("Failed to apply carcass. Status code: {}", carcassResponse.getStatusCode());
             }
         }
     }
@@ -505,12 +507,18 @@ public class ModuleService {
             }
         }
     }
+    public void applyShutterForModule(String projectId, String floorId, String roomId, String zoneId, String categoryId,
+                                      String subCategoryId, String moduleId, String moduleObjectId, List<Map<String, String>> shutterObjectId,
+                                      Map<String, String> shutterDetailsList, String roomType, String dimension,
+                                      String shutterCategory, String isShutter, Map<String, String> token) {
 
-    public void applyShutterForModule(String projectId, String floorId, String roomId, String zoneId,String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<String> shutterObjectId,
-                                      List<Map<String, String>> shutterDetailsList, String roomType, String dimension, String shutterCategory, String isShutter, Map<String,String> token
-    )  {
-        Response shutterResponse;
-        if (isShutter.equalsIgnoreCase("TRUE")) {
+        if (!isShutter.equalsIgnoreCase("TRUE")) return;
+
+        String componentStr = shutterDetailsList.get("components");
+        List<String> components = componentStr != null ? Utilities.parseStringList(componentStr) : new ArrayList<>();
+        Response shutterResponse = null;
+
+        if (components.isEmpty()) {
             switch (shutterCategory) {
                 case "WOODEN":
                     shutterResponse = applyShutter(projectId, floorId, roomId, zoneId, categoryId, subCategoryId,
@@ -524,14 +532,44 @@ public class ModuleService {
                     return;
             }
             if (shutterResponse != null && shutterResponse.getStatusCode() == 200) {
-                logger.info("Shutter applied successfully.");
+                logger.info("Shutter applied successfully for component: {}", moduleObjectId);
             } else if (shutterResponse != null) {
-                logger.error("Failed to apply shutter. Status code: {}", shutterResponse.getStatusCode());
+                logger.error("Failed to apply shutter for component {}. Status code: {}", shutterResponse.getStatusCode());
             } else {
-                logger.error("Shutter response is null. Please check the service.");
+                logger.error("Shutter response is null for component: {}", moduleObjectId);
+            }
+
+        } else {
+            List<String> shutterCoreCode = Utilities.parseStringList(shutterDetailsList.get("ShutterCoreCode"));
+            List<String> shutterFinishCode = Utilities.parseStringList(shutterDetailsList.get("ShutterFinishCode"));
+            List<String> colorCode = Utilities.parseStringList(shutterDetailsList.get("ShutterColourCode"));
+
+            for (int i = 0; i < components.size(); i++) {
+                Map<String, String> individualShutterDetails = new HashMap<>();
+                individualShutterDetails.put("ShutterCoreCode", shutterCoreCode.get(i));
+                individualShutterDetails.put("ShutterFinishCode", shutterFinishCode.get(i));
+                individualShutterDetails.put("ShutterColourCode", colorCode.get(i));
+                individualShutterDetails.put("component", components.get(i));
+                individualShutterDetails.put("ShutterCategory", shutterCategory);
+
+                if ("WOODEN".equalsIgnoreCase(shutterCategory)) {
+                    shutterResponse = applyShutter(projectId, floorId, roomId, zoneId, categoryId, subCategoryId,
+                            moduleId, moduleObjectId, shutterObjectId, individualShutterDetails, roomType, dimension, token);
+                } else if ("ALUMINIUM".equalsIgnoreCase(shutterCategory)) {
+                    shutterResponse = multiPartShutter(projectId, floorId, roomId, zoneId, moduleObjectId, individualShutterDetails, token);
+                }
+
+                if (shutterResponse != null && shutterResponse.getStatusCode() == 200) {
+                    logger.info("Shutter applied successfully for component: {}", components.get(i));
+                } else if (shutterResponse != null) {
+                    logger.error("Failed to apply shutter for component {}. Status code: {}", components.get(i), shutterResponse.getStatusCode());
+                } else {
+                    logger.error("Shutter response is null for component: {}", components.get(i));
+                }
             }
         }
     }
+
 
     public void processWardrobeComponents(String projectId, String floorId, String roomId, String zoneId,String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String internalId,
                                           String internalWidth, String internalDepth, String internalHeight, String accessoryCode, String roomType, String isInternals, Map<String,String> token) {

@@ -78,7 +78,7 @@ public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
                 shutterMap.put("shutterCategory", shutter.get("shutterCategory"));
                 shutterMap.put("moduleObjectId", moduleObjectId);
 
-                Response applyShutterMaterialResponse = moduleService.applyShutterMaterial(projectID, floorID, currentRoomId, currentZoneId, shutterMap, shutterObjectId, token);
+                Response applyShutterMaterialResponse = moduleService.applyShutterMaterial(projectID, floorID, currentRoomId, currentZoneId, shutterMap,shutterAccesoriesData , token);
 
                 Assert.assertEquals(applyShutterMaterialResponse.getStatusCode(), 200, "Failed to apply shutter material for module: " + moduleInputData.getModuleName());
                 String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), shutter.get("shutterCoreCode"), shutterCoreName, shutter.get("shutterFinishCode"), String.valueOf(applyShutterMaterialResponse.getStatusCode())};
