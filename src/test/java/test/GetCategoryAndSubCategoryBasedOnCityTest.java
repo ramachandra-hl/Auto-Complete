@@ -9,7 +9,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static utils.PropertiesReader.userSelectedCityProperty;
+import static utils.PropertiesReader.cityCode;
+
 
 public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
 
@@ -35,7 +36,7 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
 
     @Test
     public void getCategories() {
-        String filePath = "reports/CategoriesReports/" + userSelectedCityProperty + ".csv";
+        String filePath = "reports/CategoriesReports/" + cityCode + ".csv";
 
         for (Map<String, String> roomType : ROOM_TYPES) {
             Response response = synapseService.getZoneCatalog(roomType.get("type"), roomType.get("elementalType"));
@@ -53,7 +54,7 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
 
                 for (Map<String, Object> subCategory : (List<Map<String, Object>>) zoneCatalog.get("subCategoryList")) {
                     if (isFirstEntry) {
-                        rowData.add(userSelectedCityProperty);
+                        rowData.add(cityCode);
                         rowData.add(roomType.get("elementalType") + roomType.get("type"));
                         rowData.add((String) zoneCatalog.get("categoryName"));
                         isFirstEntry = false;
@@ -73,7 +74,7 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
                         kitchenHeaders.add("roomName");
                         kitchenHeaders.add("categoryName");
 
-                        kitchenRowData.add(userSelectedCityProperty);
+                        kitchenRowData.add(cityCode);
                         kitchenRowData.add(roomType.get("elementalType") + roomType.get("type"));
                         kitchenRowData.add((String) zoneCatalog.get("categoryName"));
                         kitchenRowData.add((String) subCategory.get("subCategoryName"));

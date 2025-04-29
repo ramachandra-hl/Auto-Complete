@@ -14,7 +14,7 @@ public class SynapsePayloadHelper {
     String filePath;
     public  String getMaterialColorPayload(String materialType, String materialId) {
         variables.put("materialType", materialType);
-        variables.put("userSelectedCityProperty", userSelectedCityProperty);
+        variables.put("cityCode", cityCode);
         variables.put("materialId", materialId);
         variables.put("finishId", "");
         variables.put("orderProfileType", orderProfileType);
@@ -39,7 +39,7 @@ public class SynapsePayloadHelper {
     }
 
     public  String getAllShuttersPayload(String categoryId, String subCategoryId, String moduleId) {
-        variables.put("userSelectedCityProperty", userSelectedCityProperty);
+        variables.put("cityCode", cityCode);
         variables.put("categoryId", categoryId);
         variables.put("subcategoryId", subCategoryId);
         variables.put("moduleId", moduleId);
@@ -61,7 +61,7 @@ public class SynapsePayloadHelper {
 
     ArrayList<Map<String,Object>> moduleIdsPayload = new ArrayList<>();
       moduleIdsPayload.add(Map.of("moduleId", moduleId, "dimension", dimension, "selectedShutterDesign",""));
-        variables.put("userSelectedCityProperty", userSelectedCityProperty);
+        variables.put("cityCode", cityCode);
         variables.put("roomType", roomType);
         variables.put("zoneId", zoneId);
         variables.put("categoryId", categoryId);
@@ -85,7 +85,7 @@ public class SynapsePayloadHelper {
     public String MultiPartShutterPayload(String moduleId,String dimension, String categoryId,String subCategoryId, String side){
         variables.put("moduleId", moduleId);
         variables.put("applicableSection",side);
-        variables.put("userSelectedCityProperty", userSelectedCityProperty);
+        variables.put("cityCode", cityCode);
         variables.put("categoryId", categoryId);
         variables.put("subCategoryId", subCategoryId);
         variables.put("dimension", dimension);
@@ -110,7 +110,7 @@ public class SynapsePayloadHelper {
         variables.put("roomType", roomType);
         variables.put("profile", orderProfileType);
         variables.put("elementalType", elementalType);
-        variables.put("userSelectedCityProperty", userSelectedCityProperty);
+        variables.put("cityCode", cityCode);
         updateData.put("variables", variables);
         filePath = "payloads/graphql/multipartShutter.json";
         return updateJsons.updatePayloadFromMap(filePath, updateData);
@@ -120,7 +120,7 @@ public class SynapsePayloadHelper {
        variables.put("moduleId", moduleId);
         variables.put("categoryId", categoryId);
         variables.put("subCategoryId", subCategoryId);
-        variables.put("userSelectedCityProperty", userSelectedCityProperty);
+        variables.put("cityCode", cityCode);
         variables.put("finishId", "");
         variables.put("xpDoowupInHL", true);
         variables.put("orderProfileType", orderProfileType);
