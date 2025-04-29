@@ -132,10 +132,19 @@ public class ModuleService {
             List<Map<String, String>> woodenShutterMaterials = (List<Map<String, String>>) res.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").getFirst();
             String shutterCoreName = "";
             String shutterFinishName = "";
+            String designType = "";
+            String finishCategory="";
+            String finishType="";
             for (Map<String, String> shutterDetail : woodenShutterMaterials) {
                 if (shutterDetail.get("shutterCoreCode").equals(shutterCoreCode) && shutterDetail.get("shutterFinishCode").equals(shutterFinishCode)) {
+                    System.out.println("shutterDetails" +shutterDetail);
                     shutterCoreName = shutterDetail.get("shutterCoreName");
                     shutterFinishName = shutterDetail.get("shutterFinishName");
+                    designType = shutterDetail.get("shutterDesignType");
+                    finishType=shutterDetail.get("shutterFinishType");
+                    finishCategory=shutterDetail.get("shutterFinishCategory");
+
+
                     break;
                 }
             }
@@ -146,9 +155,11 @@ public class ModuleService {
             List<Map<String, Object>> shutterColourDetailsList = MaterialColorShutterResponse.jsonPath().getList("data.getColour");
             for (Map<String, Object> color : shutterColourDetailsList) {
                 if (color.get("colourId").equals(shutterColourCode)) {
+                    System.out.println("colour :"+color);
                     shutterMap.put("shutterColourName", color.get("colourName"));
                     shutterMap.put("shutterColourImage", color.get("colourImage"));
-                    shutterMap.put("shutterMaterialIdMaterialId", color.get("assetMaterialId"));
+                    shutterMap.put("shutterMaterialId", color.get("assetMaterialId"));
+                    shutterMap.put("finishGroup", color.get("finishGroup"));
                     shutterMap.put("shutterColourCode", shutterColourCode);
                     break;
                 }
@@ -159,6 +170,9 @@ public class ModuleService {
             shutterMap.put("shutterFinishName", shutterFinishName);
             shutterMap.put("shutterCategory", shutterCategory);
             shutterMap.put("moduleObjectId", moduleObjectId);
+            shutterMap.put("designType", designType);
+            shutterMap.put("finishType", finishType);
+            shutterMap.put("finishCategory",finishCategory);
 
             applyShutteraterialResponse = applyShutterMaterial(projectId, floorId, roomId, uid, shutterMap, shutterObjectId, token);
             Assert.assertEquals(200, applyShutteraterialResponse.getStatusCode());
