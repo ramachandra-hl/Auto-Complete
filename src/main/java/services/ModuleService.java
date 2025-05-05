@@ -122,68 +122,117 @@ public class ModuleService {
         return response;
     }
 
-    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId, String subCategoryId, String moduleId, String moduleObjectId, List<Map<String, String>> shutterObjectId, Map<String, String> shutterDetails, String roomType, String dimension, Map<String, String> token)  {
-
-        Response applyShutteraterialResponse = null;
-        String shutterCoreCode = shutterDetails.get("ShutterCoreCode");
-        String shutterFinishCode = shutterDetails.get("ShutterFinishCode");
-        String shutterCategory = shutterDetails.get("ShutterCategory");
-        String shutterColourCode = shutterDetails.get("ShutterColourCode");
-        String component = shutterDetails.getOrDefault("component", null);
-
-        if (!shutterCoreCode.isEmpty() && !shutterFinishCode.isEmpty() && !shutterCategory.isEmpty() && !shutterColourCode.isEmpty()) {
-            Response res = synapseService.getZoneData(roomType, uid, categoryId, subCategoryId, dimension, moduleId);
-            List<Map<String, String>> woodenShutterMaterials = (List<Map<String, String>>) res.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").getFirst();
-            String shutterCoreName = "";
-            String shutterFinishName = "";
-            String designType = "";
-            String finishCategory="";
-            String finishType="";
-            for (Map<String, String> shutterDetail : woodenShutterMaterials) {
-                if (shutterDetail.get("shutterCoreCode").equals(shutterCoreCode) && shutterDetail.get("shutterFinishCode").equals(shutterFinishCode)) {
-                    System.out.println("shutterDetails" +shutterDetail);
-                    shutterCoreName = shutterDetail.get("shutterCoreName");
-                    shutterFinishName = shutterDetail.get("shutterFinishName");
-                    designType = shutterDetail.get("shutterDesignType");
-                    finishType=shutterDetail.get("shutterFinishType");
-                    finishCategory=shutterDetail.get("shutterFinishCategory");
-
-
-                    break;
-                }
-            }
-            Map<String, Object> shutterMap = new HashMap<>();
-
-            Response MaterialColorShutterResponse = synapseService.getMaterialColor("shutter", shutterFinishCode);
-
-            List<Map<String, Object>> shutterColourDetailsList = MaterialColorShutterResponse.jsonPath().getList("data.getColour");
-            for (Map<String, Object> color : shutterColourDetailsList) {
-                if (color.get("colourId").equals(shutterColourCode)) {
-                    System.out.println("colour :"+color);
-                    shutterMap.put("shutterColourName", color.get("colourName"));
-                    shutterMap.put("shutterColourImage", color.get("colourImage"));
-                    shutterMap.put("shutterMaterialId", color.get("assetMaterialId"));
-                    shutterMap.put("finishGroup", color.get("finishGroup"));
-                    shutterMap.put("shutterColourCode", shutterColourCode);
-                    break;
-                }
-            }
-            shutterMap.put("shutterCoreCode", shutterCoreCode);
-            shutterMap.put("shutterCoreName", shutterCoreName);
-            shutterMap.put("shutterFinishCode", shutterFinishCode);
-            shutterMap.put("shutterFinishName", shutterFinishName);
-            shutterMap.put("shutterCategory", shutterCategory);
-            shutterMap.put("moduleObjectId", moduleObjectId);
-            shutterMap.put("designType", designType);
-            shutterMap.put("finishType", finishType);
-            shutterMap.put("finishCategory",finishCategory);
-            shutterMap.put("component", component);
-
-            applyShutteraterialResponse = applyShutterMaterial(projectId, floorId, roomId, uid, shutterMap, shutterObjectId, token);
-            Assert.assertEquals(200, applyShutteraterialResponse.getStatusCode());
-        }
-        return applyShutteraterialResponse;
+    public Response applyGroupPanel(String projectId, String floorId, String roomId, String uId, Map<String, Object> payloadData, List<Map<String,String>> groupPanelsData, Map<String, String> token) {
+        String payload = moduleServicePayloadHelper.groupPanelPayload(payloadData, groupPanelsData);
+        System.out.println(payload);
+        response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/groupPanel", payload, token);
+        Assert.assertEquals(200, response.getStatusCode());
+        System.out.println(response.asPrettyString());
+        return response;
     }
+
+    public Response applyShutter(String projectId, String floorId, String roomId, String uid, String categoryId,
+                                 String subCategoryId, String moduleId, String moduleObjectId,
+                                 List<Map<String, String>> shutterObjectData,
+                                 List<Map<String, String>> groupPanelsData,
+                                 Map<String, String> shutterDetails,
+                                 String roomType, String dimension,
+                                 Map<String, String> token) {
+
+        Response response = null;
+
+        String shutterCoreCode = shutterDetails.getOrDefault("ShutterCoreCode", "").trim();
+        String shutterFinishCode = shutterDetails.getOrDefault("ShutterFinishCode", "").trim();
+        String shutterCategory = shutterDetails.getOrDefault("ShutterCategory", "").trim();
+        String shutterColourCode = shutterDetails.getOrDefault("ShutterColourCode", "").trim();
+        String component = shutterDetails.get("component");
+
+        if (shutterCoreCode.isEmpty() || shutterFinishCode.isEmpty() || shutterCategory.isEmpty() || shutterColourCode.isEmpty()) {
+            return null;
+        }
+
+        Response zoneDataRes = synapseService.getZoneData(roomType, uid, categoryId, subCategoryId, dimension, moduleId);
+
+        List<Map<String, String>> applicableMaterials = new ArrayList<>();
+        List<Map<String, String>> applicableShutterData = shutterObjectData;
+        boolean isExposePanel = false;
+
+        if (component == null) {
+            applicableMaterials = zoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters[0]");
+        } else {
+            Response wardrobeMaterialResponse = synapseService.getWardrobeMaterialData(moduleId, categoryId, subCategoryId);
+            List<Map<String, String>> group25Materials = zoneDataRes.jsonPath().getList("data.getZoneData.group25Materials");
+            List<Map<String, String>> visibleSideMaterials = wardrobeMaterialResponse.jsonPath().getList("data.getWardrobeMaterial.visibleSideMaterials");
+            List<Map<String, String>> woodenMaterials = wardrobeMaterialResponse.jsonPath().getList("data.getWardrobeMaterial.woodenMaterials");
+
+            for (Map<String, String> shutterData : shutterObjectData) {
+                if (Utilities.equalsIgnoreCaseAndSpace(component, shutterData.get("shutterName"))) {
+                    applicableMaterials = component.contains("25") ? group25Materials : woodenMaterials;
+                    break;
+                }
+            }
+
+            for (Map<String, String> groupPanel : groupPanelsData) {
+                if (Utilities.equalsIgnoreCaseAndSpace(component, groupPanel.get("name"))) {
+                    applicableMaterials = component.contains("25") ? group25Materials : visibleSideMaterials;
+                    applicableShutterData = groupPanelsData;
+                    isExposePanel = true;
+                    break;
+                }
+            }
+        }
+
+        String coreName = "", finishName = "", designType = "", finishCategory = "", finishType = "";
+        for (Map<String, String> mat : applicableMaterials) {
+            if (shutterCoreCode.equals(mat.get("shutterCoreCode")) &&
+                    shutterFinishCode.equals(mat.get("shutterFinishCode"))) {
+                coreName = mat.getOrDefault("shutterCoreName", "");
+                finishName = mat.getOrDefault("shutterFinishName", "");
+                designType = mat.getOrDefault("shutterDesignType", "");
+                finishType = mat.getOrDefault("shutterFinishType", "");
+                finishCategory = mat.getOrDefault("shutterFinishCategory", "");
+                break;
+            }
+        }
+
+        Map<String, Object> shutterMap = new HashMap<>();
+        Response colorRes = synapseService.getMaterialColor("shutter", shutterFinishCode);
+        List<Map<String, Object>> colorList = colorRes.jsonPath().getList("data.getColour");
+
+        for (Map<String, Object> color : colorList) {
+            if (shutterColourCode.equals(color.get("colourId"))) {
+                shutterMap.put("shutterColourName", color.get("colourName"));
+                shutterMap.put("shutterColourImage", color.get("colourImage"));
+                shutterMap.put("shutterMaterialId", color.get("assetMaterialId"));
+                shutterMap.put("finishGroup", color.get("finishGroup"));
+                shutterMap.put("shutterColourCode", shutterColourCode);
+                break;
+            }
+        }
+
+        shutterMap.put("shutterCoreCode", shutterCoreCode);
+        shutterMap.put("shutterCoreName", coreName);
+        shutterMap.put("shutterFinishCode", shutterFinishCode);
+        shutterMap.put("shutterFinishName", finishName);
+        shutterMap.put("shutterCategory", shutterCategory);
+        shutterMap.put("moduleObjectId", moduleObjectId);
+        shutterMap.put("designType", designType);
+        shutterMap.put("finishType", finishType);
+        shutterMap.put("finishCategory", finishCategory);
+        shutterMap.put("component", component);
+
+        if (isExposePanel) {
+            response = applyGroupPanel(projectId, floorId, roomId, uid, shutterMap, applicableShutterData, token);
+        } else {
+            response = applyShutterMaterial(projectId, floorId, roomId, uid, shutterMap, applicableShutterData, token);
+        }
+
+        Assert.assertEquals(response.getStatusCode(), 200);
+
+        return response;
+    }
+
+
 
 
     public Response replaceInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
@@ -509,7 +558,7 @@ public class ModuleService {
     }
     public void applyShutterForModule(String projectId, String floorId, String roomId, String zoneId, String categoryId,
                                       String subCategoryId, String moduleId, String moduleObjectId, List<Map<String, String>> shutterObjectId,
-                                      Map<String, String> shutterDetailsList, String roomType, String dimension,
+                                      List<Map<String, String>> groupPanelsData, Map<String, String> shutterDetailsList, String roomType, String dimension,
                                       String shutterCategory, String isShutter, Map<String, String> token) {
 
         if (!isShutter.equalsIgnoreCase("TRUE")) return;
@@ -522,7 +571,7 @@ public class ModuleService {
             switch (shutterCategory) {
                 case "WOODEN":
                     shutterResponse = applyShutter(projectId, floorId, roomId, zoneId, categoryId, subCategoryId,
-                            moduleId, moduleObjectId, shutterObjectId, shutterDetailsList, roomType, dimension, token);
+                            moduleId, moduleObjectId, shutterObjectId, groupPanelsData, shutterDetailsList, roomType, dimension, token);
                     break;
                 case "ALUMINIUM":
                     shutterResponse = multiPartShutter(projectId, floorId, roomId, zoneId, moduleObjectId, shutterDetailsList, token);
@@ -554,7 +603,7 @@ public class ModuleService {
 
                 if ("WOODEN".equalsIgnoreCase(shutterCategory)) {
                     shutterResponse = applyShutter(projectId, floorId, roomId, zoneId, categoryId, subCategoryId,
-                            moduleId, moduleObjectId, shutterObjectId, individualShutterDetails, roomType, dimension, token);
+                            moduleId, moduleObjectId, shutterObjectId, groupPanelsData, individualShutterDetails, roomType, dimension, token);
                 } else if ("ALUMINIUM".equalsIgnoreCase(shutterCategory)) {
                     shutterResponse = multiPartShutter(projectId, floorId, roomId, zoneId, moduleObjectId, individualShutterDetails, token);
                 }
