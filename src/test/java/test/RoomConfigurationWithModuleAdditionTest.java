@@ -2,7 +2,6 @@ package test;
 
 import models.ModuleInputData;
 import configurator.RoomModuleHandler;
-import io.restassured.response.Response;
 import org.testng.annotations.Test;
 import utils.DataProviderUtil;
 import java.util.*;
@@ -52,7 +51,7 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
 
         moduleService.applyShutterForModule(projectID,floorID,currentRoomId,currentZoneId,
                 categoryId, subCategoryId, moduleInputData.getModuleId(), moduleObjectId,
-                shutterAccesoriesData, moduleInputData.getShutterDetailsList(), roomType,
+                shutterAccesoriesData, ShuttersGroupPanelsData, moduleInputData.getShutterDetailsList(), roomType,
                 dimension, moduleInputData.getShutterCategory(),isShutter,token
         );
         moduleService.processWardrobeComponents(projectID,floorID,currentRoomId,currentZoneId,
