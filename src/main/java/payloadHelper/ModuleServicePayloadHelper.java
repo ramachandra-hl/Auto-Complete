@@ -6,6 +6,8 @@ import utils.UpdateJsons;
 
 import java.util.*;
 
+import static utils.PropertiesReader.orderProfileType;
+
 public class ModuleServicePayloadHelper {
   public static UpdateJsons updateJsons = new UpdateJsons();
     SynapseService synapseService = new SynapseService();
@@ -96,7 +98,7 @@ public class ModuleServicePayloadHelper {
 
     public String createShutterMaterialPayload(Map<String, Object> payloadData, List<String> shutterObjectIds) {
         List<Map<String, Object>> shutterMaterials = new ArrayList<>();
-
+        String filePath = "";
         Map<String, String> subDesignDetails = getShutterFamilyDetails((String) payloadData.get("shutterFinishCode"));
 
         for (String shutterId : shutterObjectIds) {
@@ -120,9 +122,22 @@ public class ModuleServicePayloadHelper {
             shutterMaterial.put("mirrorData", payloadData.getOrDefault("mirrorData", null));
             shutterMaterial.put("ignoreSubDesignErrorCheck", false);
 
-            shutterMaterial.put("designCode", subDesignDetails.get("designCode"));
-            shutterMaterial.put("subDesignName", subDesignDetails.get("subDesignName"));
-            shutterMaterial.put("subDesignId", subDesignDetails.get("subDesignId"));
+            if (orderProfileType.equalsIgnoreCase("DC")){
+                shutterMaterial.put("finishGroup", payloadData.getOrDefault("finishGroup",null));
+                shutterMaterial.put("finishType", payloadData.getOrDefault("finishType",null));
+                shutterMaterial.put("finishCategory",payloadData.getOrDefault("finishCategory",null));
+                shutterMaterial.put("designType", payloadData.getOrDefault("DesignType",null));
+                shutterMaterial.put("designCode", subDesignDetails.getOrDefault("designCode",null));
+                shutterMaterial.put("designName", subDesignDetails.getOrDefault("designName", null));
+                shutterMaterial.put("subDesignName", "Plain Design");
+                shutterMaterial.put("subDesignId", 10003);
+                filePath = "payloads/material/DCShutterFascia.json";
+            }else {
+                shutterMaterial.put("designCode", subDesignDetails.get("designCode"));
+                shutterMaterial.put("subDesignName", subDesignDetails.get("subDesignName"));
+                shutterMaterial.put("subDesignId", subDesignDetails.get("subDesignId"));
+                filePath = "payloads/material/shutterFascia.json";
+            }
 
             shutterMaterials.add(shutterMaterial);
         }
@@ -136,7 +151,7 @@ public class ModuleServicePayloadHelper {
         Map<String, Object> finalPayload = new HashMap<>();
         finalPayload.put("modules", Collections.singletonList(module));
 
-        return updateJsons.updatePayloadFromMap("payloads/material/shutterFascia.json",finalPayload);
+        return updateJsons.updatePayloadFromMap(filePath,finalPayload);
     }
 
     public  Map<String, String> getShutterFamilyDetails(String familyVariantId) {
@@ -147,12 +162,15 @@ public class ModuleServicePayloadHelper {
             String finishCode = shutterFamily.get("familyVariantId").toString();
             if (finishCode.equals(familyVariantId)) {
                 Map<String, String> result = new HashMap<>();
-                if (shutterFamily.get("subDesign") != null) {
-                    Map<String, Object> subDesignData = (Map<String, Object>) shutterFamily.get("subDesign");
-                    result.put("subDesignName", (String) subDesignData.get("designName"));
-                    result.put("subDesignId", String.valueOf(subDesignData.get("designID")));
-                    result.put("designCode", String.valueOf(shutterFamily.get("designCode")));
-                }
+                List<Map<String, Object>> subDesignData = (List<Map<String, Object>>) shutterFamily.get("designs");
+
+                if (subDesignData != null && !subDesignData.isEmpty()) {
+                  System.out.println(subDesignData);
+                  result.put("designName", (String) subDesignData.getFirst().get("designName"));
+                  result.put("subDesignId", String.valueOf(subDesignData.getFirst().get("subDesigns")));
+                  result.put("designCode", String.valueOf(shutterFamily.get("designCode")));
+              }
+
                 return result;
             }
         }

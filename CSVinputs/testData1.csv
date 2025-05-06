@@ -1,4 +1,3 @@
-Modulename,ModuleId
-hw-1s,12739
-hw-25,12745
-studyUnit,12897
+s.no,Modulename,ModuleId,ShutterCoreCode,ShutterFinishCode,ShutterCategory,ShutterColourCode
+1,B1S-DC,13053,10379,10066-10239,WOODEN,12744,
+2,B1S-DC,13053,10379,10066-10239,WOODEN,12729,
