@@ -96,21 +96,30 @@ public class ModuleServicePayloadHelper {
     }
 
 
-    public String createShutterMaterialPayload(Map<String, Object> payloadData, List<String> shutterObjectIds) {
+    public String createShutterMaterialPayload(Map<String, Object> payloadData, List<Map<String, String>> shutterAccessoriesData) {
         List<Map<String, Object>> shutterMaterials = new ArrayList<>();
         String filePath = "";
         Map<String, String> subDesignDetails = getShutterFamilyDetails((String) payloadData.get("shutterFinishCode"));
 
-        for (String shutterId : shutterObjectIds) {
+        String targetComponent = (payloadData.get("component") != null) ? payloadData.get("component").toString() : null;
+
+        for (Map<String, String> shutterAccessory : shutterAccessoriesData) {
+
+            if (targetComponent != null
+                    && !targetComponent.trim().replaceAll("\\s+", "").equalsIgnoreCase(
+                    shutterAccessory.get("shutterName") != null ? shutterAccessory.get("shutterName").trim().replaceAll("\\s+", "") : "")) {
+                continue;
+            }
+
             Map<String, Object> shutterMaterial = new HashMap<>();
-            shutterMaterial.put("shutterObjectId", shutterId);
-            shutterMaterial.put("coreCode", payloadData.getOrDefault("shutterCoreCode",null));
+            shutterMaterial.put("shutterObjectId", shutterAccessory.get("objectId"));
+            shutterMaterial.put("coreCode", payloadData.getOrDefault("shutterCoreCode", null));
             shutterMaterial.put("coreName", payloadData.getOrDefault("shutterCoreName", null));
             shutterMaterial.put("finishCode", payloadData.getOrDefault("shutterFinishCode", null));
             shutterMaterial.put("finishName", payloadData.getOrDefault("shutterFinishName", null));
             shutterMaterial.put("colourCode", payloadData.getOrDefault("shutterColourCode", null));
             shutterMaterial.put("colourName", payloadData.getOrDefault("shutterColourName", null));
-           shutterMaterial.put("colourImage",payloadData.getOrDefault("shutterColourImage", null));
+            shutterMaterial.put("colourImage", payloadData.getOrDefault("shutterColourImage", null));
             shutterMaterial.put("materialId", payloadData.getOrDefault("shutterMaterialId", null));
 
             shutterMaterial.put("glassAnnotation", payloadData.getOrDefault("glassAnnotation", null));
@@ -122,17 +131,17 @@ public class ModuleServicePayloadHelper {
             shutterMaterial.put("mirrorData", payloadData.getOrDefault("mirrorData", null));
             shutterMaterial.put("ignoreSubDesignErrorCheck", false);
 
-            if (orderProfileType.equalsIgnoreCase("DC")){
-                shutterMaterial.put("finishGroup", payloadData.getOrDefault("finishGroup",null));
-                shutterMaterial.put("finishType", payloadData.getOrDefault("finishType",null));
-                shutterMaterial.put("finishCategory",payloadData.getOrDefault("finishCategory",null));
-                shutterMaterial.put("designType", payloadData.getOrDefault("DesignType",null));
-                shutterMaterial.put("designCode", subDesignDetails.getOrDefault("designCode",null));
+            if (orderProfileType.equalsIgnoreCase("DC")) {
+                shutterMaterial.put("finishGroup", payloadData.getOrDefault("finishGroup", null));
+                shutterMaterial.put("finishType", payloadData.getOrDefault("finishType", null));
+                shutterMaterial.put("finishCategory", payloadData.getOrDefault("finishCategory", null));
+                shutterMaterial.put("designType", payloadData.getOrDefault("DesignType", null));
+                shutterMaterial.put("designCode", subDesignDetails.getOrDefault("designCode", null));
                 shutterMaterial.put("designName", subDesignDetails.getOrDefault("designName", null));
                 shutterMaterial.put("subDesignName", "Plain Design");
                 shutterMaterial.put("subDesignId", 10003);
                 filePath = "payloads/material/DCShutterFascia.json";
-            }else {
+            } else {
                 shutterMaterial.put("designCode", subDesignDetails.get("designCode"));
                 shutterMaterial.put("subDesignName", subDesignDetails.get("subDesignName"));
                 shutterMaterial.put("subDesignId", subDesignDetails.get("subDesignId"));
@@ -151,7 +160,7 @@ public class ModuleServicePayloadHelper {
         Map<String, Object> finalPayload = new HashMap<>();
         finalPayload.put("modules", Collections.singletonList(module));
 
-        return updateJsons.updatePayloadFromMap(filePath,finalPayload);
+        return updateJsons.updatePayloadFromMap(filePath, finalPayload);
     }
 
     public  Map<String, String> getShutterFamilyDetails(String familyVariantId) {

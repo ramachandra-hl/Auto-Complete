@@ -24,7 +24,7 @@ public class ModuleInputData {
     private final String accessoryCode;
     private final String skirtingType;
     private final String skirtingModuleId;
-    private final List<Map<String, String>> shutterDetailsList;
+    private final Map<String, String> shutterDetailsList;
     private final String fillerId;
 
     // Utility method to safely retrieve values
@@ -53,20 +53,18 @@ public class ModuleInputData {
         this.skirtingModuleId = getValue(roomDetails, "skirtingModuleId");
         this.fillerId = getValue(roomDetails, "fillerId");
 
-        // Extract shutter details dynamically
-        this.shutterDetailsList = new ArrayList<>();
-        for (int i = 0; i < 2; i++) {
-            String suffix = (i == 0) ? "" : "1";
-            if (roomDetails.containsKey("ShutterCoreCode" + suffix)) {
-                Map<String, String> shutter = new HashMap<>();
-                shutter.put("ShutterFinishCode", getValue(roomDetails, "ShutterFinishCode" + suffix));
-                shutter.put("ShutterCoreCode", getValue(roomDetails, "ShutterCoreCode" + suffix));
-                shutter.put("ShutterColourCode", getValue(roomDetails, "ShutterColourCode" + suffix));
-                shutter.put("ShutterSide", getValue(roomDetails, "ShutterSide" + suffix));
-                shutter.put("ShutterCategory", getValue(roomDetails, "ShutterCategory" + suffix));
-                this.shutterDetailsList.add(shutter);
-            }
-        }
+        this.shutterDetailsList =new HashMap<>();
+
+
+        shutterDetailsList.put("ShutterFinishCode", getValue(roomDetails, "ShutterFinishCode" ));
+        shutterDetailsList.put("ShutterCoreCode", getValue(roomDetails, "ShutterCoreCode" ));
+        shutterDetailsList.put("ShutterColourCode", getValue(roomDetails, "ShutterColourCode" ));
+        shutterDetailsList.put("ShutterSide", getValue(roomDetails, "ShutterSide" ));
+        shutterDetailsList.put("ShutterCategory", getValue(roomDetails, "ShutterCategory" ));
+        shutterDetailsList.put("components", getValue(roomDetails, "Components"));
+
+
+
     }
 
 
@@ -143,7 +141,7 @@ public class ModuleInputData {
         return skirtingModuleId;
     }
 
-    public List<Map<String, String>> getShutterDetailsList() {
+    public Map<String, String> getShutterDetailsList() {
         return shutterDetailsList;
     }
 

@@ -681,4 +681,11 @@ public class Utilities {
             return false;
         }
     }
+
+    public static List<String> parseStringList(String str) {
+        str = str.replaceAll("[\\[\\]\\s]", "");
+        if (str.isEmpty()) return new ArrayList<>();
+        return Arrays.asList(str.split(","));
+    }
+
 }

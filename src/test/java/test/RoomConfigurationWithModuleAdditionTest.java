@@ -52,7 +52,7 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
 
         moduleService.applyShutterForModule(projectID,floorID,currentRoomId,currentZoneId,
                 categoryId, subCategoryId, moduleInputData.getModuleId(), moduleObjectId,
-                shutterObjectId, moduleInputData.getShutterDetailsList(), roomType,
+                shutterAccesoriesData, moduleInputData.getShutterDetailsList(), roomType,
                 dimension, moduleInputData.getShutterCategory(),isShutter,token
         );
         moduleService.processWardrobeComponents(projectID,floorID,currentRoomId,currentZoneId,
