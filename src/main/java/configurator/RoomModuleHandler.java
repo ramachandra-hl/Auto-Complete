@@ -69,6 +69,20 @@ public class RoomModuleHandler extends TestConfig {
     private void updateRoomTypeCount(String roomName) {
         roomTypeCounts.merge(roomName, 1, Integer::sum);
     }
+    private String currentRoom(String roomName) {
+        int count = roomTypeCounts.get(roomName);
+
+        if (modulesInRoom == 1) {
+            if (count == 1) {
+                return roomName;
+            }
+            return roomName + (count - 1);
+        }
+
+        int index = (count - 1) / modulesInRoom;
+        return index == 0 ? roomName : roomName + index;
+    }
+
 
     private boolean shouldCreateNewRoom(String roomName) {
         int count = roomTypeCounts.get(roomName);
@@ -88,8 +102,10 @@ public class RoomModuleHandler extends TestConfig {
 
     private void assignExistingRoom(String roomType,String roomName, String profileType, Map<String, String> zoneDetails) {
         roomType = checkProfileType(profileType) != null? checkProfileType(profileType) : roomType;
-        if (roomRegistry.containsKey(roomName)) {
-            currentRoomId = roomRegistry.get(roomName);
+       String currentRoomName = currentRoom(roomName);
+
+        if (roomRegistry.containsKey(currentRoomName)) {
+            currentRoomId = roomRegistry.get(currentRoomName);
             currentCustomZoneData = updatePositionInModule(roomType, customZonesDataRegistry.get(roomName), zoneDetails);
         } else {
             System.out.println("roomType : "+roomType);
