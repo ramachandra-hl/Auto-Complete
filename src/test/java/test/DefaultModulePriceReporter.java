@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class DefaultModuleReporter extends RoomModuleHandler {
+public class DefaultModulePriceReporter extends RoomModuleHandler {
     String filePath = System.getProperty("dataFile");
 
     @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
@@ -50,8 +50,8 @@ public class DefaultModuleReporter extends RoomModuleHandler {
         Response res = scBackendService.getUnitEntryData(projectID,floorID,currentRoomId,currentZoneId,token);
         String modulePrice = null;
 
-        Response roomSummaryRespnse = scBackendService.getRoomSummary(projectID,token);
-        List<Map<String,Object>> roomsPrices = roomSummaryRespnse.jsonPath().getList("floors[0].rooms");
+        Response roomSummaryResponse = scBackendService.getRoomSummary(projectID,token);
+        List<Map<String,Object>> roomsPrices = roomSummaryResponse.jsonPath().getList("floors[0].rooms");
         for(int i =0; i< roomsPrices.size();i++){
             Map<String, Object> roomSummary = roomsPrices.get(i);
             if (roomSummary.get("roomId") != null && roomSummary.get("roomId").toString().equalsIgnoreCase(currentRoomId)) {
