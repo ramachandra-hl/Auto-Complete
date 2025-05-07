@@ -8,6 +8,7 @@ import utils.DataProviderUtil;
 
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class DefaultModuleReporter extends RoomModuleHandler {
@@ -47,7 +48,19 @@ public class DefaultModuleReporter extends RoomModuleHandler {
 
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
         Response res = scBackendService.getUnitEntryData(projectID,floorID,currentRoomId,currentZoneId,token);
-        String modulePrice = res.jsonPath().getString("miqModules[0].price");
+        String modulePrice = null;
+
+        Response roomSummaryRespnse = scBackendService.getRoomSummary(projectID,token);
+        List<Map<String,Object>> roomsPrices = roomSummaryRespnse.jsonPath().getList("floors[0].rooms");
+        for(int i =0; i< roomsPrices.size();i++){
+            Map<String, Object> roomSummary = roomsPrices.get(i);
+            if (roomSummary.get("roomId") != null && roomSummary.get("roomId").toString().equalsIgnoreCase(currentRoomId)) {
+                Object priceObj = roomSummary.get("price");
+                modulePrice = priceObj != null ? priceObj.toString() : "0";
+            }
+        }
+        System.out.println(modulePrice);
+
         String[] resultData = {"", moduleInputData.getModuleName(), moduleInputData.getModuleId(),modulePrice};
         utilities.appendTestResults(resultData, reportFilePath);
 
