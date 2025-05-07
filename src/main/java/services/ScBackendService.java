@@ -47,4 +47,8 @@ public class ScBackendService {
         return res;
 
     }
+
+    public Response getRoomSummary(String projectId, Map<String,String>token){
+        return invokeGetRequest(baseURl+"/sse/message/showPrice/"+projectId,token);
+    }
 }
