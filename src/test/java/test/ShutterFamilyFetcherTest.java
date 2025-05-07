@@ -8,6 +8,8 @@ import utils.DataProviderUtil;
 
 import java.util.*;
 
+import static utils.PropertiesReader.orderProfileType;
+
 public class ShutterFamilyFetcherTest extends RoomModuleHandler {
 
     String ReportFilePath ;
@@ -37,6 +39,13 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
         processShutters(roomDetailsMap, "shutterCore");
     }
 
+
+    @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
+    public void getDcShutterCore(Map<String, String> roomDetailsMap) {
+        ReportFilePath = "reports/ShutterReports/DCShutterCore - " +projectID + ".csv";
+        processShutters(roomDetailsMap, "DCShutterCore");
+    }
+
     private void processShutters(Map<String, String> roomDetailsMap, String type) {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         Map<String, String> categoryInfo = synapseService.getCategoryDetails(moduleInputData.getModuleId());
@@ -57,7 +66,11 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
 
         } else if (type.equalsIgnoreCase("aluShutter")) {
             getAluDoors(moduleInputData.getModuleId(),zoneInfo.get("categoryId"),zoneInfo.get("subCategoryId"),csvData,csvHeaders);
-        } else {
+        } else if(type.equalsIgnoreCase("DCShutterCore")){
+            List<Map<String, String>> graphqlShutters = zoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules[0].graphqlShutters");
+            getDCShutters(moduleInputData.getModuleId(),zoneInfo.get("categoryId"),zoneInfo.get("subCategoryId"),graphqlShutters,csvData,csvHeaders);
+        }
+        else {
             List<Map<String, String>> shuttersWithAccessories = (List<Map<String, String>>) zoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.shuttersWithAccessories").getFirst();
             List<Map<String, String>> graphqlExposedPanels = (List<Map<String, String>>) zoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlExposedPanels").getFirst();
             List<Map<String, String>> group25Materials = zoneDataRes.jsonPath().getList("data.getZoneData.group25Materials");
@@ -175,6 +188,8 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
 
         return distinctList;
     }
+
+
     public void getAluDoors(String moduleId, String categoryId, String subCategoryId,
                             ArrayList<String> csvData, ArrayList<String> csvHeaders) {
         Map<String, Object> wardrobeShutters = getWardrobeShutters();
@@ -251,6 +266,24 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
             }
         }
     }
+
+    public void getDCShutters(String moduleId, String categoryId, String subCategoryId, List<Map<String, String>> graphqlShutters,
+                                     ArrayList<String> csvData, ArrayList<String> csvHeaders) {
+
+        Map<String, List<String>> csvDataMap = new HashMap<>();
+
+        for (Map<String, String> material : graphqlShutters) {
+            csvDataMap.computeIfAbsent(material.get("shutterFinishCategory") + " on " +material.get("shutterDesignType"), k -> new ArrayList<>())
+                    .add( material.get("shutterFinishName"));
+        }
+
+        for (Map.Entry<String, List<String>> data : csvDataMap.entrySet()) {
+            csvHeaders.add(data.getKey());
+            csvData.add("\"" + String.join(", ", data.getValue()) + "\"");
+        }
+                writeToCsv(csvHeaders, csvData);
+    }
+
 
     private Map<String, Object> getWardrobeShutters() {
         Response response = scBackendService.getUnitEntryData(projectID, floorID, currentRoomId, currentZoneId, token);
