@@ -1,3 +1,4 @@
-s.no,Modulename,ModuleId,ShutterCoreCode,ShutterFinishCode,ShutterCategory,ShutterColourCode
-1,B1S-DC,13053,10379,10066-10239,WOODEN,12744,
-2,B1S-DC,13053,10379,10066-10239,WOODEN,12729,
+ModuleId,Modulename
+10004,G1S
+10005,B2S
+10005,B2S

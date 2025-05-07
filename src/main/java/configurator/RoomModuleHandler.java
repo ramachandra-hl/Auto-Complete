@@ -145,7 +145,6 @@ public class RoomModuleHandler extends TestConfig {
         shutterObjectId = response.jsonPath().get(SHUTTERS_ACCESSORY_ID);
         shutterAccesoriesData = response.jsonPath().get(SHUTTERS_ACCESSORY);
         ShuttersGroupPanelsData = response.jsonPath().get(SHUTTERS_EXPOSED_PANELS);
-        System.out.println(shutterAccesoriesData +"ssss");
         moduleService.updateDimension(projectID, floorID, currentRoomId, moduleObjectIdentifier, moduleWidth, moduleDepth, moduleHeight, token);
     }
     private String checkProfileType(String profileType){
