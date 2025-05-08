@@ -18,8 +18,8 @@ public class ApplyingCarcassBasedOnFamilyTest extends RoomModuleHandler {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         Utilities utilities = new Utilities();
 
-        String[] headers = {"S.no", "ModuleName", "moduleId", "CarcassName", "CarcassId", "colourId", "status"};
-        String filePath = "reports/CarcassReports/" + projectID + "-" + Utilities.getTodayDate()+".csv";
+        String[] headers = {"S.no", "ModuleName", "moduleId",  "CarcassId","CarcassName", "colourName", "status"};
+        String filePath = "reports/CarcassReports/" + projectID +".csv";
         utilities.createCSVReport(headers, filePath);
         String roomTypeFromInput = moduleInputData.getRoomType();
         String roomType = (roomTypeFromInput != null)
@@ -68,7 +68,7 @@ public class ApplyingCarcassBasedOnFamilyTest extends RoomModuleHandler {
 
                 Response applyCarcassMaterialResponse = moduleService.applyCarcassMaterial(projectID, floorID, currentRoomId, currentZoneId, carcassDataMap, token);
                 Assert.assertEquals(applyCarcassMaterialResponse.getStatusCode(), 200, "Failed to apply carcass material.");
-                String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), carcassCode, carcassName, carcassColourId, String.valueOf(applyCarcassMaterialResponse.getStatusCode())};
+                String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), carcassCode, carcassName, carcassColourName, String.valueOf(applyCarcassMaterialResponse.getStatusCode())};
                 utilities.appendTestResults(resultData, filePath);
                 handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
             }

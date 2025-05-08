@@ -3,10 +3,9 @@ package payloadHelper;
 import io.restassured.response.Response;
 import services.SynapseService;
 import utils.UpdateJsons;
+import utils.Utilities;
 
 import java.util.*;
-
-import static utils.PropertiesReader.orderProfileType;
 
 public class ModuleServicePayloadHelper {
   public static UpdateJsons updateJsons = new UpdateJsons();
@@ -98,16 +97,11 @@ public class ModuleServicePayloadHelper {
 
     public String createShutterMaterialPayload(Map<String, Object> payloadData, List<Map<String, String>> shutterAccessoriesData) {
         List<Map<String, Object>> shutterMaterials = new ArrayList<>();
-        String filePath = "";
         Map<String, String> subDesignDetails = getShutterFamilyDetails((String) payloadData.get("shutterFinishCode"));
 
         String targetComponent = (payloadData.get("component") != null) ? payloadData.get("component").toString() : null;
-
         for (Map<String, String> shutterAccessory : shutterAccessoriesData) {
-
-            if (targetComponent != null
-                    && !targetComponent.trim().replaceAll("\\s+", "").equalsIgnoreCase(
-                    shutterAccessory.get("shutterName") != null ? shutterAccessory.get("shutterName").trim().replaceAll("\\s+", "") : "")) {
+            if (!Utilities.equalsIgnoreCaseAndSpace(targetComponent, shutterAccessory.get("shutterName"))) {
                 continue;
             }
 
@@ -130,8 +124,6 @@ public class ModuleServicePayloadHelper {
             shutterMaterial.put("glassMaterialName", payloadData.getOrDefault("glassMaterialName", null));
             shutterMaterial.put("mirrorData", payloadData.getOrDefault("mirrorData", null));
             shutterMaterial.put("ignoreSubDesignErrorCheck", false);
-
-            if (orderProfileType.equalsIgnoreCase("DC")) {
                 shutterMaterial.put("finishGroup", payloadData.getOrDefault("finishGroup", null));
                 shutterMaterial.put("finishType", payloadData.getOrDefault("finishType", null));
                 shutterMaterial.put("finishCategory", payloadData.getOrDefault("finishCategory", null));
@@ -140,13 +132,6 @@ public class ModuleServicePayloadHelper {
                 shutterMaterial.put("designName", subDesignDetails.getOrDefault("designName", null));
                 shutterMaterial.put("subDesignName", "Plain Design");
                 shutterMaterial.put("subDesignId", 10003);
-                filePath = "payloads/material/DCShutterFascia.json";
-            } else {
-                shutterMaterial.put("designCode", subDesignDetails.get("designCode"));
-                shutterMaterial.put("subDesignName", subDesignDetails.get("subDesignName"));
-                shutterMaterial.put("subDesignId", subDesignDetails.get("subDesignId"));
-                filePath = "payloads/material/shutterFascia.json";
-            }
 
             shutterMaterials.add(shutterMaterial);
         }
@@ -160,7 +145,7 @@ public class ModuleServicePayloadHelper {
         Map<String, Object> finalPayload = new HashMap<>();
         finalPayload.put("modules", Collections.singletonList(module));
 
-        return updateJsons.updatePayloadFromMap(filePath, finalPayload);
+        return updateJsons.updatePayloadFromMap("payloads/material/shutterFascia.json", finalPayload);
     }
 
     public  Map<String, String> getShutterFamilyDetails(String familyVariantId) {
@@ -233,6 +218,51 @@ public class ModuleServicePayloadHelper {
 
         return updateJsons.updatePayloadFromMap("payloads/material/aluminiumshutters.json", moduleMap);
     }
+    public String groupPanelPayload(Map<String, Object> payloadData, List<Map<String, String>> groupPanelsData) {
+        Map<String, Object> groupPanelMap = new HashMap<>();
+        Map<String, Object> moduleMap = new HashMap<>();
+        String targetComponent = (payloadData.get("component") != null) ? payloadData.get("component").toString() : null;
+
+        String matchedGroupPanelId = null;
+        for (Map<String, String> groupPanel : groupPanelsData) {
+            if (Utilities.equalsIgnoreCaseAndSpace(targetComponent, groupPanel.get("name"))) {
+                matchedGroupPanelId = groupPanel.get("groupPanelId");
+            }
+        }
+
+        if (matchedGroupPanelId == null) {
+            throw new RuntimeException("No matching group panel found for component: " + targetComponent);
+        }
+
+        groupPanelMap.put("groupPanelId", matchedGroupPanelId);
+        groupPanelMap.put("coreCode", payloadData.get("shutterCoreCode"));
+        groupPanelMap.put("coreName", payloadData.get("shutterCoreName"));
+        groupPanelMap.put("finishCode", payloadData.get("shutterFinishCode"));
+        groupPanelMap.put("finishName", payloadData.get("shutterFinishName"));
+        groupPanelMap.put("colourCode", payloadData.get("shutterColourCode"));
+        groupPanelMap.put("colourName", payloadData.get("shutterColourName"));
+        groupPanelMap.put("colourImage", payloadData.get("shutterColourImage"));
+        groupPanelMap.put("materialId", payloadData.get("shutterMaterialId"));
+        groupPanelMap.put("isGlass", false);
+        groupPanelMap.put("glassMaterial", new HashMap<>());
+
+        List<Object> groupPanels = new ArrayList<>();
+        groupPanels.add(groupPanelMap);
+
+        // Module details
+        moduleMap.put("moduleObjectId", payloadData.get("moduleObjectId"));
+        moduleMap.put("groupPanels", groupPanels);
+
+        List<Object> modules = new ArrayList<>();
+        modules.add(moduleMap);
+
+        Map<String, Object> rootPayload = new HashMap<>();
+        rootPayload.put("modules", modules);
+
+        return updateJsons.updatePayloadFromMap("payloads/material/groupPanel.json", rootPayload);
+    }
+
+
 
 
     public String getMultiPartShutterPayload(String moduleObjectId, String shutterCategory,

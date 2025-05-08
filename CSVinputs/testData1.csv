@@ -1,3 +1,4 @@
-s.no,Modulename,ModuleId,ShutterCoreCode,ShutterFinishCode,ShutterCategory,ShutterColourCode
-1,B1S-DC,13053,10379,10066-10239,WOODEN,12744,
-2,B1S-DC,13053,10379,10066-10239,WOODEN,12729,
+ModuleId, Modulename
+13053,Base Cabinet 1 Shutter
+13054,Base Cylinder unit 1 Shutter
+13068,Base Blind Corner Module 1 Shutter - Right

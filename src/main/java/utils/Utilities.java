@@ -688,4 +688,12 @@ public class Utilities {
         return Arrays.asList(str.split(","));
     }
 
+    public static boolean equalsIgnoreCaseAndSpace(String str1, String str2) {
+        if (str1 == null || str2 == null) return false;
+        String normalizedStr1 = str1.trim().replaceAll("\\s+", "");
+        String normalizedStr2 = str2.trim().replaceAll("\\s+", "");
+        return normalizedStr1.equalsIgnoreCase(normalizedStr2);
+    }
+
+
 }
