@@ -13,10 +13,13 @@ import org.yaml.snakeyaml.Yaml;
 
 import java.io.*;
 import java.lang.reflect.Method;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 
+import static utils.PropertiesReader.*;
 import static utils.Utilities.csvToProperties;
 
 public class BaseClass extends ApiService {
@@ -27,7 +30,9 @@ public class BaseClass extends ApiService {
 
     static String customerType;
     static String userSelectedCityProperty;
-
+    public static String cityCode;
+    public static String orderProfileType;
+    public static String priceVersion;
 
     static {
         addToTestDataFromYml("Configurations/standardConfigurations.yml", testData);
@@ -183,6 +188,15 @@ public class BaseClass extends ApiService {
 
     @AfterSuite
     public void afterSuite() {
+        System.out.println(
+                "\n" +
+                        "🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇\n" +
+                        "       ✅ TESTS COMPLETED ✅\n" +
+                        "     🎉 SUITE FINISHED 🎉\n" +
+                        "📅 Time  ➡️  " + LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a")) + "\n" +
+                        "🌐 URL   ➡️  " + ScProUrl + "/v/floorplanner/" + projectID + "\n" +
+                        "🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇🎇\n"
+        );
         GlobalVariables.extentReports.setSystemInfo("Device Type", GlobalVariables.deviceType);
         GlobalVariables.extentReports.setSystemInfo("Executed By", GlobalVariables.executedBy);
         GlobalVariables.extentReports.setSystemInfo("Environment", "PRODUCTION");

@@ -1,4 +1,2 @@
-ModuleId, Modulename
-13053,Base Cabinet 1 Shutter
-13054,Base Cylinder unit 1 Shutter
-13068,Base Blind Corner Module 1 Shutter - Right
+s.no,Modulename,ModuleId,CarcassCode,CarcassColourCode
+1,Base Cabinet ,13053,10072,12669

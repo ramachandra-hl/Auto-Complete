@@ -9,13 +9,12 @@ public class DeleteAllRoomsInFloorTest extends TestConfig {
     @Test
     public void deleteRooms() {
         ReporterInfo("Deleting existing rooms and walls for projectID: " + projectID + ", floorID: " + floorID);
-        Response deleteResponse = roomService.deleteAllRoomsAndWalls(projectID, floorID, token);
+      Boolean isAllRoomsDeleted=   roomService.deleteAllRoomsAndWalls(projectID, floorID, token);
 
-        if (deleteResponse.getStatusCode() == 200) {
-            roomService.deleteAllRoomsAndWalls(projectID, floorID, token);
+        if (isAllRoomsDeleted) {
             ReporterPass("Deleted existing rooms and walls successfully.");
         } else {
-            ReporterFail("Failed to delete existing rooms and walls. Status code: " + deleteResponse.getStatusCode());
+            ReporterFail("Failed to delete existing rooms and walls.");
         }
     }
 }
