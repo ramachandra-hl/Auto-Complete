@@ -14,7 +14,6 @@ public class TestConfig extends BaseClass {
     public static String user_id;
     public static String dp_id;
     public static String customerId;
-
     Response response;
 
     public RoomService roomService = new RoomService();
@@ -43,10 +42,16 @@ public class TestConfig extends BaseClass {
             floorID = response.jsonPath().getString("selectedFloorId");
 
             // Extract user details from API response
+            orderProfileType = response.jsonPath().getString("customer.orderProfile");
+            priceVersion = response.jsonPath().getString("priceVersion");
+            cityCode = response.jsonPath().getString("cityId");
             user_id = response.jsonPath().getString("customer.userId");
             dp_id = response.jsonPath().getString("dp.email");
             customerId = response.jsonPath().getString("customer.customerId");
-
+            System.out.println("🔍 [Current Project Info] 🔽"+
+                    "\n   🏷️ orderProfileType ️️️➡️ " + orderProfileType +
+                    "\n   💰 priceVersion ➡️ " + priceVersion +
+                    "\n   🌆 cityCode ➡️ " + cityCode);
         } else {
             log.error("Failed to fetch project details for projectID: {}", projectID);
         }

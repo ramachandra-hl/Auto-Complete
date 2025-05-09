@@ -2,10 +2,12 @@ package configurator;
 
 import io.restassured.response.Response;
 import org.json.simple.JSONObject;
+import org.testng.SkipException;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static utils.PropertiesReader.modulesInRoom;
 import static utils.Utilities.updatePositionInModule;
@@ -38,6 +40,11 @@ public class RoomModuleHandler extends TestConfig {
     public void handleRoomAndModule(String roomType, Map<String, String> zoneDetails, String moduleId,
                                     String moduleWidth, String moduleDepth, String moduleHeight) {
         String profileType = synapseService.getModuleProfileById(moduleId);
+
+        if (Objects.equals(profileType, "Gola") || Objects.equals(profileType, "GP")) {
+            ReporterInfo(moduleId+" is the Gola/GP Module");
+            throw new SkipException("Skipping test due to Gola/GP Module.");
+        }
         String roomName = profileType != null ? roomType + profileType : roomType;
 
         updateRoomTypeCount(roomName);

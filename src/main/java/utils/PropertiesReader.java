@@ -5,6 +5,7 @@ import java.util.Map;
 
 public class PropertiesReader extends BaseClass {
     public static String baseURl = null;
+    public static String ScProUrl = null;
     public static String synapseUrl = null;
     public static String roasterBaseUrl = null;
     public static String logged_in_user_id = null;
@@ -21,10 +22,7 @@ public class PropertiesReader extends BaseClass {
     public static String projectID = (String) testData.getOrDefault("projectID", "");
     public static String floorID = (String) testData.getOrDefault("floorID", "");
     public static String token = (String) testData.getOrDefault("token", "");
-    public static String priceVersion = (String) testData.getOrDefault("priceVersion", "");
-    public static String orderProfileType = (String) testData.getOrDefault("orderProfileType", "");
     public static String browser = (String) testData.getOrDefault("browser", "");
-    public static String cityCode = (String) testData.getOrDefault("cityCode", "");
     public static String TwoddRequired = (String) testData.getOrDefault("2DDRequired", "");
     public static int modulesInRoom = Integer.parseInt((String) testData.getOrDefault("modulesInRoom", "0"));
     public static String emailSubject = (String) testData.getOrDefault("emailSubject", "");
@@ -56,7 +54,7 @@ public class PropertiesReader extends BaseClass {
         if (envData == null || loginData == null) {
             throw new IllegalStateException("Environment or login credentials not found for: " + env);
         }
-
+        ScProUrl=envData.getOrDefault("ScProUrl","");
         baseURl = envData.getOrDefault("BaseURL", "");
         synapseUrl = envData.getOrDefault("SynapseUrl", "");
         roasterBaseUrl = envData.getOrDefault("RoasterBaseUrl", "");

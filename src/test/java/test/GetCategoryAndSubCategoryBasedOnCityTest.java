@@ -3,13 +3,12 @@ package test;
 import configurator.TestConfig;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
+import utils.PropertiesReader;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static utils.PropertiesReader.cityCode;
 
 
 public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
@@ -36,7 +35,7 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
 
     @Test
     public void getCategories() {
-        String filePath = "reports/CategoriesReports/" + cityCode + ".csv";
+        String filePath = "reports/CategoriesReports/" + PropertiesReader.cityCode + ".csv";
 
         for (Map<String, String> roomType : ROOM_TYPES) {
             Response response = synapseService.getZoneCatalog(roomType.get("type"), roomType.get("elementalType"));
@@ -54,7 +53,7 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
 
                 for (Map<String, Object> subCategory : (List<Map<String, Object>>) zoneCatalog.get("subCategoryList")) {
                     if (isFirstEntry) {
-                        rowData.add(cityCode);
+                        rowData.add(PropertiesReader.cityCode);
                         rowData.add(roomType.get("elementalType") + roomType.get("type"));
                         rowData.add((String) zoneCatalog.get("categoryName"));
                         isFirstEntry = false;
@@ -74,7 +73,7 @@ public class GetCategoryAndSubCategoryBasedOnCityTest extends TestConfig {
                         kitchenHeaders.add("roomName");
                         kitchenHeaders.add("categoryName");
 
-                        kitchenRowData.add(cityCode);
+                        kitchenRowData.add(PropertiesReader.cityCode);
                         kitchenRowData.add(roomType.get("elementalType") + roomType.get("type"));
                         kitchenRowData.add((String) zoneCatalog.get("categoryName"));
                         kitchenRowData.add((String) subCategory.get("subCategoryName"));

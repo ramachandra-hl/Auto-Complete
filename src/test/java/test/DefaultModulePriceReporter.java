@@ -13,13 +13,13 @@ import java.util.Map;
 
 public class DefaultModulePriceReporter extends RoomModuleHandler {
     String filePath = System.getProperty("dataFile");
+    int noOfModule = 1;
 
-    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
+    @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
+    void processMultipleRoomTypes(Map<String, String> roomDetailsMap) throws InterruptedException {
 
-    void processMultipleRoomTypes(Map<String, String> roomDetailsMap) {
-
-        String[] headers = {"S.no", "ModuleName", "moduleId", "DefaultModulePrice"};
-        String reportFilePath = "reports/PriceReports/" + projectID +".csv";
+        String[] headers = {"S.no", "moduleId", "ModuleName", "DefaultModulePrice"};
+        String reportFilePath = "reports/PriceReports/" + projectID + ".csv";
         utilities.createCSVReport(headers, reportFilePath);
 
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
@@ -48,9 +48,8 @@ public class DefaultModulePriceReporter extends RoomModuleHandler {
 
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
         String modulePrice = null;
-
+        Thread.sleep(5000);
         Response getItemsSummary = scBackendService.getItems(projectID, token);
-        System.out.println(getItemsSummary.asPrettyString());
 
         List<Map<String, Object>> projectSummary = getItemsSummary.jsonPath().getList("projectSummary.rooms");
 
@@ -67,13 +66,12 @@ public class DefaultModulePriceReporter extends RoomModuleHandler {
 
                             for (Map<String, Object> zone : zones) {
                                 if (zone.get("objectId").toString().equalsIgnoreCase(currentZoneId)) {
+                                    System.out.println("📍 Current Zone ID: " + currentZoneId);
                                     List<Map<String, Object>> modules = (List<Map<String, Object>>) zone.get("modules");
-
                                     if (modules != null && !modules.isEmpty()) {
-                                        System.out.println(modules);
-                                        Object firstModulePrice = modules.get(0).get("price");
-                                        System.out.println("First module price: " + firstModulePrice);
-                                        modulePrice=firstModulePrice.toString();
+                                        Object addedModulePriceInCurrentZone = modules.get(0).get("price");
+                                        modulePrice = addedModulePriceInCurrentZone.toString();
+                                        System.out.println("addedModulePriceInCurrentZone -> " + addedModulePriceInCurrentZone);
                                     } else {
                                         System.out.println("No modules found in this zone.");
                                     }
@@ -86,8 +84,7 @@ public class DefaultModulePriceReporter extends RoomModuleHandler {
         }
 
 
-
-        String[] resultData = {"", moduleInputData.getModuleName(), moduleInputData.getModuleId(),modulePrice};
+        String[] resultData = {Integer.toString(noOfModule++), moduleInputData.getModuleId(), moduleInputData.getModuleName(), modulePrice};
         utilities.appendTestResults(resultData, reportFilePath);
 
     }

@@ -7,6 +7,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import utils.DataProviderUtil;
 import utils.Utilities;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -15,14 +16,14 @@ import java.util.Map;
 public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
     String filePath = System.getProperty("dataFile");
 
-    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
+    @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
     void applyShutterForMultipleRoomTypes(Map<String, String> roomDetailsMap) {
 
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         Utilities utilities = new Utilities();
 
-        String[] headers = {"S.no", "ModuleName", "moduleId", "shutterName", "shutterCoreCode", "shutterFinishCode", "colourId", "status"};
-        String reportFilePath = "reports/ShutterReports/" + projectID + "-" + Utilities.getTodayDate()+".csv";
+        String[] headers = {"S.no", "ModuleName", "ModuleId", "ShutterCoreCode", "shutterCoreName", "ShutterFinishCategory", "shutterDesignType", "ShutterFinishCode", "shutterFinishName", "ColorId", "ColorName", "Status"};
+        String reportFilePath = "reports/ShutterReports/" + projectID + "-" + Utilities.getTodayDate() + ".csv";
         utilities.createCSVReport(headers, reportFilePath);
 
         String roomTypeFromInput = moduleInputData.getRoomType();
@@ -49,28 +50,29 @@ public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
 
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
         Response getZoneDataRes = synapseService.getZoneData(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleInputData.getModuleId());
-        List<Map<String, String>> shutterGaphqils = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").getFirst();
+        List<Map<String, String>> shutterGaphqls = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters").getFirst();
         List<String> coreNames = new ArrayList<>();
         int count = 0;
 
-        for (Map<String, String> shutter : shutterGaphqils) {
+        for (Map<String, String> shutter : shutterGaphqls) {
             String shutterCoreName = shutter.get("shutterCoreName");
             if (!coreNames.contains(shutterCoreName)) {
                 coreNames.add(shutterCoreName);
-                Map<String, Object> shutterMap = new HashMap<>();
-                count++;
+            }
+            System.out.println("🎨 Shutter Finish Code: " + shutter.get("shutterFinishCode"));
+            Map<String, Object> shutterMap = new HashMap<>();
 
-                Response materialColorShutterResponse = synapseService.getMaterialColor("shutter", shutter.get("shutterFinishCode"));
-                List<Map<String, Object>> shutterColourDetailsList = materialColorShutterResponse.jsonPath().getList("data.getColour");
 
-                for (Map<String, Object> color : shutterColourDetailsList) {
-                    shutterMap.put("shutterColourName", color.get("colourName"));
-                    shutterMap.put("shutterColourImage", color.get("colourImage"));
-                    shutterMap.put("shutterMaterialIdMaterialId", color.get("assetMaterialId"));
-                    shutterMap.put("shutterColourCode", color.get("colourId"));
-                    break;
-                }
-
+            Response materialColorShutterResponse = synapseService.getMaterialColor("shutter", shutter.get("shutterFinishCode"));
+            List<Map<String, Object>> shutterColourDetailsList = materialColorShutterResponse.jsonPath().getList("data.getColour");
+            System.out.println("🌈 Total number of colours in this finish:➡️ " + shutterColourDetailsList.size());
+            for (Map<String, Object> color : shutterColourDetailsList) {
+                ++count;
+                shutterMap.put("shutterColourName", color.get("colourName"));
+                shutterMap.put("shutterColourImage", color.get("colourImage"));
+                shutterMap.put("shutterMaterialId", color.get("assetMaterialId"));
+                shutterMap.put("shutterColourCode", color.get("colourId"));
+                System.out.println("🎨 Applying Shutter Colour: " + color.get("colourName") + " | Using Colour Code 🟦 " + color.get("colourId"));
                 shutterMap.put("shutterCoreCode", shutter.get("shutterCoreCode"));
                 shutterMap.put("shutterCoreName", shutterCoreName);
                 shutterMap.put("shutterFinishCode", shutter.get("shutterFinishCode"));
@@ -78,13 +80,12 @@ public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
                 shutterMap.put("shutterCategory", shutter.get("shutterCategory"));
                 shutterMap.put("moduleObjectId", moduleObjectId);
 
-                Response applyShutterMaterialResponse = moduleService.applyShutterMaterial(projectID, floorID, currentRoomId, currentZoneId, shutterMap,shutterAccesoriesData , token);
+                Response applyShutterMaterialResponse = moduleService.applyShutterMaterial(projectID, floorID, currentRoomId, currentZoneId, shutterMap, shutterAccesoriesData, token);
 
                 Assert.assertEquals(applyShutterMaterialResponse.getStatusCode(), 200, "Failed to apply shutter material for module: " + moduleInputData.getModuleName());
-                String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), shutter.get("shutterCoreCode"), shutterCoreName, shutter.get("shutterFinishCode"), String.valueOf(applyShutterMaterialResponse.getStatusCode())};
+                String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), shutter.get("shutterCoreCode"), shutterCoreName, shutter.get("shutterFinishCategory"), shutter.get("shutterDesignType"), shutter.get("shutterFinishCode"), shutter.get("shutterFinishName"), (String) color.get("colourId"), (String) color.get("colourName"), String.valueOf(applyShutterMaterialResponse.getStatusCode())};
                 utilities.appendTestResults(resultData, reportFilePath);
-
-                handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
+//                    handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
             }
         }
     }

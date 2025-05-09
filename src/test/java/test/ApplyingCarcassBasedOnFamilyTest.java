@@ -18,7 +18,7 @@ public class ApplyingCarcassBasedOnFamilyTest extends RoomModuleHandler {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         Utilities utilities = new Utilities();
 
-        String[] headers = {"S.no", "ModuleName", "moduleId",  "CarcassId","CarcassName", "colourName", "status"};
+        String[] headers = {"S.no", "ModuleName", "ModuleId",  "CarcassId","CarcassName", "ColourName", "Status"};
         String filePath = "reports/CarcassReports/" + projectID +".csv";
         utilities.createCSVReport(headers, filePath);
         String roomTypeFromInput = moduleInputData.getRoomType();
@@ -50,27 +50,28 @@ public class ApplyingCarcassBasedOnFamilyTest extends RoomModuleHandler {
 
         int count = 0;
         for (Map<String, String> carcass : carcassData) {
-            String carcassCode = carcass.get("carcassCode");
-            String carcassName = carcass.get("carcassName");
+            if (carcass.get("carcassCode").equals(moduleInputData.getCarcassCode())) {
+                String carcassCode = carcass.get("carcassCode");
+                String carcassName = carcass.get("carcassName");
+                System.out.println("🧱 Carcass Code: " + carcassCode + " | 🏷️ Name: " + carcassName);
+                Response materialColorResponse = synapseService.getMaterialColor("cabinet", carcassCode);
+                List<Map<String, Object>> carcassColourDetails = materialColorResponse.jsonPath().getList("data.getColour");
 
-            Response materialColorResponse = synapseService.getMaterialColor("cabinet", carcassCode);
-            List<Map<String, Object>> carcassColourDetails = materialColorResponse.jsonPath().getList("data.getColour");
+                for (Map<String, Object> colorMap : carcassColourDetails) {
+                    ++count;
+                    String carcassColourId = colorMap.get("colourId").toString();
+                    String carcassColourName = colorMap.get("colourName").toString();
+                    String carcassColourImage = colorMap.get("colourImage").toString();
+                    String carcassMaterialId = colorMap.get("assetMaterialId").toString();
+                    System.out.println(" Carcass Colour🆔: " + carcassColourId + " 🎨 Name: " + carcassColourName);
+                    Map<String, String> carcassDataMap = createCarcassDataMap(carcassCode, carcassName, carcassColourId, carcassColourImage, carcassColourName, carcassMaterialId);
 
-            for (Map<String, Object> colorMap : carcassColourDetails) {
-                ++count;
-
-                String carcassColourId = colorMap.get("colourId").toString();
-                String carcassColourName = colorMap.get("colourName").toString();
-                String carcassColourImage = colorMap.get("colourImage").toString();
-                String carcassMaterialId = colorMap.get("assetMaterialId").toString();
-
-                Map<String, String> carcassDataMap = createCarcassDataMap(carcassCode, carcassName, carcassColourId, carcassColourImage, carcassColourName, carcassMaterialId);
-
-                Response applyCarcassMaterialResponse = moduleService.applyCarcassMaterial(projectID, floorID, currentRoomId, currentZoneId, carcassDataMap, token);
-                Assert.assertEquals(applyCarcassMaterialResponse.getStatusCode(), 200, "Failed to apply carcass material.");
-                String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), carcassCode, carcassName, carcassColourName, String.valueOf(applyCarcassMaterialResponse.getStatusCode())};
-                utilities.appendTestResults(resultData, filePath);
-                handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
+                    Response applyCarcassMaterialResponse = moduleService.applyCarcassMaterial(projectID, floorID, currentRoomId, currentZoneId, carcassDataMap, token);
+                    Assert.assertEquals(applyCarcassMaterialResponse.getStatusCode(), 200, "Failed to apply carcass material.");
+                    String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), carcassCode, carcassName, carcassColourName, String.valueOf(applyCarcassMaterialResponse.getStatusCode())};
+                    utilities.appendTestResults(resultData, filePath);
+//                  handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
+                }
             }
         }
     }
