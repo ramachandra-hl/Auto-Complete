@@ -49,6 +49,10 @@ public class ScBackendService {
     }
 
     public Response getRoomSummary(String projectId, Map<String,String>token){
-        return invokeGetRequest(baseURl+"/sse/message/showPrice/"+projectId,token);
+        return invokeGetRequest("https://sc-backend-production.homelane.com/sse/message/showPrice/162c2c19-5e50-41dc-b5b6-e553eb1cecf1",token);
+    }
+
+    public Response getItems(String prjectId, Map<String,String> token){
+        return invokeGetRequest(baseURl+"/api/v1.0/project/report/getItems/"+prjectId,token);
     }
 }

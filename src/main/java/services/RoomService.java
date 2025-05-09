@@ -112,7 +112,7 @@ public class RoomService  {
         Map<String, Object> updatedPayloads = new HashMap<>();
         int quotient = count / modulesInRoom;
         int remainder = count % modulesInRoom;
-        if (remainder == 1){
+        if (remainder == 1 || modulesInRoom == 1){
             int width = 15000 * quotient;
             JSONArray updatedWallData  =updateWallDataInYAxis(width,roomType);
             roomName+=quotient;

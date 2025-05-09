@@ -155,15 +155,20 @@ public class SynapseService {
         categoryDetails.put("subCategoryName", subCategoryName);
 
         List<String> roomTypes = response.jsonPath().getList("[0].roomTypes");
-
+        String selectedRoom = null;
         for (String room : roomTypes) {
-            String mappedRoomType = ROOM_TYPE_MAPPING.get(room);
-            if (mappedRoomType != null) {
-                categoryDetails.put("roomType", mappedRoomType);
+            if (room != null && room.equalsIgnoreCase("KITCHEN")) {
+                selectedRoom = room;
                 break;
+            } else  if (room != null && room.equalsIgnoreCase("LIVINGROOM_ELEMENTAL")) {
+                selectedRoom = room;
+            }else  if (room != null && room.equalsIgnoreCase("ELEMENTAL")) {
+                selectedRoom = room;
             }
         }
-
+       if (selectedRoom != null){
+           categoryDetails.put("roomType", ROOM_TYPE_MAPPING.get(selectedRoom));
+       }
         return categoryDetails;
     }
 
