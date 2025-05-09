@@ -47,19 +47,45 @@ public class DefaultModulePriceReporter extends RoomModuleHandler {
         zoneInfo.put("moduleName", moduleInputData.getModuleName());
 
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
-        Response res = scBackendService.getUnitEntryData(projectID,floorID,currentRoomId,currentZoneId,token);
         String modulePrice = null;
 
-        Response roomSummaryResponse = scBackendService.getRoomSummary(projectID,token);
-        List<Map<String,Object>> roomsPrices = roomSummaryResponse.jsonPath().getList("floors[0].rooms");
-        for(int i =0; i< roomsPrices.size();i++){
-            Map<String, Object> roomSummary = roomsPrices.get(i);
-            if (roomSummary.get("roomId") != null && roomSummary.get("roomId").toString().equalsIgnoreCase(currentRoomId)) {
-                Object priceObj = roomSummary.get("price");
-                modulePrice = priceObj != null ? priceObj.toString() : "0";
+        Response getItemsSummary = scBackendService.getItems(projectID, token);
+        System.out.println(getItemsSummary.asPrettyString());
+
+        List<Map<String, Object>> projectSummary = getItemsSummary.jsonPath().getList("projectSummary.rooms");
+
+        for (Map<String, Object> room : projectSummary) {
+            if (room.get("roomId").toString().equalsIgnoreCase(currentRoomId)) {
+                List<Map<String, Object>> data = (List<Map<String, Object>>) ((Map<String, Object>) room.get("fittedFurniture")).get("data");
+
+                for (Map<String, Object> furnitureItem : data) {
+                    if (furnitureItem.get("name").toString().equalsIgnoreCase(zoneInfo.get("subCategoryName"))) {
+                        List<Map<String, Object>> subCategoriesData = (List<Map<String, Object>>) furnitureItem.get("subCategories");
+
+                        for (Map<String, Object> subCat : subCategoriesData) {
+                            List<Map<String, Object>> zones = (List<Map<String, Object>>) subCat.get("zones");
+
+                            for (Map<String, Object> zone : zones) {
+                                if (zone.get("objectId").toString().equalsIgnoreCase(currentZoneId)) {
+                                    List<Map<String, Object>> modules = (List<Map<String, Object>>) zone.get("modules");
+
+                                    if (modules != null && !modules.isEmpty()) {
+                                        System.out.println(modules);
+                                        Object firstModulePrice = modules.get(0).get("price");
+                                        System.out.println("First module price: " + firstModulePrice);
+                                        modulePrice=firstModulePrice.toString();
+                                    } else {
+                                        System.out.println("No modules found in this zone.");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
-        System.out.println(modulePrice);
+
+
 
         String[] resultData = {"", moduleInputData.getModuleName(), moduleInputData.getModuleId(),modulePrice};
         utilities.appendTestResults(resultData, reportFilePath);
