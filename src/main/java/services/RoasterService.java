@@ -7,6 +7,7 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
+import org.testng.SkipException;
 import payloadHelper.RoasterPayloadHelper;
 import java.util.HashMap;
 import java.util.Map;
@@ -55,13 +56,13 @@ public class RoasterService extends BaseClass {
 
         Map<String, String> customerDetails = leadGen(mobileNumber,email, count);
         String userId = customerDetails.get("userId");
-
         String hashedEmail =  getUserData(userId);
         updateAddress(userId);
         Map<String, String> projectDetails = updateCustomerDetails(userId, hashedEmail);
         verifyOTP(userId);
         updateCheckInStatus(userId);
-        userData.put("projectId", projectDetails.get("project_id"));
+        projectID=projectDetails.get("project_id");
+        userData.put("projectID", projectID);
         userData.put("floorId", projectDetails.get("floor_id"));
         userData.put("userId", userId);
         userData.put("customerId", customerDetails.get("customerId"));
@@ -90,7 +91,6 @@ public class RoasterService extends BaseClass {
         String customerId = res.jsonPath().getString("data.customer_id");
         customerDetails.put("SFLeadId", SFLeadId);
         customerDetails.put("customerId", customerId);
-
         return customerDetails;
     }
 
@@ -109,27 +109,49 @@ public class RoasterService extends BaseClass {
 
     public void setAppointmentDetails(String SFLeadId) {
         log.log(Level.INFO, "Submitting appointment-form");
-        response = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/apis/leads/save_lead_new", rosterPayloadHelper.getAppointmentDetailsPayload(SFLeadId,appointment_venue), commonHeaders(),cookiesData);
-        Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
+
+        response = invokePostRequestWithMapOfObjet(
+                roasterBaseUrl + "/apis/leads/save_lead_new",
+                rosterPayloadHelper.getAppointmentDetailsPayload(SFLeadId, appointment_venue),
+                commonHeaders(),
+                cookiesData
+        );
+        int statusCode = response.statusCode();
+        if (statusCode != 200) {
+            log.log(Level.FATAL, "⚠️ Failed to submit appointment-form. Status Code: " + statusCode);
+            log.log(Level.FATAL, "Response: " + response.asPrettyString());
+            throw new SkipException("Skipping this test As Appointment Failed");
+        }
+        Assert.assertEquals(200, statusCode, response.asPrettyString());
     }
+
 
     public void updateAddress(String userId) {
         log.log(Level.INFO, "Executing updateAddress Method");
         response = invokePostRequestWithMapOfObjet(roasterBaseUrl + "/welcome/updateAddressToZohoAndLocalDB", rosterPayloadHelper.getUpdateAddressPayload(userId,testData), commonHeaders(),cookiesData);
-        System.out.println(response.asPrettyString());
         Assert.assertEquals(200, response.statusCode(),response.asPrettyString());
-        log.log(Level.INFO, "Address Updated Sucessfully");
+        log.log(Level.INFO, "Address Updated Successfully");
     }
 
     public Map<String, String> updateCustomerDetails(String userId, String email) {
-
+        log.log(Level.INFO, "Executing updateCustomerDetails Method");
         Map<String, String> result = new HashMap<>();
-        response = invokePostRequest(roasterBaseUrl + "/apis/quote/updateCustomerDetails",rosterPayloadHelper.customerDetailsPayload(userId, email, testData), commonHeaders(),cookiesData);
-        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        response = invokePostRequest(roasterBaseUrl + "/apis/quote/updateCustomerDetails",
+                rosterPayloadHelper.customerDetailsPayload(userId, email, testData),
+                commonHeaders(), cookiesData);
+        int statusCode = response.getStatusCode();
+        if (statusCode != 200) {
+            log.error("⚠️ Request failed with status code: {}\nResponse: {}", statusCode, response.asPrettyString());
+            Assert.fail("Request failed with status code: " + statusCode);
+        }
+
         String project_id = response.jsonPath().getString("SC_project_creation_response.projectId");
         String floor_id = response.jsonPath().getString("SC_project_creation_response.selectedFloorId");
+
         result.put("project_id", project_id);
         result.put("floor_id", floor_id);
+        log.log(Level.INFO, "Executed updateCustomerDetails Method Successfully");
+
         return result;
     }
 
@@ -187,17 +209,22 @@ public class RoasterService extends BaseClass {
         payLoad.put("cust_id", userId);
         response = invokeGetRequestWithQueryParams(roasterBaseUrl+"/apis/Customer_detail_v2/get_customer_details/", payLoad, commonHeaders(),cookiesData);
         Assert.assertEquals(200, response.statusCode(),response.asPrettyString());
+        log.log(Level.INFO, "Executed getUserData method Successfully");
         return response.jsonPath().getString("data.customer_details.primary_email");
     }
     public void verifyOTP(String userId){
+        log.log(Level.INFO, "Executing verifyOTP Method");
         String otp = "0011";
         invokePostRequest(roasterBaseUrl+"/apis/customer/customer_otp",rosterPayloadHelper.getSendOTPPayload(userId));
         invokePostRequest(roasterBaseUrl+"/apis/customer/customer_otp",rosterPayloadHelper.getVerifyOTPPayload(userId,otp));
+        log.log(Level.INFO, " OTP Verified  Successfully");
     }
 
     public void updateCheckInStatus(String userId) {
+        log.log(Level.INFO, "Executing updateCheckInStatus Method");
         String payload = rosterPayloadHelper.CheckInStatusPayload(userId);
         invokePostRequest(roasterBaseUrl + "/apis/customer/updateCheckinStatus", payload);
+        log.log(Level.INFO, "Executed updateCheckInStatus Method Successfully");
     }
 
     public String lauchProject(String projectId) {

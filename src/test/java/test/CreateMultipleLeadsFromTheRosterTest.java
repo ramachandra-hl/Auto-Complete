@@ -3,6 +3,7 @@ package test;
 import configurator.BaseClass;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.testng.SkipException;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
@@ -10,6 +11,7 @@ import services.RoasterService;
 import utils.PropertiesReader;
 import utils.Utilities;
 
+import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -31,40 +33,75 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     public void testCreateMultipleLeads() {
         RoasterService roasterService = new RoasterService();
         Utilities utilities = new Utilities();
-        int startingLeadCount = lastProcessedLeadIndex + 1;
-        int endingLeadCount = lastProcessedLeadIndex + leadCount;
+        Map<String, String> updateUserProperty = new HashMap<>();
 
-        String[] headers = {"S.no", "customer_Id", "projectID"};
-        String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("dd-MM-yyyy");
-        String fileName = "Leads__" + startingLeadCount + "-" + endingLeadCount + ".csv";
+        int startingLeadIndex = lastProcessedLeadIndex + 1;
+        int currentIndex = startingLeadIndex;
+        int successfulLeads = 0;
+
+        String[] headers = {"S.no", "customerType", "customer_Id", "projectID"};
+        String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
+        String fileName = leadCount + "_" + customerType + "-Leads_LastAt_" + "-x.csv";
         String filePath = subFolder + "/" + fileName;
         utilities.createCSVReport(headers, filePath);
 
-        logger.info("Starting the creation of {} leads from count {} to {}.", leadCount, startingLeadCount, endingLeadCount);
+        logger.info("🚀 Starting to create {} leads from index {} onward.", leadCount, startingLeadIndex);
 
-        for (int i = startingLeadCount; i <= endingLeadCount; i++) {
-            try {
-                Map<String, String> projectDetails = roasterService.createProject(i);
+        while (successfulLeads < leadCount) {
+            boolean success = false;
 
-                if (projectDetails != null && projectDetails.containsKey("customerId") && projectDetails.containsKey("projectId")) {
-                    String[] resultData = {String.valueOf(i), projectDetails.get("customerId"), projectDetails.get("projectId")};
-                    utilities.appendTestResults(resultData, filePath);
-                    logger.info("Lead {} created successfully✅: {}", i, projectDetails);
-                } else {
-                    logger.warn("Lead {} creation failed❌: Invalid response from createProject()", i);
+            for (int attempt = 1; attempt <= 3 && !success; attempt++) {
+                try {
+                    Map<String, String> projectDetails = roasterService.createProject(currentIndex);
+
+                    if (projectDetails != null &&
+                            projectDetails.containsKey("customerId") &&
+                            projectDetails.containsKey("projectID")) {
+
+                        String[] resultData = {
+                                String.valueOf(currentIndex),
+                                customerType,
+                                projectDetails.get("customerId"),
+                                projectDetails.get("projectID")
+                        };
+                        utilities.appendTestResults(resultData, filePath);
+
+                        logger.info(
+                                "✅ Lead #{} created successfully on attempt {}:\n📦 Details: {}\n🔗 RosterUrl: {}",
+                                currentIndex,
+                                attempt,
+                                projectDetails,
+                                roasterBaseUrl + "/v2/customerDetails/" + projectDetails.get("userId")
+                        );
+
+                        successfulLeads++;
+                        success = true;
+                    } else {
+                        logger.warn("⚠️ Lead #{} creation failed on attempt {}: Incomplete project details.", currentIndex, attempt);
+                    }
+                } catch (Throwable t) {
+                    logger.error("🛑 Lead #{} failed on attempt {}: {}", currentIndex, attempt, t.getMessage());
                 }
-            } catch (Exception e) {
-                logger.error("Error while creating lead 🛑 {} : {}", i, e.getMessage(), e);
+                if (!success && attempt < 3) {
+                    logger.info("🔁 Retrying lead #{} (attempt {}/{})", ++currentIndex, attempt + 1, 3);
+                }
             }
+            if (!success) {
+                logger.error("❌ Lead #{} failed after 3 attempts. Skipping to next index. Change Mobile Prefix", currentIndex);
+                throw new SkipException("Skipping test due to Errors while Lead Creation");
+            }
+            currentIndex++;
         }
 
-        logger.info("Lead creation process completed. Check report: {}", filePath);
-        Map<String, String> updates = new HashMap<>();
-        updates.put("lastProcessedLeadIndex", String.valueOf(endingLeadCount));
-        updates.put("leadScriptRunDate", formatCurrentDate("dd-MM-yyyy"));
-        updateProperties("Configurations/userConfigurations.properties", updates);
+        logger.info("✅ Finished creating {} leads. Final attempted index: {}", leadCount, currentIndex - 1);
+        updateUserProperty.put("lastProcessedLeadIndex", String.valueOf(--currentIndex));
+        updateUserProperty.put("leadScriptRunDate", formatCurrentDate("dd-MM-yyyy"));
+        updateProperties("Configurations/userConfigurations.properties", updateUserProperty);
 
+        String finalFileName = leadCount + "_" + customerType + "-Leads_LastAt_" + (currentIndex) + formatCurrentDate(" ⏰ hh.mm.a") + ".csv";
+        utilities.renamingLeadReportFile(filePath, subFolder, finalFileName);
     }
+
 
     private boolean leadInputValidation() {
         boolean isValid = true;

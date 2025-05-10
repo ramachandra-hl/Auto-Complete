@@ -670,6 +670,22 @@ public class Utilities {
             log.error("Failed to update properties: {}", e.getMessage());
         }
     }
+
+
+    public void renamingLeadReportFile(String filePath, String subFolder,String finalFileName) {
+        // Create file objects
+        File oldFile = new File(filePath);
+        File newFile = new File(subFolder + "/" + finalFileName);
+
+        // Rename the file
+        boolean renamed = oldFile.renameTo(newFile);
+        if (renamed) {
+            log.info("📝 Renamed report to: {}", finalFileName);
+        } else {
+            log.warn("⚠️ Failed to rename report file.");
+        }
+    }
+
     public static boolean isBeforeToday(String filedDate) {
         try {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");

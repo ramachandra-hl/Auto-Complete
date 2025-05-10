@@ -28,7 +28,7 @@ public class BaseClass extends ApiService {
     public static ExtentTest extentTest;
     public static HashMap<String, Object> testData = new HashMap<>();
 
-    static String customerType;
+    public static String customerType;
     static String userSelectedCityProperty;
     public static String cityCode;
     public static String orderProfileType;
