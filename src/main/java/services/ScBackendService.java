@@ -9,6 +9,7 @@ import java.util.Map;
 import static configurator.ApiService.*;
 import static configurator.BaseClass.log;
 import static utils.PropertiesReader.baseURl;
+import static utils.PropertiesReader.projectID;
 
 public class ScBackendService {
     private static final Logger logger = LogManager.getLogger(ScBackendService.class);
@@ -54,5 +55,9 @@ public class ScBackendService {
 
     public Response getItems(String prjectId, Map<String,String> token){
         return invokeGetRequest(baseURl+"/api/v1.0/project/report/getItems/"+prjectId,token);
+    }
+
+    public Response getPricingError(String projectId, Map<String,String>token){
+        return invokeGetRequest(baseURl+"/api/v1.0/project/getPricingError/"+projectId, token);
     }
 }
