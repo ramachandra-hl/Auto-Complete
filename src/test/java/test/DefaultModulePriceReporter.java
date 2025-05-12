@@ -89,7 +89,6 @@ public class DefaultModulePriceReporter extends RoomModuleHandler {
 
         Response getPricingError = scBackendService.getPricingError(projectID, token);
         List<Map<String, String>> ErrorDetails =  extractErrorDetails(getPricingError.getBody().asString(),currentRoomId,currentZoneId,moduleInputData.getModuleId());
-        System.out.println("error : "+ErrorDetails);
 
         String[] resultData = {Integer.toString(noOfModule++),zoneInfo.get("categoryName"),zoneInfo.get("subCategoryName"), moduleInputData.getModuleId(), moduleInputData.getModuleName(), modulePrice, extractValuesByKeyAsString(ErrorDetails,"errorType"),extractValuesByKeyAsString(ErrorDetails,"errorMessage")};
         utilities.appendTestResults(resultData, reportFilePath);
@@ -104,7 +103,6 @@ public class DefaultModulePriceReporter extends RoomModuleHandler {
         List<Map<String, Object>> rooms = (List<Map<String, Object>>) data.get("rooms");
         if (rooms == null) return results;
 
-        System.out.println("rooms : "+rooms);
 
         for (Map<String, Object> room : rooms) {
             if (!targetRoomId.equals(room.get("id"))) continue;
