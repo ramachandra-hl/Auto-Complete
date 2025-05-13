@@ -4,6 +4,7 @@ import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import utils.DataProviderUtil;
 import utils.Utilities;
@@ -13,18 +14,28 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static utils.PropertiesReader.environment;
+import static utils.PropertiesReader.leadCount;
+import static utils.Utilities.formatCurrentDate;
+
 public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
-    String filePath = System.getProperty("dataFile");
+    //    String filePath = System.getProperty("dataFile");
+    String filePath = "";
+    String[] headers = {"S.no", "ModuleName", "ModuleId", "ShutterCoreCode", "shutterCoreName", "ShutterFinishCategory", "shutterDesignType", "ShutterFinishCode", "shutterFinishName", "ColorId", "ColorName", "Status"};
+
+    @BeforeClass
+    public void setupCSVReport() {
+        String subFolder = "reports/ShutterReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
+        String fileName = projectID + "_" + formatCurrentDate(" ⏰ hh.mm.a ") + customerType + ".csv";
+        String filePath = subFolder + "/" + fileName;
+        utilities.createCSVReport(headers, filePath);
+    }
 
     @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
     void applyShutterForMultipleRoomTypes(Map<String, String> roomDetailsMap) {
 
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         Utilities utilities = new Utilities();
-
-        String[] headers = {"S.no", "ModuleName", "ModuleId", "ShutterCoreCode", "shutterCoreName", "ShutterFinishCategory", "shutterDesignType", "ShutterFinishCode", "shutterFinishName", "ColorId", "ColorName", "Status"};
-        String reportFilePath = "reports/ShutterReports/" + projectID + "-" + Utilities.getTodayDate() + ".csv";
-        utilities.createCSVReport(headers, reportFilePath);
 
         String roomTypeFromInput = moduleInputData.getRoomType();
         String roomType = (roomTypeFromInput != null)
@@ -84,7 +95,7 @@ public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
 
                 Assert.assertEquals(applyShutterMaterialResponse.getStatusCode(), 200, "Failed to apply shutter material for module: " + moduleInputData.getModuleName());
                 String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), shutter.get("shutterCoreCode"), shutterCoreName, shutter.get("shutterFinishCategory"), shutter.get("shutterDesignType"), shutter.get("shutterFinishCode"), shutter.get("shutterFinishName"), (String) color.get("colourId"), (String) color.get("colourName"), String.valueOf(applyShutterMaterialResponse.getStatusCode())};
-                utilities.appendTestResults(resultData, reportFilePath);
+                utilities.appendTestResults(resultData, filePath);
 //                    handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
             }
         }

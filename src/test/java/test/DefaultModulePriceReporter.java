@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import configurator.RoomModuleHandler;
 import io.restassured.response.Response;
 import models.ModuleInputData;
+
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import utils.DataProviderUtil;
 
@@ -15,16 +17,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static utils.PropertiesReader.environment;
+import static utils.Utilities.formatCurrentDate;
+
 public class DefaultModulePriceReporter extends RoomModuleHandler {
-    String filePath = System.getProperty("dataFile");
+    //    String filePath = System.getProperty("dataFile");
     int noOfModule = 1;
+    String filePath = "";
+    String[] headers = {"S.no", "categoryName", "subCategoryName", "moduleId", "ModuleName", "DefaultModulePrice", "ErrorType", "ErrorMessage"};
+
+    @BeforeClass
+    public void setupCSVReport() {
+        String subFolder = "reports/PriceReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
+        String fileName = projectID + "_" + formatCurrentDate(" ⏰ hh.mm.a ") + customerType + ".csv";
+        filePath = subFolder + "/" + fileName;
+        utilities.createCSVReport(headers, filePath);
+    }
 
     @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
     void processMultipleRoomTypes(Map<String, String> roomDetailsMap) throws Exception {
-
-        String[] headers = {"S.no","categoryName", "subCategoryName", "moduleId", "ModuleName", "DefaultModulePrice","ErrorType","ErrorMessage"};
-        String reportFilePath = "reports/PriceReports/" + projectID + ".csv";
-        utilities.createCSVReport(headers, reportFilePath);
 
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         String roomTypeFromInput = moduleInputData.getRoomType();
@@ -88,16 +99,17 @@ public class DefaultModulePriceReporter extends RoomModuleHandler {
         }
 
         Response getPricingError = scBackendService.getPricingError(projectID, token);
-        List<Map<String, String>> ErrorDetails =  extractErrorDetails(getPricingError.getBody().asString(),currentRoomId,currentZoneId,moduleInputData.getModuleId());
+        List<Map<String, String>> ErrorDetails = extractErrorDetails(getPricingError.getBody().asString(), currentRoomId, currentZoneId, moduleInputData.getModuleId());
 
-        String[] resultData = {Integer.toString(noOfModule++),zoneInfo.get("categoryName"),zoneInfo.get("subCategoryName"), moduleInputData.getModuleId(), moduleInputData.getModuleName(), modulePrice, extractValuesByKeyAsString(ErrorDetails,"errorType"),extractValuesByKeyAsString(ErrorDetails,"errorMessage")};
-        utilities.appendTestResults(resultData, reportFilePath);
+        String[] resultData = {Integer.toString(noOfModule++), zoneInfo.get("categoryName"), zoneInfo.get("subCategoryName"), moduleInputData.getModuleId(), moduleInputData.getModuleName(), modulePrice, extractValuesByKeyAsString(ErrorDetails, "errorType"), extractValuesByKeyAsString(ErrorDetails, "errorMessage")};
+        utilities.appendTestResults(resultData, filePath);
 
     }
 
-    public static List<Map<String, String>> extractErrorDetails(String jsonResponse, String targetRoomId,String targetZoneId, String targetModuleId) throws Exception {
+    public static List<Map<String, String>> extractErrorDetails(String jsonResponse, String targetRoomId, String targetZoneId, String targetModuleId) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
-        Map<String, Object> data = mapper.readValue(jsonResponse, new TypeReference<Map<String, Object>>() {});
+        Map<String, Object> data = mapper.readValue(jsonResponse, new TypeReference<Map<String, Object>>() {
+        });
         List<Map<String, String>> results = new ArrayList<>();
 
         List<Map<String, Object>> rooms = (List<Map<String, Object>>) data.get("rooms");
@@ -119,7 +131,8 @@ public class DefaultModulePriceReporter extends RoomModuleHandler {
 
                 List<Map<String, Object>> entries = (List<Map<String, Object>>) value;
                 for (Map<String, Object> errorItem : entries) {
-                    if (!targetModuleId.equals(String.valueOf(errorItem.get("moduleId"))) && !targetZoneId.equalsIgnoreCase(String.valueOf("zoneObjectId"))) continue;
+                    if (!targetModuleId.equals(String.valueOf(errorItem.get("moduleId"))) && !targetZoneId.equalsIgnoreCase(String.valueOf("zoneObjectId")))
+                        continue;
 
                     Map<String, String> result = new HashMap<>();
                     result.put("category", entrySet.getKey()); // e.g., woodwork, hds, etc.
