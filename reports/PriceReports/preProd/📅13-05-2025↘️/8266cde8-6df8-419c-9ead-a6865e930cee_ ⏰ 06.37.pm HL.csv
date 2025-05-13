@@ -1,0 +1,65 @@
+S.no,categoryName,subCategoryName,moduleId,ModuleName,DefaultModulePrice,ErrorType,ErrorMessage
+1,Kitchen-DC,Floor Standing-DC,13053,B1S-DC,13049.0,,
+2,Kitchen-DC,Floor Standing-DC,13054,G1S-DC,13493.0,,
+3,Kitchen-DC,Floor Standing-DC,13055,B2S-DC,19207.0,,
+4,Kitchen-DC,Floor Standing-DC,13056,B1DR-DC,22359.0,,
+5,Kitchen-DC,Floor Standing-DC,13057,B2DR-DC,41048.0,,
+6,Kitchen-DC,Floor Standing-DC,13058,B3DR-DC,46687.0,,
+7,Kitchen-DC,Floor Standing-DC,13059,B4DR-DC,52326.0,,
+8,Kitchen-DC,Floor Standing-DC,13060,G2S-DC,18811.0,,
+9,Kitchen-DC,Floor Standing-DC,13061,B1S1DR-DC,15170.0,,
+10,Kitchen-DC,Floor Standing-DC,13062,B2S1DR-DC,29147.0,,
+11,Kitchen-DC,Floor Standing-DC,13063,B1SPO-DC,8372.0,MIN_ACCESSORY_ERROR,Error in zone : 1_B1SPO-DC for module [Base Cabinet Bottle Pull Out,13063] : Insufficient accessories. Minimum required: 1 got 0
+12,Kitchen-DC,Floor Standing-DC,13064,B1DR1IT-DC,26780.0,MIN_ACCESSORY_ERROR,Error in zone : 2_B1DR1IT-DC for module [Base Cabinet 1 drawer 1 Internal Innotech,13064] : Insufficient accessories. Minimum required: 2 got 1
+13,Kitchen-DC,Floor Standing-DC,13065,B1DR1GT-DC,36733.0,,
+14,Kitchen-DC,Suspended-DC,13066,W1S-DC,null,,
+15,Kitchen-DC,Floor Standing-DC,13067,BBC1S-Left-DC,22154.0,,
+16,Kitchen-DC,Floor Standing-DC,13068,BBC1S-Right-DC,22154.0,,
+17,Kitchen-DC,Floor Standing-DC,13069,BLC2S-DC,0.0,WOODWORK_ERROR,Base price for HETTICH 9243040 HINGE - SOFT-CLOSE 0 CRANK HINGE-165 hardware was not found
+18,Kitchen-DC,Suspended-DC,13070,W2S-DC,null,,
+19,Kitchen-DC,Semi Modular-DC,13071,OB-WB-DC,null,MIN_ACCESSORY_ERROR,Error in zone : 9_OB-WB-DC for module [Open Base Wicker Basket,13071] : Insufficient accessories. Minimum required: 1 got 0
+20,Kitchen-DC,Semi Modular-DC,13072,OB-DC,null,,
+21,Kitchen-DC,Suspended-DC,13073,W1GS-DC,0.0,WOODWORK_ERROR,Glass not found (or) it is not linked to the variant/subcategory/city (or) it is not enabled, Check Glass Shutter
+22,Kitchen-DC,Suspended-DC,13074,W1TL-DC,10905.0,MIN_ACCESSORY_ERROR,Error in zone : 2_W1TL-DC for module [Wall Cabinet 1 Shutter Top Lift Up,13074] : Insufficient accessories. Minimum required: 1 got 0
+23,Kitchen-DC,Floor Standing-DC,13075,BBCG1S-Left-DC,20151.0,,
+24,Kitchen-DC,Floor Standing-DC,13076,BBCG1S-Right-DC,20151.0,,
+25,Kitchen-DC,Suspended-DC,13077,W1TLG-DC,null,WOODWORK_ERROR, MIN_ACCESSORY_ERROR,Glass not found (or) it is not linked to the variant/subcategory/city (or) it is not enabled, Check Lift Up Glass Shutter, Error in zone : 5_W1TLG-DC for module [Wall Cabinet 1 Glass Shutter Top Lift Up,13077] : Insufficient accessories. Minimum required: 1 got 0
+26,Kitchen-DC,Suspended-DC,13078,WDL-DC,null,MIN_ACCESSORY_ERROR,Error in zone : 6_WDL-DC for module [Wall Cabinet 2 Shutter Dual Lift Up,13078] : Insufficient accessories. Minimum required: 1 got 0
+27,Kitchen-DC,Suspended-DC,13080,W1AGS-DC,null,WOODWORK_ERROR,Selected shutter shade is invalid for Aluminium Shutter
+28,Kitchen-DC,Suspended-DC,13081,W2AGS-DC,null,WOODWORK_ERROR,Selected shutter shade is invalid for Aluminium Shutter Left
+29,Kitchen-DC,Suspended-DC,13089,W1TLAG-DC,null,WOODWORK_ERROR, MIN_ACCESSORY_ERROR,Selected shutter shade is invalid for Lift Up Aluminium Shutter, Error in zone : 9_W1TLAG-DC for module [Wall Cabinet 1 Aluminium Glass Shutter Top Lift Up,13089] : Insufficient accessories. Minimum required: 1 got 0
+30,Kitchen-DC,Suspended-DC,13098,WLC2S-DC,null,WOODWORK_ERROR,Base price for HETTICH 9243040 HINGE - SOFT-CLOSE 0 CRANK HINGE-165 hardware was not found
+31,Kitchen-DC,Suspended-DC,13099,WAQ1S-DC,14139.0,,
+32,Kitchen-DC,Suspended-DC,13100,WAQ2S-DC,20316.0,,
+33,Kitchen-DC,Suspended-DC,13101,OW-DC,9784.0,,
+34,Kitchen-DC,Suspended-DC,13102,OW-1RS-DC,13908.0,,
+35,Kitchen-DC,Suspended-DC,13103,OW-2RS-DC,17942.0,,
+36,Kitchen-DC,Suspended-DC,13104,OW-3RS-DC,19348.0,,
+37,Kitchen-DC,Suspended-DC,13113,T1S-DC,0.0,WOODWORK_ERROR,Base price for HETTICH 9243040 HINGE - SOFT-CLOSE 0 CRANK HINGE-165 hardware was not found
+38,Kitchen-DC,Suspended-DC,13114,T2S-DC,0.0,WOODWORK_ERROR,Base price for HETTICH 9243040 HINGE - SOFT-CLOSE 0 CRANK HINGE-165 hardware was not found
+39,Kitchen-DC,Suspended-DC,13115,T1AGS-DC,0.0,WOODWORK_ERROR,Selected shutter shade is invalid for Aluminium Shutter
+40,Kitchen-DC,Suspended-DC,13116,T2AGS-DC,0.0,WOODWORK_ERROR,Selected shutter shade is invalid for Aluminium Shutter Left
+41,Kitchen-DC,Suspended-DC,13117,MT1S-DC,21437.0,,
+42,Kitchen-DC,Suspended-DC,13118,MT2S-DC,30472.0,,
+43,Kitchen-DC,Suspended-DC,13119,MT1AGS-DC,0.0,WOODWORK_ERROR,Selected shutter shade is invalid for Aluminium Shutter
+44,Kitchen-DC,Suspended-DC,13120,MT2AGS-DC,0.0,WOODWORK_ERROR,Selected shutter shade is invalid for Aluminium Shutter Left
+45,Kitchen-DC,Suspended-DC,13121,T1BS1TSO-DC,0.0,WOODWORK_ERROR,Base price for HETTICH 9243040 HINGE - SOFT-CLOSE 0 CRANK HINGE-165 hardware was not found
+46,Kitchen-DC,Suspended-DC,13122,T1DR1SBOBM-DC,44421.0,,
+47,Kitchen-DC,Suspended-DC,13130,MT1GS-DC,0.0,WOODWORK_ERROR,Glass not found (or) it is not linked to the variant/subcategory/city (or) it is not enabled, Check Glass Shutter
+48,Kitchen-DC,Suspended-DC,13131,MT2GS-DC,0.0,WOODWORK_ERROR,Glass not found (or) it is not linked to the variant/subcategory/city (or) it is not enabled, Check Glass Shutter Left
+49,Kitchen-DC,Suspended-DC,13135,W2GS-DC,0.0,WOODWORK_ERROR,Glass not found (or) it is not linked to the variant/subcategory/city (or) it is not enabled, Check Glass Shutter Left
+50,Kitchen-DC,Floor Standing-DC,13136,OB-1RS-DC,12967.0,,
+51,Kitchen-DC,Floor Standing-DC,13137,OB-WB-1BD-DC,29486.0,,
+52,Kitchen-DC,Floor Standing-DC,13138,OB-WB-1TD-DC,28317.0,,
+53,Kitchen-DC,Floor Standing-DC,13139,OB-WB-2BD-DC,35105.0,,
+54,Kitchen-DC,Floor Standing-DC,13140,OB-WB-2TD-DC,33937.0,,
+55,Kitchen-DC,Suspended-DC,13142,T1DS-DC,null,,
+56,Kitchen-DC,Suspended-DC,13143,T2DS-DC,null,,
+57,Kitchen-DC,Suspended-DC,13144,MT1SBO-DC,null,,
+58,Kitchen-DC,Suspended-DC,13146,BTVB-DC,null,,
+59,Kitchen-DC,Suspended-DC,13147,BTHB-DC,null,,
+60,Kitchen-DC,Suspended-DC,13148,BTSB-DC,null,,
+61,Kitchen-DC,Suspended-DC,13149,CFCP-DC,2543.0,,
+62,Kitchen-DC,Suspended-DC,13150,CDFP-DC,4124.0,,
+63,Kitchen-DC,Suspended-DC,13151,CDTP-DC,9176.0,,
+64,Kitchen-DC,Suspended-DC,13152,CDEP-DC,1464.0,,

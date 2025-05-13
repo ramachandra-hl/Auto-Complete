@@ -4,7 +4,7 @@
     <test name="Modules addition and materials/Accessory Tagging ">
         <classes>
             <class name="test.DeleteAllRoomsInFloorTest"/>
-<!--            <class name="test.ApplyShutterBasedOnFamilyTest"/>-->
+            <class name="test.DefaultModulePriceReporter"/>
 <!--           <class name="test.UI_Interaction.InitializeSpaceCraft"/>-->
         </classes>
     </test>
