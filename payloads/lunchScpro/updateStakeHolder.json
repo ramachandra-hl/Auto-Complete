@@ -1,0 +1,17 @@
+{
+  "users": [
+    {
+      "id": "1408303",
+      "roleName": "designer_1",
+      "is_curated": "No",
+      "isNewDp": false,
+      "reason": "No Matching DPs available"
+    },
+    {
+      "id": "1408303",
+      "roleName": "designer_2"
+    }
+  ],
+  "customerID": "72597006",
+  "loggedInUserID": "745564"
+}
