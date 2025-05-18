@@ -33,11 +33,11 @@ public class RoasterService extends BaseClass {
     }
 
 
-    public Map<String, String> createProject(int count) throws InterruptedException {
+    public Map<String, String> createProject(String dpId,int count) throws InterruptedException {
         String formattedCount  = String.format("%02d", count);
         String mobileNumber = mobileNoStarting2digitPrefix +formatCurrentDate("ddMMyy")+formattedCount;
         String email = customerGmailStartingPrefix + mobileNumber + gmailDomain;
-        Map<String, String> customerDetails = doCreateProLead(mobileNumber,email , count);
+        Map<String, String> customerDetails = doCreateProLead(mobileNumber,email,dpId, count);
         String userId = customerDetails.get("userId");
         String customerId = customerDetails.get("customerId");
         String env = (String) testData.get("customerType");
@@ -51,12 +51,15 @@ public class RoasterService extends BaseClass {
         return customerDetails;
     }
 
-    public Map<String, String> doCreateProLead(String mobileNumber,String email, int count) throws InterruptedException {
+    public Map<String, String> doCreateProLead(String mobileNumber,String email,String dpId, int count) throws InterruptedException {
         Map<String, String> userData = new HashMap<>();
 
         Map<String, String> customerDetails = leadGen(mobileNumber,email, count);
         String userId = customerDetails.get("userId");
         String hashedEmail =  getUserData(userId);
+        if (dpId!=null) {
+            updateStakeholders(dpId, userId);
+        }
         updateAddress(userId);
         Map<String, String> projectDetails = updateCustomerDetails(userId, hashedEmail);
         verifyOTP(userId);
@@ -225,6 +228,15 @@ public class RoasterService extends BaseClass {
         String payload = rosterPayloadHelper.CheckInStatusPayload(userId);
         invokePostRequest(roasterBaseUrl + "/apis/customer/updateCheckinStatus", payload);
         log.log(Level.INFO, "Executed updateCheckInStatus Method Successfully");
+    }
+
+    public void updateStakeholders(String dpId,String userId){
+        log.log(Level.INFO, "Executing updateStakeholders Method");
+        response = invokePostRequest(roasterBaseUrl+"/apis/user_hierarchy/update_stakeholders", rosterPayloadHelper.updateUserAssignmentPayload(dpId,userId),commonHeaders());
+        Assert.assertEquals(200, response.getStatusCode());
+        log.log(Level.INFO, "Executed updateStakeholders Method Successfully");
+
+
     }
 
     public String lauchProject(String projectId) {
