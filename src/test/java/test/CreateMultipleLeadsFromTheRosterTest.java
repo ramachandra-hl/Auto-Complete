@@ -1,23 +1,21 @@
 package test;
 
 import configurator.BaseClass;
+import models.ModuleInputData;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.SkipException;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeTest;
-import org.testng.annotations.Test;
+import org.testng.annotations.*;
+
 import services.RoasterService;
-import utils.PropertiesReader;
+import utils.DataProviderUtil;
 import utils.Utilities;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
 import static utils.PropertiesReader.*;
 import static utils.Utilities.*;
-
 
 public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     private static final Logger logger = LogManager.getLogger(CreateMultipleLeadsFromTheRosterTest.class);
@@ -31,6 +29,17 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
     @Test
     public void testCreateMultipleLeads() {
+        runLeadCreation(leadCount, customerType, environment,null,null,null, lastProcessedLeadIndex);
+    }
+
+
+    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
+    public void testCreateMultipleLeadsWithData(Map<String, String> roomDetailsMap) {
+        ModuleInputData inputData = new ModuleInputData(roomDetailsMap);
+        runLeadCreation(leadCount, customerType, environment, inputData.getDesignerId(),inputData.getDesignerEmail(),inputData.getDesignerName(),lastProcessedLeadIndex);
+    }
+
+    private void runLeadCreation(int leadCount, String customerType, String environment,String dpId,String dpEmail,String dpName, int lastProcessedLeadIndex) {
         RoasterService roasterService = new RoasterService();
         Utilities utilities = new Utilities();
         Map<String, String> updateUserProperty = new HashMap<>();
@@ -39,7 +48,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         int currentIndex = startingLeadIndex;
         int successfulLeads = 0;
 
-        String[] headers = {"S.no", "customerType", "customer_Id", "projectID"};
+        String[] headers = {"S.no", "customerType", "customer_Id", "projectID","designerName", "designerEmail", "designerId"};
         String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
         String fileName = leadCount + "_" + customerType + "-Leads_LastAt_" + "-x.csv";
         String filePath = subFolder + "/" + fileName;
@@ -52,7 +61,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
             for (int attempt = 1; attempt <= 3 && !success; attempt++) {
                 try {
-                    Map<String, String> projectDetails = roasterService.createProject(currentIndex);
+                    Map<String, String> projectDetails = roasterService.createProject(dpId,currentIndex);
 
                     if (projectDetails != null &&
                             projectDetails.containsKey("customerId") &&
@@ -62,7 +71,11 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
                                 String.valueOf(currentIndex),
                                 customerType,
                                 projectDetails.get("customerId"),
-                                projectDetails.get("projectID")
+                                projectDetails.get("projectID"),
+                                dpName,
+                                dpEmail,
+                                dpId
+
                         };
                         utilities.appendTestResults(resultData, filePath);
 
@@ -101,7 +114,6 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         String finalFileName = leadCount + "_" + customerType + "-Leads_LastAt_" + (currentIndex) + formatCurrentDate(" ⏰ hh.mm.a") + ".csv";
         utilities.renamingLeadReportFile(filePath, subFolder, finalFileName);
     }
-
 
     private boolean leadInputValidation() {
         boolean isValid = true;
