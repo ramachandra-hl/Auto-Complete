@@ -40,11 +40,13 @@ public class RoomModuleHandler extends TestConfig {
     public void handleRoomAndModule(String roomType, Map<String, String> zoneDetails, String moduleId,
                                     String moduleWidth, String moduleDepth, String moduleHeight) {
         String profileType = synapseService.getModuleProfileById(moduleId);
+        if (Objects.equals(orderProfileType, "DC") &&
+                (Objects.equals(profileType, "Gola") || Objects.equals(profileType, "GP"))) {
 
-        if (Objects.equals(profileType, "Gola") || Objects.equals(profileType, "GP")) {
-            ReporterInfo(moduleId+" is the Gola/GP Module");
-            throw new SkipException("Skipping test due to Gola/GP Module.");
+            ReporterInfo(moduleId + " is a Gola/GP Module under DC profile");
+            throw new SkipException("Skipping test due to Gola/GP Module in DC profile.");
         }
+
         String roomName = profileType != null ? roomType + profileType : roomType;
 
         updateRoomTypeCount(roomName);
@@ -115,7 +117,7 @@ public class RoomModuleHandler extends TestConfig {
             currentRoomId = roomRegistry.get(currentRoomName);
             currentCustomZoneData = updatePositionInModule(roomType, customZonesDataRegistry.get(roomName), zoneDetails);
         } else {
-            System.out.println("roomType : "+roomType);
+            System.out.println("Creating room as  : "+roomType);
             Map<String, Object> singleRoomResponse = roomService.handleRoomCreation(roomType,roomName, projectID, floorID, zoneDetails, token);
             currentCustomZoneData = (JSONObject) singleRoomResponse.get("customZone");
             roomRegistry = (Map<String, String>) singleRoomResponse.get("listOfRooms");
@@ -150,6 +152,7 @@ public class RoomModuleHandler extends TestConfig {
     }
 
     private void addingModule(String moduleId, String moduleWidth, String moduleDepth, String moduleHeight) {
+
         Response response = moduleService.addModule(projectID, floorID, currentRoomId, currentZoneId, moduleId,
                 moduleWidth, moduleDepth, moduleHeight, token);
 
