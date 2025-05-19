@@ -19,101 +19,126 @@ import static utils.Utilities.*;
 
 public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     private static final Logger logger = LogManager.getLogger(CreateMultipleLeadsFromTheRosterTest.class);
+    RoasterService roasterService = new RoasterService();
+    Utilities utilities = new Utilities();
+    String filepath;
+    int currentIndex;
 
     @BeforeClass
     public void checkingValidInput() {
         if (!leadInputValidation()) {
             throw new RuntimeException("Lead input validation failed. Aborting test execution.");
         }
+        filepath = generateLeadCreationCSV(environment, customerType);
+
     }
 
     @Test
-    public void testCreateMultipleLeads() {
-        runLeadCreation(leadCount, customerType, environment,null,null,null, lastProcessedLeadIndex);
+    public void testCreateBulkLeads() {
+        if (isSingleInputMode.equalsIgnoreCase("true")) {
+            throw new SkipException("Skipping bulk lead creation because isSingleInputMode is true.");
+        }
+        runLeadCreation(leadCount, customerType, environment, currentIndex);
     }
 
+    @Test(dataProvider = "LeadDataProvider", dataProviderClass = DataProviderUtil.class)
+    public void testCreateSingleLeadWithInput(Map<String, String> roomDetailsMap) {
 
-    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
-    public void testCreateMultipleLeadsWithData(Map<String, String> roomDetailsMap) {
         ModuleInputData inputData = new ModuleInputData(roomDetailsMap);
-        runLeadCreation(leadCount, customerType, environment, inputData.getDesignerId(),inputData.getDesignerEmail(),inputData.getDesignerName(),lastProcessedLeadIndex);
+        runLeadCreation(customerType, environment,
+                inputData.getDesignerId(), inputData.getDesignerEmail(), inputData.getDesignerName(),
+                currentIndex);
     }
 
-    private void runLeadCreation(int leadCount, String customerType, String environment,String dpId,String dpEmail,String dpName, int lastProcessedLeadIndex) {
-        RoasterService roasterService = new RoasterService();
-        Utilities utilities = new Utilities();
-        Map<String, String> updateUserProperty = new HashMap<>();
 
-        int startingLeadIndex = lastProcessedLeadIndex + 1;
-        int currentIndex = startingLeadIndex;
+    private void runLeadCreation(int leadCount, String customerType, String environment, int currentIndex) {
+        String dpId = "745564";
+        String dpEmail = "testorgstructuredp1@homelane.com";
+        String dpName = "Test DP User";
+        runLeadCreationInternal(leadCount, customerType, environment, dpId, dpEmail, dpName, currentIndex);
+    }
+
+    private void runLeadCreation(String customerType, String environment,
+                                 String dpId, String dpEmail, String dpName,
+                                 int currentIndex) {
+        runLeadCreationInternal(1, customerType, environment, dpId, dpEmail, dpName, currentIndex);
+    }
+
+    private void runLeadCreationInternal(int leadCount, String customerType, String environment,
+                                         String dpId, String dpEmail, String dpName,
+                                         int workingIndex) {
+
+
         int successfulLeads = 0;
 
-        String[] headers = {"S.no", "customerType", "customer_Id", "projectID","designerName", "designerEmail", "designerId"};
-        String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
-        String fileName = leadCount + "_" + customerType + "-Leads_LastAt_" + "-x.csv";
-        String filePath = subFolder + "/" + fileName;
-        utilities.createCSVReport(headers, filePath);
-
-        logger.info("🚀 Starting to create {} leads from index {} onward.", leadCount, startingLeadIndex);
+        logger.info("🚀 Starting to create {} lead(s) from index {} onward.", leadCount, workingIndex);
 
         while (successfulLeads < leadCount) {
             boolean success = false;
 
             for (int attempt = 1; attempt <= 3 && !success; attempt++) {
                 try {
-                    Map<String, String> projectDetails = roasterService.createProject(dpId,currentIndex);
+                    logger.info("Creating  lead at index {} .", workingIndex);
+                    Map<String, String> projectDetails = roasterService.createProject(dpId, workingIndex);
 
                     if (projectDetails != null &&
                             projectDetails.containsKey("customerId") &&
                             projectDetails.containsKey("projectID")) {
 
                         String[] resultData = {
-                                String.valueOf(currentIndex),
+                                String.valueOf(workingIndex),
                                 customerType,
                                 projectDetails.get("customerId"),
                                 projectDetails.get("projectID"),
                                 dpName,
                                 dpEmail,
                                 dpId
-
                         };
-                        utilities.appendTestResults(resultData, filePath);
+
+                        utilities.appendTestResults(resultData, filepath);
 
                         logger.info(
                                 "✅ Lead #{} created successfully on attempt {}:\n📦 Details: {}\n🔗 RosterUrl: {}",
-                                currentIndex,
+                                workingIndex,
                                 attempt,
                                 projectDetails,
                                 roasterBaseUrl + "/v2/customerDetails/" + projectDetails.get("userId")
                         );
-
+                        workingIndex++;
                         successfulLeads++;
                         success = true;
                     } else {
-                        logger.warn("⚠️ Lead #{} creation failed on attempt {}: Incomplete project details.", currentIndex, attempt);
+                        logger.warn("⚠️ Lead #{} creation failed on attempt {}: Incomplete project details.", workingIndex, attempt);
                     }
                 } catch (Throwable t) {
-                    logger.error("🛑 Lead #{} failed on attempt {}: {}", currentIndex, attempt, t.getMessage());
+                    logger.error("🛑 Lead #{} failed on attempt {}: {}", workingIndex, attempt, t.getMessage());
                 }
+
                 if (!success && attempt < 3) {
-                    logger.info("🔁 Retrying lead #{} (attempt {}/{})", ++currentIndex, attempt + 1, 3);
+                    logger.info("🔁 Retrying lead #{} (attempt {}/{})", ++workingIndex, attempt + 1, 3);
                 }
             }
+
             if (!success) {
-                logger.error("❌ Lead #{} failed after 3 attempts. Skipping to next index. Change Mobile Prefix", currentIndex);
-                throw new SkipException("Skipping test due to Errors while Lead Creation");
+                logger.error("❌ Lead #{} failed after 3 attempts. Skipping to next index.", workingIndex);
+                throw new SkipException("Skipping test due to lead creation failure.");
             }
-            currentIndex++;
+            currentIndex = workingIndex;
+            if (isSingleInputMode.equalsIgnoreCase("true")) break;
         }
-
-        logger.info("✅ Finished creating {} leads. Final attempted index: {}", leadCount, currentIndex - 1);
-        updateUserProperty.put("lastProcessedLeadIndex", String.valueOf(--currentIndex));
-        updateUserProperty.put("leadScriptRunDate", formatCurrentDate("dd-MM-yyyy"));
-        updateProperties("Configurations/userConfigurations.properties", updateUserProperty);
-
-        String finalFileName = leadCount + "_" + customerType + "-Leads_LastAt_" + (currentIndex) + formatCurrentDate(" ⏰ hh.mm.a") + ".csv";
-        utilities.renamingLeadReportFile(filePath, subFolder, finalFileName);
     }
+
+    public String generateLeadCreationCSV(String environment, String customerType) {
+        String[] headers = {"S.no", "customerType", "customer_Id", "projectID", "designerName", "designerEmail", "designerId"};
+
+        String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
+        String fileName = customerType + "-Leads_LastAt_" + lastProcessedLeadIndex + ".csv";
+        String filePath = subFolder + "/" + fileName;
+
+        utilities.createCSVReport(headers, filePath);
+        return filePath;
+    }
+
 
     private boolean leadInputValidation() {
         boolean isValid = true;
@@ -136,6 +161,20 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
             logger.error("❌ Mobile number prefix is not a valid number: {}", mobileNoStarting2digitPrefix);
             isValid = false;
         }
+        currentIndex = lastProcessedLeadIndex + 1;
         return isValid;
+    }
+
+    @AfterClass
+    public void afterClassTasks() {
+        Map<String, String> updateUserProperty = new HashMap<>();
+
+        logger.info("✅ Finished creating {} lead(s). Final attempted index: {}", leadCount, currentIndex - 1);
+        updateUserProperty.put("lastProcessedLeadIndex", String.valueOf(--currentIndex));
+        updateUserProperty.put("leadScriptRunDate", formatCurrentDate("dd-MM-yyyy"));
+        updateProperties("Configurations/userConfigurations.properties", updateUserProperty);
+
+        String finalFileName = leadCount + "_" + customerType + "-Leads_LastAt_" + currentIndex + formatCurrentDate(" ⏰ hh.mm.a") + ".csv";
+        utilities.renamingLeadReportFile(filepath, finalFileName);
     }
 }

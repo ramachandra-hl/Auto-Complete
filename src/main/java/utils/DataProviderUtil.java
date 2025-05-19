@@ -1,6 +1,7 @@
 package utils;
 
 import org.testng.annotations.DataProvider;
+
 import java.io.IOException;
 import java.util.*;
 
@@ -19,7 +20,7 @@ public class DataProviderUtil {
 
     @DataProvider(name = "MiscModuleDataProvider")
     public Object[][] miscModuleInputData() throws IOException {
-        String csvPath = "CSVinputs/testData1.csv";
+        String csvPath = "CSVinputs/testData.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 
@@ -28,5 +29,17 @@ public class DataProviderUtil {
                 .toArray(Object[][]::new);
     }
 
+    @DataProvider(name = "LeadDataProvider")
+    public static Object[][] getMiscModuleData() throws IOException {
+        if ("false".equalsIgnoreCase(PropertiesReader.isSingleInputMode)) {
+            return new Object[0][];
+        }
+        String csvPath = "CSVinputs/LeadInputData.csv";
+        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
+        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 
+        return details.stream()
+                .map(map -> new Object[]{map})
+                .toArray(Object[][]::new);
+    }
 }
