@@ -1,16 +1,20 @@
 package services;
 
 import configurator.BaseClass;
-import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 import org.testng.Assert;
 import org.testng.SkipException;
 import payloadHelper.RoasterPayloadHelper;
 import java.util.HashMap;
 import java.util.Map;
+
+import static io.restassured.RestAssured.given;
 import static utils.PropertiesReader.*;
 import static utils.Utilities.formatCurrentDate;
 
@@ -33,11 +37,11 @@ public class RoasterService extends BaseClass {
     }
 
 
-    public Map<String, String> createProject(String dpId,int count) throws InterruptedException {
+    public Map<String, String> createProject(String dpEmail,int count) throws InterruptedException {
         String formattedCount  = String.format("%02d", count);
         String mobileNumber = mobileNoStarting2digitPrefix +formatCurrentDate("ddMMyy")+formattedCount;
         String email = customerGmailStartingPrefix + mobileNumber + gmailDomain;
-        Map<String, String> customerDetails = doCreateProLead(mobileNumber,email,dpId, count);
+        Map<String, String> customerDetails = doCreateProLead(mobileNumber,email,dpEmail, count);
         String userId = customerDetails.get("userId");
         String customerId = customerDetails.get("customerId");
         String env = (String) testData.get("customerType");
@@ -51,13 +55,15 @@ public class RoasterService extends BaseClass {
         return customerDetails;
     }
 
-    public Map<String, String> doCreateProLead(String mobileNumber,String email,String dpId, int count) throws InterruptedException {
+    public Map<String, String> doCreateProLead(String mobileNumber,String email,String dpEmail, int count) throws InterruptedException {
         Map<String, String> userData = new HashMap<>();
 
         Map<String, String> customerDetails = leadGen(mobileNumber,email, count);
         String userId = customerDetails.get("userId");
         String hashedEmail =  getUserData(userId);
-        if (dpId!=null) {
+        if (dpEmail!=null) {
+            String dpId = getDpId(dpEmail);
+            userData.put("dpId", dpId);
             updateStakeholders(dpId, userId);
         }
         updateAddress(userId);
@@ -187,7 +193,7 @@ public class RoasterService extends BaseClass {
 
 
     public void approvePayment(String cardId, String custId) {
-        Response response = RestAssured.given()
+        Response response = given()
                 .header("accept", "*/*")
                 .cookies(financeCookieData)
                 .formParam("card_id", cardId)
@@ -279,5 +285,18 @@ public class RoasterService extends BaseClass {
         cookiesData.put("django_access_token", dnjToken);
         return cookiesData;
     }
+
+    public String getDpId(String dpEmail){
+
+        Response res = given()
+                .header("Cookie", "_ga_3V06EYW4GV=deleted; _clck=mo76ar%7C2%7Cfw1%7C0%7C1965; _gid=GA1.2.992980387.1747642958; mp_930ff1d63438a667a2a39beaaf781ea4_mixpanel=%7B%22distinct_id%22%3A%22%24device%3Afe0d093f-b719-413e-bf6e-c6f36e40ddb5%22%2C%22%24device_id%22%3A%22fe0d093f-b719-413e-bf6e-c6f36e40ddb5%22%2C%22%24initial_referrer%22%3A%22https%3A%2F%2Frosters-preprod-new.homelane.com%2Fv2%2Flogin%22%2C%22%24initial_referring_domain%22%3A%22rosters-preprod-new.homelane.com%22%2C%22__mps%22%3A%7B%7D%2C%22__mpso%22%3A%7B%22%24initial_referrer%22%3A%22https%3A%2F%2Frosters-preprod-new.homelane.com%2Fv2%2Flogin%22%2C%22%24initial_referring_domain%22%3A%22rosters-preprod-new.homelane.com%22%7D%2C%22__mpus%22%3A%7B%7D%2C%22__mpa%22%3A%7B%7D%2C%22__mpu%22%3A%7B%7D%2C%22__mpr%22%3A%5B%5D%2C%22__mpap%22%3A%5B%5D%7D; ci_session=0e3a553366087582469d7e13b0bfb0f7974450a0; user_name=testopsprod%40homelane.com; cookie_pass=C%2FFHd7%2Bag0kcSedlOFMZwEid0lznu5vgbcsGp7wc04U%3D; user_details=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJtYXBwZWRfbWVudSI6WyIxIiwiNCIsIjgiLCIxMjIiLCIxMjQiLCIxNjEiLCIxNjIiLCIxNjMiLCIxNjQiLCIxNjUiLCIxNjYiLCIxNjciLCIxNjgiLCIxNjkiLCIxNzAiLCIxNzIiLCIxNzUiLCIyMTIiLCIyMTMiLCIyMzYiLCIyMzciLCIyNDIiLCIyNDMiLCIyNDQiLCIyNDUiLCIyNDYiLCIyNDciLCIyNDgiLCIyNTAiLCIyNTEiLCIyNTMiLCIyNTgiLCIyNTkiLCIyNjMiLCIyNjQiLCIyNjUiLCIyNjYiLCIyNjciLCIzMDMiLCIzMDciLCIzMDgiLCIzMTYiLCIzMTciLCIzMTgiLCIzMTkiLCIzMjAiLCIzMjEiLCIzMjIiLCIxMzkiLCIyNzAiLCIyNzEiLCIyNzIiLCIzMjQiLCIyODgiLCIyOTAiLCIzMjYiLCIxMCIsIjE0MiIsIjU5IiwiNjAiLCIzNSIsIjY0IiwiNjUiLCI2NiIsIjY3IiwiNjgiLCI5OSIsIjEwNSIsIjEwNiIsIjEwOCIsIjEwOSIsIjExMiIsIjEyMSIsIjEyMyIsIjEyNSIsIjEyNiIsIjEyNyIsIjEyOCIsIjEyOSIsIjE0MCIsIjE1NyIsIjE1OCIsIjE1OSIsIjE2MCIsIjE3MSIsIjIwNyIsIjIzMSIsIjIzMiIsIjIzMyIsIjIzNCIsIjIzNSIsIjI0OSIsIjI2MCIsIjI2MSIsIjI3NyIsIjI3OCIsIjI3OSIsIjI4MCIsIjI4NCIsIjI4NSIsIjI4NiIsIjMwMSIsIjMwNSIsIjMxMSIsIjMxNCIsIjMyNSIsIjQxIiwiNDUiLCI1NCIsIjE3MyIsIjE3NCIsIjE5MiIsIjMwMiIsIjIyMiIsIjI5MyIsIjI0MCIsIjMyNyIsIjMzMyIsIjMzMiIsIjE5MCIsIjMxIiwiMzIiLCIzMyIsIjMxMiIsIjIxNCIsIjI2MiIsIjE5MSIsIjI5OSIsIjE5NCIsIjgzIiwiMTU0IiwiNDQiLCI3NSIsIjM1MSIsIjM1NSIsIjExMSIsIjMzNCIsIjMzNSIsIjMzNiIsIjMzNyIsIjMzOCIsIjMzOSIsIjM0MCIsIjM0MSIsIjM2MSIsIjM2NCIsIjM2NSIsIjM2OSIsIjM3MSIsIjM3MiIsIjYxIiwiMzUzIiwiMzc0IiwiMzc1IiwiMzUwIiwiMTc2IiwiMTc4IiwiMTc5IiwiMTgwIiwiMTk3IiwiMzgyIiwiMzgxIiwiMzgzIiwiMzg5IiwiMzU0IiwiMzkwIiwiMzkxIiwiMzkyIiwiMzU3IiwiMzk0IiwiNDAwIiwiNDAyIiwiNDAzIl0sInJvbGUiOiJvcHMiLCJ1c2VyX25hbWUiOiJ0ZXN0IE9QUyIsInVzZXJfaWQiOiI2MzEzNDIiLCJ1c2VyX3BpYyI6Imh0dHBzOlwvXC9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tXC9jYXByaWNvYXN0XC9ob21lbGFuZV91c2VyaW1hZ2VfNjMxMzQyXzE2OTUyMTE1OTIuanBnIiwibW9iX2V4cCI6MTc0NzczMjQ5MCwiY2l0eSI6IjEiLCJlbWFpbCI6InRlc3RvcHNwcm9kQGhvbWVsYW5lLmNvbSIsImNpdHlfbmFtZSI6IkJlbmdhbHVydSIsIm1vYmlsZSI6IjExMjMxMjMyMTMiLCJvbV9kZWZhdWx0X3RhYiI6bnVsbCwiZXhwIjoxNzc5MTgyMDkwfQ.usyXYELVcbuDdJf_UodTCDyhKBeJ94WP_jNpJb4Nrbk; rosterV2_access=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ4MDc4MDkwLCJpYXQiOjE3NDc2NDYwOTAsImp0aSI6IjJhNzRhZGJlMjc5YzQ1YTRhYzE4ZTNlNjkwN2M3YTczIiwiaWQiOjQ5NjgyNywiZ3JvdXBzIjpbOV19.LeIMSCGLlWYSbSFoWdIPY9AzoF7Fx1ymJES3jT36Tv8; rosterV2_refresh=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc0ODI1MDg5MCwiaWF0IjoxNzQ3NjQ2MDkwLCJqdGkiOiJkODVlMzM3OGMwNTY0NTc5OWUzZTY3MjkyODQxMDY5MSIsImlkIjo0OTY4MjcsImdyb3VwcyI6WzldfQ.2CEjcLyUBMpis3-QMGnEMcc00NubprHPRaGtNl7K3-g; _ga_3V06EYW4GV=GS2.1.s1747642418$o2$g1$t1747646106$j0$l0$h0; _ga=GA1.2.2013616067.1747635710; mp_159efc34b5648bde9758becc2d7b5d95_mixpanel=%7B%22distinct_id%22%3A%22%24device%3A8e87f973-ff05-4b85-bb64-3d09610015e6%22%2C%22%24device_id%22%3A%228e87f973-ff05-4b85-bb64-3d09610015e6%22%2C%22%24initial_referrer%22%3A%22https%3A%2F%2Frosters.homelane.com%2Fv2%2Flogin%22%2C%22%24initial_referring_domain%22%3A%22rosters.homelane.com%22%2C%22__mps%22%3A%7B%7D%2C%22__mpso%22%3A%7B%22%24initial_referrer%22%3A%22https%3A%2F%2Frosters.homelane.com%2Fv2%2Flogin%22%2C%22%24initial_referring_domain%22%3A%22rosters.homelane.com%22%7D%2C%22__mpus%22%3A%7B%7D%2C%22__mpa%22%3A%7B%7D%2C%22__mpu%22%3A%7B%7D%2C%22__mpr%22%3A%5B%5D%2C%22__mpap%22%3A%5B%5D%7D; _ga_8JTMFJ6JMW=GS2.2.s1747645958$o1$g1$t1747646106$j60$l0$h0$dqbeaYsiwp5Ii9W_JFtUSbXSlXuKTcgRchw; _clsk=q0jtiy%7C1747646582866%7C19%7C1%7Cq.clarity.ms%2Fcollect")
+                .formParam("page", "0")
+                .formParam("email_search", dpEmail)
+                .post(roasterBaseUrl+"/dp_management/dp_management_ajax/0");
+      String html = res.asPrettyString();
+      Document doc = Jsoup.parse(html);
+      Element trElement = doc.select("tr[id]").first();
+      return trElement.id();
+  }
 
 }
