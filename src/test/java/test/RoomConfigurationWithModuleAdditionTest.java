@@ -4,6 +4,7 @@ import models.ModuleInputData;
 import configurator.RoomModuleHandler;
 import org.testng.annotations.Test;
 import utils.DataProviderUtil;
+
 import java.util.*;
 
 
@@ -11,8 +12,8 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
 
     String filePath = System.getProperty("dataFile");
 
-    @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
-    void processMultipleRoomTypes(Map<String, String> roomDetailsMap)  {
+    @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
+    void processMultipleRoomTypes(Map<String, String> roomDetailsMap) {
 
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         String roomTypeFromInput = moduleInputData.getRoomType();
@@ -31,34 +32,34 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
             roomType = categoryInfo.get("roomType");
         }
 
+
         Map<String, String> zoneInfo = new HashMap<>();
         zoneInfo.put("categoryId", categoryId);
         zoneInfo.put("subCategoryId", subCategoryId);
         zoneInfo.put("categoryName", categoryInfo.get("categoryName"));
         zoneInfo.put("subCategoryName", categoryInfo.get("subCategoryName"));
         zoneInfo.put("moduleName", moduleInputData.getModuleName());
-
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
 
-     moduleService.applyCarcassForModule(projectID,floorID,currentRoomId,currentZoneId,roomType, categoryId, subCategoryId, moduleInputData.getModuleId(),
+        moduleService.applyCarcassForModule(projectID, floorID, currentRoomId, currentZoneId, roomType, categoryId, subCategoryId, moduleInputData.getModuleId(),
                 moduleInputData.getCarcassCode(),
-                moduleObjectId, moduleInputData.getCarcassColour(),dimension,isCarcass,token
+                moduleObjectId, moduleInputData.getCarcassColour(), dimension, isCarcass, token
         );
-       moduleService.addAccessoriesToKitchenModule(projectID,floorID,currentRoomId,currentZoneId,
+        moduleService.addAccessoriesToKitchenModule(projectID, floorID, currentRoomId, currentZoneId,
                 categoryId, subCategoryId, moduleObjectId, shutterObjectId,
-                moduleInputData.getModuleId(), dimension, moduleInputData.getAccessoryCode(), roomType,isAccessories,token
+                moduleInputData.getModuleId(), dimension, moduleInputData.getAccessoryCode(), roomType, isAccessories, token
         );
 
-        moduleService.applyShutterForModule(projectID,floorID,currentRoomId,currentZoneId,
+        moduleService.applyShutterForModule(projectID, floorID, currentRoomId, currentZoneId,
                 categoryId, subCategoryId, moduleInputData.getModuleId(), moduleObjectId,
                 shutterAccesoriesData, ShuttersGroupPanelsData, moduleInputData.getShutterDetailsList(), roomType,
-                dimension, moduleInputData.getShutterCategory(),isShutter,token
+                dimension, moduleInputData.getShutterCategory(), isShutter, token
         );
-        moduleService.processWardrobeComponents(projectID,floorID,currentRoomId,currentZoneId,
+        moduleService.processWardrobeComponents(projectID, floorID, currentRoomId, currentZoneId,
                 moduleInputData.getModuleId(), categoryId, subCategoryId, moduleObjectId,
                 moduleInputData.getInternalId(), moduleInputData.getInternalWidth(),
                 moduleInputData.getInternalDepth(), moduleInputData.getInternalHeight(),
-                moduleInputData.getAccessoryCode(), roomType,isInternals,token
+                moduleInputData.getAccessoryCode(), roomType, isInternals, token
         );
     }
 

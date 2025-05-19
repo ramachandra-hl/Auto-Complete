@@ -42,7 +42,8 @@ public class TestConfig extends BaseClass {
             floorID = response.jsonPath().getString("selectedFloorId");
 
             // Extract user details from API response
-            orderProfileType = response.jsonPath().getString("customer.orderProfile");
+            orderProfileType="Homelane";
+//            orderProfileType = response.jsonPath().getString("customer.orderProfile");
             priceVersion = response.jsonPath().getString("priceVersion");
             cityCode = response.jsonPath().getString("cityId");
             user_id = response.jsonPath().getString("customer.userId");
