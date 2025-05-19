@@ -40,6 +40,7 @@ public class PropertiesReader extends BaseClass {
     public static String customerGmailStartingPrefix = (String) testData.getOrDefault("customerGmailStartingPrefix", "");
     public static String gmailDomain = (String) testData.getOrDefault("gmailDomain", "");
     public static int lastProcessedLeadIndex = Integer.parseInt((String) testData.getOrDefault("lastProcessedLeadIndex", ""));
+    public static String isSingleInputMode= (String) testData.get("isSingleInputMode");
     public static String filedDate =(String) testData.getOrDefault("leadScriptRunDate", "");
     // Environment Data Maps
     public static Map<String, Object> environments = (Map<String, Object>) testData.get("projectEnvironments");

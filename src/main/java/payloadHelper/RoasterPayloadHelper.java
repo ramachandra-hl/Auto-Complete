@@ -217,17 +217,10 @@ public class RoasterPayloadHelper {
         Map<String, Object> user1 = new HashMap<>();
         user1.put("id", DPId);
         user1.put("roleName", "designer_1");
-        user1.put("is_curated", "No");
-        user1.put("isNewDp", false);
-        user1.put("reason", "No Matching DPs available");
 
-        Map<String, Object> user2 = new HashMap<>();
-        user2.put("id", DPId);
-        user2.put("roleName", "designer_2");
 
         List<Map<String, Object>> usersList = new ArrayList<>();
         usersList.add(user1);
-        usersList.add(user2);
 
         Map<String, Object> payload = new HashMap<>();
         payload.put("customerID", userId);

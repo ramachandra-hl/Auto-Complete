@@ -647,7 +647,7 @@ public class Utilities {
                         lines.add(updatedLine);
                         updatedKeys.add(key);
                         updated = true;
-                        break; // Only one property should match per line
+                        break;
                     }
                 }
 
@@ -672,19 +672,19 @@ public class Utilities {
     }
 
 
-    public void renamingLeadReportFile(String filePath, String subFolder,String finalFileName) {
-        // Create file objects
+    public void renamingLeadReportFile(String filePath, String finalFileName) {
         File oldFile = new File(filePath);
-        File newFile = new File(subFolder + "/" + finalFileName);
+        String parentDir = oldFile.getParent();
 
-        // Rename the file
+        File newFile = new File(parentDir, finalFileName);
         boolean renamed = oldFile.renameTo(newFile);
         if (renamed) {
-            log.info("📝 Renamed report to: {}", finalFileName);
+            log.info("📝 Renamed report to: {}", newFile.getAbsolutePath());
         } else {
             log.warn("⚠️ Failed to rename report file.");
         }
     }
+
 
     public static boolean isBeforeToday(String filedDate) {
         try {
