@@ -26,6 +26,9 @@ public class ModuleInputData {
     private final String skirtingModuleId;
     private final Map<String, String> shutterDetailsList;
     private final String fillerId;
+    private final String designerName;
+    private final String designerEmail;
+    private final String designerId;
 
     // Utility method to safely retrieve values
     private static String getValue(Map<String, String> map, String key) {
@@ -52,6 +55,9 @@ public class ModuleInputData {
         this.skirtingType = getValue(roomDetails, "skirtingType");
         this.skirtingModuleId = getValue(roomDetails, "skirtingModuleId");
         this.fillerId = getValue(roomDetails, "fillerId");
+        this.designerName =getValue(roomDetails,"designerName");
+        this.designerEmail = getValue(roomDetails, "designerEmail");
+        this.designerId = getValue(roomDetails, "designerId");
 
         this.shutterDetailsList =new HashMap<>();
 
@@ -147,6 +153,18 @@ public class ModuleInputData {
 
     public String getFillerId() {
         return fillerId;
+    }
+
+    public String getDesignerName(){
+        return designerName;
+    }
+
+    public String getDesignerEmail(){
+        return designerEmail;
+    }
+
+    public String getDesignerId(){
+        return designerId;
     }
 }
 
