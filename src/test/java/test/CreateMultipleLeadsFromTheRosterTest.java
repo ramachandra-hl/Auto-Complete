@@ -79,7 +79,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
             for (int attempt = 1; attempt <= 3 && !success; attempt++) {
                 try {
                     logger.info("Creating  lead at index {} .", workingIndex);
-                    Map<String, String> projectDetails = roasterService.createProject(dpId, workingIndex);
+                    Map<String, String> projectDetails = roasterService.createProject(dpEmail, workingIndex);
 
                     if (projectDetails != null &&
                             projectDetails.containsKey("customerId") &&
@@ -92,7 +92,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
                                 projectDetails.get("projectID"),
                                 dpName,
                                 dpEmail,
-                                dpId
+                                projectDetails.get("dpId")
                         };
 
                         utilities.appendTestResults(resultData, filepath);
