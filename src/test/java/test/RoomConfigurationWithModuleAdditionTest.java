@@ -32,7 +32,6 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
             roomType = categoryInfo.get("roomType");
         }
 
-
         Map<String, String> zoneInfo = new HashMap<>();
         zoneInfo.put("categoryId", categoryId);
         zoneInfo.put("subCategoryId", subCategoryId);
