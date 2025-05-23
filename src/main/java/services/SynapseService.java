@@ -17,7 +17,6 @@ public class SynapseService {
 
     public Response getMaterialColor(String materialType, String materialId) {
         log.info("Fetching material color for materialType: {}, cityCode: {}, materialId: {}", materialType, cityCode, materialId);
-        // Send the POST request to fetch the material color data
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getMaterialColorPayload(materialType, materialId));
         if (response.getStatusCode() != 200) {
             log.info("Received response for material color: Status code {}", response.getStatusCode());
@@ -81,7 +80,7 @@ public class SynapseService {
     }
 
     public Map<String, String> getModuleDimension(String moduleId) {
-        log.info("Fetching module dimensions for moduleId: {}", moduleId);
+        log.info("Fetching module dimensions From Synapse for moduleId: {}", moduleId);
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId);
         String midWidth;
         int minWidth = Integer.parseInt(res.jsonPath().getString("minWidth"));
@@ -110,11 +109,8 @@ public class SynapseService {
 
     public Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
         log.info("Fetching zone data for roomType: {}, zoneId: {}, categoryId: {}, subCategoryId: {}", roomType, zoneId, categoryId, subCategoryId);
-
-        // Send the POST request for zone data
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getZoneDataPayload(roomType, zoneId, categoryId, subCategoryId, dimension, moduleId));
         log.info("Received response for zone data: Status code {}", response.getStatusCode());
-        System.out.println(synapsePayloadHelper.getZoneDataPayload(roomType, zoneId, categoryId, subCategoryId, dimension, moduleId));
         Assert.assertEquals(200, response.getStatusCode());
         return response;
     }

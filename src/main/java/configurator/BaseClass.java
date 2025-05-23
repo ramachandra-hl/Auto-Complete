@@ -33,6 +33,7 @@ public class BaseClass extends ApiService {
     public static String cityCode;
     public static String orderProfileType;
     public static String priceVersion;
+    public static String projectCreationDate;
 
     static {
         addToTestDataFromYml("Configurations/standardConfigurations.yml", testData);

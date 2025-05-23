@@ -1,6 +1,7 @@
 package payloadHelper;
 
 import utils.UpdateJsons;
+
 import static utils.PropertiesReader.*;
 
 import java.util.ArrayList;
@@ -12,7 +13,8 @@ public class SynapsePayloadHelper {
     Map<String, Object> updateData = new HashMap<>();
     Map<String, Object> variables = new HashMap<>();
     String filePath;
-    public  String getMaterialColorPayload(String materialType, String materialId) {
+
+    public String getMaterialColorPayload(String materialType, String materialId) {
         variables.put("materialType", materialType);
         variables.put("cityCode", cityCode);
         variables.put("materialId", materialId);
@@ -20,13 +22,16 @@ public class SynapsePayloadHelper {
         variables.put("orderProfileType", orderProfileType);
         variables.put("priceVersion", priceVersion);
         variables.put("paymentStage", "0");
-        variables.put("projectCreationDate", "1733715255413");
+        variables.put("projectCreationDate", projectCreationDate);
         updateData.put("variables", variables);
-        filePath = "payloads/graphql/colourData.json";
+        if (orderProfileType.equalsIgnoreCase("DC")) {
+            filePath = "payloads/graphql/colourData.json";
+        } else
+            filePath = "payloads/graphql/hl/colourData.json";
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 
-    public  String getInternalsQueryPayload(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
+    public String getInternalsQueryPayload(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
         variables.put("moduleId", moduleId);
         variables.put("applicableSection", applicableSection);
         variables.put("dimension", dimension);
@@ -38,7 +43,7 @@ public class SynapsePayloadHelper {
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 
-    public  String getAllShuttersPayload(String categoryId, String subCategoryId, String moduleId) {
+    public String getAllShuttersPayload(String categoryId, String subCategoryId, String moduleId) {
         variables.put("cityCode", cityCode);
         variables.put("categoryId", categoryId);
         variables.put("subcategoryId", subCategoryId);
@@ -49,7 +54,7 @@ public class SynapsePayloadHelper {
         variables.put("priceVersion", priceVersion);
         variables.put("paymentStage", 0);
         variables.put("projectCreationDate", "1743005981089");
-        variables.put("elementalType","");
+        variables.put("elementalType", "");
         variables.put("orderBookingDate", null);
         updateData.put("variables", variables);
         filePath = "payloads/graphql/wardrobeMaterials.json";
@@ -57,10 +62,10 @@ public class SynapsePayloadHelper {
     }
 
 
-    public  String getZoneDataPayload(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
+    public String getZoneDataPayload(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
 
-    ArrayList<Map<String,Object>> moduleIdsPayload = new ArrayList<>();
-      moduleIdsPayload.add(Map.of("moduleId", moduleId, "dimension", dimension, "selectedShutterDesign",""));
+        ArrayList<Map<String, Object>> moduleIdsPayload = new ArrayList<>();
+        moduleIdsPayload.add(Map.of("moduleId", moduleId, "dimension", dimension, "selectedShutterDesign", ""));
         variables.put("cityCode", cityCode);
         variables.put("roomType", roomType);
         variables.put("zoneId", zoneId);
@@ -72,35 +77,38 @@ public class SynapsePayloadHelper {
         variables.put("profileType", "REGULAR");
         variables.put("xpDoowupInHL", true);
         variables.put("orderProfileType", orderProfileType);
-        variables.put("paymentStage",0);
-        variables.put("projectCreationDate", "1733807311996");
+        variables.put("paymentStage", 0);
+        variables.put("projectCreationDate", projectCreationDate);
         variables.put("isElemental", false);
-        variables.put("elementalType","");
+        variables.put("elementalType", "");
         variables.put("orderBookingDate", null);
         updateData.put("variables", variables);
-        filePath = "payloads/graphql/zoneDataQuery.json";
+        if (orderProfileType.equalsIgnoreCase("DC")) {
+            filePath = "payloads/graphql/zoneDataQuery.json";
+        } else
+            filePath = "payloads/graphql/hl/zoneDataQuery.json";
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 
-    public String MultiPartShutterPayload(String moduleId,String dimension, String categoryId,String subCategoryId, String side){
+    public String MultiPartShutterPayload(String moduleId, String dimension, String categoryId, String subCategoryId, String side) {
         variables.put("moduleId", moduleId);
-        variables.put("applicableSection",side);
+        variables.put("applicableSection", side);
         variables.put("cityCode", cityCode);
         variables.put("categoryId", categoryId);
         variables.put("subCategoryId", subCategoryId);
         variables.put("dimension", dimension);
         updateData.put("variables", variables);
         filePath = "payloads/graphql/multipartShutter.json";
-       return updateJsons.updatePayloadFromMap(filePath, updateData);
+        return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 
-    public String woodenSkirtingApplicablePayload(String categoryId, String subCategoryId, String zoneId, String moduleWidth, String skirtingModuleId, String moduleId){
+    public String woodenSkirtingApplicablePayload(String categoryId, String subCategoryId, String zoneId, String moduleWidth, String skirtingModuleId, String moduleId) {
 
         updateData.put("categoryId", categoryId);
         updateData.put("subCategoryId", subCategoryId);
         updateData.put("zoneCode", zoneId);
-        updateData.put("modulesWithWidth", new ArrayList<>().add(Map.of("moduleId", moduleId,"width", moduleWidth )));
-        updateData.put("skirtingModuleId",skirtingModuleId);
+        updateData.put("modulesWithWidth", new ArrayList<>().add(Map.of("moduleId", moduleId, "width", moduleWidth)));
+        updateData.put("skirtingModuleId", skirtingModuleId);
         filePath = "payloads/graphql/woodenSkirtingApplicable.json";
         return updateJsons.updatePayloadFromMap(filePath, updateData);
 
@@ -116,8 +124,8 @@ public class SynapsePayloadHelper {
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 
-    public  String getWardrobeMaterialPayload(String moduleId, String categoryId, String subCategoryId) {
-       variables.put("moduleId", moduleId);
+    public String getWardrobeMaterialPayload(String moduleId, String categoryId, String subCategoryId) {
+        variables.put("moduleId", moduleId);
         variables.put("categoryId", categoryId);
         variables.put("subCategoryId", subCategoryId);
         variables.put("cityCode", cityCode);

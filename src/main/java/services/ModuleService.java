@@ -107,7 +107,6 @@ public class ModuleService {
         carcasMap.put("carcassMaterialId", carcassMaterialId);
         carcasMap.put("moduleObjectId", moduleObjectId);
 
-
         Response applyCarcasMaterialResponse = applyCarcassMaterial(projectId, floorId, roomId, zoneId, carcasMap, token);
         Assert.assertEquals(200, applyCarcasMaterialResponse.getStatusCode());
         return applyCarcasMaterialResponse;
@@ -116,7 +115,6 @@ public class ModuleService {
 
     public Response applyShutterMaterial(String projectId, String floorId, String roomId, String uId, Map<String, Object> payloadData, List<Map<String,String>> shutterAccessoriesData, Map<String, String> token) {
         String payload = moduleServicePayloadHelper.createShutterMaterialPayload(payloadData, shutterAccessoriesData);
-        System.out.println(payload);
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/shutterFascia", payload, token);
         Assert.assertEquals(200, response.getStatusCode());
         return response;
@@ -124,10 +122,8 @@ public class ModuleService {
 
     public Response applyGroupPanel(String projectId, String floorId, String roomId, String uId, Map<String, Object> payloadData, List<Map<String,String>> groupPanelsData, Map<String, String> token) {
         String payload = moduleServicePayloadHelper.groupPanelPayload(payloadData, groupPanelsData);
-        System.out.println(payload);
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/groupPanel", payload, token);
         Assert.assertEquals(200, response.getStatusCode());
-        System.out.println(response.asPrettyString());
         return response;
     }
 
@@ -182,13 +178,14 @@ public class ModuleService {
             }
         }
 
+
         String coreName = "", finishName = "", designType = "", finishCategory = "", finishType = "";
         for (Map<String, String> mat : applicableMaterials) {
             if (shutterCoreCode.equals(mat.get("shutterCoreCode")) &&
                     shutterFinishCode.equals(mat.get("shutterFinishCode"))) {
                 coreName = mat.getOrDefault("shutterCoreName", "");
                 finishName = mat.getOrDefault("shutterFinishName", "");
-                designType = mat.getOrDefault("shutterDesignType", "");
+                designType = mat.getOrDefault("shutterDesignType", "");//shutterDesignType
                 finishType = mat.getOrDefault("shutterFinishType", "");
                 finishCategory = mat.getOrDefault("shutterFinishCategory", "");
                 break;
@@ -201,6 +198,7 @@ public class ModuleService {
 
         for (Map<String, Object> color : colorList) {
             if (shutterColourCode.equals(color.get("colourId"))) {
+                System.out.println("Color name is : "+color.get("colourName")+" And color code is : "+shutterColourCode);
                 shutterMap.put("shutterColourName", color.get("colourName"));
                 shutterMap.put("shutterColourImage", color.get("colourImage"));
                 shutterMap.put("shutterMaterialId", color.get("assetMaterialId"));
@@ -220,7 +218,6 @@ public class ModuleService {
         shutterMap.put("finishType", finishType);
         shutterMap.put("finishCategory", finishCategory);
         shutterMap.put("component", component);
-
         if (isExposePanel) {
             response = applyGroupPanel(projectId, floorId, roomId, uid, shutterMap, applicableShutterData, token);
         } else {
@@ -238,7 +235,6 @@ public class ModuleService {
     public Response replaceInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
         String payload = moduleServicePayloadHelper.replaceInternalPayload(moduleId, categoryId, subCategoryId, moduleObjectId, internalId, dimension, section);
         response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEntryId + "/replaceModules", payload, token);
-        System.out.println(response.asPrettyString());
         Assert.assertEquals(response.statusCode(), 200);
         logger.info("Internal component successfully added.");
         return response;
@@ -535,7 +531,7 @@ public class ModuleService {
 
     public void applyCarcassForModule(String projectId, String floorId, String roomId, String zoneId, String roomType, String categoryId, String subCategoryId, String moduleId, String carcassCode, String moduleObjectId, String carcassColour, String dimension,String isCarcass, Map<String, String> token) {
         if (isCarcass.equalsIgnoreCase("TRUE")) {
-            System.out.println("colour " + carcassColour);
+            System.out.println("Applying colour for carcass: " + carcassColour);
             Response carcassResponse = applyCarcass(projectId, floorId, roomId, zoneId, roomType, categoryId, subCategoryId, moduleId, dimension, carcassCode, moduleObjectId, carcassColour, token);
             if (carcassResponse.getStatusCode() == 200) {
                 logger.info("Carcass applied successfully.");
@@ -568,6 +564,7 @@ public class ModuleService {
         Response shutterResponse = null;
 
         if (components.isEmpty()) {
+            System.out.println("Proceeding with no component specified by the user");
             switch (shutterCategory) {
                 case "WOODEN":
                     shutterResponse = applyShutter(projectId, floorId, roomId, zoneId, categoryId, subCategoryId,
@@ -592,7 +589,6 @@ public class ModuleService {
             List<String> shutterCoreCode = Utilities.parseStringList(shutterDetailsList.get("ShutterCoreCode"));
             List<String> shutterFinishCode = Utilities.parseStringList(shutterDetailsList.get("ShutterFinishCode"));
             List<String> colorCode = Utilities.parseStringList(shutterDetailsList.get("ShutterColourCode"));
-
             for (int i = 0; i < components.size(); i++) {
                 Map<String, String> individualShutterDetails = new HashMap<>();
                 individualShutterDetails.put("ShutterCoreCode", shutterCoreCode.get(i));
@@ -600,6 +596,7 @@ public class ModuleService {
                 individualShutterDetails.put("ShutterColourCode", colorCode.get(i));
                 individualShutterDetails.put("component", components.get(i));
                 individualShutterDetails.put("ShutterCategory", shutterCategory);
+                logger.info("Started to apply Shutter material  for component: {}", components.get(i));
 
                 if ("WOODEN".equalsIgnoreCase(shutterCategory)) {
                     shutterResponse = applyShutter(projectId, floorId, roomId, zoneId, categoryId, subCategoryId,
