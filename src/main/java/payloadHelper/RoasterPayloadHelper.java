@@ -240,5 +240,15 @@ public class RoasterPayloadHelper {
         formParams.put("template_name", "first-meeting-nps_rebrand");
         return formParams;
     }
+
+    public String changeCustomerType(String customerId){
+        updateData.put("scType", "0");
+        updateData.put("customerIDs", customerId);
+        updateData.put("scOption", false);
+        updateData.put("reason", "Updated by testopsprod@homelane.com");
+
+        filePath = "payloads/lunchScpro/changeCustomerScType.json";
+        return  updateJsons.updatePayloadFromMap(filePath, updateData);
+    }
 }
 
