@@ -20,6 +20,7 @@ import static utils.Utilities.*;
 public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     private static final Logger logger = LogManager.getLogger(CreateMultipleLeadsFromTheRosterTest.class);
     RoasterService roasterService = new RoasterService();
+    ModuleInputData inputData;
     Utilities utilities = new Utilities();
     String filepath;
     int currentIndex;
@@ -44,11 +45,19 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     @Test(dataProvider = "LeadDataProvider", dataProviderClass = DataProviderUtil.class)
     public void testCreateSingleLeadWithInput(Map<String, String> roomDetailsMap) {
 
-        ModuleInputData inputData = new ModuleInputData(roomDetailsMap);
+         inputData = new ModuleInputData(roomDetailsMap);
         runLeadCreation(customerType, environment,
                 inputData.getDesignerId(), inputData.getDesignerEmail(), inputData.getDesignerName(),
                 currentIndex);
     }
+
+      @Test(dataProvider = "customerIdProvider", dataProviderClass = DataProviderUtil.class)
+    public void proToLite(Map<String, String> roomDetailsMap){
+           inputData = new ModuleInputData(roomDetailsMap);
+          customerId =inputData.getCustomerId();
+          roasterService.changeCustomerScType(customerId);
+    }
+
 
 
     private void runLeadCreation(int leadCount, String customerType, String environment, int currentIndex) {
