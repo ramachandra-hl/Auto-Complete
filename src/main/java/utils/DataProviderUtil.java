@@ -42,4 +42,14 @@ public class DataProviderUtil {
                 .map(map -> new Object[]{map})
                 .toArray(Object[][]::new);
     }
+
+    @DataProvider(name = "customerIdProvider")
+    public static Object[][] getCustomerData() throws IOException {
+        String csvPath = "CSVinputs/customerIdData.csv";
+        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
+        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
+        return details.stream()
+                .map(map -> new Object[]{map})
+                .toArray(Object[][]::new);
+    }
 }

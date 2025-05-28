@@ -299,4 +299,12 @@ public class RoasterService extends BaseClass {
       return trElement.id();
   }
 
+  public void changeCustomerScType(String customerId){
+       response = invokePostRequest(roasterBaseUrl+"/apis/spacecraft/changeCustomerScType",rosterPayloadHelper.changeCustomerType(customerId),commonHeaders(),cookiesData);
+       Assert.assertEquals(response.getStatusCode(),200,response.asPrettyString());
+       log.log(Level.INFO,customerId +" converted from Pro to Lite  ✅ ");
+
+  }
+
+
 }
