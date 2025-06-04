@@ -155,12 +155,12 @@ public class SynapseService {
             selectedRoom = "KITCHEN_ELEMENTAL";
         } else {
             List<String> filteredRoomTypes = new ArrayList<>(roomTypes);
-            if (filteredRoomTypes.contains("KITCHEN") && filteredRoomTypes.size() > 1) {
-                filteredRoomTypes.remove("KITCHEN");
-            }
+//            if (filteredRoomTypes.contains("KITCHEN") && filteredRoomTypes.size() > 1) {
+//                filteredRoomTypes.remove("KITCHEN");
+//            }
 
             // Room selection priority
-            List<String> roomPriority = Arrays.asList("LIVINGROOM", "BEDROOM", "KITCHEN", "BATHROOM");
+            List<String> roomPriority = Arrays.asList("KITCHEN","BEDROOM","LIVINGROOM" , "BATHROOM");
 
             for (String baseRoom : roomPriority) {
                 String elemental = baseRoom + "_ELEMENTAL";
@@ -230,7 +230,7 @@ public class SynapseService {
         } else if (res.jsonPath().getBoolean("isGProfile")) {
             type = "GP";
         }
-        return null;
+        return type;
     }
 
     public Map<String, String> getModuleByInternalId(String internalId) {
