@@ -34,7 +34,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
     }
 
-    @Test
+    @Test(enabled = true)
     public void testCreateBulkLeads() {
         if (isSingleInputMode.equalsIgnoreCase("true")) {
             throw new SkipException("Skipping bulk lead creation because isSingleInputMode is true.");
@@ -42,22 +42,23 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         runLeadCreation(leadCount, customerType, environment, currentIndex);
     }
 
-    @Test(dataProvider = "LeadDataProvider", dataProviderClass = DataProviderUtil.class)
+    @Test(enabled = false, dataProvider = "LeadDataProvider", dataProviderClass = DataProviderUtil.class)
     public void testCreateSingleLeadWithInput(Map<String, String> roomDetailsMap) {
 
-         inputData = new ModuleInputData(roomDetailsMap);
+        inputData = new ModuleInputData(roomDetailsMap);
         runLeadCreation(customerType, environment,
                 inputData.getDesignerId(), inputData.getDesignerEmail(), inputData.getDesignerName(),
                 currentIndex);
     }
 
-      @Test(dataProvider = "customerIdProvider", dataProviderClass = DataProviderUtil.class)
-    public void proToLite(Map<String, String> roomDetailsMap){
-           inputData = new ModuleInputData(roomDetailsMap);
-          customerId =inputData.getCustomerId();
-          roasterService.changeCustomerScType(customerId);
-    }
 
+    @Test(enabled = false, dataProvider = "customerIdProvider", dataProviderClass = DataProviderUtil.class)
+    public void proToLite(Map<String, String> roomDetailsMap) {
+        String scType = "";
+        inputData = new ModuleInputData(roomDetailsMap);
+        customerId = inputData.getCustomerId();
+        roasterService.changeCustomerScType(customerId);
+    }
 
 
     private void runLeadCreation(int leadCount, String customerType, String environment, int currentIndex) {

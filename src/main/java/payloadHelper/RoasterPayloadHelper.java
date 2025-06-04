@@ -23,6 +23,7 @@ public class RoasterPayloadHelper {
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
         body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
+//        body.put("name", "Design Hackathon-1-Demo");
         body.put("email", email);
         body.put("country_code","91");
         body.put("mobile", mobileNumber);
@@ -242,7 +243,7 @@ public class RoasterPayloadHelper {
     }
 
     public String changeCustomerType(String customerId){
-        updateData.put("scType", "0");
+        updateData.put("scType", "1");
         updateData.put("customerIDs", customerId);
         updateData.put("scOption", false);
         updateData.put("reason", "Updated by testopsprod@homelane.com");

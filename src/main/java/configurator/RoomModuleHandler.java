@@ -40,12 +40,12 @@ public class RoomModuleHandler extends TestConfig {
     public void handleRoomAndModule(String roomType, Map<String, String> zoneDetails, String moduleId,
                                     String moduleWidth, String moduleDepth, String moduleHeight) {
         String profileType = synapseService.getModuleProfileById(moduleId);
-        if (Objects.equals(orderProfileType, "DC") &&
-                (Objects.equals(profileType, "Gola") || Objects.equals(profileType, "GP"))) {
-
-            ReporterInfo(moduleId + " is a Gola/GP Module under DC profile");
-            throw new SkipException("Skipping test due to Gola/GP Module in DC profile.");
-        }
+//        if (Objects.equals(orderProfileType, "DC") &&
+//                (Objects.equals(profileType, "Gola") || Objects.equals(profileType, "GP"))) {
+//
+//            ReporterInfo(moduleId + " is a Gola/GP Module under DC profile");
+//            throw new SkipException("Skipping test due to Gola/GP Module in DC profile.");
+//        }
 
         String roomName = profileType != null ? roomType + profileType : roomType;
 
