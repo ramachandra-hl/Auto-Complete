@@ -619,14 +619,14 @@ public class ModuleService {
 
     public void processWardrobeComponents(String projectId, String floorId, String roomId, String zoneId,String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String internalId,
                                           String internalWidth, String internalDepth, String internalHeight, String accessoryCode, String roomType, String isInternals, Map<String,String> token) {
-        if (roomType.equalsIgnoreCase("LivingRoom") && isInternals.equalsIgnoreCase("TRUE")) {
+        if (isInternals.equalsIgnoreCase("TRUE")) {
             Response internalResponse;
 
             if (internalId != null) {
                 logger.info("Handling wardrobe specific operations for module ID: {}", moduleId);
                 Map<String, String> internalDetails = synapseService.getInternalDetails(internalId);
                 String section = internalDetails.get("applicableSections");
-                String sectionDimension = internalWidth + " X " + internalDepth + " X " + internalHeight;
+                String sectionDimension = internalDetails.get("sectionDimension");
 
                 if (subCategoryId.equals("10101") || subCategoryId.equals("10038") || subCategoryId.equals("10100") || subCategoryId.equals("10077")) {
                     internalResponse = addInternalComponent(projectId, floorId, roomId, categoryId, subCategoryId, zoneId,
