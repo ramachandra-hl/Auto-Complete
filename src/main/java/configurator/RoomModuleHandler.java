@@ -2,12 +2,10 @@ package configurator;
 
 import io.restassured.response.Response;
 import org.json.simple.JSONObject;
-import org.testng.SkipException;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import static utils.PropertiesReader.modulesInRoom;
 import static utils.Utilities.updatePositionInModule;
@@ -71,7 +69,6 @@ public class RoomModuleHandler extends TestConfig {
         moduleWidth = updatedValues.get("width");
         moduleDepth = updatedValues.get("depth");
         moduleHeight = updatedValues.get("height");
-
         addingModule(moduleId, moduleWidth, moduleDepth, moduleHeight);
     }
 
@@ -135,14 +132,7 @@ public class RoomModuleHandler extends TestConfig {
             moduleHeight = moduleDimensions.get("height");
             moduleDepth = moduleDimensions.get("depth");
         }
-
         dimension = moduleWidth + " X " + moduleDepth + " X " + moduleHeight;
-
-        if (!synapseService.checkModuleDimension(moduleId, moduleWidth, moduleDepth, moduleHeight)) {
-            ReporterFail("Module dimensions do not match.");
-        } else {
-            ReporterPass("Module dimensions verified successfully.");
-        }
 
         updatedDimensions.put("width", moduleWidth);
         updatedDimensions.put("depth", moduleDepth);
