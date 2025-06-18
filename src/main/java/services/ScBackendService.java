@@ -60,4 +60,12 @@ public class ScBackendService {
     public Response getPricingError(String projectId, Map<String,String>token){
         return invokeGetRequest(baseURl+"/api/v1.0/project/getPricingError/"+projectId, token);
     }
+
+    public Response getPanelPriceSum(String projectId, Map<String, String> token) {
+        String url = baseURl + "/d2m/validation/detailed-price/" + projectId;
+        Response response = invokeGetRequest(url, token);
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        logger.info("Fetched panel price sum for project: " + projectId);
+        return response;
+    }
 }
