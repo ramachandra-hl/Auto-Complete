@@ -261,6 +261,16 @@ public class ApiService {
                 .extract()
                 .response();
     }
+    public static Response invokePutRequest(String url, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .when()
+                .put(url)
+                .then()
+                .extract()
+                .response();
+    }
 
     public static Response invokeGetRequestWithQueryParams(String url,Map<String, String> payLoad, Map<String, String> headers, Map<String, String> cookies) {
         return given()

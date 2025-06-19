@@ -108,6 +108,7 @@ public class BaseClass extends ApiService {
             case "35" -> "Configurations/CitiesData/homelane/35-Madurai.Properties";
             case "36" -> "Configurations/CitiesData/homelane/36-Tiruchirappalli .properties";
             case "37" -> "Configurations/CitiesData/homelane/37-jaipur.properties";
+            case "38" -> "Configurations/CitiesData/homelane/38-ahmedabad.properties";
             default -> null;
         };
         if (cityFile != null) {
@@ -156,6 +157,7 @@ public class BaseClass extends ApiService {
             case "madurai"       -> "Configurations/CitiesData/homelane/35-Madurai.Properties";
             case "tiruchirappalli" -> "Configurations/CitiesData/homelane/36-Tiruchirappalli .properties";
             case "jaipur"        -> "Configurations/CitiesData/homelane/37-jaipur.properties";
+            case "ahmedabad"     -> "Configurations/CitiesData/homelane/38-ahmedabad.properties";
             default -> null;
         };
 
