@@ -7,6 +7,7 @@ import org.apache.logging.log4j.Logger;
 import org.testng.SkipException;
 import org.testng.annotations.*;
 
+import org.testng.asserts.SoftAssert;
 import services.RoasterService;
 import utils.DataProviderUtil;
 import utils.Utilities;
@@ -47,7 +48,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
         inputData = new ModuleInputData(roomDetailsMap);
         runLeadCreation(customerType, environment,
-                inputData.getDesignerId(), inputData.getDesignerEmail(), inputData.getDesignerName(),
+                inputData.getDesignerId(), inputData.getDesignerEmail().trim().toLowerCase(), inputData.getDesignerName(),
                 currentIndex);
     }
 
@@ -65,16 +66,17 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         String dpId = "745564";
         String dpEmail = "testorgstructuredp1@homelane.com";
         String dpName = "Test DP User";
-        runLeadCreationInternal(leadCount, customerType, environment, dpId, dpEmail, dpName, currentIndex);
+        runLeadCreationBulk(leadCount, customerType, dpId, dpEmail, dpName, currentIndex);
     }
 
     private void runLeadCreation(String customerType, String environment,
                                  String dpId, String dpEmail, String dpName,
                                  int currentIndex) {
-        runLeadCreationInternal(1, customerType, environment, dpId, dpEmail, dpName, currentIndex);
+        runLeadCreationAsInputData(customerType, dpId, dpEmail, dpName, currentIndex);
     }
 
-    private void runLeadCreationInternal(int leadCount, String customerType, String environment,
+
+    private void runLeadCreationBulk(int leadCount, String customerType,
                                          String dpId, String dpEmail, String dpName,
                                          int workingIndex) {
 
@@ -134,12 +136,89 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
                 throw new SkipException("Skipping test due to lead creation failure.");
             }
             currentIndex = workingIndex;
-            if (isSingleInputMode.equalsIgnoreCase("true")) break;
+         }
+    }
+
+
+
+
+    private void runLeadCreationAsInputData(String customerType,
+                                            String dpId, String dpEmail, String dpName,
+                                            int workingIndex) {
+
+        SoftAssert softAssert = new SoftAssert();
+        int successfulLeads = 0;
+
+        logger.info("🚀 Processing data provider entry {} to create {} lead.", workingIndex, 1);
+        while (successfulLeads < 1) {
+            boolean leadCreated = false;
+            String errorMsg = "";
+
+            try {
+                logger.info("Creating lead at index {}.", workingIndex);
+                Map<String, String> projectDetails = roasterService.createProject(dpEmail, workingIndex);
+
+                if (projectDetails != null &&
+                        projectDetails.containsKey("customerId") &&
+                        projectDetails.containsKey("projectID")) {
+
+                    String[] resultData = {
+                            String.valueOf(workingIndex),
+                            projectDetails.get("customerId"),
+                            projectDetails.get("projectID"),
+                            dpEmail,
+                            projectDetails.get("dpId")
+                    };
+
+                    utilities.appendTestResults(resultData, filepath);
+
+                    logger.info(
+                            "✅ Lead #{} created successfully:\n📦 Details: {}\n🔗 RosterUrl: {}",
+                            workingIndex,
+                            projectDetails,
+                            roasterBaseUrl + "/v2/customerDetails/" + projectDetails.get("userId")
+                    );
+
+                    successfulLeads++;
+                    leadCreated = true;
+                } else {
+                    errorMsg = "Incomplete project details";
+                    logger.warn("⚠️ Lead #{} creation failed: {}", workingIndex, errorMsg);
+                }
+
+            } catch (Throwable t) {
+                errorMsg = "Exception: " + t.getMessage();
+                logger.error("🛑 Lead #{} creation threw exception: {}", workingIndex, errorMsg);
+            }
+
+            if (!leadCreated) {
+                String failMessage = String.format(
+                        "❌ Lead creation failed at index: %d | Designer Name: %s | Designer Email: %s | DP ID: %s | CustomerType: %s | Reason: %s",
+                        workingIndex, dpName, dpEmail, dpId, customerType, errorMsg
+                );
+                softAssert.fail(failMessage);
+
+                String[] resultData = {
+                        String.valueOf(workingIndex),
+                        "null",        // customerId
+                        "null",        // projectID
+                        dpEmail,
+                        "null",        // dpId
+                };
+                utilities.appendTestResults(resultData, filepath);
+            }
+
+            workingIndex++;
+            currentIndex = workingIndex;
+
+            if ("true".equalsIgnoreCase(isSingleInputMode)) break;
         }
+
+        softAssert.assertAll();
     }
 
     public String generateLeadCreationCSV(String environment, String customerType) {
-        String[] headers = {"S.no", "customerType", "customer_Id", "projectID", "designerName", "designerEmail", "designerId"};
+        String[] headers = {"S.no", "customer_Id", "projectID", "designerEmail", "designerId"};
 
         String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
         String fileName = customerType + "-Leads_LastAt_" + lastProcessedLeadIndex + ".csv";
