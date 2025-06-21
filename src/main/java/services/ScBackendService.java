@@ -9,7 +9,6 @@ import java.util.Map;
 import static configurator.ApiService.*;
 import static configurator.BaseClass.log;
 import static utils.PropertiesReader.baseURl;
-import static utils.PropertiesReader.projectID;
 
 public class ScBackendService {
     private static final Logger logger = LogManager.getLogger(ScBackendService.class);
@@ -61,11 +60,11 @@ public class ScBackendService {
         return invokeGetRequest(baseURl+"/api/v1.0/project/getPricingError/"+projectId, token);
     }
 
-    public Response getPanelPriceSum(String projectId, Map<String, String> token) {
+    public Response getDetailPriceData(String projectId, Map<String, String> token) {
         String url = baseURl + "/d2m/validation/detailed-price/" + projectId;
         Response response = invokeGetRequest(url, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
-        logger.info("Fetched panel price sum for project: " + projectId);
+        logger.info("Fetched getDetailPriceData Response for project:{} Successfully." , projectId);
         return response;
     }
 }
