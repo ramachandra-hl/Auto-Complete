@@ -711,5 +711,25 @@ public class Utilities {
         return normalizedStr1.equalsIgnoreCase(normalizedStr2);
     }
 
+    // Streamline extraction with helper
+    public static String getString(Map<String, Object> map, String key) {
+        Object val = map.get(key);
+        return val != null ? val.toString() : null;
+    }
+
+    public static String cleanString(String input) {
+        if (input != null) {
+            // Remove leading and trailing quotes
+            if (input.startsWith("\"") && input.endsWith("\"")) {
+                input = input.substring(1, input.length() - 1);
+            }
+            // Remove leading and trailing brackets
+            if (input.startsWith("[") && input.endsWith("]")) {
+                input = input.substring(1, input.length() - 1);
+            }
+        }
+        return input;
+    }
+
 
 }

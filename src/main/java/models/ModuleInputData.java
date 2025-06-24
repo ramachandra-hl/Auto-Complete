@@ -24,7 +24,7 @@ public class ModuleInputData {
     private final String accessoryCode;
     private final String skirtingType;
     private final String skirtingModuleId;
-    private final Map<String, String> shutterDetailsList;
+    private final Map<String, Object> shutterDetailsList;
     private final String fillerId;
     private final String designerName;
     private final String designerEmail;
@@ -38,16 +38,16 @@ public class ModuleInputData {
     }
 
     public ModuleInputData(Map<String, String> roomDetails) {
-        this.roomType = getValue(roomDetails, "Room Type");
-        this.roomName = getValue(roomDetails, "Room Name");
-        this.moduleId = getValue(roomDetails, "ModuleId");
-        this.moduleName = getValue(roomDetails, "Modulename");
+        this.roomType = getValue(roomDetails, "roomType");
+        this.roomName = getValue(roomDetails, "roomName");
+        this.moduleId = getValue(roomDetails, "moduleId");
+        this.moduleName = getValue(roomDetails, "moduleName");
         this.width = getValue(roomDetails, "width");
         this.depth = getValue(roomDetails, "depth");
         this.height = getValue(roomDetails, "height");
-        this.carcassCode = getValue(roomDetails, "CarcassCode");
-        this.carcassColour = getValue(roomDetails, "CarcassColourCode");
-        this.shutterCategory = getValue(roomDetails, "ShutterCategory");
+        this.carcassCode = getValue(roomDetails, "carcassCode");
+        this.carcassColour = getValue(roomDetails, "carcassColourCode");
+        this.shutterCategory = getValue(roomDetails, "shutterCategory");
         this.internalWidth = getValue(roomDetails, "internalWidth");
         this.internalDepth = getValue(roomDetails, "internalDepth");
         this.internalHeight = getValue(roomDetails, "internalHeight");
@@ -65,16 +65,22 @@ public class ModuleInputData {
 
         this.shutterDetailsList =new HashMap<>();
 
-
-        shutterDetailsList.put("ShutterFinishCode", getValue(roomDetails, "ShutterFinishCode" ));
-        shutterDetailsList.put("ShutterCoreCode", getValue(roomDetails, "ShutterCoreCode" ));
-        shutterDetailsList.put("ShutterColourCode", getValue(roomDetails, "ShutterColourCode" ));
-        shutterDetailsList.put("ShutterSide", getValue(roomDetails, "ShutterSide" ));
-        shutterDetailsList.put("ShutterCategory", getValue(roomDetails, "ShutterCategory" ));
-        shutterDetailsList.put("components", getValue(roomDetails, "Components"));
-
-
-
+        shutterDetailsList.put("shutterFinishCode", getValue(roomDetails, "shutterFinishCode"));
+        shutterDetailsList.put("shutterCoreCode", getValue(roomDetails, "shutterCoreCode"));
+        shutterDetailsList.put("shutterColourCode", getValue(roomDetails, "shutterColourCode"));
+        shutterDetailsList.put("shutterSide", getValue(roomDetails, "shutterSide"));
+        shutterDetailsList.put("shutterCategory", getValue(roomDetails, "shutterCategory"));
+        shutterDetailsList.put("components", getValue(roomDetails, "components"));
+        shutterDetailsList.put("shutterCode", getValue(roomDetails, "shutterCode" ));
+        shutterDetailsList.put("frameCode", getValue(roomDetails, "frameCode" ));
+        shutterDetailsList.put("frameFinishCode", getValue(roomDetails, "frameFinishCode" ));
+        shutterDetailsList.put("frameColourCode", getValue(roomDetails, "frameColourCode" ));
+        shutterDetailsList.put("designName", getValue(roomDetails,"designName"));
+        shutterDetailsList.put("finishCategory",getValue(roomDetails,"finishCategory"));
+        shutterDetailsList.put("panelIds", getValue(roomDetails, "panelIds"));
+        shutterDetailsList.put("panelCoreCode", getValue(roomDetails, "panelCoreCode"));
+        shutterDetailsList.put("panelFinishCode", getValue(roomDetails, "panelFinishCode"));
+        shutterDetailsList.put("panelColourCode", getValue(roomDetails, "panelColourCode"));
     }
 
 
@@ -151,7 +157,7 @@ public class ModuleInputData {
         return skirtingModuleId;
     }
 
-    public Map<String, String> getShutterDetailsList() {
+    public Map<String, Object> getShutterDetailsList() {
         return shutterDetailsList;
     }
 

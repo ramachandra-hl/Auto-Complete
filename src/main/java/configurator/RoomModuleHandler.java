@@ -133,7 +133,7 @@ public class RoomModuleHandler extends TestConfig {
             moduleDepth = moduleDimensions.get("depth");
         }
         dimension = moduleWidth + " X " + moduleDepth + " X " + moduleHeight;
-
+        System.out.println(dimension);
         updatedDimensions.put("width", moduleWidth);
         updatedDimensions.put("depth", moduleDepth);
         updatedDimensions.put("height", moduleHeight);

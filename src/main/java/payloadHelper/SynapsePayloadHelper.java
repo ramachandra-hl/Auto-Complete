@@ -142,4 +142,16 @@ public class SynapsePayloadHelper {
         filePath = "payloads/graphql/wardrobeMaterials.json";
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
+    public String getWardrobeShutterDesignsPayload(String moduleId, String dimension) {
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("moduleId", moduleId);
+        variables.put("dimension", dimension);
+        variables.put("cityId", cityCode);
+
+        Map<String, Object> updateData = new HashMap<>();
+        updateData.put("variables", variables);
+
+        String filePath = "payloads/graphql/getwardrobeShutterDesign.json";
+        return updateJsons.updatePayloadFromMap(filePath, updateData);
+    }
 }
