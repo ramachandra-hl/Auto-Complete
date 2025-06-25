@@ -8,13 +8,14 @@ import services.ScBackendService;
 
 import java.io.*;
 import java.util.*;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
-
 public class FetchPricesForModulesTest extends TestConfig {
     private static final Logger logger = LoggerFactory.getLogger(FetchPricesForModulesTest.class);
+
     @Test
     public void testGeneratePanelPriceSumReport() throws Exception {
         generatePanelPriceSumReport(projectID, token);
@@ -41,27 +42,30 @@ public class FetchPricesForModulesTest extends TestConfig {
         List<List<Map<String, Object>>> groupedItems = new ArrayList<>();
         List<Map<String, Object>> currentGroup = new ArrayList<>();
         Integer lastSubId = null;
-        for (int i = 0; i < items.size(); i++) {
-            Map<String, Object> item = items.get(i);
-            Object subIdObj = item.get("subID");
-            Integer subId = null;
-            if (subIdObj != null && !String.valueOf(subIdObj).isEmpty()) {
-                try {
-                    subId = Integer.valueOf(subIdObj.toString()); } catch (Exception e) { subId = null; }
+
+        for (Map<String, Object> item : items) {
+            if (item.isEmpty()) {
+                flushCurrentGroup(groupedItems, currentGroup);
+                lastSubId = null;
+                continue;
             }
+
+            Integer subId = extractSubId(item.get("subID"));
+
             if (currentGroup.isEmpty()) {
                 currentGroup.add(item);
             } else {
-                if (lastSubId == null || (subId != null && subId > lastSubId)) {
+                if (shouldAddToCurrentGroup(lastSubId, subId)) {
                     currentGroup.add(item);
                 } else {
-                    groupedItems.add(new ArrayList<>(currentGroup));
-                    currentGroup.clear();
+                    flushCurrentGroup(groupedItems, currentGroup);
                     currentGroup.add(item);
                 }
             }
+
             lastSubId = subId;
         }
+
 
         if (!currentGroup.isEmpty()) {
             groupedItems.add(new ArrayList<>(currentGroup));
@@ -75,7 +79,11 @@ public class FetchPricesForModulesTest extends TestConfig {
                 Object subIdObj = item.get("subID");
                 Integer subId = null;
                 if (subIdObj != null && !String.valueOf(subIdObj).isEmpty()) {
-                    try { subId = Integer.valueOf(subIdObj.toString()); } catch (Exception e) { subId = null; }
+                    try {
+                        subId = Integer.valueOf(subIdObj.toString());
+                    } catch (Exception e) {
+                        subId = null;
+                    }
                 }
                 if (internalId != null && !internalId.isEmpty() && subId == null) {
                     internalIds.add(internalId);
@@ -88,7 +96,7 @@ public class FetchPricesForModulesTest extends TestConfig {
         File dir = new File(baseDir);
         if (!dir.exists()) dir.mkdirs();
         String timestamp = new java.text.SimpleDateFormat(" ⏰ hh.mm.a").format(new java.util.Date());
-        String outputPath = baseDir + "/Project_" + customerId+" "+ timestamp + ".csv";
+        String outputPath = baseDir + "/Project_" + customerId + " " + timestamp + ".csv";
         try (FileWriter writer = new FileWriter(outputPath)) {
             logger.info("Writing header to CSV");
             StringBuilder header = new StringBuilder("Module_Id,Module_Name,TotalPrice,CabinetPrice,TotalInternalPrice,HardwarePrice");
@@ -114,15 +122,27 @@ public class FetchPricesForModulesTest extends TestConfig {
                     Object subIdObj = row.get("subID");
                     Integer subId = null;
                     if (subIdObj != null && !String.valueOf(subIdObj).isEmpty()) {
-                        try { subId = Integer.valueOf(subIdObj.toString()); } catch (Exception e) { subId = null; }
+                        try {
+                            subId = Integer.valueOf(subIdObj.toString());
+                        } catch (Exception e) {
+                            subId = null;
+                        }
                     }
                     Double panelPrice = 0.0;
                     if (row.get("panelPrice") != null) {
-                        try { panelPrice = Double.valueOf(row.get("panelPrice").toString()); } catch (Exception e) { panelPrice = 0.0; }
+                        try {
+                            panelPrice = Double.valueOf(row.get("panelPrice").toString());
+                        } catch (Exception e) {
+                            panelPrice = 0.0;
+                        }
                     }
                     Double totalPrice = 0.0;
                     if (row.get("totalPrice") != null) {
-                        try { totalPrice = Double.valueOf(row.get("totalPrice").toString()); } catch (Exception e) { totalPrice = 0.0; }
+                        try {
+                            totalPrice = Double.valueOf(row.get("totalPrice").toString());
+                        } catch (Exception e) {
+                            totalPrice = 0.0;
+                        }
                     }
                     if ((internalId == null || internalId.isEmpty()) && subId == null) {
                         cabinetPrice += panelPrice;
@@ -166,5 +186,29 @@ public class FetchPricesForModulesTest extends TestConfig {
             }
         }
         logger.info(" FetchPricesForModulesTest report generated at: " + outputPath);
+    }
+
+    private static void flushCurrentGroup(List<List<Map<String, Object>>> groupedItems, List<Map<String, Object>> currentGroup) {
+        if (!currentGroup.isEmpty()) {
+            if (currentGroup.size() != 1) { // for skirting not adding to report.
+                groupedItems.add(new ArrayList<>(currentGroup));
+            }
+            currentGroup.clear();
+        }
+    }
+
+    private static Integer extractSubId(Object subIdObj) {
+        if (subIdObj == null || String.valueOf(subIdObj).isEmpty()) {
+            return null;
+        }
+        try {
+            return Integer.valueOf(subIdObj.toString());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private static boolean shouldAddToCurrentGroup(Integer lastSubId, Integer currentSubId) {
+        return lastSubId == null || (currentSubId != null && currentSubId > lastSubId);
     }
 }
