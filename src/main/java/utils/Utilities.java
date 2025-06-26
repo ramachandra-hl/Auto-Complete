@@ -450,7 +450,7 @@ public class Utilities {
             case "kitchen" -> "payloads/rooms/kitchenRoom.json";
             case "bedroom" -> "payloads/rooms/bedRoom.json";
             case "bathroom" -> "payloads/rooms/bathRoom.json";
-            case "deckokitchen" -> "payloads/rooms/DeckoKitchen.json";
+            case "deckokitchen" -> "payloads/rooms/DeckoKitchenRoom.json";
             case "deckolivingroom" -> "payloads/rooms/DeckoLivingRoom.json";
             case "deckobedroom" -> "payloads/rooms/DeckoBedRoom.json";
             case "deckobathroom" -> "payloads/rooms/DeckoBathRoom.json";

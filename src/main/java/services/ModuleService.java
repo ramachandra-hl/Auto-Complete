@@ -50,6 +50,14 @@ public class ModuleService {
         return response;
     }
 
+    public Response deleteCustomZone(String projectId, String floorId, String roomId, String zoneId, Map<String, String> token) {
+
+        response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/"+zoneId, token);
+        Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
+        logger.info("zone is successfully deleted");
+        return response;
+    }
+
     public Response applyCarcassMaterial(String projectId, String floorId, String roomId, String uId, Map<String, String> payloadData, Map<String, String> token) {
         return response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/carcass", moduleServicePayloadHelper.carcassMaterialPayload(payloadData), token);
     }

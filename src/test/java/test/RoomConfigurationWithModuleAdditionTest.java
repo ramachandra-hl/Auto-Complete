@@ -14,6 +14,7 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
 
     @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
     void processMultipleRoomTypes(Map<String, String> roomDetailsMap) {
+        System.out.println(projectID);
 
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         String roomTypeFromInput = moduleInputData.getRoomType();
@@ -60,127 +61,12 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
                 moduleInputData.getInternalDepth(), moduleInputData.getInternalHeight(),
                 moduleInputData.getAccessoryCode(), roomType, isInternals, token
         );
+//        try {
+//            PanelPriceSumTest.generatePanelPriceSumReport(projectID, token);
+//
+//        } catch (Exception e) {
+//            System.err.println("PanelPriceSumTest failed: " + e.getMessage());
+//        }
     }
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

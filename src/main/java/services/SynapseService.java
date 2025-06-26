@@ -141,6 +141,7 @@ public class SynapseService {
 
     public Map<String, String> getCategoryDetails(String moduleId) {
         Response response = invokeGetRequest(synapseUrl + "/category/module/" + moduleId);
+        System.out.println("Response for category details: " + response.asPrettyString());
         Map<String, String> categoryDetails = new HashMap<>();
         Assert.assertEquals(200, response.getStatusCode());
 
@@ -166,7 +167,7 @@ public class SynapseService {
 //            }
 
             // Room selection priority
-            List<String> roomPriority = Arrays.asList("KITCHEN","BEDROOM","LIVINGROOM" , "BATHROOM");
+            List<String> roomPriority = Arrays.asList("BATHROOM","KITCHEN","BEDROOM","LIVINGROOM" );
 
             for (String baseRoom : roomPriority) {
                 String elemental = baseRoom + "_ELEMENTAL";

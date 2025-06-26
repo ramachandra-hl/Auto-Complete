@@ -23,7 +23,7 @@ public class RoasterPayloadHelper {
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
         body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
-//        body.put("name", "Design Hackathon-1-Demo");
+//        body.put("name", "Design Hackathon-1-Testing");
         body.put("email", email);
         body.put("country_code","91");
         body.put("mobile", mobileNumber);
@@ -219,13 +219,17 @@ public class RoasterPayloadHelper {
         user1.put("id", DPId);
         user1.put("roleName", "designer_1");
 
+        Map<String, Object> user2 = new HashMap<>();
+        user2.put("id", 745564);
+        user2.put("roleName", "designer_2");
 
         List<Map<String, Object>> usersList = new ArrayList<>();
         usersList.add(user1);
+        usersList.add(user2);
 
         Map<String, Object> payload = new HashMap<>();
         payload.put("customerID", userId);
-        payload.put("loggedInUserID", logged_in_user_id);
+        payload.put("loggedInUserID", 745564);
         payload.put("users", usersList);
 
         String filePath = "payloads/lunchScpro/updateStakeHolder.json";
@@ -243,7 +247,7 @@ public class RoasterPayloadHelper {
     }
 
     public String changeCustomerType(String customerId){
-        updateData.put("scType", "1");
+        updateData.put("scType", "0");
         updateData.put("customerIDs", customerId);
         updateData.put("scOption", false);
         updateData.put("reason", "Updated by testopsprod@homelane.com");

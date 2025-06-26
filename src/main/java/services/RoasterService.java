@@ -61,7 +61,8 @@ public class RoasterService extends BaseClass {
         Map<String, String> customerDetails = leadGen(mobileNumber,email, count);
         String userId = customerDetails.get("userId");
         String hashedEmail =  getUserData(userId);
-        if (dpEmail!=null) {
+        if (dpEmail!=null && !environment.equalsIgnoreCase("preProd")) {
+            System.out.println("Checking for dpMail-> "+dpEmail);
             String dpId = getDpId(dpEmail);
             userData.put("dpId", dpId);
             updateStakeholders(dpId, userId);
@@ -238,6 +239,7 @@ public class RoasterService extends BaseClass {
 
     public void updateStakeholders(String dpId,String userId){
         log.log(Level.INFO, "Executing updateStakeholders Method");
+        System.out.println(rosterPayloadHelper.updateUserAssignmentPayload(dpId,userId));
         response = invokePostRequest(roasterBaseUrl+"/apis/user_hierarchy/update_stakeholders", rosterPayloadHelper.updateUserAssignmentPayload(dpId,userId),commonHeaders());
         Assert.assertEquals(200, response.getStatusCode());
         log.log(Level.INFO, "Executed updateStakeholders Method Successfully");
