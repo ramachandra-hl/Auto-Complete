@@ -1,10 +1,2 @@
-s.no,ModuleId,Modulename
-,10753,VSSWB1S
-,10754,VSSB1S
-,10755,VSSWB2S
-,10756,VSSB2S
-,12334,VSSWB1S-v1
-,12335,VSSB1S-v1
-,12336,VSSWB2S-v1
-,12337,VSSB2S-v1
-,12730,VSSB2DR
+S.no,moduleId,moduleName,finishCategory,designName,shutterCategory,components,frameFinishCode,frameColourCode,panelIds,panelCoreCode,
+1,13053,B1-S,Premium,Alu Design,WOODEN,INF-G,,,,,

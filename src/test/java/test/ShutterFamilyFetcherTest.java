@@ -248,7 +248,7 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
 
                 Map<String, String> shutterIds = Map.of(side, shutterId);
                 Map<String, Object> aluRes = moduleService.aluminiumShutters(
-                        projectID, floorID, currentRoomId, currentZoneId, moduleObjectId, shutterIds, frameCode, frameCode, token
+                        projectID, floorID, currentRoomId, currentZoneId, moduleObjectId, shutterIds, frameCode, frameCode, null,token
                 );
 
                 List<Map<String, Object>> panels = (List<Map<String, Object>>) aluRes.get("panels");

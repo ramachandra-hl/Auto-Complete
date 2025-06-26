@@ -79,14 +79,20 @@ public class SynapseService {
         return res;
     }
 
+    public Response getShutterDesignData(String moduleId, String dimension) {
+        Response res = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getWardrobeShutterDesignsPayload(moduleId, dimension));
+        Assert.assertEquals(res.getStatusCode(), 200, res.asPrettyString());
+        return res;
+    }
+
     public Map<String, String> getModuleDimension(String moduleId) {
         log.info("Fetching module dimensions From Synapse for moduleId: {}", moduleId);
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId);
         String midWidth;
         int minWidth = Integer.parseInt(res.jsonPath().getString("minWidth"));
-        String maxDepth = res.jsonPath().getString("maxDepth");
-        String maxHeight = res.jsonPath().getString("maxHeight");
-        int maxWidth = Integer.parseInt(res.jsonPath().getString("maxWidth"));
+        String maxDepth = res.jsonPath().getString("minDepth");
+        String maxHeight = res.jsonPath().getString("minHeight");
+        int maxWidth = Integer.parseInt(res.jsonPath().getString("minWidth"));
         int nsWidthStep = Integer.parseInt(res.jsonPath().getString("nsWidthStep"));
         if (nsWidthStep != 0) {
             midWidth = String.valueOf((maxWidth + minWidth) / 2);
@@ -100,7 +106,7 @@ public class SynapseService {
         }
 
         Map<String, String> dimension = new HashMap<>();
-        dimension.put("width", midWidth);
+        dimension.put("width", String.valueOf(minWidth));
         dimension.put("depth", maxDepth);
         dimension.put("height", maxHeight);
         log.info("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, midWidth, maxDepth, maxHeight);
