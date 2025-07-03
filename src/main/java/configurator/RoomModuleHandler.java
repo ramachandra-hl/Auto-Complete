@@ -28,12 +28,12 @@ public class RoomModuleHandler extends TestConfig {
     public JSONObject currentCustomZoneData;
     public String currentZoneId = null;
 
-    public String moduleObjectIdentifier = null;
     public String moduleObjectId = null;
+    public String miqModuleObjectId = null;
     public String assetObjectId = null;
-    public List<String> shutterObjectId = null;
-    public List<Map<String,String>> shutterAccesoriesData = null;
-    public List<Map<String, String>> ShuttersGroupPanelsData = null;
+    public List<String> shutterWithAccessoryObjectIds = null;
+    public List<Map<String,String>> miqModulesShutterWithAccessory = null;
+    public List<Map<String, String>> miqModulesGroupsPanels = null;
 
     public void handleRoomAndModule(String roomType, Map<String, String> zoneDetails, String moduleId,
                                     String moduleWidth, String moduleDepth, String moduleHeight) {
@@ -155,13 +155,13 @@ public class RoomModuleHandler extends TestConfig {
     }
 
     private void extractModuleDetails(Response response, String moduleWidth, String moduleDepth, String moduleHeight) {
-        moduleObjectIdentifier = response.jsonPath().getString(OBJECT_ID);
-        moduleObjectId = response.jsonPath().getString(MIQ_MODULES_OBJECT_ID);
+        moduleObjectId = response.jsonPath().getString(OBJECT_ID);
+        miqModuleObjectId = response.jsonPath().getString(MIQ_MODULES_OBJECT_ID);
         assetObjectId = response.jsonPath().getString(ASSETS_OBJECT_ID);
-        shutterObjectId = response.jsonPath().get(SHUTTERS_ACCESSORY_ID);
-        shutterAccesoriesData = response.jsonPath().get(SHUTTERS_ACCESSORY);
-        ShuttersGroupPanelsData = response.jsonPath().get(SHUTTERS_EXPOSED_PANELS);
-        moduleService.updateDimension(projectID, floorID, currentRoomId, moduleObjectIdentifier, moduleWidth, moduleDepth, moduleHeight, token);
+        shutterWithAccessoryObjectIds = response.jsonPath().get(SHUTTERS_ACCESSORY_ID);
+        miqModulesShutterWithAccessory = response.jsonPath().get(SHUTTERS_ACCESSORY);
+        miqModulesGroupsPanels = response.jsonPath().get(SHUTTERS_EXPOSED_PANELS);
+        moduleService.updateDimension(projectID, floorID, currentRoomId, moduleObjectId, moduleWidth, moduleDepth, moduleHeight, token);
     }
     private String checkProfileType(String profileType){
 

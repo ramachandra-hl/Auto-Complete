@@ -8,8 +8,6 @@ import utils.DataProviderUtil;
 
 import java.util.*;
 
-import static utils.PropertiesReader.orderProfileType;
-
 public class ShutterFamilyFetcherTest extends RoomModuleHandler {
 
     String ReportFilePath ;
@@ -248,7 +246,7 @@ public class ShutterFamilyFetcherTest extends RoomModuleHandler {
 
                 Map<String, String> shutterIds = Map.of(side, shutterId);
                 Map<String, Object> aluRes = moduleService.aluminiumShutters(
-                        projectID, floorID, currentRoomId, currentZoneId, moduleObjectId, shutterIds, frameCode, frameCode, null,token
+                        projectID, floorID, currentRoomId, currentZoneId, miqModuleObjectId, shutterIds, frameCode, frameCode, null,token
                 );
 
                 List<Map<String, Object>> panels = (List<Map<String, Object>>) aluRes.get("panels");

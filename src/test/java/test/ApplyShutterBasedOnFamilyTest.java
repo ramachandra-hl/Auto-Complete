@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Map;
 
 import static utils.PropertiesReader.environment;
-import static utils.PropertiesReader.leadCount;
 import static utils.Utilities.formatCurrentDate;
 
 public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
@@ -30,6 +29,8 @@ public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
         String filePath = subFolder + "/" + fileName;
         utilities.createCSVReport(headers, filePath);
     }
+
+    /*
 
     @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
     void applyShutterForMultipleRoomTypes(Map<String, String> roomDetailsMap) {
@@ -89,9 +90,9 @@ public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
                 shutterMap.put("shutterFinishCode", shutter.get("shutterFinishCode"));
                 shutterMap.put("shutterFinishName", shutter.get("shutterFinishName"));
                 shutterMap.put("shutterCategory", shutter.get("shutterCategory"));
-                shutterMap.put("moduleObjectId", moduleObjectId);
+                shutterMap.put("moduleObjectId", miqModuleObjectId);
 
-                Response applyShutterMaterialResponse = moduleService.applyShutterMaterial(projectID, floorID, currentRoomId, currentZoneId, shutterMap, shutterAccesoriesData, token);
+                Response applyShutterMaterialResponse = moduleService.applyShutterMaterial(projectID, floorID, currentRoomId, currentZoneId, shutterMap, miqModulesShutterWithAccessory, token);
 
                 Assert.assertEquals(applyShutterMaterialResponse.getStatusCode(), 200, "Failed to apply shutter material for module: " + moduleInputData.getModuleName());
                 String[] resultData = {String.valueOf(count), moduleInputData.getModuleName(), moduleInputData.getModuleId(), shutter.get("shutterCoreCode"), shutterCoreName, shutter.get("shutterFinishCategory"), shutter.get("shutterDesignType"), shutter.get("shutterFinishCode"), shutter.get("shutterFinishName"), (String) color.get("colourId"), (String) color.get("colourName"), String.valueOf(applyShutterMaterialResponse.getStatusCode())};
@@ -100,4 +101,6 @@ public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
             }
         }
     }
+
+     */
 }

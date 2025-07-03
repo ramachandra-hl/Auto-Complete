@@ -730,6 +730,20 @@ public class Utilities {
         }
         return input;
     }
+    public static void safePut(Map<String, Object> map, String key, List<String> list, int idx) {
+        if (list != null && idx < list.size())
+            map.put(key, list.get(idx));
+    }
+    public static List<String> safeParseStringList(Object obj) {
+        if (obj == null) return new ArrayList<>();
+        return Utilities.parseStringList(obj.toString());
+    }
+    // Helper for null-safe, case-insensitive comparison
+    public static boolean equalsIgnoreCaseOrNull(String input, Object designValue) {
+        if (input == null && designValue == null) return true;
+        if (input == null || designValue == null) return false;
+        return input.equalsIgnoreCase(String.valueOf(designValue));
+    }
 
 
 }

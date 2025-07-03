@@ -1,2 +1,4 @@
-S.no,moduleId,moduleName,finishCategory,designName,shutterCategory,components,frameFinishCode,frameColourCode,panelIds,panelCoreCode,
-1,13053,B1-S,Premium,Alu Design,WOODEN,INF-G,,,,,
+S.no,moduleId,moduleName,width,depth,height,shutterCategory,shutterCoreCode,shutterFinishCode,shutterColourCode
+1,12739,HW1-S,600,560,2250,WOODEN,10075,10004-10003,10013
+2,12897,table,1200,580,760,WOODEN,10075,10004-10003,10013
+3,12745,HW1-S,700,560,2250,WOODEN,10075,10004-10003,10013
