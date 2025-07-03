@@ -37,14 +37,14 @@ public class RoomService {
     public void createWall(String projectId, String floorId, Map<String, String> token, JSONArray data) {
         log.info("Creating wall for project ID: {} and floor ID: {} with provided data.", projectId, floorId);
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", data, token);
-        Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
+        Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
         log.info("Wall created successfully.");
     }
 
     public Response createRoom(String projectId, String floorId, Map<String, String> token, JSONObject data) {
         log.info("Creating room for project ID: {} and floor ID: {} with provided data.", projectId, floorId);
         response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/room", data, token);
-        Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
+        Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
         log.info("Room created successfully.");
         return response;
     }
@@ -52,7 +52,7 @@ public class RoomService {
     public Response deleteRoom(String projectId, String floorId, String roomId, Map<String, String> token) {
         log.info("Deleting room with ID: {} from project ID: {} and floor ID: {}", roomId, projectId, floorId);
         response = invokeDeleteRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId, token);
-        Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
+        Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
         log.info("Room with ID: {} deleted successfully.", roomId);
         return response;
     }
@@ -60,7 +60,7 @@ public class RoomService {
     public Response deleteWall(String projectId, String floorId, JSONArray payload, Map<String, String> token) {
         log.info("Deleting walls for project ID: {} and floor ID: {}", projectId, floorId);
         response = invokeDeleteRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/walls", payload, token);
-        Assert.assertEquals(200, response.statusCode(), response.asPrettyString());
+        Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
         log.info("Walls deleted successfully.");
         return response;
     }
@@ -175,7 +175,7 @@ public class RoomService {
     }
 
     public Map<String, Object> handleMultiRoomCreation(String roomType, String roomName, int count, String projectID, String floorID, Map<String, String> zoneData, Map<String, String> listOfRooms, Map<String, String> token) {
-        System.out.println("roomType : " + roomType);
+        System.out.println("creating roomType : " + roomType);
         Map<String, Object> payloads = createMultiRooms(count, roomType, roomName);
         JSONObject roomPayload = (JSONObject) payloads.get("roomPayload");
         JSONArray wallPayload = (JSONArray) payloads.get("wallPayload");

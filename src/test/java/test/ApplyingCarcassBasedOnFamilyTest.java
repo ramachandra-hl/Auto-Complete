@@ -84,7 +84,7 @@ public class ApplyingCarcassBasedOnFamilyTest extends RoomModuleHandler {
         carcassDataMap.put("carcassColourImage", carcassColourImage);
         carcassDataMap.put("carcassColourName", carcassColourName);
         carcassDataMap.put("carcassMaterialId", carcassMaterialId);
-        carcassDataMap.put("moduleObjectId", moduleObjectId);
+        carcassDataMap.put("moduleObjectId", miqModuleObjectId);
         return carcassDataMap;
     }
 }

@@ -62,13 +62,13 @@ public class SynapsePayloadHelper {
     }
 
 
-    public String getZoneDataPayload(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
+    public String getZoneDataPayload(String roomType, String currentZoneId, String categoryId, String subCategoryId, String dimension, String moduleIdFromInput) {
 
         ArrayList<Map<String, Object>> moduleIdsPayload = new ArrayList<>();
-        moduleIdsPayload.add(Map.of("moduleId", moduleId, "dimension", dimension, "selectedShutterDesign", ""));
+        moduleIdsPayload.add(Map.of("moduleId", moduleIdFromInput, "dimension", dimension, "selectedShutterDesign", ""));
         variables.put("cityCode", cityCode);
         variables.put("roomType", roomType);
-        variables.put("zoneId", zoneId);
+        variables.put("zoneId", currentZoneId);
         variables.put("categoryId", categoryId);
         variables.put("subCategoryId", subCategoryId);
         variables.put("moduleIds", moduleIdsPayload);

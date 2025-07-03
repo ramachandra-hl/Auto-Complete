@@ -16,12 +16,11 @@ public class SynapseService {
     SynapsePayloadHelper synapsePayloadHelper = new SynapsePayloadHelper();
 
     public Response getMaterialColor(String materialType, String materialId) {
-        log.info("Fetching material color for materialType: {}, cityCode: {}, materialId: {}", materialType, cityCode, materialId);
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getMaterialColorPayload(materialType, materialId));
         if (response.getStatusCode() != 200) {
             log.info("Received response for material color: Status code {}", response.getStatusCode());
         }
-        Assert.assertEquals(200, response.getStatusCode());
+        Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
 
@@ -32,7 +31,7 @@ public class SynapseService {
         // Make the POST request to fetch internal data
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getInternalsQueryPayload(moduleId, dimension, applicableSection, categoryId, subcategoryId));
         log.info("Received response for internals query: Status code {}", response.getStatusCode());
-        Assert.assertEquals(200, response.getStatusCode());
+        Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
 
@@ -51,7 +50,7 @@ public class SynapseService {
 
         Response response = invokeGetRequest(url);
         log.info("Received response for accessory details: Status code {}", response.getStatusCode());
-        Assert.assertEquals(200, response.getStatusCode());
+        Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
 
@@ -113,11 +112,11 @@ public class SynapseService {
         return dimension;
     }
 
-    public Response getZoneData(String roomType, String zoneId, String categoryId, String subCategoryId, String dimension, String moduleId) {
-        log.info("Fetching zone data for roomType: {}, zoneId: {}, categoryId: {}, subCategoryId: {}", roomType, zoneId, categoryId, subCategoryId);
-        Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getZoneDataPayload(roomType, zoneId, categoryId, subCategoryId, dimension, moduleId));
+    public Response getZoneData(String roomType, String currentZoneId, String categoryId, String subCategoryId, String dimension, String moduleIdFromInput) {
+        log.info("Fetching zone data for roomType: {}, currentZoneId: {}, categoryId: {}, subCategoryId: {}", roomType, currentZoneId, categoryId, subCategoryId);
+        Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getZoneDataPayload(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleIdFromInput));
         log.info("Received response for zone data: Status code {}", response.getStatusCode());
-        Assert.assertEquals(200, response.getStatusCode());
+        Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
 
@@ -125,7 +124,7 @@ public class SynapseService {
 
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getWardrobeMaterialPayload(moduleId, categoryId, subCategoryId));
         log.info("Received response for wardrobeMaterial data: Status code {}", response.getStatusCode());
-        Assert.assertEquals(200, response.getStatusCode());
+        Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
 
@@ -141,9 +140,8 @@ public class SynapseService {
 
     public Map<String, String> getCategoryDetails(String moduleId) {
         Response response = invokeGetRequest(synapseUrl + "/category/module/" + moduleId);
-        System.out.println("Response for category details: " + response.asPrettyString());
         Map<String, String> categoryDetails = new HashMap<>();
-        Assert.assertEquals(200, response.getStatusCode());
+        Assert.assertEquals(response.getStatusCode(), 200);
 
         String categoryId = response.jsonPath().getString("[0].categoryId");
         String categoryName = response.jsonPath().getString("[0].categoryName");
@@ -167,7 +165,7 @@ public class SynapseService {
 //            }
 
             // Room selection priority
-            List<String> roomPriority = Arrays.asList("BATHROOM","KITCHEN","BEDROOM","LIVINGROOM" );
+            List<String> roomPriority = Arrays.asList("BEDROOM","BATHROOM", "KITCHEN", "LIVINGROOM");
 
             for (String baseRoom : roomPriority) {
                 String elemental = baseRoom + "_ELEMENTAL";
@@ -206,7 +204,7 @@ public class SynapseService {
         Map<String, String> internalDetails = new HashMap<>();
         Response response = invokeGetRequest(synapseUrl + "/wardrobe/internal/" + internalModuleId);
 
-        Assert.assertEquals(200, response.getStatusCode());
+        Assert.assertEquals(response.getStatusCode(), 200);
         String width = response.jsonPath().getString("width.min");
         String depth = response.jsonPath().getString("depth.min");
         String height = response.jsonPath().getString("height.min");
@@ -225,7 +223,7 @@ public class SynapseService {
 
     public Response getZoneCatalog(String roomType, String elementalType) {
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getZoneCatalogPayload(roomType, elementalType));
-        Assert.assertEquals(200, response.getStatusCode(), response.asPrettyString());
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
         return response;
     }
 

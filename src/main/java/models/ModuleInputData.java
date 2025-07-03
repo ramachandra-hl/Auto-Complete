@@ -15,7 +15,6 @@ public class ModuleInputData {
     private final String height;
     private final String carcassCode;
     private final String carcassColour;
-    private final String shutterCategory;
     private final String internalWidth;
     private final String internalDepth;
     private final String internalHeight;
@@ -24,6 +23,7 @@ public class ModuleInputData {
     private final String accessoryCode;
     private final String skirtingType;
     private final String skirtingModuleId;
+    private final String shutterCategory;
     private final Map<String, Object> shutterDetailsList;
     private final String fillerId;
     private final String designerName;
@@ -34,8 +34,15 @@ public class ModuleInputData {
 
     // Utility method to safely retrieve values
     private static String getValue(Map<String, String> map, String key) {
-        return map.containsKey(key) && !map.get(key).isEmpty() ? map.get(key) : null;
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            if (entry.getKey().equalsIgnoreCase(key)) {
+                String value = entry.getValue();
+                return (value != null && !value.isEmpty()) ? value : null;
+            }
+        }
+        return null;
     }
+
 
     public ModuleInputData(Map<String, String> roomDetails) {
         this.roomType = getValue(roomDetails, "roomType");
@@ -65,18 +72,20 @@ public class ModuleInputData {
 
         this.shutterDetailsList =new HashMap<>();
 
-        shutterDetailsList.put("shutterFinishCode", getValue(roomDetails, "shutterFinishCode"));
-        shutterDetailsList.put("shutterCoreCode", getValue(roomDetails, "shutterCoreCode"));
-        shutterDetailsList.put("shutterColourCode", getValue(roomDetails, "shutterColourCode"));
-        shutterDetailsList.put("shutterSide", getValue(roomDetails, "shutterSide"));
         shutterDetailsList.put("shutterCategory", getValue(roomDetails, "shutterCategory"));
+        shutterDetailsList.put("shutterCoreCode", getValue(roomDetails, "shutterCoreCode"));
+        shutterDetailsList.put("shutterFinishCode", getValue(roomDetails, "shutterFinishCode"));
+        shutterDetailsList.put("shutterColourCode", getValue(roomDetails, "shutterColourCode"));
+
+        shutterDetailsList.put("shutterSide", getValue(roomDetails, "shutterSide"));
+
         shutterDetailsList.put("components", getValue(roomDetails, "components"));
         shutterDetailsList.put("shutterCode", getValue(roomDetails, "shutterCode" ));
         shutterDetailsList.put("frameCode", getValue(roomDetails, "frameCode" ));
         shutterDetailsList.put("frameFinishCode", getValue(roomDetails, "frameFinishCode" ));
         shutterDetailsList.put("frameColourCode", getValue(roomDetails, "frameColourCode" ));
-        shutterDetailsList.put("designName", getValue(roomDetails,"designName"));
-        shutterDetailsList.put("finishCategory",getValue(roomDetails,"finishCategory"));
+        shutterDetailsList.put("shutterDesignsName", getValue(roomDetails,"shutterDesignsName"));
+        shutterDetailsList.put("finishCategoryName",getValue(roomDetails,"finishCategoryName"));
         shutterDetailsList.put("panelIds", getValue(roomDetails, "panelIds"));
         shutterDetailsList.put("panelCoreCode", getValue(roomDetails, "panelCoreCode"));
         shutterDetailsList.put("panelFinishCode", getValue(roomDetails, "panelFinishCode"));
