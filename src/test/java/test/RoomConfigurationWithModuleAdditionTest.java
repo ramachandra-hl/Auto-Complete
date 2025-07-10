@@ -14,7 +14,6 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
 
     @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
     void processMultipleRoomTypes(Map<String, String> roomDetailsMap) {
-        System.out.println(projectID);
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         String roomTypeFromInput = moduleInputData.getRoomType();
         String roomType = (roomTypeFromInput != null)
@@ -37,7 +36,7 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
         zoneInfo.put("subCategoryId", subCategoryId);
         zoneInfo.put("categoryName", categoryInfo.get("categoryName"));
         zoneInfo.put("subCategoryName", categoryInfo.get("subCategoryName"));
-        zoneInfo.put("moduleName", moduleInputData.getModuleName());
+        zoneInfo.put("moduleName", moduleInputData.getModuleId()+"_"+moduleInputData.getModuleName());
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
 
         moduleService.applyCarcassForModule(projectID, floorID, currentRoomId, currentZoneId, roomType, categoryId, subCategoryId, moduleInputData.getModuleId(),

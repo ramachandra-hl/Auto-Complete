@@ -522,7 +522,7 @@ public class Utilities {
             writer.write(String.join(",", testResults));
             writer.newLine();
 
-            log.info("Test results added to report.");
+            log.info("Test results added to report for  {}", testResults[1]);
         } catch (IOException e) {
             e.printStackTrace();
         }
