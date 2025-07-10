@@ -20,7 +20,7 @@ public class DataProviderUtil {
 
     @DataProvider(name = "MiscModuleDataProvider")
     public Object[][] miscModuleInputData() throws IOException {
-        String csvPath = "CSVinputs/testData1.csv";
+        String csvPath = "CSVinputs/testData.csv";
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 
