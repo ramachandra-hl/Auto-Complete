@@ -137,36 +137,42 @@ public class SynapseService {
         return invokePostRequest(synapseUrl + "/unitEntry/checkWoodenSkirtingApplicable?orderProfileType=" + orderProfileType, payload);
     }
 
-
     public Map<String, String> getCategoryDetails(String moduleId) {
         Response response = invokeGetRequest(synapseUrl + "/category/module/" + moduleId);
         Map<String, String> categoryDetails = new HashMap<>();
         Assert.assertEquals(response.getStatusCode(), 200);
 
-        String categoryId = response.jsonPath().getString("[0].categoryId");
-        String categoryName = response.jsonPath().getString("[0].categoryName");
-        String subCategoryId = response.jsonPath().getString("[0].subCategoryId");
-        String subCategoryName = response.jsonPath().getString("[0].subCategoryName");
+        List<Map<String, Object>> categories = response.jsonPath().getList("");
+        Map<String, Object> selectedCategory = null;
+        for (Map<String, Object> cat : categories) {
+            String catName = String.valueOf(cat.get("categoryName"));
+            if (catName != null && catName.contains("-QP")) {
+                continue;
+            }
+            selectedCategory = cat;
+            break;
+        }
+        if (selectedCategory == null) {
+            throw new RuntimeException("No valid category found (all had -QP in categoryName)");
+        }
+        String categoryId = String.valueOf(selectedCategory.get("categoryId"));
+        String categoryName = String.valueOf(selectedCategory.get("categoryName"));
+        String subCategoryId = String.valueOf(selectedCategory.get("subCategoryId"));
+        String subCategoryName = String.valueOf(selectedCategory.get("subCategoryName"));
 
         categoryDetails.put("categoryId", categoryId);
         categoryDetails.put("categoryName", categoryName);
         categoryDetails.put("subCategoryId", subCategoryId);
         categoryDetails.put("subCategoryName", subCategoryName);
 
-        List<String> roomTypes = response.jsonPath().getList("[0].roomTypes");
+        List<String> roomTypes = (List<String>) selectedCategory.get("roomTypes");
         String selectedRoom = null;
 
-        if (roomTypes.size() == 2 && roomTypes.contains("KITCHEN") && roomTypes.contains("KITCHEN_ELEMENTAL")) {
+        if (roomTypes != null && roomTypes.size() == 2 && roomTypes.contains("KITCHEN") && roomTypes.contains("KITCHEN_ELEMENTAL")) {
             selectedRoom = "KITCHEN_ELEMENTAL";
-        } else {
+        } else if (roomTypes != null) {
             List<String> filteredRoomTypes = new ArrayList<>(roomTypes);
-//            if (filteredRoomTypes.contains("KITCHEN") && filteredRoomTypes.size() > 1) {
-//                filteredRoomTypes.remove("KITCHEN");
-//            }
-
-            // Room selection priority
-            List<String> roomPriority = Arrays.asList("BEDROOM","BATHROOM", "KITCHEN", "LIVINGROOM");
-
+            List<String> roomPriority = Arrays.asList("BEDROOM","KITCHEN","BATHROOM", "LIVINGROOM");
             for (String baseRoom : roomPriority) {
                 String elemental = baseRoom + "_ELEMENTAL";
                 if (filteredRoomTypes.contains(elemental)) {
@@ -178,13 +184,11 @@ public class SynapseService {
                 }
             }
         }
-
         if (selectedRoom != null) {
             categoryDetails.put("roomType", ROOM_TYPE_MAPPING.get(selectedRoom));
         }
         return categoryDetails;
     }
-
     // Room type mapping stored statically for better performance
     private static final Map<String, String> ROOM_TYPE_MAPPING = new HashMap<>();
 

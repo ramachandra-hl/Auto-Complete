@@ -522,7 +522,7 @@ public class Utilities {
             writer.write(String.join(",", testResults));
             writer.newLine();
 
-            log.info("Test results added to report.");
+            log.info("Test results added to report for  {}", testResults[1]);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -617,14 +617,31 @@ public class Utilities {
     public static void updateProperties(String filePath, Map<String, String> propertiesToUpdate) {
         List<String> lines = new ArrayList<>();
         Set<String> updatedKeys = new HashSet<>();
+        String defaultSeparator = "="; // fallback
+
         try {
             Path path = Paths.get(filePath);
             List<String> allLines = Files.readAllLines(path);
 
+            // Detect separator from existing lines
+            for (String line : allLines) {
+                String trimmed = line.trim();
+                if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
+                if (trimmed.contains(",")) {
+                    defaultSeparator = ",";
+                    break;
+                }
+                if (trimmed.contains("=")) {
+                    defaultSeparator = "=";
+                    break;
+                }
+            }
+
+            // Update logic
             for (String line : allLines) {
                 String trimmedLine = line.trim();
 
-                // Skip blank or comment lines
+                // Preserve comment or empty
                 if (trimmedLine.isEmpty() || trimmedLine.startsWith("#")) {
                     lines.add(line);
                     continue;
@@ -635,16 +652,18 @@ public class Utilities {
                     String key = entry.getKey();
                     String value = entry.getValue();
 
-                    if (trimmedLine.matches("^" + Pattern.quote(key) + "\\s*=.*")) {
-                        // Preserve inline comment if exists
+                    // Match key with = or ,
+                    if (trimmedLine.matches("^" + Pattern.quote(key) + "\\s*[=,].*")) {
+                        String sep = line.contains(",") ? "," : "=";
+
+                        // Preserve comment if exists
                         String comment = "";
                         int commentIndex = line.indexOf("#");
                         if (commentIndex != -1) {
                             comment = " " + line.substring(commentIndex).trim();
                         }
 
-                        String updatedLine = key + "=" + value + comment;
-                        lines.add(updatedLine);
+                        lines.add(key + sep + value + comment);
                         updatedKeys.add(key);
                         updated = true;
                         break;
@@ -656,18 +675,19 @@ public class Utilities {
                 }
             }
 
-            // Add missing properties
+            // Add missing keys
             for (Map.Entry<String, String> entry : propertiesToUpdate.entrySet()) {
-                if (!updatedKeys.contains(entry.getKey())) {
-                    lines.add(entry.getKey() + "=" + entry.getValue());
+                String key = entry.getKey();
+                if (!updatedKeys.contains(key)) {
+                    lines.add(key + defaultSeparator + entry.getValue());
                 }
             }
 
             Files.write(path, lines, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
-            log.info("Properties updated✅: {}", propertiesToUpdate);
+            log.info("✅ Properties updated: {}", propertiesToUpdate);
 
         } catch (IOException e) {
-            log.error("Failed to update properties: {}", e.getMessage());
+            log.error("❌ Failed to update properties: {}", e.getMessage());
         }
     }
 

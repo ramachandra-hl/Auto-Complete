@@ -1,0 +1,6 @@
+moduleId,zoneName,errorMessage
+13848,13848_BDW1S-DC,"Error in zone : 2_13848_BDW1S-DC for module [Base Module DishWasher 1 Shutter,13848] : Insufficient accessories. Minimum required: 1 got 0"
+13889,13889_GP-BDW1S-DC,"Error in zone : 1_13889_GP-BDW1S-DC for module [G Profile Base Module DishWasher 1 Shutter-DC,13889] : Insufficient accessories. Minimum required: 1 got 0"
+13810,13810_W1TLS-Upto 900W-DC,"Base price for HAFELE - FREE FOLD E3FO 580-650MM-4.3-9.2KG GRY hardware was not found"
+14090,14090_TPJB3DR2S-110H-300H-300H-DC,"Glass is required for Glass Removable Shelf 1 panel"
+14045,14045_BSB1PT4S-DC,"For BSB1PT4S-DC, Max allowed accessory count is 0"

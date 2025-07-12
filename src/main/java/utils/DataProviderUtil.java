@@ -20,7 +20,8 @@ public class DataProviderUtil {
 
     @DataProvider(name = "MiscModuleDataProvider")
     public Object[][] miscModuleInputData() throws IOException {
-        String csvPath = "CSVinputs/testData1.csv";
+        String csvPath = System.getProperty("inputFilePath", "CSVinputs/testData.csv");
+
         ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 
@@ -28,6 +29,7 @@ public class DataProviderUtil {
                 .map(map -> new Object[]{map})
                 .toArray(Object[][]::new);
     }
+
 
     @DataProvider(name = "LeadDataProvider")
     public static Object[][] getMiscModuleData() throws IOException {

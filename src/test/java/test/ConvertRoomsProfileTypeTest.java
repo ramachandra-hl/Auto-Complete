@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
-public class ConvertRoomsProfileType extends RoomModuleHandler {
-    private static final Logger logger = Logger.getLogger(ConvertRoomsProfileType.class.getName());
+public class ConvertRoomsProfileTypeTest extends RoomModuleHandler {
+    private static final Logger logger = Logger.getLogger(ConvertRoomsProfileTypeTest.class.getName());
 
     @Test
     public void convertRegularToGolaOrGp() {

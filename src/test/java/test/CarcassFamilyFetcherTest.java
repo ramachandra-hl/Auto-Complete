@@ -11,8 +11,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class CarcassFamilyFetcherTest extends RoomModuleHandler {
-
-    String dataFilePath = System.getProperty("dataFile");
     List<Map<String, List<String>>> carcassDataList = new ArrayList<>();
 
     @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
