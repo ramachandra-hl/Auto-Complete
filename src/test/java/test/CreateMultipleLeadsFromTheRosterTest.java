@@ -17,6 +17,7 @@ import java.util.Map;
 
 import static utils.PropertiesReader.*;
 import static utils.Utilities.*;
+import static utils.Utilities.updateProperties;
 
 public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     private static final Logger logger = LogManager.getLogger(CreateMultipleLeadsFromTheRosterTest.class);
@@ -261,6 +262,9 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         logger.info("✅ Finished creating {} lead(s). Final attempted index: {}", leadCount, currentIndex - 1);
         updateUserProperty.put("lastProcessedLeadIndex", String.valueOf(--currentIndex));
         updateUserProperty.put("leadScriptRunDate", formatCurrentDate("dd-MM-yyyy"));
+        if(isUserConfigPassed.equalsIgnoreCase("True") && !userConfigPath.isEmpty()){
+            updateProperties(userConfigPath, updateUserProperty);
+        }
         updateProperties("Configurations/userConfigurations.properties", updateUserProperty);
 
         String finalFileName = leadCount + "_" + customerType + "-Leads_LastAt_" + currentIndex + formatCurrentDate(" ⏰ hh.mm.a") + ".csv";

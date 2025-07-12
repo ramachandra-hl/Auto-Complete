@@ -11,8 +11,6 @@ import java.util.*;
 
 public class ApplyingCarcassBasedOnFamilyTest extends RoomModuleHandler {
 
-    String filePath = System.getProperty("dataFile");
-
     @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
     void applyCarcassMaterialToModules(Map<String, String> roomDetailsMap)  {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);

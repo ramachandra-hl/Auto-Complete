@@ -18,7 +18,6 @@ import static utils.PropertiesReader.environment;
 import static utils.Utilities.formatCurrentDate;
 
 public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
-    //    String filePath = System.getProperty("dataFile");
     String filePath = "";
     String[] headers = {"S.no", "ModuleName", "ModuleId", "ShutterCoreCode", "shutterCoreName", "ShutterFinishCategory", "shutterDesignType", "ShutterFinishCode", "shutterFinishName", "ColorId", "ColorName", "Status"};
 
