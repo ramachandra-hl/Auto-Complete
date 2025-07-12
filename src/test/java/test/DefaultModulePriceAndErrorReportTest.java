@@ -20,7 +20,6 @@ import static utils.PropertiesReader.environment;
 import static utils.Utilities.formatCurrentDate;
 
 public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
-    //    String filePath = System.getProperty("dataFile");
     String reportFilePath = "";
     int noOfModule = 1;
 
@@ -102,11 +101,12 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
         Response getItemsSummary = scBackendService.getItems(projectID, token);
         String jsonResponse = getItemsSummary.getBody().asString();
         ObjectMapper mapper = new ObjectMapper();
-        Map<String, Object> data = mapper.readValue(jsonResponse, new TypeReference<>() {});
+        Map<String, Object> data = mapper.readValue(jsonResponse, new TypeReference<>() {
+        });
         List<Map<String, Object>> rooms = (List<Map<String, Object>>) ((Map<String, Object>) data.get("projectSummary")).get("rooms");
         if (rooms == null) return;
 
-        String[] reportHeaders = {"moduleId","moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor", "ShutterCoreName", "ShutterFinishName", "ShutterFinishCategory", "ShutterColor", "ShutterDesignType", "ShutterSubDesignName"};
+        String[] reportHeaders = {"moduleId", "moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor", "ShutterCoreName", "ShutterFinishName", "ShutterFinishCategory", "ShutterColor", "ShutterDesignType", "ShutterSubDesignName"};
         String rootFolder = "reports/PriceReports/";
         setupCSVReport(rootFolder, reportHeaders);
 
@@ -136,7 +136,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                         String cabinetColor = module.get("cabinetColor") != null ? module.get("cabinetColor").toString() : "";
                         List<Map<String, Object>> shutters = (List<Map<String, Object>>) module.get("shutters");
                         if (shutters == null || shutters.isEmpty()) {
-                            String[] row = {moduleId,zoneName, moduleDesc, price, dimension, cabinet, cabinetColor, "", "", "", "", "", ""};
+                            String[] row = {moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor, "", "", "", "", "", ""};
                             utilities.appendTestResults(row, reportFilePath);
                         } else {
                             Map<String, Object> shutter = shutters.getFirst();
@@ -146,7 +146,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                             String color = shutter.get("color") != null ? shutter.get("color").toString() : "";
                             String shutterDesignType = shutter.get("shutterDesignType") != null ? shutter.get("shutterDesignType").toString() : "";
                             String shutterSubDesignName = shutter.get("shutterSubDesignName") != null ? shutter.get("shutterSubDesignName").toString() : "";
-                            String[] row = {moduleId,zoneName, moduleDesc, price, dimension, cabinet, cabinetColor, coreName, finishName, finishCategory, color, shutterDesignType, shutterSubDesignName};
+                            String[] row = {moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor, coreName, finishName, finishCategory, color, shutterDesignType, shutterSubDesignName};
                             utilities.appendTestResults(row, reportFilePath);
                         }
                     }
@@ -184,7 +184,8 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                     String zoneName = (String) errorItem.get("zoneName");
                     String errorMessage = (String) errorItem.get("errorMessage");
                     if (zoneName != null && zoneName.contains("_")) {
-                        zoneName = zoneName.substring(zoneName.indexOf('_') + 1);
+                        String[] parts = zoneName.split("_", 3);  // limit to 3 parts
+                        zoneName = parts[2];
                     }
                     if (errorMessage != null) {
                         errorMessage = "\"" + errorMessage.replace("\"", "\"\"") + "\"";
@@ -196,7 +197,6 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
         }
         System.out.println("Pricing error report generated: " + reportFilePath);
     }
-
 
 
     public static List<Map<String, String>> extractErrorDetails(String jsonResponse, String targetRoomId, String targetZoneId, String targetModuleId) throws Exception {
@@ -258,7 +258,6 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
 
         utilities.createCSVReport(headers, reportFilePath);
     }
-
 
 
 }

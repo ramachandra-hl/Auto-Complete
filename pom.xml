@@ -13,6 +13,8 @@
         <maven.compiler.target>21</maven.compiler.target>  <!-- Java 21 -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <filename>src/test/resources/default-testng.xml</filename>
+        <userConfigPath>Configurations/userConfigurations.properties</userConfigPath>
+        <inputFilePath>CSVinputs/testData.csv</inputFilePath>
     </properties>
 
     <dependencies>
@@ -123,7 +125,6 @@
         </dependency>
 
 
-
         <!-- Optional: ExtentReports adapter for TestNG -->
         <dependency>
             <groupId>com.aventstack</groupId>
@@ -143,8 +144,12 @@
         <repository>
             <id>sonatype-snapshots</id>
             <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-            <releases><enabled>false</enabled></releases>
-            <snapshots><enabled>true</enabled></snapshots>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
         </repository>
     </repositories>
 
@@ -165,13 +170,17 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
                 <configuration>
+                    <argLine>-Dfile.encoding=UTF-8</argLine>
                     <systemPropertyVariables>
                         <filename>${filename}</filename>
+                        <userConfigPath>${userConfigPath}</userConfigPath>
+                        <inputFilePath>${inputFilePath}</inputFilePath>
                     </systemPropertyVariables>
                     <suiteXmlFiles>
                         <suiteXmlFile>${filename}</suiteXmlFile>
                     </suiteXmlFiles>
                 </configuration>
+
             </plugin>
         </plugins>
     </build>

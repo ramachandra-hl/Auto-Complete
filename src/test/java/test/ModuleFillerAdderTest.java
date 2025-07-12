@@ -10,9 +10,6 @@ import java.util.Map;
 
 
 public class ModuleFillerAdderTest extends RoomModuleHandler {
-
-    String dataFilePath = System.getProperty("dataFile");
-
     @Test(dataProvider = "MiscModuleDataProvider",dataProviderClass = DataProviderUtil.class)
     void fillerAddition(Map<String, String> roomDetails)  {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetails);

@@ -9,9 +9,6 @@ import java.util.*;
 
 
 public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
-
-    String filePath = System.getProperty("dataFile");
-
     @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
     void processMultipleRoomTypes(Map<String, String> roomDetailsMap) {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
