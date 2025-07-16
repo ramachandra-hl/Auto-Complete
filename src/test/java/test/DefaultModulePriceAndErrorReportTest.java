@@ -10,10 +10,7 @@ import org.testng.annotations.Test;
 import utils.DataProviderUtil;
 
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static utils.PropertiesReader.environment;
@@ -95,6 +92,14 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
 
     }
 
+    @Test(priority = 0)
+    public void computeLatestAndUpdateToLatestProjectPriceTest() throws InterruptedException {
+        Thread.sleep(4000);
+        Response computeResponse = scBackendService.computeLatestProjectPrice(projectID, token);
+        System.out.println("computeLatestProjectPrice response: " + computeResponse.asPrettyString());
+        Response updateResponse = scBackendService.updateToLatestProjectPrice(projectID, token);
+        System.out.println("updateToLatestProjectPrice response: " + updateResponse.asPrettyString());
+    }
 
     @Test(priority = 1)
     public void extractAllModulePriceFromProject() throws Exception {
@@ -106,10 +111,47 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
         List<Map<String, Object>> rooms = (List<Map<String, Object>>) ((Map<String, Object>) data.get("projectSummary")).get("rooms");
         if (rooms == null) return;
 
-        String[] reportHeaders = {"moduleId", "moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor", "ShutterCoreName", "ShutterFinishName", "ShutterFinishCategory", "ShutterColor", "ShutterDesignType", "ShutterSubDesignName"};
-        String rootFolder = "reports/PriceReports/";
-        setupCSVReport(rootFolder, reportHeaders);
 
+        // Step 1: Scan for max accessory count
+        int maxAccessoryCount = 0;
+        for (Map<String, Object> room : rooms) {
+            Map<String, Object> fittedFurniture = (Map<String, Object>) room.get("fittedFurniture");
+            if (fittedFurniture == null) continue;
+            List<Map<String, Object>> dataList = (List<Map<String, Object>>) fittedFurniture.get("data");
+            if (dataList == null) continue;
+            for (Map<String, Object> subCategory : dataList) {
+                List<Map<String, Object>> subCategories = (List<Map<String, Object>>) subCategory.get("subCategories");
+                if (subCategories == null) continue;
+                for (Map<String, Object> subCat : subCategories) {
+                    List<Map<String, Object>> zones = (List<Map<String, Object>>) subCat.get("zones");
+                    if (zones == null) continue;
+                    for (Map<String, Object> zone : zones) {
+                        List<Map<String, Object>> modules = (List<Map<String, Object>>) zone.get("modules");
+                        if (modules == null || modules.isEmpty()) continue;
+                        Map<String, Object> module = modules.getFirst();
+                        List<Map<String, Object>> accessories = (List<Map<String, Object>>) module.get("accessories");
+                        if (accessories != null && accessories.size() > maxAccessoryCount) {
+                            maxAccessoryCount = accessories.size();
+                        }
+                    }
+                }
+            }
+        }
+
+        // Step 2: Build header
+        List<String> reportHeaders = new ArrayList<>(Arrays.asList(
+                "Id", "moduleId", "moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor",
+                "ShutterCoreName", "ShutterFinishName", "ShutterFinishCategory", "ShutterColor", "ShutterDesignType", "ShutterSubDesignName"
+        ));
+        for (int i = 1; i <= maxAccessoryCount; i++) {
+            reportHeaders.add("Accessory" + i);
+            reportHeaders.add("Price" + i);
+        }
+
+        String rootFolder = "reports/PriceReports/";
+        setupCSVReport(rootFolder, reportHeaders.toArray(new String[0]));
+
+        // Step 3: Collect and write rows
         for (Map<String, Object> room : rooms) {
             Map<String, Object> fittedFurniture = (Map<String, Object>) room.get("fittedFurniture");
             if (fittedFurniture == null) continue;
@@ -123,36 +165,67 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                     if (zones == null) continue;
                     for (Map<String, Object> zone : zones) {
                         String zoneNameWithSequence = (String) zone.get("name");
-                        String[] parts = zoneNameWithSequence.split("_", 3);  // limit to 3 parts
-                        String moduleId = parts[1];
-                        String zoneName = parts[2];
+                        String[] parts = zoneNameWithSequence.split("_");
+                        String zoneNumber = parts.length > 0 ? parts[0] : "";
+                        String Id = parts.length > 1 ? parts[1] : "";
+                        String zoneName = parts.length > 2 ? parts[2] : "";
+                        String moduleId = parts.length > 3 ? parts[3] : "";
+
                         List<Map<String, Object>> modules = (List<Map<String, Object>>) zone.get("modules");
                         if (modules == null || modules.isEmpty()) continue;
-                        Map<String, Object> module = modules.getFirst(); // Only first module
+
+                        Map<String, Object> module = modules.getFirst();
                         String moduleDesc = (String) module.get("name");
                         String price = module.get("price") != null ? module.get("price").toString() : "";
                         String dimension = module.get("dimension") != null ? module.get("dimension").toString() : "";
                         String cabinet = module.get("cabinet") != null ? module.get("cabinet").toString() : "";
                         String cabinetColor = module.get("cabinetColor") != null ? module.get("cabinetColor").toString() : "";
+
                         List<Map<String, Object>> shutters = (List<Map<String, Object>>) module.get("shutters");
-                        if (shutters == null || shutters.isEmpty()) {
-                            String[] row = {moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor, "", "", "", "", "", ""};
-                            utilities.appendTestResults(row, reportFilePath);
-                        } else {
+                        List<Map<String, Object>> accessories = (List<Map<String, Object>>) module.get("accessories");
+
+                        String coreName = "", finishName = "", finishCategory = "", color = "", shutterDesignType = "", shutterSubDesignName = "";
+                        if (shutters != null && !shutters.isEmpty()) {
                             Map<String, Object> shutter = shutters.getFirst();
-                            String coreName = shutter.get("coreName") != null ? shutter.get("coreName").toString() : "";
-                            String finishName = shutter.get("finishName") != null ? shutter.get("finishName").toString() : "";
-                            String finishCategory = shutter.get("finishCategory") != null ? shutter.get("finishCategory").toString() : "";
-                            String color = shutter.get("color") != null ? shutter.get("color").toString() : "";
-                            String shutterDesignType = shutter.get("shutterDesignType") != null ? shutter.get("shutterDesignType").toString() : "";
-                            String shutterSubDesignName = shutter.get("shutterSubDesignName") != null ? shutter.get("shutterSubDesignName").toString() : "";
-                            String[] row = {moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor, coreName, finishName, finishCategory, color, shutterDesignType, shutterSubDesignName};
-                            utilities.appendTestResults(row, reportFilePath);
+                            coreName = shutter.get("coreName") != null ? shutter.get("coreName").toString() : "";
+                            finishName = shutter.get("finishName") != null ? shutter.get("finishName").toString() : "";
+                            finishCategory = shutter.get("finishCategory") != null ? shutter.get("finishCategory").toString() : "";
+                            color = shutter.get("color") != null ? shutter.get("color").toString() : "";
+                            shutterDesignType = shutter.get("shutterDesignType") != null ? shutter.get("shutterDesignType").toString() : "";
+                            shutterSubDesignName = shutter.get("shutterSubDesignName") != null ? shutter.get("shutterSubDesignName").toString() : "";
                         }
+
+                        List<String> row = new ArrayList<>(Arrays.asList(
+                                Id, moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor,
+                                coreName, finishName, finishCategory, color, shutterDesignType, shutterSubDesignName
+                        ));
+
+                        // Add accessory name & price pairs
+                        if (accessories != null) {
+                            for (Map<String, Object> accessory : accessories) {
+                                row.add(accessory.get("name") != null ? accessory.get("name").toString() : "");
+                                row.add(accessory.get("price") != null ? accessory.get("price").toString() : "");
+                            }
+                            // Pad remaining slots if any
+                            int extra = maxAccessoryCount - accessories.size();
+                            for (int i = 0; i < extra; i++) {
+                                row.add(""); // Accessory name
+                                row.add(""); // Accessory price
+                            }
+                        } else {
+                            // No accessories: pad full length
+                            for (int i = 0; i < maxAccessoryCount; i++) {
+                                row.add("");
+                                row.add("");
+                            }
+                        }
+
+                        utilities.appendTestResults(row.toArray(new String[0]), reportFilePath);
                     }
                 }
             }
         }
+
         System.out.println("Zone module details report generated: " + reportFilePath);
     }
 

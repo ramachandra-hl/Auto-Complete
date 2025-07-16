@@ -154,6 +154,7 @@ public class ApiService {
         return request.post(url);
     }
     public static Response invokePostRequest(String url, String payload) {
+        System.out.println(payload);
         return given()
                 .contentType("application/json")
                 .body(payload)

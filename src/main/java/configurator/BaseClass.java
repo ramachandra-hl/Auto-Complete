@@ -48,7 +48,7 @@ public class BaseClass extends ApiService {
 
     private static void loadUserConfigurationsTakenFromCLI() {
         try {
-             userConfigPath = System.getProperty("userConfigPath");
+            userConfigPath = System.getProperty("userConfigPath");
             isUserConfigPassed = System.getProperty("useCustomConfig");
             if ("true".equalsIgnoreCase(isUserConfigPassed) && userConfigPath != null && !userConfigPath.trim().isEmpty()) {
                 log.info("Loading user config from CSV: {}", userConfigPath);

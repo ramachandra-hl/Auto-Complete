@@ -90,6 +90,9 @@ public class ModuleInputData {
         shutterDetailsList.put("panelCoreCode", getValue(roomDetails, "panelCoreCode"));
         shutterDetailsList.put("panelFinishCode", getValue(roomDetails, "panelFinishCode"));
         shutterDetailsList.put("panelColourCode", getValue(roomDetails, "panelColourCode"));
+        shutterDetailsList.put("infillMaterialId", getValue(roomDetails, "infillMaterialId"));
+        shutterDetailsList.put("infillMaterialColourId", getValue(roomDetails, "infillMaterialColourId"));
+
     }
 
 

@@ -4,6 +4,8 @@ import io.restassured.response.Response;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
+import payloadHelper.ModuleServicePayloadHelper;
+
 import java.util.Map;
 
 import static configurator.ApiService.*;
@@ -65,6 +67,33 @@ public class ScBackendService {
         Response response = invokeGetRequest(url, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
         logger.info("Fetched getDetailPriceData Response for project:{} Successfully." , projectId);
+        return response;
+    }
+
+    public Response updateShutterType(String projectID, String floorID, String currentRoomId, String currentZoneId, String moduleObjectId, String shutterDesignsName, String finishCategory, String shutterSubTypeId, Map<String, String> token) {
+        String url = baseURl + "/api/v1.0/project/" + projectID + "/floor/" + floorID + "/room/" + currentRoomId + "/zone/" + currentZoneId + "/updateShutterType";
+
+        String payload =  new ModuleServicePayloadHelper().updateShutterTypePayload(moduleObjectId, finishCategory, shutterDesignsName, shutterSubTypeId);
+        System.out.println(payload);
+        Response response = invokePutRequest(url, payload, token);
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        logger.info("Shutter type updated successfully for module object ID: {}", moduleObjectId);
+        return response;
+    }
+
+    public Response computeLatestProjectPrice(String projectId, Map<String, String> token) {
+        String url = baseURl+"/price/computeLatest/project/" + projectId;
+        Response response = invokePostRequest(url, token);
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        logger.info("computeLatestProjectPrice called successfully");
+        return response;
+    }
+
+    public Response updateToLatestProjectPrice(String projectId, Map<String, String> token) {
+        String url = baseURl+"/price/updateToLatest/project/" + projectId;
+        Response response = invokePostRequest(url, token);
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        logger.info("updateToLatestProjectPrice called successfully");
         return response;
     }
 }

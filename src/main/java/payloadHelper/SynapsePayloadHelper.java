@@ -128,18 +128,36 @@ public class SynapsePayloadHelper {
         variables.put("moduleId", moduleId);
         variables.put("categoryId", categoryId);
         variables.put("subCategoryId", subCategoryId);
+        variables.put("xpDoowupInHL", true);
+        variables.put("priceVersion", priceVersion);
+        /*
+
+        "cityId": 10001,
+        "elementalType": "",
+        "finishId": "",
+        "isElemental": false,
+        "orderBookingDate": null,
+        "orderProfileType": "DC",
+        "paymentStage": 0,
+        "projectCreationDate": 1752307805410,
+
+         */
+
         variables.put("cityCode", cityCode);
         variables.put("finishId", "");
-        variables.put("xpDoowupInHL", true);
         variables.put("orderProfileType", orderProfileType);
-        variables.put("priceVersion", priceVersion);
+
         variables.put("paymentStage", "0");
-        variables.put("projectCreationDate", "1733715255413");
+        variables.put("projectCreationDate", projectCreationDate);
         variables.put("isElemental", false);
         variables.put("elementalType", "");
         variables.put("orderBookingDate", null);
         updateData.put("variables", variables);
-        filePath = "payloads/graphql/wardrobeMaterials.json";
+        if (orderProfileType.equalsIgnoreCase("DC")) {
+            filePath = "payloads/graphql/wardrobeMaterials.json";
+        } else{
+            filePath = "payloads/graphql/hl/wardrobeMaterials.json";
+        }
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
     public String getWardrobeShutterDesignsPayload(String moduleId, String dimension) {

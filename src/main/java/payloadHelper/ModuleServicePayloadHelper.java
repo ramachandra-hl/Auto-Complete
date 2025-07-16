@@ -113,18 +113,18 @@ public class ModuleServicePayloadHelper {
             Map<String, Object> shutterMaterial = new HashMap<>(dataMap);
             shutterMaterial.put("shutterObjectId", componentId);
             shutterMaterial.put("designCode", subDesignDetails.getOrDefault("designCode", null));
-            shutterMaterial.put("subDesignId", dataMap.getOrDefault("shutterCoreCode", null));
-            shutterMaterial.put("subDesignName", "Plain Design");
+            shutterMaterial.put("subDesignId", subDesignDetails.getOrDefault("subDesigns", null));
             shutterMaterial.put("ignoreSubDesignErrorCheck", false);
 
             if ("DC".equalsIgnoreCase(orderProfileType)) {
                 shutterMaterial.put("designName", subDesignDetails.getOrDefault("designName", null));
                 shutterMaterial.put("designType", dataMap.getOrDefault("designType", null));
                 shutterMaterial.put("finishCategory", dataMap.getOrDefault("finishCategory", null));
-                shutterMaterial.put("finishCode", dataMap.getOrDefault("shutterFinishCode", null));
+                shutterMaterial.put("finishCode", dataMap.getOrDefault("finishCode", null));
                 shutterMaterial.put("finishGroup", dataMap.getOrDefault("finishGroup", null));
-                shutterMaterial.put("finishName", dataMap.getOrDefault("shutterFinishName", null));
+                shutterMaterial.put("finishName", dataMap.getOrDefault("finishName", null));
                 shutterMaterial.put("finishType", dataMap.getOrDefault("finishType", null));
+                shutterMaterial.put("subDesignName", subDesignDetails.getOrDefault("designName", null));
             }
 
             materialsData.add(shutterMaterial);
@@ -430,12 +430,12 @@ public class ModuleServicePayloadHelper {
     /**
      * Builds the updateShutterType payload as per updateShutterType.json structure.
      */
-    public String updateShutterTypePayload(String moduleObjectId, String designType, String finishCategory, String shutterSubTypeId) {
+    public String updateShutterTypePayload(String moduleObjectId, String finishCategory, String shutterDesignsName, String shutterSubTypeId) {
         Map<String, Object> item = new HashMap<>();
         item.put("moduleObjectId", moduleObjectId);
         item.put("finishCategory", finishCategory);
         item.put("shutterSubTypeId", shutterSubTypeId);
-        item.put("designType", designType);
+        item.put("designType", shutterDesignsName);
         return updateJsons.updatePayloadFromMap("payloads/material/updateShutterType.json", item);
     }
 

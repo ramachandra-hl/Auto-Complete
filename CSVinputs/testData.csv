@@ -1,14 +1,11 @@
-moduleId,moduleName,Error
-14120,B1OP3DR-DC,M04,Sinchana C
-14121,B1OP3DR-PO-DC,M07,Sinchana C
-14122,B2TOP2BTDR-DC,M10,Sinchana C
-14123,B2S1DR1OP-DC,M13,Sinchana C
-13807,SSBFD-DC,Base price for HETTICH - ONSYS HINGE-25MM-0 CRANK WITH MOUNTING PLATE-FLAP DOWN hardware was not found
-13810,W1TLS-Upto 900W-DC,Insufficient accessories. Minimum required: 1 got 0
-13901,BSK1DR1IWB-DC,Channel not found - Hettich / Regular / TELE RUNNER 500 MM
-14084,B1OTTDR-DC,skirting issue . there is no option to gererate
-14090,TPJB3DR2S-110H-300H-300H-DC,Glass is required for Glass Removable Shelf 1 panel
-13848,BDW1S-DC,Insufficient accessories. Minimum required: 1 got 0
-13889,GP-BDW1S-DC,Insufficient accessories. Minimum required: 1 got 0
-13934,GP-TPG2DR1GDR2S3FS- QD-DC,"Glass not found (or) it is not linked to the variant/subcategory/city (or) it is not enabled, Check 3rd Glass Facia"
-14045,BSB1PT4S-DC,"For BSB1PT4S-DC, Max allowed accessory count is 0"
+moduleId,moduleName,width,depth,height,finishCategoryName,shutterDesignsName,shutterCoreCode,shutterFinishCode,shutterColourCode,infillMaterialId,infillMaterialColourId
+13053,B1S-S,600,600,750,Signature,Signature Inline,0,10081-10314,13681,Mirror,10234
+13053,B1S-S,600,600,750,Premium,Alu Design-CNR1,0,10074-10293,13404,,
+13053,B1S-S,600,600,750,Abetti,Plain,10379,10066-10243,13369,,
+13053,B1S-S,600,600,750,Nova,Plain,10379,10066-10239,12716,,
+13053,B1S-S,600,600,750,Signature,Classical Profile,10379,10072-10275,13174,,
+13053,B1S-S,600,600,750,Signature,Signature Inline,0,10081-10314,13681,Mirror,10234
+13053,B1S-S,600,600,750,Premium,Alu Design-CNR1,0,10074-10293,13404,,
+13053,B1S-S,600,600,750,Abetti,Plain,10379,10066-10243,13369,,
+13053,B1S-S,600,600,750,Nova,Plain,10379,10066-10239,12716,,
+13053,B1S-S,600,600,750,Signature,Classical Profile,10379,10072-10275,13174,,

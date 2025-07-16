@@ -77,6 +77,15 @@ public class PropertiesReader extends BaseClass {
     }
 
     private static Map<String, String> getSubMap(Map<String, Object> parentMap, String key) {
-        return parentMap != null && parentMap.get(key) instanceof Map ? (Map<String, String>) parentMap.get(key) : null;
+        if (parentMap == null || key == null) return null;
+        for (String mapKey : parentMap.keySet()) {
+            if (mapKey.equalsIgnoreCase(key)) {
+                Object value = parentMap.get(mapKey);
+                if (value instanceof Map) {
+                    return (Map<String, String>) value;
+                }
+            }
+        }
+        return null;
     }
 }

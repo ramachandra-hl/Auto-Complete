@@ -212,4 +212,11 @@ public class RoomService {
         scBackendService.convertRoomSetting(profileType, projectId, floorId, roomId, token);
     }
 
+    public Response resetFloorPlan(String projectId, Map<String, String> token) {
+        String url = baseURl+"/api/v1.0/project/" + projectId + "/resetFloorPlan";
+        Response response = invokeDeleteRequest(url, token);
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        log.info("Floor plan reset successfully for projectId: {}", projectId);
+        return response;
+    }
 }
