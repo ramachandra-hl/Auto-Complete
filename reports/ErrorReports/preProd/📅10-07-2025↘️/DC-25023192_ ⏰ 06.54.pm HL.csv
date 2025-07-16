@@ -1,0 +1,12 @@
+moduleId,zoneName,errorMessage
+13053,B1S-DC,"Selected core is invalid for Plain Shutter"
+13055,B2S-DC,"Selected core is invalid for Plain Shutter Left"
+13057,B2DR-DC,"Selected core is invalid for 1st Drawer Facia"
+13063,B1SPO-DC,"Selected core is invalid for Pullout Plain Shutter"
+13066,W1S-DC,"Selected core is invalid for Plain Shutter"
+13069,BLC2S-DC,"Selected core is invalid for Plain Shutter Left"
+13070,W2S-DC,"Selected core is invalid for Plain Shutter Left"
+13074,W1TL-DC,"Selected core is invalid for Lift Up Plain Shutter"
+13098,WLC2S-DC,"Selected core is invalid for Plain Shutter Left"
+13099,WAQ1S-DC,"Selected core is invalid for Plain Shutter"
+13101,OW-DC,"Shutter core material is invalid for Back Panel panel"

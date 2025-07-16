@@ -78,8 +78,8 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
 
     private void runLeadCreationBulk(int leadCount, String customerType,
-                                         String dpId, String dpEmail, String dpName,
-                                         int workingIndex) {
+                                     String dpId, String dpEmail, String dpName,
+                                     int workingIndex) {
 
 
         int successfulLeads = 0;
@@ -137,10 +137,8 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
                 throw new SkipException("Skipping test due to lead creation failure.");
             }
             currentIndex = workingIndex;
-         }
+        }
     }
-
-
 
 
     private void runLeadCreationAsInputData(String customerType,
@@ -262,7 +260,8 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         logger.info("✅ Finished creating {} lead(s). Final attempted index: {}", leadCount, currentIndex - 1);
         updateUserProperty.put("lastProcessedLeadIndex", String.valueOf(--currentIndex));
         updateUserProperty.put("leadScriptRunDate", formatCurrentDate("dd-MM-yyyy"));
-        if(isUserConfigPassed.equalsIgnoreCase("True") && !userConfigPath.isEmpty()){
+        if (userConfigPath != null && !userConfigPath.isEmpty()
+                && "True".equalsIgnoreCase(isUserConfigPassed)) {
             updateProperties(userConfigPath, updateUserProperty);
         }
         updateProperties("Configurations/userConfigurations.properties", updateUserProperty);

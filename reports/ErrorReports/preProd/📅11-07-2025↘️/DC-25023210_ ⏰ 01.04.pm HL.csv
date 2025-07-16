@@ -1,0 +1,10 @@
+moduleId,zoneName,errorMessage
+13926,GP-T2DR1S1FS-Right-DC,"Error in zone : 3_13926_GP-T2DR1S1FS-Right-DC for module [G Profile Tall Module 2 Bottom Drawers with 1 Shutter Right,13926] : Insufficient accessories. Minimum required: 3 got 0"
+13933,GP-TPG2DR1GDR2S1FS-DC,"Error in zone : 8_13933_GP-TPG2DR1GDR2S1FS-DC for module [G Profile Tall Module Pantry Garage 2 Drawer and 1 glass facia drawer with 1Fixed shelf 2 Shutter,13933] : Insufficient accessories. Minimum required: 2 got 0"
+13895,GP-B2S1FS1SKTDR-150mm Ht -QD-DC,"Profile not found - G Profile/BLACK/GOLA PROFILE L TYPE"
+13900,BSK2DR-DC,"Channel not found - Hettich / Regular / TELE RUNNER 500 MM"
+13921,TOPE-DC,"Error in zone : 5_13921_TOPE-DC for module [Tall Module with Open End,13921] : Insufficient accessories. Minimum required: 3 got 2"
+13910,GP-T2DR1S1FS-Left-DC,"Error in zone : 7_13910_GP-T2DR1S1FS-Left-DC for module [G Profile Tall Module 2 Bottom Drawers with 1 Shutter Left,13910] : Insufficient accessories. Minimum required: 3 got 0"
+13937,THOP1FS1S-DC,"Error in zone : 3_13937_THOP1FS1S-DC for module [Other Module Tall Half Open and 1FS with Shutter Module-DC,13937] : Insufficient accessories. Minimum required: 3 got 2"
+13939,THOP1FS2S-DC,"Error in zone : 4_13939_THOP1FS2S-DC for module [Tall Half Open with 2 Shutter Module,13939] : Insufficient accessories. Minimum required: 3 got 2"
+13940,THOP1FS2S-PO-DC,"Error in zone : 5_13940_THOP1FS2S-PO-DC for module [Tall Half Open with 2 Shutter Module-Push to open,13940] : Insufficient accessories. Minimum required: 3 got 2"

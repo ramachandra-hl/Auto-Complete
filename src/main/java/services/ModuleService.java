@@ -7,7 +7,6 @@ import org.json.simple.JSONObject;
 import org.testng.Assert;
 import payloadHelper.ModuleServicePayloadHelper;
 import utils.UpdateJsons;
-import utils.Utilities;
 
 import java.util.*;
 
@@ -18,6 +17,10 @@ import static utils.Utilities.*;
 
 public class ModuleService {
     private static final Logger logger = LogManager.getLogger(ModuleService.class);
+    private static final String MATERIAL_TYPE_SHUTTER = "shutter";
+    private static final String MATERIAL_TYPE_GLASS = "glass";
+    private static final String MATERIAL_TYPE_MIRROR = "mirror";
+
 
     UpdateJsons updateJsons = new UpdateJsons();
     ModuleServicePayloadHelper moduleServicePayloadHelper = new ModuleServicePayloadHelper();
@@ -131,7 +134,7 @@ public class ModuleService {
 
         if ("DC".equalsIgnoreCase(orderProfileType)) {
             if ("Kitchen".equalsIgnoreCase(roomType)) {
-                applyShutterForKitchenInDC(projectID, floorID, currentRoomId, currentZoneId, categoryId, subCategoryId, moduleIdFromInput, miqModuleObjectId, shutterDetailsListFromInput, miqModulesShutterWithAccessory, roomType, dimension, token);
+                applyShutterForKitchenInDC(projectID, floorID, currentRoomId, currentZoneId, categoryId, subCategoryId, moduleIdFromInput, miqModuleObjectId, miqModulesShutterWithAccessory, miqModulesGroupsPanels, shutterDetailsListFromInput, roomType, dimension, token);
             } else {
                 applyShutterMaterialsForDC(projectID, floorID, currentRoomId, currentZoneId, categoryId, subCategoryId, moduleIdFromInput, miqModuleObjectId, miqModulesShutterWithAccessory, miqModulesGroupsPanels, shutterDetailsListFromInput, roomType, dimension, token);
             }
@@ -160,63 +163,64 @@ public class ModuleService {
         }
     }
 
-
     public void applyShutterForKitchenInDC(String projectID, String floorID, String currentRoomId, String currentZoneId, String categoryId,
                                            String subCategoryId, String moduleIdFromInput, String miqModuleObjectId,
-                                           Map<String, Object> shutterDetailsListFromInput,
                                            List<Map<String, String>> miqModulesShutterWithAccessory,
+                                           List<Map<String, String>> miqModulesGroupsPanels,
+                                           Map<String, Object> shutterDetailsListFromInput,
                                            String roomType, String dimension,
                                            Map<String, String> token) {
 
         String finishCategoryName = String.valueOf(shutterDetailsListFromInput.getOrDefault("finishCategoryName", ""));
-        String shutterTypeName = String.valueOf(shutterDetailsListFromInput.getOrDefault("shutterDesignsName", ""));
+        String shutterDesignsName = String.valueOf(shutterDetailsListFromInput.getOrDefault("shutterDesignsName", ""));
         String finishCategory = null;
         String shutterSubTypeId = null;
+        String shutterDesignsType = null;
 
         Response zoneDataRes = synapseService.getZoneData(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleIdFromInput);
-        List<Map<String, Object>> finishCategories = zoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.finishCategories");
-
-        outer:
-        for (Map<String, Object> finishCategoryData : finishCategories) {
-            String currentFinishCategory = String.valueOf(finishCategoryData.get("finishName"));
-            if (!currentFinishCategory.equalsIgnoreCase(finishCategoryName)) {
-                continue;
-            }
-
-            List<Map<String, Object>> shutterDesigns = (List<Map<String, Object>>) finishCategoryData.get("shutterDesigns");
-            if (shutterDesigns == null) continue;
-
-            for (Map<String, Object> shutterDesign : shutterDesigns) {
-                String currentShutterName = String.valueOf(shutterDesign.get("name"));
-                if (currentShutterName.equalsIgnoreCase(shutterTypeName)) {
-                    finishCategory = currentFinishCategory;
-                    shutterSubTypeId = String.valueOf(shutterDesign.get("shutterSubTypeId"));
-                    break outer;
+        Map<String, Object> zoneData = zoneDataRes.jsonPath().getMap("data.getZoneData");
+        List<Map<String, Object>> graphqlModules = (List<Map<String, Object>>) zoneData.get("graphqlModules");
+        if (graphqlModules != null && !graphqlModules.isEmpty()) {
+            Map<String, Object> module = graphqlModules.getFirst();
+            List<Map<String, Object>> finishCategories = (List<Map<String, Object>>) module.get("finishCategories");
+            System.out.println("Finish Categories: " + finishCategories);
+            if (finishCategories != null) {
+                for (Map<String, Object> fc : finishCategories) {
+                    if (finishCategoryName.equalsIgnoreCase(String.valueOf(fc.get("finishName")))) {
+                        System.out.println("Found Finish Category: " + fc.get("finishName"));
+                        finishCategory = String.valueOf(fc.get("finishName"));
+                        List<Map<String, Object>> shutterDesigns = (List<Map<String, Object>>) fc.get("shutterDesigns");
+                        if (shutterDesigns != null) {
+                            for (Map<String, Object> sd : shutterDesigns) {
+                                if (shutterDesignsName.equalsIgnoreCase(String.valueOf(sd.get("name")))) {
+                                    System.out.println("Found Shutter Design: " + sd.get("name"));
+                                    shutterDesignsType = String.valueOf(sd.get("type"));
+                                    shutterSubTypeId = String.valueOf(sd.get("shutterSubTypeId"));
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                    }
                 }
             }
         }
+        System.out.println("Done extracting finish category: " + finishCategory);
 
-        Response shutterTypeResponse = updateShutterType(projectID, floorID, currentRoomId, currentZoneId, miqModuleObjectId, shutterTypeName, finishCategory, shutterSubTypeId, token);
+        System.out.println(finishCategory + " And Shutter Sub Type ID: " + shutterSubTypeId);
+        // Fallback if not found
+        if (finishCategory == null) finishCategory = finishCategoryName;
+        if (shutterSubTypeId == null) shutterSubTypeId = "";
 
+        // Call updateShutterType with extracted values
+        Response shutterTypeResponse = new ScBackendService().updateShutterType(projectID, floorID, currentRoomId, currentZoneId, miqModuleObjectId, shutterDesignsName, finishCategory, shutterSubTypeId, token);
         List<Map<String, String>> shuttersWithAccessory = shutterTypeResponse.jsonPath().getList("miqModules[0].shuttersWithAccessory");
         if (shuttersWithAccessory != null) {
             miqModulesShutterWithAccessory = shuttersWithAccessory;
         }
-
         applyShutter(projectID, floorID, currentRoomId, currentZoneId, categoryId, subCategoryId, moduleIdFromInput, miqModuleObjectId,
-                miqModulesShutterWithAccessory, null, shutterDetailsListFromInput, roomType, dimension, token);
+                miqModulesShutterWithAccessory, miqModulesGroupsPanels, shutterDetailsListFromInput, roomType, dimension, token);
     }
-
-    public Response updateShutterType(String projectId, String floorId, String roomId, String zoneId, String moduleObjectId, String finishCategory, String shutterSubTypeId, String designType, Map<String, String> token) {
-        String url = baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneId + "/updateShutterType";
-
-        String payload = moduleServicePayloadHelper.updateShutterTypePayload(moduleObjectId, finishCategory, shutterSubTypeId, designType);
-        Response response = invokePutRequest(url, payload, token);
-        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
-        logger.info("Shutter type updated successfully for module object ID: {}", moduleObjectId);
-        return response;
-    }
-
 
     public void applyShutterMaterialsForDC(
             String projectID, String floorID, String currentRoomId, String currentZoneId, String categoryId, String subCategoryId,
@@ -290,6 +294,8 @@ public class ModuleService {
         String shutterCoreCode = String.valueOf(shutterDetailsListFromInput.getOrDefault("shutterCoreCode", "")).trim();
         String shutterFinishCode = String.valueOf(shutterDetailsListFromInput.getOrDefault("shutterFinishCode", "")).trim();
         String shutterColourCode = String.valueOf(shutterDetailsListFromInput.getOrDefault("shutterColourCode", "")).trim();
+        String infillMaterialId = String.valueOf(shutterDetailsListFromInput.getOrDefault("infillMaterialId", "")).trim();
+        String infillMaterialColourId = String.valueOf(shutterDetailsListFromInput.getOrDefault("infillMaterialColourId", "")).trim();
 
         if (!Objects.equals(orderProfileType, "DC")) {
             if (shutterCoreCode.isEmpty() || shutterFinishCode.isEmpty() || shutterColourCode.isEmpty()) {
@@ -301,18 +307,36 @@ public class ModuleService {
 
         Map<String, List<Map<String, String>>> applicableMaterialForAllComponent = new HashMap<>();
         Map<String, List<Map<String, String>>> applicableMaterialForAllGroupPanels = new HashMap<>();
+        List<Map<String, String>> group25Materials = zoneDataRes.jsonPath().getList("data.getZoneData.group25Materials");
 
         Response wardrobeMaterialResponse = synapseService.getWardrobeMaterialData(moduleIdFromInput, categoryId, subCategoryId);
-        List<Map<String, String>> group25Materials = zoneDataRes.jsonPath().getList("data.getZoneData.group25Materials");
         List<Map<String, String>> visibleSideMaterials = wardrobeMaterialResponse.jsonPath().getList("data.getWardrobeMaterial.visibleSideMaterials");
         List<Map<String, String>> woodenMaterials = wardrobeMaterialResponse.jsonPath().getList("data.getWardrobeMaterial.woodenMaterials");
+        List<Map<String, String>> frameMaterials = wardrobeMaterialResponse.jsonPath().getList("data.getWardrobeMaterial.frameMaterials");
+
+        List<Map<String, String>> glassMaterials = wardrobeMaterialResponse.jsonPath().getList("data.getWardrobeMaterial.glassMaterials");
+        List<Map<String, String>> infillShutterMaterial = wardrobeMaterialResponse.jsonPath().getList("data.getWardrobeMaterial.infillShutterMaterial");
 
         for (Map<String, String> shutterData : miqModulesShutterWithAccessory) {
             String shutterObjectId = shutterData.get("objectId");
             String shutterName = shutterData.get("shutterName");
             System.out.println("shutterName -> " + shutterName + " And Its Object ID:  " + shutterObjectId);
             if (shutterName != null) {
-                List<Map<String, String>> materialList = shutterName.contains("25") ? group25Materials : woodenMaterials;
+                List<Map<String, String>> materialList;
+                if (orderProfileType.equalsIgnoreCase("DC")) {
+                    String materialType = resolveMaterialType(shutterData);
+                    System.out.println("Material Type for shutter: " + shutterName + " is " + materialType);
+
+                    materialList =
+                            "wooden".equals(materialType) ? woodenMaterials :
+                                    "frame".equals(materialType) ? frameMaterials :
+                                            "infill".equals(materialType) ? infillShutterMaterial :
+                                                    "glass".equals(materialType) ? glassMaterials :
+                                                            Collections.emptyList();
+                } else {
+                    materialList = shutterName.contains("25") ? group25Materials : woodenMaterials;
+                }
+                System.out.println("Applicable materials for shutter: " + shutterName + " and its materials  " + materialList);
                 applicableMaterialForAllComponent.put(shutterObjectId, materialList);
             }
         }
@@ -326,22 +350,29 @@ public class ModuleService {
                 applicableMaterialForAllGroupPanels.put(groupPanelId, materialList);
             }
         }
+        System.out.println("Applicable materials for group panels: " + applicableMaterialForAllGroupPanels);
 
         Map<String, Map<String, String>> materialDetailsForComponents =
-                buildMaterialDetailsForComponents(applicableMaterialForAllComponent, "accessoryComponent", shutterCoreCode, shutterFinishCode, shutterColourCode);
-        Map<String, Map<String, String>> materialDetailsForGroupPanels =
-                buildMaterialDetailsForComponents(applicableMaterialForAllGroupPanels, "groupPanelsComponent", shutterCoreCode, shutterFinishCode, shutterColourCode);
+                buildMaterialDetailsForComponents(applicableMaterialForAllComponent, "accessoryComponent", shutterCoreCode, shutterFinishCode, infillMaterialId, shutterColourCode, infillMaterialColourId);
+        System.out.println("Components material map size: " + materialDetailsForComponents.size());
+        System.out.println(" All materials mapped with shutter " + materialDetailsForComponents);
 
+
+        Map<String, Map<String, String>> materialDetailsForGroupPanels =
+                buildMaterialDetailsForComponents(applicableMaterialForAllGroupPanels, "groupPanelsComponent", shutterCoreCode, shutterFinishCode, infillMaterialId, shutterColourCode, infillMaterialColourId);
         System.out.println("Components material map size: " + materialDetailsForComponents.size());
         System.out.println("GroupPanels material map size: " + materialDetailsForGroupPanels.size());
 
+
         Response response = null;
 
-        if (!materialDetailsForComponents.isEmpty()) {
 
+        if (!materialDetailsForComponents.isEmpty() && orderProfileType.equalsIgnoreCase("DC")) {
             Response shutterRes = applyShutterMaterial(projectID, floorID, currentRoomId, currentZoneId,
                     materialDetailsForComponents, miqModuleObjectId, token);
             Assert.assertEquals(shutterRes.getStatusCode(), 200, "Shutter material application failed");
+            System.out.println("Shutter material applied successfully for components.");
+
             response = shutterRes;
         }
 
@@ -356,34 +387,56 @@ public class ModuleService {
     }
 
 
+    public static String resolveMaterialType(Map<String, String> shutter) {
+        System.out.println(shutter);
+
+        boolean isInfill = Boolean.parseBoolean(String.valueOf(shutter.get("isInfill")));
+        boolean hasGlass = Boolean.parseBoolean(String.valueOf(shutter.get("hasGlass")));
+        boolean isFrame = Boolean.parseBoolean(String.valueOf(shutter.get("isFrame")));
+        boolean hasAluminium = Boolean.parseBoolean(String.valueOf(shutter.get("hasAluminium")));
+
+        if (isInfill) {
+            return hasGlass ? "glass" : "infill";
+        }
+        if (isFrame && hasAluminium) {
+            return "frame";
+        }
+        return "wooden";
+    }
+
+
+
     public Map<String, Map<String, String>> buildMaterialDetailsForComponents(
-            Map<String, List<Map<String, String>>> applicableMaterialForAllComponent, String shutterComponent,
+            Map<String, List<Map<String, String>>> applicableMaterialForAllComponent,
+            String shutterComponent,
             String shutterCoreCode,
             String shutterFinishCode,
-            String shutterColourCode
-
+            String infillMaterialId,
+            String shutterColourCode,
+            String infillMaterialColourId
     ) {
-        String finalComponentId;
-        if ("accessoryComponent".equalsIgnoreCase(shutterComponent)) {
-            finalComponentId = "shutterObjectId";
-        } else if ("groupPanelsComponent".equalsIgnoreCase(shutterComponent)) {
-            finalComponentId = "groupPanelId";
-        } else {
-            finalComponentId = null;
-        }
+        boolean isInfill = infillMaterialId != null
+                && !infillMaterialId.trim().isEmpty()
+                && !"null".equalsIgnoreCase(infillMaterialId);
+
+        Map<String, String> componentIdMap = Map.of(
+                "accessoryComponent", "shutterObjectId",
+                "grouppanelscomponent", "groupPanelId"
+        );
+        String finalComponentId = componentIdMap.getOrDefault(shutterComponent.toLowerCase(), null);
 
         Map<String, Map<String, String>> materialDetailsForComponents = new HashMap<>();
 
         for (Map.Entry<String, List<Map<String, String>>> entry : applicableMaterialForAllComponent.entrySet()) {
             String componentName = entry.getKey();
-            boolean currentComponent = false;
             List<Map<String, String>> materials = entry.getValue();
 
-            String coreName = "", finishName = "", designType = "", finishType = "", finishCategory = "";
+            boolean currentComponent = false;
+            String coreName = "", finishName = "", designType = "", finishType = "", finishCategory = "", materialType = "";
 
             for (Map<String, String> mat : materials) {
-                if (shutterCoreCode.equals(mat.get("shutterCoreCode")) && shutterFinishCode.equals(mat.get("shutterFinishCode"))) {
-
+                if (!isInfill && shutterCoreCode.equals(mat.get("shutterCoreCode")) &&
+                        shutterFinishCode.equals(mat.get("shutterFinishCode"))) {
                     coreName = mat.getOrDefault("shutterCoreName", "");
                     finishName = mat.getOrDefault("shutterFinishName", "");
                     designType = mat.getOrDefault("shutterDesignType", "");
@@ -392,27 +445,82 @@ public class ModuleService {
                     currentComponent = true;
                     break;
                 }
+
+                if (isInfill && infillMaterialId.equals(mat.get("type"))) {
+                    materialType = MATERIAL_TYPE_GLASS;
+                    if (infillMaterialId.equalsIgnoreCase("Mirror")) {
+                        materialType = MATERIAL_TYPE_MIRROR;
+                        infillMaterialId = mat.getOrDefault("materialId", infillMaterialId);
+                    }
+                    currentComponent = true;
+                    break;
+                }
             }
 
-            if (currentComponent) {
-                Map<String, String> detailsMap = new HashMap<>();
-                detailsMap.put("coreName", coreName);
-                detailsMap.put("finishName", finishName);
-                detailsMap.put("designType", designType);
-                detailsMap.put("finishType", finishType);
-                detailsMap.put("finishCategory", finishCategory);
-                detailsMap.put("coreCode", shutterCoreCode);
-                detailsMap.put(finalComponentId, componentName);
-                detailsMap.put("finishCode", shutterFinishCode);
-                fillShutterColorDetails(detailsMap, "shutter", shutterFinishCode, shutterColourCode);
+            if (currentComponent && !isInfill) {
+                Map<String, String> shutterDetails = buildShutterDetails(coreName, finishName, designType,
+                        finishType, finishCategory, shutterCoreCode, shutterFinishCode,
+                        finalComponentId, componentName, shutterColourCode);
+                materialDetailsForComponents.put(componentName, shutterDetails);
+            }
 
-                if (!detailsMap.isEmpty()) {
-                    materialDetailsForComponents.put(componentName, detailsMap);
-                }
+            if (currentComponent && isInfill) {
+                Map<String, String> glassDetails = buildGlassDetails(infillMaterialId, materialType,
+                        infillMaterialColourId, finalComponentId, componentName);
+                materialDetailsForComponents.put(componentName, glassDetails);
             }
         }
 
         return materialDetailsForComponents;
+    }
+
+    private Map<String, String> buildShutterDetails(String coreName, String finishName, String designType,
+                                                    String finishType, String finishCategory,
+                                                    String shutterCoreCode, String shutterFinishCode,
+                                                    String finalComponentId, String componentName,
+                                                    String shutterColourCode) {
+        Map<String, String> detailsMap = new HashMap<>();
+        detailsMap.put("coreName", coreName);
+        detailsMap.put("finishName", finishName);
+        detailsMap.put("designType", designType);
+        detailsMap.put("finishType", finishType);
+        detailsMap.put("finishCategory", finishCategory);
+        detailsMap.put("coreCode", shutterCoreCode);
+        if (finalComponentId != null) {
+            detailsMap.put(finalComponentId, componentName);
+        }
+        detailsMap.put("finishCode", shutterFinishCode);
+        fillShutterColorDetails(detailsMap, MATERIAL_TYPE_SHUTTER, shutterFinishCode, shutterColourCode);
+        return detailsMap;
+    }
+
+    private Map<String, String> buildGlassDetails(String infillMaterialId, String materialType,
+                                                  String infillMaterialColourId,
+                                                  String finalComponentId, String componentName) {
+        Map<String, String> detailsMapForColour = new HashMap<>();
+        fillGlassDetails(detailsMapForColour, infillMaterialId, materialType, infillMaterialColourId);
+        if (finalComponentId != null) {
+            detailsMapForColour.put(finalComponentId, componentName);
+        }
+        detailsMapForColour.put("materialType", materialType);
+        return detailsMapForColour;
+    }
+
+
+    private void fillGlassDetails(Map<String, String> detailsMapForColour, String glassMaterialId, String materialType, String glassColourId) {
+        Response glassColorRes = synapseService.getMaterialColor(materialType, glassMaterialId);
+        List<Map<String, Object>> glassColorList = glassColorRes.jsonPath().getList("data.getColour");
+
+        for (Map<String, Object> colourData : glassColorList) {
+            String colourId = String.valueOf(colourData.get("colourId"));
+            if (glassColourId.equals(colourId)) {
+                detailsMapForColour.put("glassColorCode", String.valueOf(colourData.get("colourCode")));
+                detailsMapForColour.put("glassColorName", String.valueOf(colourData.get("colourName")));
+                detailsMapForColour.put("glassColorImage", String.valueOf(colourData.get("colourImage")));
+                detailsMapForColour.put("glassMaterialId", String.valueOf(colourData.get("assetMaterialId")));
+                break;
+            }
+        }
     }
 
 
@@ -432,14 +540,6 @@ public class ModuleService {
                 }
             }
         }
-    }
-
-    private void fillGlassDetails(Map<String, Object> shutterMap) {
-        shutterMap.put("glassColorCode", "10234");
-        shutterMap.put("glassColorName", "Plain Mirror-DC");
-        shutterMap.put("glassColorImage", "https://d2sy33g84bb5i8.cloudfront.net/materials/fe093301-89f9-4d10-9390-d6474190cd6f");
-        shutterMap.put("glassMaterialId", "722db283-c0ab-42bd-8489-d29a9c13b378");
-        shutterMap.put("glassMaterialName", "Plain Mirror-DC");
     }
 
 
@@ -905,5 +1005,3 @@ public class ModuleService {
     }
 
 }
-
-
