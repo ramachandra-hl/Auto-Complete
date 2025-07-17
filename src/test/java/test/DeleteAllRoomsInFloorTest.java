@@ -9,12 +9,12 @@ public class DeleteAllRoomsInFloorTest extends TestConfig {
     @Test(priority = 0)
     public void resetFloorPlan() {
         ReporterInfo("Resetting floor plan for projectID: " + projectID);
-        Response response = roomService.resetFloorPlan(projectID, token);
-        if (response.getStatusCode() == 200) {
-            ReporterPass("Floor plan reset successfully.");
-        } else {
-            ReporterFail("Failed to reset floor plan. Status: " + response.getStatusCode());
-        }
+            Response response = roomService.resetFloorPlan(projectID, token);
+            if (response.getStatusCode() == 200) {
+                ReporterPass("Floor plan reset successfully.");
+            } else {
+                ReporterFail("Failed to reset floor plan. Status: " + response.getStatusCode());
+            }
     }
 
     @Test(priority = 1)

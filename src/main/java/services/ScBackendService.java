@@ -74,7 +74,7 @@ public class ScBackendService {
         String url = baseURl + "/api/v1.0/project/" + projectID + "/floor/" + floorID + "/room/" + currentRoomId + "/zone/" + currentZoneId + "/updateShutterType";
 
         String payload =  new ModuleServicePayloadHelper().updateShutterTypePayload(moduleObjectId, finishCategory, shutterDesignsName, shutterSubTypeId);
-        System.out.println(payload);
+
         Response response = invokePutRequest(url, payload, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
         logger.info("Shutter type updated successfully for module object ID: {}", moduleObjectId);

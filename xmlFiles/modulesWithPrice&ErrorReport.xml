@@ -5,7 +5,7 @@
         <classes>
             <class name="test.DeleteAllRoomsInFloorTest"/>
             <class name="test.RoomConfigurationWithModuleAdditionTest"/>
-<!--            <class name="test.DefaultModulePriceAndErrorReportTest"/>-->
+            <class name="test.DefaultModulePriceAndErrorReportTest"/>
         </classes>
     </test>
 </suite>

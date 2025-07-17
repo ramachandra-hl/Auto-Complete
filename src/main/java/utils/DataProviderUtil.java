@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.*;
 
 public class DataProviderUtil {
-
+    public static String isUserCsvPassed = System.getProperty("userCsvPassed", "false");
     @DataProvider(name = "KitchenModuleDataProvider")
     public Object[][] kitchenModuleInputData() throws IOException {
         String csvPath = "CSVinputs/kitchenInputData.csv";
@@ -20,9 +20,12 @@ public class DataProviderUtil {
 
     @DataProvider(name = "MiscModuleDataProvider")
     public Object[][] miscModuleInputData() throws IOException {
-        String csvPath = System.getProperty("inputFilePath", "CSVinputs/testData.csv");
+        String filePath = System.getProperty("inputFilePath");
 
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
+        if (!Boolean.parseBoolean(isUserCsvPassed)) {
+            filePath = "CSVinputs/testData.csv";
+        }
+        ReadDataFromCSV csvReader = new ReadDataFromCSV(filePath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 
         return details.stream()

@@ -140,7 +140,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
 
         // Step 2: Build header
         List<String> reportHeaders = new ArrayList<>(Arrays.asList(
-                "Id", "moduleId", "moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor",
+                "s.no", "moduleId", "moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor",
                 "ShutterCoreName", "ShutterFinishName", "ShutterFinishCategory", "ShutterColor", "ShutterDesignType", "ShutterSubDesignName"
         ));
         for (int i = 1; i <= maxAccessoryCount; i++) {
@@ -165,11 +165,12 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                     if (zones == null) continue;
                     for (Map<String, Object> zone : zones) {
                         String zoneNameWithSequence = (String) zone.get("name");
+                        System.out.println("Processing zone: " + zoneNameWithSequence);
                         String[] parts = zoneNameWithSequence.split("_");
-                        String zoneNumber = parts.length > 0 ? parts[0] : "";
-                        String Id = parts.length > 1 ? parts[1] : "";
-                        String zoneName = parts.length > 2 ? parts[2] : "";
-                        String moduleId = parts.length > 3 ? parts[3] : "";
+                        String zoneNumber = parts.length > 0 ? parts[0] : "Sn";
+                        String serialNo = parts.length > 1 ? parts[1] : "";
+                        String moduleId = parts.length > 2 ? parts[2] : "";
+                        String zoneName = parts.length > 3 ? parts[3] : "";
 
                         List<Map<String, Object>> modules = (List<Map<String, Object>>) zone.get("modules");
                         if (modules == null || modules.isEmpty()) continue;
@@ -196,24 +197,21 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                         }
 
                         List<String> row = new ArrayList<>(Arrays.asList(
-                                Id, moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor,
+                                serialNo, moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor,
                                 coreName, finishName, finishCategory, color, shutterDesignType, shutterSubDesignName
                         ));
 
-                        // Add accessory name & price pairs
                         if (accessories != null) {
                             for (Map<String, Object> accessory : accessories) {
                                 row.add(accessory.get("name") != null ? accessory.get("name").toString() : "");
                                 row.add(accessory.get("price") != null ? accessory.get("price").toString() : "");
                             }
-                            // Pad remaining slots if any
                             int extra = maxAccessoryCount - accessories.size();
                             for (int i = 0; i < extra; i++) {
                                 row.add(""); // Accessory name
                                 row.add(""); // Accessory price
                             }
                         } else {
-                            // No accessories: pad full length
                             for (int i = 0; i < maxAccessoryCount; i++) {
                                 row.add("");
                                 row.add("");
@@ -239,7 +237,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
         });
         List<Map<String, Object>> rooms = (List<Map<String, Object>>) data.get("rooms");
         if (rooms == null) return;
-        String[] reportHeaders = {"moduleId", "zoneName", "errorMessage"};
+        String[] reportHeaders = {"s.no","moduleId", "moduleName", "errorMessage"};
         String rootFolder = "reports/ErrorReports/";
         setupCSVReport(rootFolder, reportHeaders);
 
@@ -253,17 +251,19 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                 if (!(value instanceof List)) continue;
                 List<Map<String, Object>> errorList = (List<Map<String, Object>>) value;
                 for (Map<String, Object> errorItem : errorList) {
-                    String moduleId = (String) errorItem.get("moduleId");
-                    String zoneName = (String) errorItem.get("zoneName");
+                    String zoneNameWithSequence = (String) errorItem.get("zoneName");
+                    System.out.println("Processing zone: " + zoneNameWithSequence);
+                    String[] parts = zoneNameWithSequence.split("_");
+                    String zoneNumber = parts.length > 0 ? parts[0] : "Sn";
+                    String serialNo = parts.length > 1 ? parts[1] : "";
+                    String moduleId = parts.length > 2 ? parts[2] : "";
+                    String zoneName = parts.length > 3 ? parts[3] : "";
+
                     String errorMessage = (String) errorItem.get("errorMessage");
-                    if (zoneName != null && zoneName.contains("_")) {
-                        String[] parts = zoneName.split("_", 3);  // limit to 3 parts
-                        zoneName = parts[2];
-                    }
                     if (errorMessage != null) {
                         errorMessage = "\"" + errorMessage.replace("\"", "\"\"") + "\"";
                     }
-                    String[] row = {moduleId, zoneName, errorMessage};
+                    String[] row = {serialNo,moduleId, zoneName, errorMessage};
                     utilities.appendTestResults(row, reportFilePath);
                 }
             }
