@@ -33,7 +33,8 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
         zoneInfo.put("subCategoryId", subCategoryId);
         zoneInfo.put("categoryName", categoryInfo.get("categoryName"));
         zoneInfo.put("subCategoryName", categoryInfo.get("subCategoryName"));
-        zoneInfo.put("moduleName", moduleInputData.getModuleId()+"_"+moduleInputData.getModuleName());
+        String zoneName = moduleInputData.getSerialNo()+"_"+moduleInputData.getModuleId()+"_"+moduleInputData.getModuleName();
+        zoneInfo.put("moduleName",zoneName);
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
 
         moduleService.applyCarcassForModule(projectID, floorID, currentRoomId, currentZoneId, roomType, categoryId, subCategoryId, moduleInputData.getModuleId(),

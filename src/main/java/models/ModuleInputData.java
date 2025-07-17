@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 public class ModuleInputData {
+    private final String serialNo;
     private final String roomType;
     private final String roomName;
     private final String moduleId;
@@ -45,6 +46,7 @@ public class ModuleInputData {
 
 
     public ModuleInputData(Map<String, String> roomDetails) {
+        this.serialNo= getValue(roomDetails, "s.no");
         this.roomType = getValue(roomDetails, "roomType");
         this.roomName = getValue(roomDetails, "roomName");
         this.moduleId = getValue(roomDetails, "moduleId");
@@ -97,6 +99,9 @@ public class ModuleInputData {
 
 
     // Getters
+    public String getSerialNo() {
+        return serialNo;
+    }
     public String getRoomType() {
         return roomType;
     }

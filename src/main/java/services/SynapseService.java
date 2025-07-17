@@ -16,6 +16,7 @@ public class SynapseService {
     SynapsePayloadHelper synapsePayloadHelper = new SynapsePayloadHelper();
 
     public Response getMaterialColor(String materialType, String materialId) {
+        log.info("Fetching material color for materialType: {}, materialId: {}", materialType, materialId);
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getMaterialColorPayload(materialType, materialId));
         if (response.getStatusCode() != 200) {
             log.info("Received response for material color: Status code {}", response.getStatusCode());
@@ -28,7 +29,6 @@ public class SynapseService {
         log.info("Fetching internals query for moduleId: {}, dimension: {}, applicableSection: {}, categoryId: {}, subcategoryId: {}",
                 moduleId, dimension, applicableSection, categoryId, subcategoryId);
 
-        // Make the POST request to fetch internal data
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getInternalsQueryPayload(moduleId, dimension, applicableSection, categoryId, subcategoryId));
         log.info("Received response for internals query: Status code {}", response.getStatusCode());
         Assert.assertEquals(response.getStatusCode(), 200);

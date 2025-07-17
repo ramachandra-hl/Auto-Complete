@@ -1,5 +1,0 @@
-moduleId,zoneName,errorMessage
-14001,ST1DR&DRSLE-DC,null
-14002,ST1DR&DRSRI-DC,null
-14007,E3 Wall Panel Backing Ply-DC,null
-13983,TO1FSPL&GLSHF-DC,"Error in zone : 10_13983_TO1FSPL&GLSHF-DC for module [Tall Open 1Fixed Shelf Module with Wooden and glass Shelves,13983] : Insufficient accessories. Minimum required: 3 got 2"

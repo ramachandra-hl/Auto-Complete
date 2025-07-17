@@ -112,19 +112,20 @@ public class ModuleServicePayloadHelper {
 
             Map<String, Object> shutterMaterial = new HashMap<>(dataMap);
             shutterMaterial.put("shutterObjectId", componentId);
-            shutterMaterial.put("designCode", subDesignDetails.getOrDefault("designCode", null));
-            shutterMaterial.put("subDesignId", subDesignDetails.getOrDefault("subDesigns", null));
+            shutterMaterial.put("designCode", subDesignDetails.getOrDefault("designID", null));
+            shutterMaterial.put("subDesignId", subDesignDetails.getOrDefault("subDesignId", null));
             shutterMaterial.put("ignoreSubDesignErrorCheck", false);
+            shutterMaterial.put("designName", subDesignDetails.getOrDefault("designName", null));
+            shutterMaterial.put("subDesignName", subDesignDetails.getOrDefault("subDesignName", null));
 
             if ("DC".equalsIgnoreCase(orderProfileType)) {
-                shutterMaterial.put("designName", subDesignDetails.getOrDefault("designName", null));
                 shutterMaterial.put("designType", dataMap.getOrDefault("designType", null));
                 shutterMaterial.put("finishCategory", dataMap.getOrDefault("finishCategory", null));
                 shutterMaterial.put("finishCode", dataMap.getOrDefault("finishCode", null));
                 shutterMaterial.put("finishGroup", dataMap.getOrDefault("finishGroup", null));
                 shutterMaterial.put("finishName", dataMap.getOrDefault("finishName", null));
                 shutterMaterial.put("finishType", dataMap.getOrDefault("finishType", null));
-                shutterMaterial.put("subDesignName", subDesignDetails.getOrDefault("designName", null));
+
             }
 
             materialsData.add(shutterMaterial);
@@ -148,7 +149,6 @@ public class ModuleServicePayloadHelper {
     }
 
 
-
     public Map<String, String> getShutterFamilyDetails(String familyVariantId) {
         Response response = synapseService.getShutterFamily();
         List<Map<String, Object>> shutterFamilyDetails = response.jsonPath().get();
@@ -158,11 +158,15 @@ public class ModuleServicePayloadHelper {
             if (finishCode.equals(familyVariantId)) {
                 Map<String, String> result = new HashMap<>();
                 List<Map<String, Object>> subDesignData = getSubDesignList(shutterFamily);
-
                 if (subDesignData != null && !subDesignData.isEmpty()) {
                     result.put("designName", (String) subDesignData.getFirst().get("designName"));
-                    result.put("subDesignId", String.valueOf(subDesignData.getFirst().get("subDesigns")));
-                    result.put("designCode", String.valueOf(shutterFamily.get("designCode")));
+                    result.put("designID", String.valueOf(subDesignData.getFirst().get("designID")));
+                    Map<String, Object> designEntry = subDesignData.getFirst();
+                    Map<String, Object> onlySubDesign = ((List<Map<String, Object>>) designEntry.get("subDesigns")).getFirst();
+
+                    result.put("subDesignId", String.valueOf(onlySubDesign.get("designID")));
+                    result.put("subDesignName", String.valueOf(onlySubDesign.get("designName")));
+
                 }
                 return result;
             }
