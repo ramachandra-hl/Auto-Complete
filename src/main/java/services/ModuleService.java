@@ -222,12 +222,12 @@ public class ModuleService {
             List<Map<String, String>> miqModulesGroupsPanels, Map<String, Object> shutterDetailsListFromInput,
             String roomType, String dimension, Map<String, String> token) {
 
-        String finishCategory = (String) shutterDetailsListFromInput.get("finishCategory");
+        String finishCategory = (String) shutterDetailsListFromInput.get("finishCategoryName");
         String finishType = (String) shutterDetailsListFromInput.get("finishType");
         String finishSubType = (String) shutterDetailsListFromInput.get("finishSubType");
         String designName = (String) shutterDetailsListFromInput.get("designName");
 
-        Response shutterDesignResponse = synapseService.getShutterDesignData(moduleIdFromInput, dimension);
+        Response shutterDesignResponse = synapseService.getWardrobeShutterDesigns(moduleIdFromInput, dimension);
         List<Map<String, Object>> shutterDesigns = shutterDesignResponse.jsonPath().getList("data.getWardrobeShutterDesigns");
 
         boolean found = false;
@@ -244,6 +244,7 @@ public class ModuleService {
                 shutterDesignData.put("finishSubType", String.valueOf(design.get("finishSubType")));
                 shutterDesignData.put("designName", String.valueOf(design.get("designName")));
                 shutterDesignData.put("shutterImage", String.valueOf(design.get("shutterImage")));
+                shutterDesignData.put("wardrobeShutterType", String.valueOf(design.get("wardrobeShutterType")));
                 shutterDetailsListFromInput.put("shutterDesignData", shutterDesignData);
 
                 List<Map<String, Object>> shutterData = (List<Map<String, Object>>) design.get("shutterData");
@@ -253,8 +254,6 @@ public class ModuleService {
                 }
                 String shutterIds = sectionIdMap.toString().replaceAll(" ", "");
                 shutterDetailsListFromInput.put("shutterCode", shutterIds);
-                shutterDetailsListFromInput.put("shutterCategory", String.valueOf(design.get("wardrobeShutterType")));
-
                 try {
                     Response response = multiPartShutter(projectID, floorID, currentRoomId, currentZoneId, moduleIdFromInput, categoryId, subCategoryId, miqModuleObjectId, shutterDetailsListFromInput, token);
                     if (response != null && response.getStatusCode() == 200) {

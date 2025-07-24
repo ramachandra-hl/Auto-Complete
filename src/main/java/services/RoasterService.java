@@ -295,10 +295,13 @@ public class RoasterService extends BaseClass {
                 .formParam("page", "0")
                 .formParam("email_search", dpEmail)
                 .post(roasterBaseUrl+"/dp_management/dp_management_ajax/0");
-      String html = res.asPrettyString();
-      Document doc = Jsoup.parse(html);
-      Element trElement = doc.select("tr[id]").first();
-      return trElement.id();
+        String html = res.asPrettyString();
+        Document doc = Jsoup.parse(html);
+        Element trElement = doc.select("tr[id]").first();
+        if (trElement == null) {
+            return null;
+        }
+        return trElement.id();
   }
 
   public void changeCustomerScType(String customerId){

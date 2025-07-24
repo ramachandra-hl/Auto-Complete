@@ -22,8 +22,8 @@ public class RoasterPayloadHelper {
     public Map<String, Object> getCustomerAndPropertyDetailsPayload(String mobileNumber,String email, int count, Map<String, Object> testData) {
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
-        body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
-//        body.put("name", "Design Hackathon-1-Testing");
+//        body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
+        body.put("name", "Design Hackathon-2-Testing");
         body.put("email", email);
         body.put("country_code","91");
         body.put("mobile", mobileNumber);

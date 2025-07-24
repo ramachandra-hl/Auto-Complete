@@ -78,7 +78,7 @@ public class SynapseService {
         return res;
     }
 
-    public Response getShutterDesignData(String moduleId, String dimension) {
+    public Response getWardrobeShutterDesigns(String moduleId, String dimension) {
         Response res = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getWardrobeShutterDesignsPayload(moduleId, dimension));
         Assert.assertEquals(res.getStatusCode(), 200, res.asPrettyString());
         return res;

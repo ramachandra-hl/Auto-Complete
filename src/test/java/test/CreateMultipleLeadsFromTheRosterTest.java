@@ -4,6 +4,7 @@ import configurator.BaseClass;
 import models.ModuleInputData;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.testng.Assert;
 import org.testng.SkipException;
 import org.testng.annotations.*;
 
@@ -16,6 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static utils.PropertiesReader.*;
+import static utils.PropertiesReader.environment;
 import static utils.Utilities.*;
 import static utils.Utilities.updateProperties;
 
@@ -36,7 +38,17 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
     }
 
-    @Test(enabled = true)
+    @Test(enabled = true, dataProvider = "LeadDataProvider", dataProviderClass = DataProviderUtil.class)
+    public void testDpIdReport(Map<String, String> roomDetailsMap) {
+        String dpEmail = roomDetailsMap.getOrDefault("designerEmail", "").trim().toLowerCase();
+        Assert.assertFalse(dpEmail.isEmpty(), "designerEmail is missing in input data");
+        String dpId = roasterService.getDpId(dpEmail);
+        String[] resultData = {dpEmail, dpId};
+        utilities.appendTestResults(resultData, filepath);
+        logger.info("✅ DpID report entry added: dpEmail={}, dpId={}", dpEmail, dpId);
+    }
+
+    @Test(enabled = false)
     public void testCreateBulkLeads() {
         if (isSingleInputMode.equalsIgnoreCase("true")) {
             throw new SkipException("Skipping bulk lead creation because isSingleInputMode is true.");
@@ -44,10 +56,11 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         runLeadCreation(leadCount, customerType, environment, currentIndex);
     }
 
-    @Test(enabled = false, dataProvider = "LeadDataProvider", dataProviderClass = DataProviderUtil.class)
+    @Test(enabled = true, dataProvider = "LeadDataProvider", dataProviderClass = DataProviderUtil.class)
     public void testCreateSingleLeadWithInput(Map<String, String> roomDetailsMap) {
 
         inputData = new ModuleInputData(roomDetailsMap);
+        Assert.assertNotNull(inputData.getDesignerEmail());
         runLeadCreation(customerType, environment,
                 inputData.getDesignerId(), inputData.getDesignerEmail().trim().toLowerCase(), inputData.getDesignerName(),
                 currentIndex);
@@ -68,6 +81,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         String dpEmail = "testorgstructuredp1@homelane.com";
         String dpName = "Test DP User";
         runLeadCreationBulk(leadCount, customerType, dpId, dpEmail, dpName, currentIndex);
+        afterClassTasks();
     }
 
     private void runLeadCreation(String customerType, String environment,
@@ -217,11 +231,20 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     }
 
     public String generateLeadCreationCSV(String environment, String customerType) {
+        /*
+        @TODO: Uncomment this block when you want to generate LeadCreationReport
+         */
         String[] headers = {"S.no", "customer_Id", "projectID", "designerEmail", "designerId"};
-
         String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
         String fileName = customerType + "-Leads_LastAt_" + lastProcessedLeadIndex + ".csv";
         String filePath = subFolder + "/" + fileName;
+        /*
+        @TODO: Uncomment this block when you want to generate DpID report
+        String[] headers = {"dpEmail", "dpId"};
+        String subFolder = "reports/DpReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
+        String fileName = customerType + "-DpIDReport.csv";
+        String filePath = subFolder + "/" + fileName;
+         */
 
         utilities.createCSVReport(headers, filePath);
         return filePath;
@@ -253,7 +276,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         return isValid;
     }
 
-    @AfterClass
+
     public void afterClassTasks() {
         Map<String, String> updateUserProperty = new HashMap<>();
 

@@ -24,7 +24,7 @@ public class ModuleInputData {
     private final String accessoryCode;
     private final String skirtingType;
     private final String skirtingModuleId;
-    private final String shutterCategory;
+
     private final Map<String, Object> shutterDetailsList;
     private final String fillerId;
     private final String designerName;
@@ -56,12 +56,13 @@ public class ModuleInputData {
         this.height = getValue(roomDetails, "height");
         this.carcassCode = getValue(roomDetails, "carcassCode");
         this.carcassColour = getValue(roomDetails, "carcassColourCode");
-        this.shutterCategory = getValue(roomDetails, "shutterCategory");
+
         this.internalWidth = getValue(roomDetails, "internalWidth");
         this.internalDepth = getValue(roomDetails, "internalDepth");
         this.internalHeight = getValue(roomDetails, "internalHeight");
         this.internalId = getValue(roomDetails, "internalId");
         this.section = getValue(roomDetails, "section");
+
         this.accessoryCode = getValue(roomDetails, "accessoryCode");
         this.skirtingType = getValue(roomDetails, "skirtingType");
         this.skirtingModuleId = getValue(roomDetails, "skirtingModuleId");
@@ -80,20 +81,28 @@ public class ModuleInputData {
         shutterDetailsList.put("shutterColourCode", getValue(roomDetails, "shutterColourCode"));
 
         shutterDetailsList.put("shutterSide", getValue(roomDetails, "shutterSide"));
-
         shutterDetailsList.put("components", getValue(roomDetails, "components"));
         shutterDetailsList.put("shutterCode", getValue(roomDetails, "shutterCode" ));
         shutterDetailsList.put("frameCode", getValue(roomDetails, "frameCode" ));
         shutterDetailsList.put("frameFinishCode", getValue(roomDetails, "frameFinishCode" ));
         shutterDetailsList.put("frameColourCode", getValue(roomDetails, "frameColourCode" ));
-        shutterDetailsList.put("shutterDesignsName", getValue(roomDetails,"shutterDesignsName"));
+
+
         shutterDetailsList.put("finishCategoryName",getValue(roomDetails,"finishCategoryName"));
+        shutterDetailsList.put("shutterDesignsName", getValue(roomDetails,"shutterDesignsName"));
+        shutterDetailsList.put("infillMaterialId", getValue(roomDetails, "infillMaterialId"));
+        shutterDetailsList.put("infillMaterialColourId", getValue(roomDetails, "infillMaterialColourId"));
+
+        shutterDetailsList.put("finishType", getValue(roomDetails,"finishType"));
+        shutterDetailsList.put("finishSubType", getValue(roomDetails, "finishSubType"));
+        shutterDetailsList.put("designName", getValue(roomDetails, "designName"));
+
+
         shutterDetailsList.put("panelIds", getValue(roomDetails, "panelIds"));
         shutterDetailsList.put("panelCoreCode", getValue(roomDetails, "panelCoreCode"));
         shutterDetailsList.put("panelFinishCode", getValue(roomDetails, "panelFinishCode"));
         shutterDetailsList.put("panelColourCode", getValue(roomDetails, "panelColourCode"));
-        shutterDetailsList.put("infillMaterialId", getValue(roomDetails, "infillMaterialId"));
-        shutterDetailsList.put("infillMaterialColourId", getValue(roomDetails, "infillMaterialColourId"));
+
 
     }
 
@@ -138,9 +147,6 @@ public class ModuleInputData {
         return carcassColour;
     }
 
-    public String getShutterCategory() {
-        return shutterCategory;
-    }
 
     public String getInternalWidth() {
         return internalWidth;
@@ -200,6 +206,10 @@ public class ModuleInputData {
 
     public String getCustomerId(){
         return customerId;
+    }
+
+    public String getShutterCategory() {
+        return null;
     }
 }
 
