@@ -32,6 +32,8 @@ public class ModuleInputData {
     private final String designerId;
     private final String officeCity;
     private final String customerId;
+    private final String handleId;
+    private final String handlePositionId;
 
     // Utility method to safely retrieve values
     private static String getValue(Map<String, String> map, String key) {
@@ -71,6 +73,8 @@ public class ModuleInputData {
         this.designerId = getValue(roomDetails, "designerId");
         this.officeCity=getValue(roomDetails,"officeCity");
         this.customerId = getValue(roomDetails,"customerId");
+        this.handleId = getValue(roomDetails, "handleId");
+        this.handlePositionId = getValue(roomDetails, "handlePositionId");
 
         this.shutterDetailsList =new HashMap<>();
 
@@ -200,6 +204,13 @@ public class ModuleInputData {
 
     public String getCustomerId(){
         return customerId;
+    }
+
+    public String getHandleId() {
+        return handleId;
+    }
+    public String getHandlePositionId() {
+        return handlePositionId;
     }
 }
 

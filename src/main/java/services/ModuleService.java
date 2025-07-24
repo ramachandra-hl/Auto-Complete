@@ -13,6 +13,7 @@ import java.util.*;
 import static configurator.ApiService.*;
 import static configurator.BaseClass.orderProfileType;
 import static utils.PropertiesReader.baseURl;
+import static utils.PropertiesReader.isHandleRequired;
 import static utils.Utilities.*;
 
 public class ModuleService {
@@ -61,6 +62,13 @@ public class ModuleService {
         response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + zoneId, token);
         Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
         logger.info("zone is successfully deleted");
+        return response;
+    }
+
+    public Response updateModules(String projectID, String floorID, String currentRoomId, String currentZoneId,List<Map<String,Object>> payload, Map<String, String> token){
+      response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectID + "/floors/" + floorID + "/rooms/" + currentRoomId + "/unitEntries/" + currentZoneId+"/modules", payload, token);
+        Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
+        logger.info("module updated successfully");
         return response;
     }
 
@@ -923,7 +931,6 @@ public class ModuleService {
         boolean flag = internalIds.contains(Integer.parseInt(internalId));
 
         if (flag) {
-            // Get the payload from the helper class
             String jsonPayload = moduleServicePayloadHelper.getAddInternalComponentPayload(moduleObjectId, dimension, internalId, section, height);
 
             Response response = invokePostRequest(url, jsonPayload, token);
@@ -932,6 +939,75 @@ public class ModuleService {
         }
 
         return null;
+    }
+
+    public void addHandlesToModule(String projectID, String floorID, String currentRoomId, String currentZoneId, String categoryId, String subCategoryId, String handleId, Map<String, String> token) {
+        if (isHandleRequired.equalsIgnoreCase("TRUE")) {
+            Response handleResponse = synapseService.getHandles(categoryId, subCategoryId);
+            List<Map<String, Object>> handlesList = handleResponse.jsonPath().get("data.getHandles");
+            Map<String, Object> matchingHandle = getHandleById(handleId, handlesList);
+            if (matchingHandle != null) {
+                Response unitEntryResponse = new ScBackendService().getUnitEntryData(projectID, floorID, currentRoomId, currentZoneId, token);
+                List<Map<String, Object>> unitEntryPayLoad = unitEntryResponse.jsonPath().getList("miqModules");
+                for (Map<String, Object> unitEntry : unitEntryPayLoad) {
+                   List<Map<String, Object>> shuttersWithAccessory = (List<Map<String, Object>>) unitEntry.get("shuttersWithAccessory");
+                   for (Map<String, Object> shutter : shuttersWithAccessory) {
+                            Map<String, Object> handle =(Map<String, Object>) shutter.get("handle");
+
+                            if (handle == null) {
+                                handle = new HashMap<>();
+                            }
+                            handle.put("id", matchingHandle.get("spacecraftHandleId"));
+                            handle.put("name", matchingHandle.get("name"));
+                            handle.put("image", matchingHandle.get("imageUrl"));
+                            handle.put("handleType", matchingHandle.get("handleType"));
+                            handle.put("finish", matchingHandle.get("finish"));
+                            handle.put("pitch", matchingHandle.get("pitch"));
+                            handle.put("shutterFamilyIds", matchingHandle.get("shutterFamilyIds"));
+                            shutter.put("handle", handle);
+                    }
+                }
+
+                response = updateModules(projectID, floorID, currentRoomId, currentZoneId, unitEntryPayLoad, token);
+                if (response.getStatusCode() == 200) {
+                    logger.info("Handle added successfully to the module.");
+                } else {
+                    logger.error("Failed to add handle to the module. Status code: {}", response.getStatusCode());
+                }
+            } else {
+                logger.error("No matching shutter found for position ID: {}", handleId);
+            }
+        }
+    }
+
+    public Map<String, Object> getShutterIdAndPositionByPositionId(String positionId, List<Map<String, Object>> shutterDataList) {
+        for (Map<String, Object> shutterData : shutterDataList) {
+            Object shutterId = shutterData.get("shutterId");
+            List<Map<String, Object>> handlePositions = (List<Map<String, Object>>) shutterData.get("handlePositions");
+
+            if (handlePositions != null) {
+                for (Map<String, Object> position : handlePositions) {
+                    Object posIdObj = position.get("positionId");
+                    if (posIdObj != null && positionId.equalsIgnoreCase(String.valueOf(posIdObj))) {
+                        Map<String, Object> result = new HashMap<>();
+                        result.put("shutterId", shutterId);
+                        result.put("position", position);
+                        return result;
+                    }
+                }
+            }
+        }
+        return null; // or throw exception if preferred
+    }
+
+    public Map<String, Object> getHandleById(String spacecraftHandleId, List<Map<String, Object>> handlesList) {
+        for (Map<String, Object> handle : handlesList) {
+            Object idObj = handle.get("spacecraftHandleId");
+            if (idObj != null && spacecraftHandleId.equalsIgnoreCase(String.valueOf(idObj))) {
+                return handle;
+            }
+        }
+        return null; // Return null or throw an exception if not found
     }
 
 

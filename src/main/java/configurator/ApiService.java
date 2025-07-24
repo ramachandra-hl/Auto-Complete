@@ -9,6 +9,7 @@ import org.json.simple.JSONObject;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static io.restassured.RestAssured.given;
@@ -196,6 +197,19 @@ public class ApiService {
                 .extract()
                 .response();
     }
+
+    public static Response invokePutRequest(String url, List<Map<String, Object>> jsonPayload, Map<String, String> headers) {
+        return given()
+                .headers(headers)
+                .contentType("application/json")
+                .body(jsonPayload)
+                .when()
+                .put(url)
+                .then()
+                .extract()
+                .response();
+    }
+
     public static Response invokeDeleteRequest(String url,  Map<String, String> headers) {
         return given()
                 .headers(headers)
