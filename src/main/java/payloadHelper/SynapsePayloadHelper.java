@@ -5,6 +5,7 @@ import utils.UpdateJsons;
 import static utils.PropertiesReader.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -172,4 +173,30 @@ public class SynapsePayloadHelper {
         String filePath = "payloads/graphql/getwardrobeShutterDesign.json";
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
+    public String getHandlesPayload(String categoryId, String subCategoryId) {
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("categoryId", categoryId);
+        variables.put("subCategoryId", subCategoryId);
+        variables.put("internal", false);
+        variables.put("orderProfileType", orderProfileType);
+
+        Map<String, Object> updateData = new HashMap<>();
+        updateData.put("variables", variables);
+
+        String filePath = "payloads/graphql/getHandleQuery.json";
+        return updateJsons.updatePayloadFromMap(filePath, updateData);
+    }
+
+    public String getHandlePositionPayload(String moduleId) {
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("modules", Collections.singletonList(moduleId));
+
+        Map<String, Object> updateData = new HashMap<>();
+        updateData.put("variables", variables);
+
+        String filePath = "payloads/graphql/getHandlePositionQuery.json";
+        return updateJsons.updatePayloadFromMap(filePath, updateData);
+    }
+
+
 }
