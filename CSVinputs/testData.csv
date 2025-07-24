@@ -1,5 +1,5 @@
-s.no,moduleName,moduleId,width,depth,height,shutterCoreCode,finishCategoryName,shutterDesignsName,shutterFinishCode,shutterColourCode,CarcassCode,CarcassColour,infillMaterialId,infillMaterialColourId
-28,B1S-DC,13053,600,600,750,10379,Nova Select,Plain,10066-10283,13296,10072,12662,,
-29,B1S-DC,13053,600,600,750,10379,Nova Select,Plain,10066-10283,13294,10072,12663,,
-30,B1S-DC,13053,600,600,750,0,Premium,Alu Design-CNR3,10076-10296,13415,10071,12669,Lacquered Glass,10220
-31,B1S-DC,13053,600,600,750,0,Premium,Alu Design-CNR3,10076-10296,13416,10072,12661,Mirror,10234
+s.no,moduleId,moduleName,handleId
+1,13737,hw-2s-DC,10295
+1,13737,hw-2s-DC,10294
+1,13737,hw-2s-DC,10311
+2,13053,B1-S-DC,10298
