@@ -42,6 +42,7 @@ public class PropertiesReader extends BaseClass {
     public static int lastProcessedLeadIndex = Integer.parseInt((String) testData.getOrDefault("lastProcessedLeadIndex", ""));
     public static String isSingleInputMode= (String) testData.get("isSingleInputMode");
     public static String filedDate =(String) testData.getOrDefault("leadScriptRunDate", "");
+    public static String isHandleRequired = (String) testData.getOrDefault("isHandleRequired", "");
     // Environment Data Maps
     public static Map<String, Object> environments = (Map<String, Object>) testData.get("projectEnvironments");
     public static Map<String, Object> login_Credential = (Map<String, Object>) testData.get("login_Credential");

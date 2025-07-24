@@ -57,12 +57,11 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
                 moduleInputData.getInternalDepth(), moduleInputData.getInternalHeight(),
                 moduleInputData.getAccessoryCode(), roomType, isInternals, token
         );
-//        try {
-//            PanelPriceSumTest.generatePanelPriceSumReport(projectID, token);
-//
-//        } catch (Exception e) {
-//            System.err.println("PanelPriceSumTest failed: " + e.getMessage());
-//        }
+
+        moduleService.addHandlesToModule(projectID, floorID, currentRoomId, currentZoneId,
+                categoryId, subCategoryId, moduleInputData.getHandleId(), token
+        );
+
     }
 
 }

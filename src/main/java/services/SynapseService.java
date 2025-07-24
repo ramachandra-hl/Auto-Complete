@@ -250,4 +250,16 @@ public class SynapseService {
         returnData.put("moduleName", (String) modules.get("moduleName"));
         return returnData;
     }
+
+    public Response getHandles(String categoryId, String subCategoryId) {
+        Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getHandlesPayload(categoryId, subCategoryId));
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        return response;
+    }
+    public Response getHandlePosition(String moduleId) {
+        Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getHandlePositionPayload(moduleId));
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        return response;
+    }
 }
+
