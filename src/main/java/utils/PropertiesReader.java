@@ -37,6 +37,7 @@ public class PropertiesReader extends BaseClass {
     public static String isAccessories = (String) testData.getOrDefault("isAccessoriesRequired", "");
     public static String environment = (String) testData.getOrDefault("environment", "");
     public static String mobileNoStarting2digitPrefix = (String) testData.getOrDefault("mobileNoStarting2digitPrefix", "");
+    public static String projectName = (String) testData.getOrDefault("projectName", "");
     public static String customerGmailStartingPrefix = (String) testData.getOrDefault("customerGmailStartingPrefix", "");
     public static String gmailDomain = (String) testData.getOrDefault("gmailDomain", "");
     public static int lastProcessedLeadIndex = Integer.parseInt((String) testData.getOrDefault("lastProcessedLeadIndex", ""));

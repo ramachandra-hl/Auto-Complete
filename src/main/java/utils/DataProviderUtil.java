@@ -34,7 +34,7 @@ public class DataProviderUtil {
     }
 
 
-    @DataProvider(name = "LeadDataProvider")
+    @DataProvider(name = "LeadDataProvider",parallel = false)
     public static Object[][] getMiscModuleData() throws IOException {
         if ("false".equalsIgnoreCase(PropertiesReader.isSingleInputMode)) {
             return new Object[0][];
