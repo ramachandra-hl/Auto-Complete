@@ -32,7 +32,6 @@ public class RoasterService extends BaseClass {
         Map<String, String> headers = new HashMap<>();
         headers.put("accept-language", "en-US,en;q=0.9");
         headers.put("authorization", "Bearer " + token);
-
         return headers;
     }
 
@@ -186,10 +185,8 @@ public class RoasterService extends BaseClass {
         headers.put("accept", "*/*");
         headers.put("accept-language", "en-US,en;q=0.9");
         System.out.println(finance_dp+  finance_Password);
-        System.out.println(financeCookieData);
         response = invokePostRequestWithMultiPart(url, rosterPayloadHelper.getMarkDepositedPayload(), headers, financeCookieData);
         Assert.assertEquals(200, response.getStatusCode());
-        System.out.println(response.asPrettyString());
     }
 
 
@@ -239,7 +236,6 @@ public class RoasterService extends BaseClass {
 
     public void updateStakeholders(String dpId,String userId){
         log.log(Level.INFO, "Executing updateStakeholders Method");
-        System.out.println(rosterPayloadHelper.updateUserAssignmentPayload(dpId,userId));
         response = invokePostRequest(roasterBaseUrl+"/apis/user_hierarchy/update_stakeholders", rosterPayloadHelper.updateUserAssignmentPayload(dpId,userId),commonHeaders());
         Assert.assertEquals(200, response.getStatusCode());
         log.log(Level.INFO, "Executed updateStakeholders Method Successfully");
@@ -277,7 +273,7 @@ public class RoasterService extends BaseClass {
         formParams.put("password", dpPwd);
         response = invokePostRequestWithMultiPart(roasterBaseUrl + "/welcome/verify_user", formParams);
 
-        Assert.assertEquals(200, response.statusCode());
+        Assert.assertEquals(response.statusCode(), 200);
         String rToken = response.jsonPath().getString("rosterV2_access");
         String dnjToken = response.jsonPath().getString("django_access_token");
         String sessionId = response.getCookie("ci_session");
@@ -304,12 +300,11 @@ public class RoasterService extends BaseClass {
         return trElement.id();
   }
 
-  public void changeCustomerScType(String customerId){
-       response = invokePostRequest(roasterBaseUrl+"/apis/spacecraft/changeCustomerScType",rosterPayloadHelper.changeCustomerType(customerId),commonHeaders(),cookiesData);
+  public void changeCustomerScType(String customerId, String scType){
+       response = invokePostRequest(roasterBaseUrl+"/apis/spacecraft/changeCustomerScType",rosterPayloadHelper.changeCustomerType(customerId,scType),commonHeaders(),cookiesData);
        Assert.assertEquals(response.getStatusCode(),200,response.asPrettyString());
        log.log(Level.INFO,customerId +" converted from Pro to Lite  ✅ ");
 
   }
-
 
 }

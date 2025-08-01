@@ -1,5 +1,6 @@
 package payloadHelper;
 
+import utils.PropertiesReader;
 import utils.UpdateJsons;
 import utils.Utilities;
 
@@ -17,13 +18,19 @@ public class RoasterPayloadHelper {
     UpdateJsons updateJsons = new UpdateJsons();
     Map<String, Object> updateData = new HashMap<>();
     String filePath;
-    String customerType = (String) testData.get("customerType");;
+    String customerType = (String) testData.get("customerType");
+
+//    public static String projectName=PropertiesReader.projectName != null ? PropertiesReader.projectName : "";
+
 
     public Map<String, Object> getCustomerAndPropertyDetailsPayload(String mobileNumber,String email, int count, Map<String, Object> testData) {
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
-//        body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
-        body.put("name", "Design Hackathon-2-Testing");
+        if(projectName!= null && !projectName.isEmpty() && !projectName.equalsIgnoreCase("null")) {
+            body.put("name", projectName);
+        } else {
+            body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
+        }
         body.put("email", email);
         body.put("country_code","91");
         body.put("mobile", mobileNumber);
@@ -246,8 +253,8 @@ public class RoasterPayloadHelper {
         return formParams;
     }
 
-    public String changeCustomerType(String customerId){
-        updateData.put("scType", "0");
+    public String changeCustomerType(String customerId,String scType){
+        updateData.put("scType", scType);
         updateData.put("customerIDs", customerId);
         updateData.put("scOption", false);
         updateData.put("reason", "Updated by testopsprod@homelane.com");
