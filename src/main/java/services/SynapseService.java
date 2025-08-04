@@ -246,8 +246,15 @@ public class SynapseService {
         Response response = invokeGetRequest(synapseUrl + "/wardrobe/internal/" + internalId);
         Map<String, Object> modules = (Map<String, Object>) response.jsonPath().getList("modules").get(0);
         Map<String, String> returnData = new HashMap<>();
+        String maxWidth = String.valueOf((int)response.jsonPath().getDouble("width.max"));
+        String maxDepth = String.valueOf((int)response.jsonPath().getDouble("depth.max"));
+        String maxHeight = String.valueOf((int)response.jsonPath().getDouble("height.max"));
+
         returnData.put("moduleID", String.valueOf((modules.get("moduleID"))));
         returnData.put("moduleName", (String) modules.get("moduleName"));
+        returnData.put("moduleWidth", maxWidth);
+        returnData.put("moduleDepth", maxDepth);
+        returnData.put("moduleHeight", maxHeight);
         return returnData;
     }
 
