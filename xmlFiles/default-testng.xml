@@ -3,7 +3,9 @@
 <suite name="Sample Test Suite" verbose="1" >
 <test name="checking testng">
     <classes>
-
+        <class name="test.DeleteAllRoomsInFloorTest"/>
+        <class name="test.RoomConfigurationWithModuleAdditionTest"/>
+        <class name="test.DefaultModulePriceAndErrorReportTest"/>
     </classes>
 </test>
 </suite>
