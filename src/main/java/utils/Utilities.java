@@ -758,12 +758,23 @@ public class Utilities {
         if (obj == null) return new ArrayList<>();
         return Utilities.parseStringList(obj.toString());
     }
-    // Helper for null-safe, case-insensitive comparison
     public static boolean equalsIgnoreCaseOrNull(String input, Object designValue) {
-        if (input == null && designValue == null) return true;
-        if (input == null || designValue == null) return false;
-        return input.equalsIgnoreCase(String.valueOf(designValue));
+        if (input != null) {
+            input = input.trim();
+            if (input.isEmpty() || input.equalsIgnoreCase("null")) {
+                input = null;
+            }
+        }
+        String designStr = null;
+        if (designValue != null) {
+            designStr = String.valueOf(designValue).trim();
+            if (designStr.isEmpty() || designStr.equalsIgnoreCase("null")) {
+                designStr = null;
+            }
+        }
+        if (input == null && designStr == null) return true;
+        if (input == null || designStr == null) return false;
+
+        return input.equalsIgnoreCase(designStr);
     }
-
-
 }

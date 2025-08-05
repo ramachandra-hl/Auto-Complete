@@ -65,8 +65,8 @@ public class ModuleService {
         return response;
     }
 
-    public Response updateModules(String projectID, String floorID, String currentRoomId, String currentZoneId,List<Map<String,Object>> payload, Map<String, String> token){
-      response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectID + "/floors/" + floorID + "/rooms/" + currentRoomId + "/unitEntries/" + currentZoneId+"/modules", payload, token);
+    public Response updateModules(String projectID, String floorID, String currentRoomId, String currentZoneId, List<Map<String, Object>> payload, Map<String, String> token) {
+        response = invokePutRequest(baseURl + "/api/v1.0/project/" + projectID + "/floors/" + floorID + "/rooms/" + currentRoomId + "/unitEntries/" + currentZoneId + "/modules", payload, token);
         Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
         logger.info("module updated successfully");
         return response;
@@ -224,6 +224,7 @@ public class ModuleService {
                 miqModulesShutterWithAccessory, miqModulesGroupsPanels, shutterDetailsListFromInput, roomType, dimension, token);
     }
 
+
     public void applyShutterMaterialsForDC(
             String projectID, String floorID, String currentRoomId, String currentZoneId, String categoryId, String subCategoryId,
             String moduleIdFromInput, String miqModuleObjectId, List<Map<String, String>> miqModulesShutterWithAccessory,
@@ -234,6 +235,7 @@ public class ModuleService {
         String finishType = (String) shutterDetailsListFromInput.get("finishType");
         String finishSubType = (String) shutterDetailsListFromInput.get("finishSubType");
         String designName = (String) shutterDetailsListFromInput.get("designName");
+        String shutterCategoryFromInput = (String) shutterDetailsListFromInput.get("shutterCategory");
 
         Response shutterDesignResponse = synapseService.getWardrobeShutterDesigns(moduleIdFromInput, dimension);
         List<Map<String, Object>> shutterDesigns = shutterDesignResponse.jsonPath().getList("data.getWardrobeShutterDesigns");
@@ -242,9 +244,10 @@ public class ModuleService {
         for (Map<String, Object> design : shutterDesigns) {
 
             if (equalsIgnoreCaseOrNull(finishCategory, design.get("finishCategory")) &&
+                    equalsIgnoreCaseOrNull(designName, design.get("designName")) &&
                     equalsIgnoreCaseOrNull(finishType, design.get("finishType")) &&
-                    equalsIgnoreCaseOrNull(finishSubType, design.get("finishSubType")) &&
-                    equalsIgnoreCaseOrNull(designName, design.get("designName"))) {
+                    equalsIgnoreCaseOrNull(finishSubType, design.get("finishSubType"))
+            ) {
 
                 Map<String, String> shutterDesignData = new HashMap<>();
                 shutterDesignData.put("finishCategory", String.valueOf(design.get("finishCategory")));
@@ -262,8 +265,15 @@ public class ModuleService {
                 }
                 String shutterIds = sectionIdMap.toString().replaceAll(" ", "");
                 shutterDetailsListFromInput.put("shutterCode", shutterIds);
+                Response response = null;
                 try {
-                    Response response = multiPartShutter(projectID, floorID, currentRoomId, currentZoneId, moduleIdFromInput, categoryId, subCategoryId, miqModuleObjectId, shutterDetailsListFromInput, token);
+                    if ("WOODEN".equalsIgnoreCase(shutterCategoryFromInput)) {
+                        response = applyShutter(projectID, floorID, currentRoomId, currentZoneId, categoryId, subCategoryId, moduleIdFromInput, miqModuleObjectId,
+                                miqModulesShutterWithAccessory, miqModulesGroupsPanels, shutterDetailsListFromInput, roomType, dimension, token);
+                    } else if ("ALUMINIUM".equalsIgnoreCase(shutterCategoryFromInput)) {
+
+                        response = multiPartShutter(projectID, floorID, currentRoomId, currentZoneId, moduleIdFromInput, categoryId, subCategoryId, miqModuleObjectId, shutterDetailsListFromInput, token);
+                    }
                     if (response != null && response.getStatusCode() == 200) {
                         logger.info("Shutter applied successfully.");
                     } else {
@@ -506,8 +516,8 @@ public class ModuleService {
     }
 
     private Map<String, String> buildInfillDetails(String infillMaterialId, String materialType,
-                                                  String infillMaterialColourId,
-                                                  String finalComponentId, String componentName) {
+                                                   String infillMaterialColourId,
+                                                   String finalComponentId, String componentName) {
         Map<String, String> detailsMapForColour = new HashMap<>();
         fillInfillMaterialDetails(detailsMapForColour, infillMaterialId, materialType, infillMaterialColourId);
         if (finalComponentId != null) {
@@ -949,21 +959,21 @@ public class ModuleService {
                 Response unitEntryResponse = new ScBackendService().getUnitEntryData(projectID, floorID, currentRoomId, currentZoneId, token);
                 List<Map<String, Object>> unitEntryPayLoad = unitEntryResponse.jsonPath().getList("miqModules");
                 for (Map<String, Object> unitEntry : unitEntryPayLoad) {
-                   List<Map<String, Object>> shuttersWithAccessory = (List<Map<String, Object>>) unitEntry.get("shuttersWithAccessory");
-                   for (Map<String, Object> shutter : shuttersWithAccessory) {
-                            Map<String, Object> handle =(Map<String, Object>) shutter.get("handle");
+                    List<Map<String, Object>> shuttersWithAccessory = (List<Map<String, Object>>) unitEntry.get("shuttersWithAccessory");
+                    for (Map<String, Object> shutter : shuttersWithAccessory) {
+                        Map<String, Object> handle = (Map<String, Object>) shutter.get("handle");
 
-                            if (handle == null) {
-                                handle = new HashMap<>();
-                            }
-                            handle.put("id", matchingHandle.get("spacecraftHandleId"));
-                            handle.put("name", matchingHandle.get("name"));
-                            handle.put("image", matchingHandle.get("imageUrl"));
-                            handle.put("handleType", matchingHandle.get("handleType"));
-                            handle.put("finish", matchingHandle.get("finish"));
-                            handle.put("pitch", matchingHandle.get("pitch"));
-                            handle.put("shutterFamilyIds", matchingHandle.get("shutterFamilyIds"));
-                            shutter.put("handle", handle);
+                        if (handle == null) {
+                            handle = new HashMap<>();
+                        }
+                        handle.put("id", matchingHandle.get("spacecraftHandleId"));
+                        handle.put("name", matchingHandle.get("name"));
+                        handle.put("image", matchingHandle.get("imageUrl"));
+                        handle.put("handleType", matchingHandle.get("handleType"));
+                        handle.put("finish", matchingHandle.get("finish"));
+                        handle.put("pitch", matchingHandle.get("pitch"));
+                        handle.put("shutterFamilyIds", matchingHandle.get("shutterFamilyIds"));
+                        shutter.put("handle", handle);
                     }
                 }
 
