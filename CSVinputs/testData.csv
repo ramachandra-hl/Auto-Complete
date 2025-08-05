@@ -1,6 +1,2 @@
-s.no,internalName,internalId
-1,3DOLSW-L-4FS1HR-DC,16639
-2,HW1ID1FS3RS-1S-DC,15486
-3,HW3ID1FS3RS-1S-DC,15494
-4,HW3ID1FS1HR-1S-DC,15502
-5,HW1ED2ID2FS1HR-1S-450-DC,15511
+s.no,moduleId,moduleName,finishCategoryName,finishType,finishSubType,designName,shutterCategory,shutterCoreCode,shutterFinishCode,shutterColourCode
+1,13732,Hw1s-DC,Nova,,,Hinged Wardrobe Plain Shutter,WOODEN,10379,10066-10239,12714

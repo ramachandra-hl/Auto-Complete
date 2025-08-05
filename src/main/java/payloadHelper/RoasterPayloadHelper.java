@@ -29,7 +29,7 @@ public class RoasterPayloadHelper {
         if(projectName!= null && !projectName.isEmpty() && !projectName.equalsIgnoreCase("null")) {
             body.put("name", projectName);
         } else {
-            body.put("name", customerGmailStartingPrefix +convertDateToStringFormat()+convert(count));
+            body.put("name", customerGmailStartingPrefix+convertDateToStringFormat() +convert(count));
         }
         body.put("email", email);
         body.put("country_code","91");
