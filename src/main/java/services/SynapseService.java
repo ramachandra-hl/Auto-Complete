@@ -1,11 +1,13 @@
 package services;
 
+import com.opencsv.CSVWriter;
 import io.restassured.response.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import payloadHelper.SynapsePayloadHelper;
 
+import java.io.*;
 import java.util.*;
 
 import static configurator.ApiService.*;
@@ -152,6 +154,7 @@ public class SynapseService {
             selectedCategory = cat;
             break;
         }
+
         if (selectedCategory == null) {
             throw new RuntimeException("No valid category found (all had -QP in categoryName)");
         }
@@ -172,7 +175,7 @@ public class SynapseService {
             selectedRoom = "KITCHEN_ELEMENTAL";
         } else if (roomTypes != null) {
             List<String> filteredRoomTypes = new ArrayList<>(roomTypes);
-            List<String> roomPriority = Arrays.asList("BEDROOM","KITCHEN","BATHROOM", "LIVINGROOM");
+            List<String> roomPriority = Arrays.asList("KITCHEN", "BEDROOM", "BATHROOM", "LIVINGROOM");
             for (String baseRoom : roomPriority) {
                 String elemental = baseRoom + "_ELEMENTAL";
                 if (filteredRoomTypes.contains(elemental)) {
@@ -187,7 +190,27 @@ public class SynapseService {
         if (selectedRoom != null) {
             categoryDetails.put("roomType", ROOM_TYPE_MAPPING.get(selectedRoom));
         }
+
         return categoryDetails;
+    }
+
+    // Add this method to SynapseService.java
+
+    public List<Map<String, String>> getInternalSetList(String moduleId) {
+        String url = synapseUrl + "/wardrobe/module/" + moduleId + "/internal";
+        Response response = invokeGetRequest(url);
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+
+        List<Map<String, Object>> internals = response.jsonPath().getList("moduleInternalList");
+        List<Map<String, String>> result = new ArrayList<>();
+
+        for (Map<String, Object> internal : internals) {
+            Map<String, String> entry = new HashMap<>();
+            entry.put("internalId", String.valueOf(internal.get("internalSetID")));
+            entry.put("internalName", String.valueOf(internal.get("internalSetName")));
+            result.add(entry);
+        }
+        return result;
     }
     // Room type mapping stored statically for better performance
     private static final Map<String, String> ROOM_TYPE_MAPPING = new HashMap<>();

@@ -37,6 +37,12 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
         zoneInfo.put("moduleName",zoneName);
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
 
+        moduleService.applyShutterForModule(projectID, floorID, currentRoomId, currentZoneId,
+                categoryId, subCategoryId, moduleInputData.getModuleId(), miqModuleObjectId,
+                miqModulesShutterWithAccessory, miqModulesGroupsPanels, moduleInputData.getShutterDetailsList(), roomType,
+                dimension, moduleInputData.getShutterCategory(), isShutter, token
+        );
+
         moduleService.applyCarcassForModule(projectID, floorID, currentRoomId, currentZoneId, roomType, categoryId, subCategoryId, moduleInputData.getModuleId(),
                 moduleInputData.getCarcassCode(),
                 miqModuleObjectId, moduleInputData.getCarcassColour(), dimension, isCarcass, token
@@ -46,11 +52,6 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
                 moduleInputData.getModuleId(), dimension, moduleInputData.getAccessoryCode(), roomType, isAccessories, token
         );
 
-        moduleService.applyShutterForModule(projectID, floorID, currentRoomId, currentZoneId,
-                categoryId, subCategoryId, moduleInputData.getModuleId(), miqModuleObjectId,
-                miqModulesShutterWithAccessory, miqModulesGroupsPanels, moduleInputData.getShutterDetailsList(), roomType,
-                dimension, moduleInputData.getShutterCategory(), isShutter, token
-        );
         moduleService.processWardrobeComponents(projectID, floorID, currentRoomId, currentZoneId,
                 moduleInputData.getModuleId(), categoryId, subCategoryId, miqModuleObjectId,
                 moduleInputData.getInternalId(), moduleInputData.getInternalWidth(),

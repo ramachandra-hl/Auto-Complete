@@ -39,6 +39,7 @@ public class ModuleServicePayloadHelper {
         carcassMaterialMap.put("carcassColourImage", payloadData.get("carcassColourImage"));
         carcassMaterialMap.put("carcassColourName", payloadData.get("carcassColourName"));
         carcassMaterialMap.put("carcassMaterialId", payloadData.get("carcassMaterialId"));
+        carcassMaterialMap.put("carcassColourFinishGroup", payloadData.get("finishGroup"));
         carcassMaterialMap.put("carcassMirrorData", carcassMirrorDataMap);
 
         moduleMap.put("moduleObjectId", payloadData.get("moduleObjectId"));

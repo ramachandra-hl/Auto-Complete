@@ -1,6 +1,4 @@
-s.no,internalName,internalId
-1,3DOLSW-L-4FS1HR-DC,16639
-2,HW1ID1FS3RS-1S-DC,15486
-3,HW3ID1FS3RS-1S-DC,15494
-4,HW3ID1FS1HR-1S-DC,15502
-5,HW1ED2ID2FS1HR-1S-450-DC,15511
+s.no,moduleId,moduleName,shutterCoreCode,finishCategoryName,shutterDesignsName,shutterFinishCode,shutterColourCode,carcassCode,carcassColourCode,width,depth,height
+14,13761,LF&S-1S-DC,10379,Nova,Plain,10066-10241,12781,10070,12661,470,100,500
+38,13761,LF&S-1S-DC,10379,Nova,Plain,10066-10242,12806,10070,12661,325,100,400
+39,13761,LF&S-1S-DC,10379,Nova,Plain,10066-10242,12806,10070,12661,400,100,400

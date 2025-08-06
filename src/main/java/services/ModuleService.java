@@ -8,6 +8,7 @@ import org.testng.Assert;
 import payloadHelper.ModuleServicePayloadHelper;
 import utils.UpdateJsons;
 
+import javax.xml.transform.sax.SAXResult;
 import java.util.*;
 
 import static configurator.ApiService.*;
@@ -73,7 +74,7 @@ public class ModuleService {
     }
 
     public void applyCarcassForModule(String projectId, String floorId, String roomId, String zoneId, String roomType, String categoryId, String subCategoryId, String moduleId, String carcassCode, String moduleObjectId, String carcassColour, String dimension, String isCarcass, Map<String, String> token) {
-        if (isCarcass.equalsIgnoreCase("TRUE")) {
+        if (isCarcass.equalsIgnoreCase("TRUE") && carcassCode != null) {
             System.out.println("Applying colour for carcass: " + carcassColour);
             Response carcassResponse = applyCarcass(projectId, floorId, roomId, zoneId, roomType, categoryId, subCategoryId, moduleId, dimension, carcassCode, moduleObjectId, carcassColour, token);
             if (carcassResponse.getStatusCode() == 200) {
@@ -92,6 +93,7 @@ public class ModuleService {
         for (Map<String, String> carcass : carcassData) {
             if (carcass.get("carcassCode").equalsIgnoreCase(carcassCode)) {
                 carcassName = carcass.get("carcassName");
+                break;
             }
         }
 
@@ -103,13 +105,15 @@ public class ModuleService {
         String carcassColourName = "";
         String carcassColourImage = "";
         String carcassMaterialId = "";
-
+        String carcassColourFinishGroup = "";
 
         for (Map<String, Object> map : carcasColourDetailsList) {
             if (map.get("colourId").toString().equals(carcassColourId)) {
                 carcassColourName = map.get("colourName").toString();
                 carcassColourImage = map.get("colourImage").toString();
                 carcassMaterialId = map.get("assetMaterialId").toString();
+                carcassColourFinishGroup =map.get("finishGroup").toString();
+                break;
             }
         }
 
@@ -119,6 +123,7 @@ public class ModuleService {
         carcasMap.put("carcassColourImage", carcassColourImage);
         carcasMap.put("carcassColourName", carcassColourName);
         carcasMap.put("carcassMaterialId", carcassMaterialId);
+        carcasMap.put("finishGroup",carcassColourFinishGroup);
         carcasMap.put("moduleObjectId", moduleObjectId);
 
         Response applyCarcasMaterialResponse = applyCarcassMaterial(projectId, floorId, roomId, zoneId, carcasMap, token);
@@ -568,6 +573,7 @@ public class ModuleService {
     public Response applyShutterMaterial(String projectID, String floorID, String currentRoomId, String currentZoneId, Map<String, Map<String, String>> materialDetailsForComponents, String miqModuleObjectId, Map<String, String> token) {
         String payloadPath = "payloads/material/shutterFascia.json";
         String payload = moduleServicePayloadHelper.generateShutterMaterialPayload(materialDetailsForComponents, miqModuleObjectId, payloadPath);
+        System.out.println("Payload for Shutter Material: " + payload);
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectID + "/floors/" + floorID + "/rooms/" + currentRoomId + "/unitEntries/" + currentZoneId + "/material/shutterFascia", payload, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
         return response;

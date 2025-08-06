@@ -4,6 +4,7 @@ pageObject\IndexPage.class
 reporter\ExtentFactory.class
 configurator\ApiService.class
 services\DesignerFeedBackService.class
+runner\TestLauncher.class
 utils\EmailUtilities.class
 pageObject\DesignerPage.class
 utils\PropertiesReader.class
