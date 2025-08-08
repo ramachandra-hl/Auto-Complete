@@ -183,18 +183,51 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                         String cabinetColor = module.get("cabinetColor") != null ? module.get("cabinetColor").toString() : "";
 
                         List<Map<String, Object>> shutters = (List<Map<String, Object>>) module.get("shutters");
+                        List<Map<String, Object>> groupPanels =(List<Map<String, Object>>) module.get("groupPanels");
                         List<Map<String, Object>> accessories = (List<Map<String, Object>>) module.get("accessories");
 
                         String coreName = "", finishName = "", finishCategory = "", color = "", shutterDesignType = "", shutterSubDesignName = "";
-                        if (shutters != null && !shutters.isEmpty()) {
-                            Map<String, Object> shutter = shutters.getFirst();
-                            coreName = shutter.get("coreName") != null ? shutter.get("coreName").toString() : "";
-                            finishName = shutter.get("finishName") != null ? shutter.get("finishName").toString() : "";
-                            finishCategory = shutter.get("finishCategory") != null ? shutter.get("finishCategory").toString() : "";
-                            color = shutter.get("color") != null ? shutter.get("color").toString() : "";
-                            shutterDesignType = shutter.get("shutterDesignType") != null ? shutter.get("shutterDesignType").toString() : "";
-                            shutterSubDesignName = shutter.get("shutterSubDesignName") != null ? shutter.get("shutterSubDesignName").toString() : "";
+                        if ((shutters != null && !shutters.isEmpty()) || (groupPanels != null && !groupPanels.isEmpty())) {
+                            Map<String, Object> shutter = (shutters != null && !shutters.isEmpty()) ? shutters.get(0) : null;
+                            Map<String, Object> groupPanel = (groupPanels != null && !groupPanels.isEmpty()) ? groupPanels.get(0) : null;
+
+                            coreName = shutter != null && shutter.get("coreName") != null
+                                    ? shutter.get("coreName").toString()
+                                    : groupPanel != null && groupPanel.get("coreName") != null
+                                    ? groupPanel.get("coreName").toString()
+                                    : "";
+
+                            finishName = shutter != null && shutter.get("finishName") != null
+                                    ? shutter.get("finishName").toString()
+                                    : groupPanel != null && groupPanel.get("finishName") != null
+                                    ? groupPanel.get("finishName").toString()
+                                    : "";
+
+                            finishCategory = shutter != null && shutter.get("finishCategory") != null
+                                    ? shutter.get("finishCategory").toString()
+                                    : groupPanel != null && groupPanel.get("finishCategory") != null
+                                    ? groupPanel.get("finishCategory").toString()
+                                    : "";
+
+                            color = shutter != null && shutter.get("color") != null
+                                    ? shutter.get("color").toString()
+                                    : groupPanel != null && groupPanel.get("color") != null
+                                    ? groupPanel.get("color").toString()
+                                    : "";
+
+                            shutterDesignType = shutter != null && shutter.get("shutterDesignType") != null
+                                    ? shutter.get("shutterDesignType").toString()
+                                    : groupPanel != null && groupPanel.get("shutterDesignType") != null
+                                    ? groupPanel.get("shutterDesignType").toString()
+                                    : "";
+
+                            shutterSubDesignName = shutter != null && shutter.get("shutterSubDesignName") != null
+                                    ? shutter.get("shutterSubDesignName").toString()
+                                    : groupPanel != null && groupPanel.get("shutterSubDesignName") != null
+                                    ? groupPanel.get("shutterSubDesignName").toString()
+                                    : "";
                         }
+
 
                         List<String> row = new ArrayList<>(Arrays.asList(
                                 serialNo, moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor,
