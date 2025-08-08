@@ -117,6 +117,7 @@ if (carcassName == null && carcassName.isEmpty()) {
                 carcassColourName = map.get("colourName").toString();
                 carcassColourImage = map.get("colourImage").toString();
                 carcassMaterialId = map.get("assetMaterialId").toString();
+                if (orderProfileType.equalsIgnoreCase("DC"))
                 carcassColourFinishGroup =map.get("finishGroup").toString();
                 break;
             }
@@ -320,7 +321,7 @@ if (carcassName == null && carcassName.isEmpty()) {
         String infillMaterialId = String.valueOf(shutterDetailsListFromInput.getOrDefault("infillMaterialId", "")).trim();
         String infillMaterialColourId = String.valueOf(shutterDetailsListFromInput.getOrDefault("infillMaterialColourId", "")).trim();
 
-        if (!infillMaterialId.isEmpty()){
+        if ( infillMaterialId !=null && infillMaterialId.isEmpty()){
           response =  applyInfillMaterialForShutter(projectID,floorID,currentRoomId,currentZoneId,categoryId,subCategoryId,moduleIdFromInput,miqModuleObjectId,miqModulesShutterWithAccessory,miqModulesGroupsPanels,shutterDetailsListFromInput,roomType,dimension,token);
             return response;
         }
@@ -794,7 +795,6 @@ if (carcassName == null && carcassName.isEmpty()) {
     public Response applyShutterMaterial(String projectID, String floorID, String currentRoomId, String currentZoneId, Map<String, Map<String, String>> materialDetailsForComponents, String miqModuleObjectId, Map<String, String> token) {
         String payloadPath = "payloads/material/shutterFascia.json";
         String payload = moduleServicePayloadHelper.generateShutterMaterialPayload(materialDetailsForComponents, miqModuleObjectId, payloadPath);
-        System.out.println("Payload for Shutter Material: " + payload);
         response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectID + "/floors/" + floorID + "/rooms/" + currentRoomId + "/unitEntries/" + currentZoneId + "/material/shutterFascia", payload, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
         return response;
