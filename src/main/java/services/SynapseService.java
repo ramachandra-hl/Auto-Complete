@@ -91,9 +91,9 @@ public class SynapseService {
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId);
         String midWidth;
         int minWidth = Integer.parseInt(res.jsonPath().getString("minWidth"));
-        String maxDepth = res.jsonPath().getString("minDepth");
-        String maxHeight = res.jsonPath().getString("minHeight");
-        int maxWidth = Integer.parseInt(res.jsonPath().getString("minWidth"));
+        String maxDepth = res.jsonPath().getString("maxDepth");
+        String maxHeight = res.jsonPath().getString("maxHeight");
+        int maxWidth = Integer.parseInt(res.jsonPath().getString("maxWidth"));
         int nsWidthStep = Integer.parseInt(res.jsonPath().getString("nsWidthStep"));
         if (nsWidthStep != 0) {
             midWidth = String.valueOf((maxWidth + minWidth) / 2);
@@ -107,7 +107,7 @@ public class SynapseService {
         }
 
         Map<String, String> dimension = new HashMap<>();
-        dimension.put("width", String.valueOf(minWidth));
+        dimension.put("width", String.valueOf(maxWidth));
         dimension.put("depth", maxDepth);
         dimension.put("height", maxHeight);
         log.info("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, midWidth, maxDepth, maxHeight);
@@ -159,6 +159,10 @@ public class SynapseService {
             throw new RuntimeException("No valid category found (all had -QP in categoryName)");
         }
         String categoryId = String.valueOf(selectedCategory.get("categoryId"));
+//        if ("10016".equals(categoryId)) {
+//            writeCategoryToCSV(moduleId);
+//            return categoryDetails;
+//        }
         String categoryName = String.valueOf(selectedCategory.get("categoryName"));
         String subCategoryId = String.valueOf(selectedCategory.get("subCategoryId"));
         String subCategoryName = String.valueOf(selectedCategory.get("subCategoryName"));
@@ -195,6 +199,21 @@ public class SynapseService {
     }
 
     // Add this method to SynapseService.java
+    private void writeCategoryToCSV(String moduleId) {
+        String fileName = "module_ids.csv";
+        boolean fileExists = new java.io.File(fileName).exists();
+
+        try (FileWriter writer = new FileWriter(fileName, true)) {
+            // If file doesn't exist, write header
+            if (!fileExists) {
+                writer.append("moduleId\n");
+            }
+            writer.append(moduleId).append("\n");
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to write moduleId to CSV", e);
+        }
+    }
+
 
     public List<Map<String, String>> getInternalSetList(String moduleId) {
         String url = synapseUrl + "/wardrobe/module/" + moduleId + "/internal";

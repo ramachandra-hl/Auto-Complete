@@ -18,7 +18,7 @@ public class ApplyInternalsTest extends RoomModuleHandler {
      */
     @Test(enabled = true)
     public void applyAllInternalsByModuleId() {
-        List<Map<String, String>> internalsList = synapseService.getInternalSetList("13737");
+        List<Map<String, String>> internalsList = synapseService.getInternalSetList("13806");
 
         for (Map<String, String> internal : internalsList) {
             String internalId = internal.get("internalId");

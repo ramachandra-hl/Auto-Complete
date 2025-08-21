@@ -138,6 +138,7 @@ if (carcassName == null && carcassName.isEmpty()) {
     }
 
     public Response applyCarcassMaterial(String projectId, String floorId, String roomId, String uId, Map<String, String> payloadData, Map<String, String> token) {
+        System.out.println(moduleServicePayloadHelper.carcassMaterialPayload(payloadData));
         return response = invokePutRequest(baseURl + "/api/v1.0/projects/" + projectId + "/floors/" + floorId + "/rooms/" + roomId + "/unitEntries/" + uId + "/material/carcass", moduleServicePayloadHelper.carcassMaterialPayload(payloadData), token);
     }
 
@@ -321,7 +322,7 @@ if (carcassName == null && carcassName.isEmpty()) {
         String infillMaterialId = String.valueOf(shutterDetailsListFromInput.getOrDefault("infillMaterialId", "")).trim();
         String infillMaterialColourId = String.valueOf(shutterDetailsListFromInput.getOrDefault("infillMaterialColourId", "")).trim();
 
-        if ( infillMaterialId !=null && infillMaterialId.isEmpty()){
+        if ( infillMaterialId !=null && !infillMaterialId.isEmpty()){
           response =  applyInfillMaterialForShutter(projectID,floorID,currentRoomId,currentZoneId,categoryId,subCategoryId,moduleIdFromInput,miqModuleObjectId,miqModulesShutterWithAccessory,miqModulesGroupsPanels,shutterDetailsListFromInput,roomType,dimension,token);
             return response;
         }
@@ -1016,6 +1017,7 @@ if (carcassName == null && carcassName.isEmpty()) {
 
     public Response replaceInternalComponent(String pID, String fId, String rId, String moduleId, String categoryId, String subCategoryId, String moduleObjectId, String unitEntryId, String internalId, String dimension, String section, Map<String, String> token) {
         String payload = moduleServicePayloadHelper.replaceInternalPayload(moduleId, categoryId, subCategoryId, moduleObjectId, internalId, dimension, section);
+        System.out.println(payload);
         response = invokePutRequest(baseURl + "/api/v1.0/project/" + pID + "/floors/" + fId + "/rooms/" + rId + "/unitEntries/" + unitEntryId + "/replaceModules", payload, token);
         Assert.assertEquals(response.statusCode(), 200);
         logger.info("Internal component successfully added.");
@@ -1269,6 +1271,7 @@ if (carcassName == null && carcassName.isEmpty()) {
                     internalResponse = replaceInternalComponent(projectId, floorId, roomId, moduleId, categoryId, categoryId,
                             moduleObjectId, zoneId, internalId, section, sectionDimension, token);
                 }
+                logger.info("Internal component response: {}", internalResponse.asPrettyString());
 
                 if (internalResponse.getStatusCode() == 200) {
                     logger.info("Internal component added successfully.");
