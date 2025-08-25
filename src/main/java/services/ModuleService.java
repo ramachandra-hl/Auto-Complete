@@ -322,7 +322,7 @@ if (carcassName == null && carcassName.isEmpty()) {
         String infillMaterialId = String.valueOf(shutterDetailsListFromInput.getOrDefault("infillMaterialId", "")).trim();
         String infillMaterialColourId = String.valueOf(shutterDetailsListFromInput.getOrDefault("infillMaterialColourId", "")).trim();
 
-        if ( infillMaterialId !=null && !infillMaterialId.isEmpty()){
+        if ( infillMaterialId != "null"){
           response =  applyInfillMaterialForShutter(projectID,floorID,currentRoomId,currentZoneId,categoryId,subCategoryId,moduleIdFromInput,miqModuleObjectId,miqModulesShutterWithAccessory,miqModulesGroupsPanels,shutterDetailsListFromInput,roomType,dimension,token);
             return response;
         }
@@ -1170,7 +1170,7 @@ if (carcassName == null && carcassName.isEmpty()) {
     }
 
     public void addHandlesToModule(String projectID, String floorID, String currentRoomId, String currentZoneId, String categoryId, String subCategoryId, String handleId, Map<String, String> token) {
-        if (isHandleRequired.equalsIgnoreCase("TRUE")) {
+        if (isHandleRequired.equalsIgnoreCase("TRUE") && handleId != null) {
             Response handleResponse = synapseService.getHandles(categoryId, subCategoryId);
             List<Map<String, Object>> handlesList = handleResponse.jsonPath().get("data.getHandles");
             Map<String, Object> matchingHandle = getHandleById(handleId, handlesList);

@@ -140,7 +140,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
 
         // Step 2: Build header
         List<String> reportHeaders = new ArrayList<>(Arrays.asList(
-                "s.no", "moduleId", "moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor",
+                "s.no", "moduleId", "moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor","HandleName","HandleDesign",
                 "ShutterCoreName", "ShutterFinishName", "ShutterFinishCategory", "ShutterColor", "ShutterDesignType", "ShutterSubDesignName"
         ));
         for (int i = 1; i <= maxAccessoryCount; i++) {
@@ -181,10 +181,17 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                         String dimension = module.get("dimension") != null ? module.get("dimension").toString() : "";
                         String cabinet = module.get("cabinet") != null ? module.get("cabinet").toString() : "";
                         String cabinetColor = module.get("cabinetColor") != null ? module.get("cabinetColor").toString() : "";
-
+                        Map<String, Object> details = (Map<String, Object>) module.get("details");
+                        List<Map<String, Object>> handles = (List<Map<String, Object>>) details.get("handles");
                         List<Map<String, Object>> shutters = (List<Map<String, Object>>) module.get("shutters");
                         List<Map<String, Object>> groupPanels =(List<Map<String, Object>>) module.get("groupPanels");
                         List<Map<String, Object>> accessories = (List<Map<String, Object>>) module.get("accessories");
+                        String handleName = "", handleDesign = "";
+                        if (handles != null && !handles.isEmpty()) {
+                            Map<String, Object> handle = handles.get(0);
+                             handleName = handle.get("handleName") != null ? handle.get("handleName").toString() : "";
+                            handleDesign = handle.get("handleDesign") != null ? handle.get("handleDesign").toString() : "";
+                        }
 
                         String coreName = "", finishName = "", finishCategory = "", color = "", shutterDesignType = "", shutterSubDesignName = "";
                         if ((shutters != null && !shutters.isEmpty()) || (groupPanels != null && !groupPanels.isEmpty())) {
@@ -230,7 +237,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
 
 
                         List<String> row = new ArrayList<>(Arrays.asList(
-                                serialNo, moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor,
+                                serialNo, moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor,handleName,handleDesign,
                                 coreName, finishName, finishCategory, color, shutterDesignType, shutterSubDesignName
                         ));
 
