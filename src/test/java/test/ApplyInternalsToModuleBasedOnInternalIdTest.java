@@ -57,8 +57,6 @@ public class ApplyInternalsToModuleBasedOnInternalIdTest extends RoomModuleHandl
                 moduleInputData.getInternalDepth(), moduleInputData.getInternalHeight(),
                 moduleInputData.getAccessoryCode(), roomType, isInternals, token
         );
-
-
     }
 
 }

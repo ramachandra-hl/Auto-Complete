@@ -1,2 +1,5 @@
-s.no,moduleId,moduleName,finishCategoryName,finishType,finishSubType,designName,shutterCategory,shutterCoreCode,shutterFinishCode,shutterColourCode
-1,13732,Hw1s-DC,Nova,,,Hinged Wardrobe Plain Shutter,WOODEN,10379,10066-10239,12714
+s.no,moduleName,moduleId,width,depth,height,shutterCoreCode,finishCategoryName,shutterDesignsName,infillMaterialId,infillMaterialColourId,
+1,B1S-DC,13053,600,600,750,0,Premium,Alu Design-CNR3,Mirror,10234,Plain Mirror-DC
+2,B1S-DC,13053,600,600,750,0,Premium,Alu Design-CNR3,Glass,10230,Frosted Glass-DC
+3,B1S-DC,13053,600,600,750,0,Premium,Alu Design-CNR3,Lacquered Glass,10217,Pearl White-DC
+4,B1S-DC,13053,600,600,750,0,Premium,Alu Design-CNR3,Lacquered Glass,10218,Titanium Grey-DC

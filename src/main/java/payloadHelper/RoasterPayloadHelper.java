@@ -1,6 +1,4 @@
 package payloadHelper;
-
-import utils.PropertiesReader;
 import utils.UpdateJsons;
 import utils.Utilities;
 

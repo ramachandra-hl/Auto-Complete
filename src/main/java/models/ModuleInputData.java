@@ -213,7 +213,7 @@ public class ModuleInputData {
     }
 
     public String getShutterCategory() {
-        return  null;
+        return  (String) shutterDetailsList.get("shutterCategory");
     }
     public String getHandleId() {
         return handleId;

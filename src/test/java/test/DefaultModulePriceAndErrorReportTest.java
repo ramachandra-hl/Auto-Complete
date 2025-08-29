@@ -14,6 +14,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static utils.PropertiesReader.environment;
+import static utils.PropertiesReader.isInFillDataRequired;
 import static utils.Utilities.formatCurrentDate;
 
 public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
@@ -114,6 +115,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
 
         // Step 1: Scan for max accessory count
         int maxAccessoryCount = 0;
+        int multipartShutterCount = 0;
         for (Map<String, Object> room : rooms) {
             Map<String, Object> fittedFurniture = (Map<String, Object>) room.get("fittedFurniture");
             if (fittedFurniture == null) continue;
@@ -140,16 +142,20 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
 
         // Step 2: Build header
         List<String> reportHeaders = new ArrayList<>(Arrays.asList(
-                "s.no", "moduleId", "moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor",
+                "s.no", "moduleId", "moduleName", "ModuleDesc", "Price", "Dimension", "Cabinet", "CabinetColor","HandleName","HandleDesign",
                 "ShutterCoreName", "ShutterFinishName", "ShutterFinishCategory", "ShutterColor", "ShutterDesignType", "ShutterSubDesignName"
         ));
+        if ("true".equalsIgnoreCase(isInFillDataRequired)) {
+            reportHeaders.addAll(Arrays.asList("InfillMaterialName", "InfillColor"));
+        }
+        if ("true".equalsIgnoreCase(isInternals)) {
+            reportHeaders.addAll(Arrays.asList("internalName", "section"));
+        }
+
         for (int i = 1; i <= maxAccessoryCount; i++) {
             reportHeaders.add("Accessory" + i);
             reportHeaders.add("Price" + i);
         }
-
-        String rootFolder = "reports/PriceReports/";
-        setupCSVReport(rootFolder, reportHeaders.toArray(new String[0]));
 
         // Step 3: Collect and write rows
         for (Map<String, Object> room : rooms) {
@@ -175,31 +181,147 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                         List<Map<String, Object>> modules = (List<Map<String, Object>>) zone.get("modules");
                         if (modules == null || modules.isEmpty()) continue;
 
-                        Map<String, Object> module = modules.getFirst();
+                        Map<String, Object> module = modules.get(1);
                         String moduleDesc = (String) module.get("name");
                         String price = module.get("price") != null ? module.get("price").toString() : "";
                         String dimension = module.get("dimension") != null ? module.get("dimension").toString() : "";
                         String cabinet = module.get("cabinet") != null ? module.get("cabinet").toString() : "";
                         String cabinetColor = module.get("cabinetColor") != null ? module.get("cabinetColor").toString() : "";
-
+                        Map<String, Object> details = (Map<String, Object>) module.get("details");
+                        List<Map<String, Object>> handles = (List<Map<String, Object>>) details.get("handles");
+                        List<Map<String, Object>> multipartShutters = (List<Map<String, Object>>) module.get("multipartShutters");
                         List<Map<String, Object>> shutters = (List<Map<String, Object>>) module.get("shutters");
+                        List<Map<String, Object>> groupPanels =(List<Map<String, Object>>) module.get("groupPanels");
                         List<Map<String, Object>> accessories = (List<Map<String, Object>>) module.get("accessories");
-
-                        String coreName = "", finishName = "", finishCategory = "", color = "", shutterDesignType = "", shutterSubDesignName = "";
-                        if (shutters != null && !shutters.isEmpty()) {
-                            Map<String, Object> shutter = shutters.getFirst();
-                            coreName = shutter.get("coreName") != null ? shutter.get("coreName").toString() : "";
-                            finishName = shutter.get("finishName") != null ? shutter.get("finishName").toString() : "";
-                            finishCategory = shutter.get("finishCategory") != null ? shutter.get("finishCategory").toString() : "";
-                            color = shutter.get("color") != null ? shutter.get("color").toString() : "";
-                            shutterDesignType = shutter.get("shutterDesignType") != null ? shutter.get("shutterDesignType").toString() : "";
-                            shutterSubDesignName = shutter.get("shutterSubDesignName") != null ? shutter.get("shutterSubDesignName").toString() : "";
+                        String handleName = "", handleDesign = "";
+                        if (handles != null && !handles.isEmpty()) {
+                            Map<String, Object> handle = handles.get(0);
+                             handleName = handle.get("handleName") != null ? handle.get("handleName").toString() : "";
+                            handleDesign = handle.get("handleDesign") != null ? handle.get("handleDesign").toString() : "";
                         }
 
+                        if (multipartShutters != null && !multipartShutters.isEmpty()) {
+                            multipartShutterCount = multipartShutters.size();
+                        }
+                        for (int i = 1; i <= multipartShutterCount; i++) {
+                            reportHeaders.add("multipartShutter" + i);
+                        }
+
+                        String coreName = "", finishName = "", finishCategory = "", color = "", shutterDesignType = "", shutterSubDesignName = "";
+                        String infillMaterialName = "", infillColor = "", infillType = "", internalName="", section="";
+                        List<String> multipartShutterData = new ArrayList<>();
+                        if ((shutters != null && !shutters.isEmpty()) || (groupPanels != null && !groupPanels.isEmpty())) {
+                            Map<String, Object> shutter = (shutters != null && !shutters.isEmpty()) ? shutters.get(0) : null;
+                            Map<String, Object> groupPanel = (groupPanels != null && !groupPanels.isEmpty()) ? groupPanels.get(0) : null;
+
+                            coreName = shutter != null && shutter.get("coreName") != null
+                                    ? shutter.get("coreName").toString()
+                                    : groupPanel != null && groupPanel.get("coreName") != null
+                                    ? groupPanel.get("coreName").toString()
+                                    : "";
+
+                            finishName = shutter != null && shutter.get("finishName") != null
+                                    ? shutter.get("finishName").toString()
+                                    : groupPanel != null && groupPanel.get("finishName") != null
+                                    ? groupPanel.get("finishName").toString()
+                                    : "";
+
+                            finishCategory = shutter != null && shutter.get("finishCategory") != null
+                                    ? shutter.get("finishCategory").toString()
+                                    : groupPanel != null && groupPanel.get("finishCategory") != null
+                                    ? groupPanel.get("finishCategory").toString()
+                                    : "";
+
+                            color = shutter != null && shutter.get("color") != null
+                                    ? shutter.get("color").toString()
+                                    : groupPanel != null && groupPanel.get("color") != null
+                                    ? groupPanel.get("color").toString()
+                                    : "";
+
+                            shutterDesignType = shutter != null && shutter.get("shutterDesignType") != null
+                                    ? shutter.get("shutterDesignType").toString()
+                                    : groupPanel != null && groupPanel.get("shutterDesignType") != null
+                                    ? groupPanel.get("shutterDesignType").toString()
+                                    : "";
+
+                            shutterSubDesignName = shutter != null && shutter.get("shutterSubDesignName") != null
+                                    ? shutter.get("shutterSubDesignName").toString()
+                                    : groupPanel != null && groupPanel.get("shutterSubDesignName") != null
+                                    ? groupPanel.get("shutterSubDesignName").toString()
+                                    : "";
+                            if (isInFillDataRequired.equalsIgnoreCase("true")){
+                                Map<String, Object> infillData = (shutters != null && !shutters.isEmpty()) ? shutters.get(1) : null;
+                                if (infillData != null) {
+                                    infillType = infillData.get("name") != null ? infillData.get("name").toString() : "";
+                                    if (infillType.equalsIgnoreCase("Infill Glass")) {
+                                        infillMaterialName = infillData.get("glassName") != null ? infillData.get("glassName").toString() : "";
+                                        infillColor = infillData.get("glassColorName") != null ? infillData.get("glassColorName").toString() : "";
+                                    } else {
+                                        infillMaterialName = infillData.get("finishName") != null ? infillData.get("finishName").toString() : "";
+                                        infillColor = infillData.get("color") != null ? infillData.get("color").toString() : "";
+                                    }
+                                }
+                            }
+
+                        }else {
+                            if (multipartShutters != null && !multipartShutters.isEmpty()) {
+
+                                for (Map<String, Object> multipartShutter : multipartShutters) {
+                                    multipartShutterData.add(multipartShutter.get("name") != null ? multipartShutter.get("name").toString() : "");
+                                    List<Map<String, Object>> sections = (List<Map<String, Object>>) ((Map<String, Object>) multipartShutter.get("details")).get("sections");
+                                    color = sections.get(0).get("colourName") != null ? sections.get(0).get("colourName").toString() : "";
+                                    coreName = sections.get(0).get("coreName") != null ? sections.get(0).get("coreName").toString() : "";
+                                    finishName = sections.get(0).get("finishName") != null ? sections.get(0).get("finishName").toString() : "";
+                                    if (color == null || color.isEmpty()) {
+                                        color = sections.get(0).get("glassName") != null ? sections.get(0).get("glassName").toString() : "";
+                                    }
+                                }
+                                int extra = multipartShutterCount - multipartShutters.size();
+                                for (int i = 0; i < extra; i++) {
+                                    multipartShutterData.add("");
+                                    multipartShutterData.add("");
+                                }
+                            }else {
+                                for (int i = 0; i < multipartShutterCount; i++) {
+                                    multipartShutterData.add("");
+                                    multipartShutterData.add("");
+                                }
+                            }
+                        }
+
+
+
+                        if (isInternals.equalsIgnoreCase("true")) {
+                            List<Map<String, Object>> internals = (List<Map<String,Object>>) module.get("wardrobeInternals");
+                            if (internals != null && !internals.isEmpty()) {
+                                    Map<String, Object> internal = internals.get(0);
+                                    internalName = internal.get("name") != null ? internal.get("name").toString() : "";
+                                    section= internal.get("section") != null ? internal.get("section").toString(): "";
+                            }
+                        }
+
+                        String rootFolder = "reports/PriceReports/";
+                        setupCSVReport(rootFolder, reportHeaders.toArray(new String[0]));
+
+
                         List<String> row = new ArrayList<>(Arrays.asList(
-                                serialNo, moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor,
+                                serialNo, moduleId, zoneName, moduleDesc, price, dimension, cabinet, cabinetColor,handleName,handleDesign,
                                 coreName, finishName, finishCategory, color, shutterDesignType, shutterSubDesignName
                         ));
+
+                        if ("true".equalsIgnoreCase(isInFillDataRequired)) {
+                            row.addAll(Arrays.asList(infillMaterialName, infillColor));
+                        }
+                        if ("true".equalsIgnoreCase(isInternals)) {
+                            row.addAll(Arrays.asList(internalName, section));
+                        }
+                        if (!multipartShutterData.isEmpty()) {
+                            row.addAll(multipartShutterData);
+                        } else {
+                            for (int i = 0; i < multipartShutterCount; i++) {
+                                row.add("");
+                            }
+                        }
 
                         if (accessories != null) {
                             for (Map<String, Object> accessory : accessories) {
