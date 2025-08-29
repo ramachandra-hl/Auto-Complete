@@ -99,7 +99,7 @@ public class ApplyInternalsTest extends RoomModuleHandler {
      */
     private void applyInternalsToModule(Map<String, String> Data) {
       Map<String, String> moduleData = new HashMap<>();
-        moduleData.put("moduleId", Data.get("moduleID"));
+        moduleData.put("moduleId", Data.get("moduleId"));
         moduleData.put("moduleName", Data.get("moduleName"));
         moduleData.put("width", Data.get("moduleWidth"));
         moduleData.put("height", Data.get("moduleHeight"));

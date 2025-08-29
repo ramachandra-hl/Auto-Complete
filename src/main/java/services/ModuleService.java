@@ -1271,7 +1271,6 @@ if (carcassName == null && carcassName.isEmpty()) {
                     internalResponse = replaceInternalComponent(projectId, floorId, roomId, moduleId, categoryId, categoryId,
                             moduleObjectId, zoneId, internalId, section, sectionDimension, token);
                 }
-                logger.info("Internal component response: {}", internalResponse.asPrettyString());
 
                 if (internalResponse.getStatusCode() == 200) {
                     logger.info("Internal component added successfully.");
