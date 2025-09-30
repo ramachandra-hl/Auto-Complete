@@ -63,9 +63,12 @@ public class RoasterService extends BaseClass {
         if (dpEmail!=null && !environment.equalsIgnoreCase("preProd")) {
             System.out.println("Checking for dpMail-> "+dpEmail);
             String dpId = getDpId(dpEmail);
+            System.out.println(dpId);
+            Thread.sleep(2000);
             userData.put("dpId", dpId);
             updateStakeholders(dpId, userId);
         }
+
         updateAddress(userId);
         Map<String, String> projectDetails = updateCustomerDetails(userId, hashedEmail);
         verifyOTP(userId);
@@ -295,10 +298,11 @@ public class RoasterService extends BaseClass {
         Document doc = Jsoup.parse(html);
         Element trElement = doc.select("tr[id]").first();
         if (trElement == null) {
+            System.out.println("Empty for this designer");
             return null;
         }
         return trElement.id();
-  }
+    }
 
   public void changeCustomerScType(String customerId, String scType){
        response = invokePostRequest(roasterBaseUrl+"/apis/spacecraft/changeCustomerScType",rosterPayloadHelper.changeCustomerType(customerId,scType),commonHeaders(),cookiesData);

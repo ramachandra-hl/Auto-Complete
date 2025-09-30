@@ -1,6 +1,5 @@
 package services;
 
-import com.opencsv.CSVWriter;
 import io.restassured.response.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -148,11 +147,18 @@ public class SynapseService {
         Map<String, Object> selectedCategory = null;
         for (Map<String, Object> cat : categories) {
             String catName = String.valueOf(cat.get("categoryName"));
-            if (catName != null && catName.contains("-QP")) {
-                continue;
+            if (isQPModules.equalsIgnoreCase("false")) {
+                if (catName != null && !catName.contains("-QP")) {
+                    selectedCategory = cat;
+                    break;
+                }
+            }else{
+                if (catName != null || catName.contains("-QP")) {
+                    selectedCategory = cat;
+                    break;
+                }
             }
-            selectedCategory = cat;
-            break;
+
         }
 
         if (selectedCategory == null) {
@@ -309,6 +315,148 @@ public class SynapseService {
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getHandlePositionPayload(moduleId));
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
         return response;
+    }
+    public  Map<String, String> getServiceDetails(String roomType,String subCategoryId) {
+        Response response = invokePostRequest(hdsSynapseUrl+"/graphql", synapsePayloadHelper.getServicesPayload(roomType));
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        List<Map<String, Object>> services = response.jsonPath().getList("data.getServices");
+        for (Map<String, Object> service : services) {
+            String categoryName = (String) service.get("categoryName");
+            String categoryId = (String) service.get("categoryId");
+
+            List<Map<String, Object>> subCategories = (List<Map<String, Object>>) service.get("subCategories");
+            for (Map<String, Object> subCat : subCategories) {
+                String subCatId = (String) subCat.get("subCategoryId");
+                String subCatName = (String) subCat.get("subCategoryName");
+
+                if (subCatId.equals(subCategoryId)) {
+                    // Create a map with the required details
+                    Map<String, String> result = new HashMap<>();
+                    result.put("categoryName", categoryName);
+                    result.put("categoryId", categoryId);
+                    result.put("subCategoryId", subCatId);
+                    result.put("subCategoryName", subCatName);
+                    return result;
+                }
+            }
+        }
+        return null;
+    }
+
+    public Map<String, Object> getSKUDetails(String categoryId, String subCategoryId, String priceVersion, String idToMatch) {
+        Response response = invokePostRequest(hdsSynapseUrl+"/graphql", synapsePayloadHelper.getSubCategoryPayload(categoryId, subCategoryId, priceVersion));
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        List<Map<String, Object>> subCategories = response.jsonPath().getList("data.getSubCategory");
+
+        // Iterate and find the matching ID
+        for (Map<String, Object> subCat : subCategories) {
+            String currentId = String.valueOf(subCat.get("id")); // Ensure comparison as string
+            if (currentId.equals(idToMatch)) {
+                return subCat;
+            }
+        }
+        return null;
+    }
+
+    public Map<String, String> getFurnitureDetails(String roomType,String HDSType,String subCategoryIdParam) {
+        Response response = invokePostRequest(hdsSynapseUrl+"/graphql", synapsePayloadHelper.getFurniturePayload(roomType, HDSType));
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+
+        List<Map<String, Object>> furnitureList = response.jsonPath().getList("data.getFurniture");
+
+        for (Map<String, Object> category : furnitureList) {
+            int categoryId = (Integer) category.get("categoryId");
+            String categoryName = (String) category.get("categoryName");
+
+            List<Map<String, Object>> subCategoryList = (List<Map<String, Object>>) category.get("subCategoryList");
+
+            for (Map<String, Object> subCategory : subCategoryList) {
+                int subCategoryId = (Integer) subCategory.get("subCategoryId");
+                String subCategoryName = (String) subCategory.get("subCategoryName");
+
+                if (subCategoryId == Integer.parseInt(subCategoryIdParam)) {
+                    // Found a match → return details
+                    Map<String, String> result = new HashMap<>();
+                    result.put("categoryId", String.valueOf(categoryId));
+                    result.put("categoryName", categoryName);
+                    result.put("subCategoryId", String.valueOf(subCategoryId));
+                    result.put("subCategoryName", subCategoryName);
+                    return result;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public Map<String, Object> getProductDetails(String subCategoryId,String productType, String skuId) {
+        Response response = invokePostRequest(hdsSynapseUrl+"/graphql", synapsePayloadHelper.getProductPayload(subCategoryId, catalogCity, productType));
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        // Get list of products
+        List<Map<String, Object>> productList = response.jsonPath().getList("data.getProduct");
+
+        for (Map<String, Object> product : productList) {
+            String name = (String) product.get("name");
+            int baseSkuId = (Integer) product.get("baseSkuId");
+            int productIdVal = (Integer) product.get("productId");
+            String baseImage = (String) product.get("baseImage");
+
+            List<Map<String, Object>> skuList = (List<Map<String, Object>>) product.get("skuList");
+
+            for (Map<String, Object> sku : skuList) {
+                int skuIdVal = (Integer) sku.get("skuId");
+
+                if (String.valueOf(skuIdVal).equals(skuId)) {
+                    Map<String, Object> result = new HashMap<>();
+                    result.put("productId", productIdVal);
+                    result.put("name", name);
+                    result.put("hlSkuId", baseSkuId);
+                    result.put("baseImage", baseImage);
+                    result.put("matchedSku", sku);
+                    return result;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public Map<String,Object> getWallCladdingPanelMaterialId(String categoryId, String skuId) {
+        Response response = invokeGetRequest(hdsSynapseUrl+"/catalogue/wallCladding/category/"+categoryId);
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        List<Map<String, Object>> categories = response.jsonPath().getList("wallpaper");
+
+        for (Map<String, Object> category : categories) {
+            String catId = String.valueOf(category.get("colorId"));
+            if (catId.equals(skuId)) {
+                Map<String,Object> result = new HashMap<>();
+                result.put("materialId",category.get("id"));
+                result.put("imageUrl", (((List<Map<String,Object>>)((Map<String,Object>)category.get("materialData")).get("mapProperties")).get(0)).get("imageUrl"));
+                return result;
+            }
+        }
+        return null;
+
+    }
+
+    public Map<String, String> getWallCladdingCategory(String catId){
+        Response response = invokeGetRequest(hdsSynapseUrl+"/catalogue/wallCladding/categories");
+        Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
+        List<Map<String, Object>> categories = response.jsonPath().getList("");
+        if(categories.size()>0){
+            for (Map<String, Object> category : categories) {
+                String subCategoryId = String.valueOf(category.get("valenceId"));
+                if (catId.equals(subCategoryId)) {
+                    Map<String, String> result = new HashMap<>();
+                    result.put("categoryId", category.get("id").toString());
+                    result.put("categoryName", "Wall Cladding");
+                    result.put("subCategoryId", subCategoryId);
+                    result.put("subCategoryName", (String) category.get("categoryName"));
+                    return result;
+                }
+            }
+        }
+        return null;
     }
 }
 

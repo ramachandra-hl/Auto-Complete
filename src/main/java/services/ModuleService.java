@@ -9,8 +9,6 @@ import org.json.simple.JSONObject;
 import org.testng.Assert;
 import payloadHelper.ModuleServicePayloadHelper;
 import utils.UpdateJsons;
-
-import javax.xml.transform.sax.SAXResult;
 import java.util.*;
 
 import static configurator.ApiService.*;
@@ -238,6 +236,7 @@ if (carcassName == null && carcassName.isEmpty()) {
     }
 
 
+
     public void applyShutterMaterialsForDC(
             String projectID, String floorID, String currentRoomId, String currentZoneId, String categoryId, String subCategoryId,
             String moduleIdFromInput, String miqModuleObjectId, List<Map<String, String>> miqModulesShutterWithAccessory,
@@ -261,14 +260,14 @@ if (carcassName == null && carcassName.isEmpty()) {
                     equalsIgnoreCaseOrNull(finishType, design.get("finishType")) &&
                     equalsIgnoreCaseOrNull(finishSubType, design.get("finishSubType"))
             ) {
-
+                String wardrobeShutterType = String.valueOf(design.get("wardrobeShutterType"));
                 Map<String, String> shutterDesignData = new HashMap<>();
                 shutterDesignData.put("finishCategory", String.valueOf(design.get("finishCategory")));
                 shutterDesignData.put("finishType", String.valueOf(design.get("finishType")));
                 shutterDesignData.put("finishSubType", String.valueOf(design.get("finishSubType")));
                 shutterDesignData.put("designName", String.valueOf(design.get("designName")));
                 shutterDesignData.put("shutterImage", String.valueOf(design.get("shutterImage")));
-                shutterDesignData.put("wardrobeShutterType", String.valueOf(design.get("wardrobeShutterType")));
+                shutterDesignData.put("wardrobeShutterType", wardrobeShutterType);
                 shutterDetailsListFromInput.put("shutterDesignData", shutterDesignData);
 
                 List<Map<String, Object>> shutterData = (List<Map<String, Object>>) design.get("shutterData");
@@ -280,10 +279,10 @@ if (carcassName == null && carcassName.isEmpty()) {
                 shutterDetailsListFromInput.put("shutterCode", shutterIds);
                 Response response = null;
                 try {
-                    if ("WOODEN".equalsIgnoreCase(shutterCategoryFromInput)) {
+                    if ("WOODEN".equalsIgnoreCase(wardrobeShutterType) || "WOODEN_DESIGN".equalsIgnoreCase(wardrobeShutterType)) {
                         response = applyShutter(projectID, floorID, currentRoomId, currentZoneId, categoryId, subCategoryId, moduleIdFromInput, miqModuleObjectId,
                                 miqModulesShutterWithAccessory, miqModulesGroupsPanels, shutterDetailsListFromInput, roomType, dimension, token);
-                    } else if ("ALUMINIUM".equalsIgnoreCase(shutterCategoryFromInput)) {
+                    } else if ("ALUMINIUM".equalsIgnoreCase(wardrobeShutterType)) {
 
                         response = multiPartShutter(projectID, floorID, currentRoomId, currentZoneId, moduleIdFromInput, categoryId, subCategoryId, miqModuleObjectId, shutterDetailsListFromInput, token);
                     }
@@ -537,7 +536,7 @@ if (carcassName == null && carcassName.isEmpty()) {
         // Now apply to shutter modules
         for (Map<String, String> shutter : miqModulesShutterWithAccessory) {
             String shutterType = shutter.get("shutterType");
-            boolean isAPS = "APS".equalsIgnoreCase(shutterType);
+            boolean isAPS = "APS".equalsIgnoreCase(shutterType) ? true :"WF".equalsIgnoreCase(shutterType);
 
             if ((isInfillMaterial && !isAPS) || (!isInfillMaterial && isAPS)) {
                 String objectId = shutter.get("objectId");
@@ -838,37 +837,20 @@ if (carcassName == null && carcassName.isEmpty()) {
 
         // Get Shutter Details
         shuttersData = aluminiumShutters(projectID, floorID, currentRoomId, currentZoneId, miqModuleObjectId, shutterIds, frameCode, frameColorCode, designData, token);
-        if (frameFinishCode == null || frameColorCode == null) {
-            throw new IllegalStateException("frameCode or frameColorCode is null. Cannot proceed with multiPartShutter.");
+        if (!orderProfileType.equalsIgnoreCase("DC")) {
+            if (frameFinishCode == null || frameColorCode == null) {
+                throw new IllegalStateException("frameCode or frameColorCode is null. Cannot proceed with multiPartShutter.");
+            }
         }
         if (orderProfileType.equalsIgnoreCase("DC")) {
-            Response colorResponse = synapseService.getMaterialColor("shutter", frameFinishCode);
-            List<Map<String, Object>> colours = colorResponse.jsonPath().getList("data.getColour");
-            String frameColorName = "";
-            String frameColourImage = "";
-            String frameMaterialId = "";
-            for (Map<String, Object> colourData : colours) {
-                if (frameColorCode.equals(String.valueOf(colourData.get("colourId")))) {
-                    frameColorName = String.valueOf(colourData.get("colourName"));
-                    frameColourImage = String.valueOf(colourData.get("colourImage"));
-                    frameMaterialId = String.valueOf(colourData.get("assetMaterialId"));
-                    break;
-                }
-            }
             Map<String, String> colorDetails = new HashMap<>();
-            colorDetails.put("frameColorName", frameColorName);
-            colorDetails.put("frameColourImage", frameColourImage);
-            colorDetails.put("frameMaterialId", frameMaterialId);
-            shuttersData.put("frameCode", frameCode);
-            shuttersData.put("colorDetails", colorDetails);
             panelData.put("colourCode", panelColorCode);
             panelData.put("coreCode", panelCoreCode);
             panelData.put("finishCode", panelFinishCode);
-            panelData.put("panelId", panelIds);
             Response panelcolorResponse = synapseService.getMaterialColor("shutter", panelFinishCode);
             List<Map<String, Object>> panelColours = panelcolorResponse.jsonPath().getList("data.getColour");
             for (Map<String, Object> colourData : panelColours) {
-                if (frameColorCode.equals(String.valueOf(colourData.get("colourId")))) {
+                if (panelColorCode.equals(String.valueOf(colourData.get("colourId")))) {
                     panelData.put("colourName", String.valueOf(colourData.get("colourName")));
                     panelData.put("colourImage", String.valueOf(colourData.get("colourImage")));
                     panelData.put("materialId", String.valueOf(colourData.get("assetMaterialId")));
@@ -901,8 +883,9 @@ if (carcassName == null && carcassName.isEmpty()) {
                 List<Map<String, Object>> panelsList = (List<Map<String, Object>>) shutterMap.get("panels");
                 if (panelsList == null) continue;
                 for (Map<String, Object> panel : panelsList) {
-                    if (panel.containsKey("panelID") && String.valueOf(panel.get("panelID")).equalsIgnoreCase(panelIds)) {
+                    if (panel.containsKey("panelID")) {
                         List<Map<String, Object>> panelDataList = new ArrayList<>();
+                        panelData.put("panelId",panel.get("panelID"));
                         panelDataList.add(panelData);
                         panelDataMap.put(sideKey.toLowerCase() + "Panels", panelDataList);
                         if (sideKey.equalsIgnoreCase("LEFT")) {
@@ -927,6 +910,9 @@ if (carcassName == null && carcassName.isEmpty()) {
                 frameColourImage, frameMaterialId, shutterObjectIdLeft, frameNameLeft,
                 shutterObjectIdRight, frameNameRight, panelDataMap
         );
+
+        System.out.println("rama chandra");
+        System.out.println( "multipart shutter Payload : "+ jsonPayload);
         String url = baseURl + "/api/v1.0/projects/" + projectID + "/floors/" + floorID +
                 "/rooms/" + currentRoomId + "/unitEntries/" + currentZoneId + "/material/multiPartShutter";
         res = invokePutRequest(url, jsonPayload, token);
@@ -949,7 +935,7 @@ if (carcassName == null && carcassName.isEmpty()) {
         for (Map.Entry<String, String> entry : shutterIds.entrySet()) {
             shutterIdsMap.put(entry.getKey(), Integer.parseInt(entry.getValue()));
         }
-
+        Map<String, String> colorDetails = new HashMap<>();
         if (!orderProfileType.equalsIgnoreCase("DC")) {
             // Get color material data
             Response colorResponse = synapseService.getMaterialColor("shutter", frameCode);
@@ -969,7 +955,7 @@ if (carcassName == null && carcassName.isEmpty()) {
             }
 
             // Store color details for return
-            Map<String, String> colorDetails = new HashMap<>();
+
             colorDetails.put("frameColorName", frameColorName);
             colorDetails.put("frameColourImage", frameColourImage);
             colorDetails.put("frameMaterialId", frameMaterialId);
@@ -990,6 +976,7 @@ if (carcassName == null && carcassName.isEmpty()) {
         // Use the map-based aluminiumShutterPayload method
         String payload = moduleServicePayloadHelper.aluminiumShutterPayload(payloadData, shutterIdsMap);
         Response res = invokePostRequest(url, payload, token);
+        System.out.println(res.asPrettyString());
         Assert.assertEquals(res.getStatusCode(), 200, res.asPrettyString());
         // Parse response and collect shutter info
         Map<String, Map<String, Object>> shutterDataMap = new HashMap<>();
@@ -1000,6 +987,14 @@ if (carcassName == null && carcassName.isEmpty()) {
             shutterDetails.put("shutterId", res.jsonPath().getString(shutterPath + ".objectId"));
             if (orderProfileType.equalsIgnoreCase("DC")) {
                 shutterDetails.put("name", res.jsonPath().getString(shutterPath + ".frameName"));
+                colorDetails.put("frameColorName",  cleanString(res.jsonPath().getString(shutterPath + ".frameColorName")));
+                colorDetails.put("frameColourImage",  res.jsonPath().getString(shutterPath + ".frameColourImage"));
+                colorDetails.put("frameMaterialId",  cleanString(res.jsonPath().getString(shutterPath + ".frameMaterialId")));
+
+                multiPartShutterData.put("frameCode", res.jsonPath().getString(shutterPath + ".frameCode"));
+                multiPartShutterData.put("frameColorCode", res.jsonPath().getString(shutterPath + ".frameColorCode"));
+                multiPartShutterData.put("colorDetails", colorDetails);
+                multiPartShutterData.put("shutterCategory", res.jsonPath().getString("shutterCategory"));
             } else {
                 shutterDetails.put("name", res.jsonPath().getString(shutterPath + ".name"));
             }
@@ -1241,7 +1236,7 @@ if (carcassName == null && carcassName.isEmpty()) {
 
     public void addAccessoriesToKitchenModule(String projectId, String floorId, String roomId, String zoneId, String categoryId, String subCategoryId, String moduleObjectId, List<String> shutterObjectId, String moduleId,
                                               String dimension, String accessoryCode, String roomType, String isAccessories, Map<String, String> token) {
-        if (roomType.equalsIgnoreCase("Kitchen") && isAccessories.equalsIgnoreCase("TRUE")) {
+        if (roomType.equalsIgnoreCase("Kitchen") && isAccessories.equalsIgnoreCase("TRUE") && accessoryCode != null) {
             Response response = addAccessories(projectId, floorId, roomId, zoneId, "Kitchen", categoryId, subCategoryId,
                     moduleObjectId, shutterObjectId, moduleId, dimension, accessoryCode, token);
             if (response.getStatusCode() == 200) {
