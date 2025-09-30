@@ -33,9 +33,12 @@ public class BaseClass extends ApiService {
     public static String cityCode;
     public static String orderProfileType;
     public static String priceVersion;
+    public static String hdsPriceVersion;
     public static String projectCreationDate;
     public static String isUserConfigPassed;
     public static String userConfigPath;
+    public static Map<String,String> existingRoomRegistry=new HashMap<>();
+    public static String catalogCity;
 
     static {
         addToTestDataFromYml("Configurations/standardConfigurations.yml", testData);
