@@ -29,10 +29,10 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
         }
 
         Map<String, String> zoneInfo = new HashMap<>();
-        zoneInfo.put("categoryId", categoryId);
-        zoneInfo.put("subCategoryId", subCategoryId);
-        zoneInfo.put("categoryName", categoryInfo.get("categoryName"));
-        zoneInfo.put("subCategoryName", categoryInfo.get("subCategoryName"));
+        zoneInfo.put("categoryId", moduleInputData.getCategoryId()!=null? moduleInputData.getCategoryId() : categoryId);
+        zoneInfo.put("subCategoryId",moduleInputData.getSubCategoryId()!=null? moduleInputData.getSubCategoryId(): subCategoryId);
+        zoneInfo.put("categoryName", moduleInputData.getCategoryName()!= null?moduleInputData.getCategoryName(): categoryInfo.get("categoryName"));
+        zoneInfo.put("subCategoryName",moduleInputData.getSubCategoryName()!=null? moduleInputData.getSubCategoryName(): categoryInfo.get("subCategoryName"));
         String zoneName = moduleInputData.getSerialNo()+"_"+moduleInputData.getModuleId()+"_"+moduleInputData.getModuleName();
         zoneInfo.put("moduleName",zoneName);
         handleRoomAndModule(roomType, zoneInfo, moduleInputData.getModuleId(), moduleInputData.getWidth(), moduleInputData.getDepth(), moduleInputData.getHeight());
@@ -64,5 +64,4 @@ public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
         );
 
     }
-
 }

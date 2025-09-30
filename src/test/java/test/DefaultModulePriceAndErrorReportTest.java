@@ -181,7 +181,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                         List<Map<String, Object>> modules = (List<Map<String, Object>>) zone.get("modules");
                         if (modules == null || modules.isEmpty()) continue;
 
-                        Map<String, Object> module = modules.get(1);
+                        Map<String, Object> module = modules.get(0);
                         String moduleDesc = (String) module.get("name");
                         String price = module.get("price") != null ? module.get("price").toString() : "";
                         String dimension = module.get("dimension") != null ? module.get("dimension").toString() : "";
