@@ -64,6 +64,15 @@ public class ModuleServicePayloadHelper {
         return updateJsons.updatePayloadFromMap("payloads/material/dimension.json", rootMap);
     }
 
+    public String addModulePayload(String width, String depth, String height) {
+        Map<String, Object> moduleData = new HashMap<>();
+        moduleData.put("width", width);
+        moduleData.put("depth", depth);
+        moduleData.put("height", height);
+
+        return updateJsons.updatePayloadFromMap("payloads/addModule.json", moduleData);
+    }
+
 
     public String counterTopSkirtingPayload(String skirtingType, String skirtingHeight, String skirtingWidth, String skirtingModuleId) {
         Map<String, Object> rootMap = new HashMap<>();
@@ -112,12 +121,14 @@ public class ModuleServicePayloadHelper {
             Map<String, String> subDesignDetails = getShutterFamilyDetails(dataMap.get("finishCode"));
 
             Map<String, Object> shutterMaterial = new HashMap<>(dataMap);
-            shutterMaterial.put("shutterObjectId", componentId);
-            shutterMaterial.put("designCode", subDesignDetails.getOrDefault("designID", null));
-            shutterMaterial.put("subDesignId", subDesignDetails.getOrDefault("subDesignId", null));
             shutterMaterial.put("ignoreSubDesignErrorCheck", false);
-            shutterMaterial.put("designName", subDesignDetails.getOrDefault("designName", null));
-            shutterMaterial.put("subDesignName", subDesignDetails.getOrDefault("subDesignName", null));
+            shutterMaterial.put("shutterObjectId", componentId);
+            if("HL".equalsIgnoreCase(orderProfileType)) {
+                shutterMaterial.put("designCode", subDesignDetails.getOrDefault("designID", null));
+                shutterMaterial.put("subDesignId", subDesignDetails.getOrDefault("subDesignId", null));
+                shutterMaterial.put("designName", subDesignDetails.getOrDefault("designName", null));
+                shutterMaterial.put("subDesignName", subDesignDetails.getOrDefault("subDesignName", null));
+            }
 
             if ("DC".equalsIgnoreCase(orderProfileType)) {
                 shutterMaterial.put("designType", dataMap.getOrDefault("designType", null));
