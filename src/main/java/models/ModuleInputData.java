@@ -1,8 +1,6 @@
 package models;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class ModuleInputData {
@@ -34,6 +32,13 @@ public class ModuleInputData {
     private final String customerId;
     private final String handleId;
     private final String handlePositionId;
+
+    private final  String subCategoryId;
+    private final  String categoryId;
+    private final  String HDSType;
+    private final  String skuId;
+    private final String categoryName;
+    private final String subCategoryName;
 
     // Utility method to safely retrieve values
     private static String getValue(Map<String, String> map, String key) {
@@ -107,6 +112,12 @@ public class ModuleInputData {
         shutterDetailsList.put("panelFinishCode", getValue(roomDetails, "panelFinishCode"));
         shutterDetailsList.put("panelColourCode", getValue(roomDetails, "panelColourCode"));
 
+        this.subCategoryId = getValue(roomDetails, "subCategoryId");
+        this.categoryId = getValue(roomDetails, "categoryId");
+        this.HDSType = getValue(roomDetails, "hdsType");
+        this.skuId = getValue(roomDetails, "skuId");
+        this.categoryName = getValue(roomDetails, "categoryName");
+        this.subCategoryName = getValue(roomDetails, "subCategoryName");
 
     }
 
@@ -220,6 +231,26 @@ public class ModuleInputData {
     }
     public String getHandlePositionId() {
         return handlePositionId;
+    }
+    public String getSubCategoryId() {
+        return subCategoryId;
+    }
+    public String getCategoryId() {
+        return categoryId;
+    }
+    public String getHDSType() {
+        return HDSType;
+    }
+    public String getSkuId() {
+        return skuId;
+    }
+
+    public String getCategoryName(){
+        return categoryName;
+    }
+
+    public String  getSubCategoryName(){
+        return subCategoryName;
     }
 }
 
