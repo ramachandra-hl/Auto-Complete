@@ -1,9 +1,10 @@
 package utils;
 
 import org.testng.annotations.DataProvider;
-
 import java.io.IOException;
 import java.util.*;
+
+import static utils.PropertiesReader.testType;
 
 public class DataProviderUtil {
     public static String isUserCsvPassed = System.getProperty("userCsvPassed", "false");
@@ -23,7 +24,30 @@ public class DataProviderUtil {
         String filePath = System.getProperty("inputFilePath");
 
         if (!Boolean.parseBoolean(isUserCsvPassed)) {
+            if (testType.equalsIgnoreCase("sanityTest")) {
+                filePath = "CSVinputs/sanityInputs/skuInput.csv";
+        } else {
             filePath = "CSVinputs/testData.csv";
+        }
+       }
+        ReadDataFromCSV csvReader = new ReadDataFromCSV(filePath);
+        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
+
+        return details.stream()
+                .map(map -> new Object[]{map})
+                .toArray(Object[][]::new);
+    }
+
+    @DataProvider(name = "HdsAndTdsDataProvider")
+    public Object[][] HdsAndTdsInputData() throws IOException {
+        String filePath = System.getProperty("inputFilePath");
+
+        if (!Boolean.parseBoolean(isUserCsvPassed)) {
+            if (testType.equalsIgnoreCase("sanityTest")) {
+                filePath = "CSVinputs/sanityInputs/hdsInput.csv";
+            } else {
+                filePath = "CSVinputs/sanityData - HDSInputData.csv";
+            }
         }
         ReadDataFromCSV csvReader = new ReadDataFromCSV(filePath);
         List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
