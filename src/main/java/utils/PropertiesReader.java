@@ -7,6 +7,7 @@ public class PropertiesReader extends BaseClass {
     public static String baseURl = null;
     public static String ScProUrl = null;
     public static String synapseUrl = null;
+    public static String hdsSynapseUrl = null;
     public static String roasterBaseUrl = null;
     public static String logged_in_user_id = null;
     public static String appointment_venue = null;
@@ -15,6 +16,11 @@ public class PropertiesReader extends BaseClass {
     public static String dp_password = null;
     public static String finance_dp = null;
     public static String finance_Password = null;
+    public static String isCarcass=null;
+    public static String isShutter=null;
+    public static String isInternals=null;
+    public static String isHandleRequired=null;
+    public static String isAccessories=null;
 
     // Test Data Variables
     public static int leadCount = Integer.parseInt((String) testData.getOrDefault("totalLeadsToCreate", "1"));
@@ -31,10 +37,6 @@ public class PropertiesReader extends BaseClass {
     public static String ccEmails = (String) testData.getOrDefault("ccEmails", "");
     public static String senderEmail = (String) testData.getOrDefault("senderEmail", "");
     public static String gmailPassword = (String) testData.getOrDefault("gmail.app.password", "");
-    public static String isCarcass = (String) testData.getOrDefault("isCarcassRequired", "");
-    public static String isShutter = (String) testData.getOrDefault("isShutterRequired", "");
-    public static String isInternals = (String) testData.getOrDefault("isInternalRequired", "");
-    public static String isAccessories = (String) testData.getOrDefault("isAccessoriesRequired", "");
     public static String environment = (String) testData.getOrDefault("environment", "");
     public static String mobileNoStarting2digitPrefix = (String) testData.getOrDefault("mobileNoStarting2digitPrefix", "");
     public static String projectName = (String) testData.getOrDefault("projectName", "");
@@ -43,9 +45,9 @@ public class PropertiesReader extends BaseClass {
     public static int lastProcessedLeadIndex = Integer.parseInt((String) testData.getOrDefault("lastProcessedLeadIndex", ""));
     public static String isSingleInputMode= (String) testData.get("isSingleInputMode");
     public static String filedDate =(String) testData.getOrDefault("leadScriptRunDate", "");
-    public static String isHandleRequired = (String) testData.getOrDefault("isHandleRequired", "");
     public static String isInFillDataRequired = (String) testData.getOrDefault("isInFillDataRequired", "");
-    // Environment Data Maps
+    public static String isQPModules =(String) testData.getOrDefault("isQPModules","");
+    public static String testType = (String) testData.getOrDefault("testType", "");// Environment Data Maps
     public static Map<String, Object> environments = (Map<String, Object>) testData.get("projectEnvironments");
     public static Map<String, Object> login_Credential = (Map<String, Object>) testData.get("login_Credential");
     public static Map<String, String> preprod = getSubMap(environments, "Preprod");
@@ -61,6 +63,7 @@ public class PropertiesReader extends BaseClass {
         ScProUrl=envData.getOrDefault("ScProUrl","");
         baseURl = envData.getOrDefault("BaseURL", "");
         synapseUrl = envData.getOrDefault("SynapseUrl", "");
+        hdsSynapseUrl = envData.getOrDefault("HdsSynapseUrl", "");
         roasterBaseUrl = envData.getOrDefault("RoasterBaseUrl", "");
         rosterCookies = envData.getOrDefault("cookies", "");
         finance_dp=loginData.getOrDefault("finance_email", "");
@@ -71,9 +74,28 @@ public class PropertiesReader extends BaseClass {
         appointment_venue = String.valueOf(testData.getOrDefault(env + "Appointment_venue", ""));
     }
 
+    private static void initializeRequirements(String testType){
+        if (testType.equalsIgnoreCase("sanityTest")){
+            isCarcass = "true";
+            isShutter = "true";
+            isAccessories = "true";
+            isHandleRequired ="true";
+            isInternals="true";
+        }else{
+              isCarcass = (String) testData.getOrDefault("isCarcassRequired", "");
+              isShutter = (String) testData.getOrDefault("isShutterRequired", "");
+              isInternals = (String) testData.getOrDefault("isInternalRequired", "");
+              isHandleRequired = (String) testData.getOrDefault("isHandleRequired", "");
+              isAccessories = (String) testData.getOrDefault("isAccessoriesRequired", "");
+        }
+
+    }
+
     static {
+
         if (environment != null && !environment.isEmpty()) {
             initializeEnvironment(environment);
+            initializeRequirements(testType);
         } else {
             throw new IllegalStateException("Environment variable is not set.");
         }
