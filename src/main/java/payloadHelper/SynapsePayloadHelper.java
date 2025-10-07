@@ -4,10 +4,7 @@ import utils.UpdateJsons;
 
 import static utils.PropertiesReader.*;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class SynapsePayloadHelper {
     UpdateJsons updateJsons = new UpdateJsons();
@@ -131,18 +128,6 @@ public class SynapsePayloadHelper {
         variables.put("subCategoryId", subCategoryId);
         variables.put("xpDoowupInHL", true);
         variables.put("priceVersion", priceVersion);
-        /*
-
-        "cityId": 10001,
-        "elementalType": "",
-        "finishId": "",
-        "isElemental": false,
-        "orderBookingDate": null,
-        "orderProfileType": "DC",
-        "paymentStage": 0,
-        "projectCreationDate": 1752307805410,
-
-         */
 
         variables.put("cityCode", cityCode);
         variables.put("finishId", "");
@@ -197,6 +182,96 @@ public class SynapsePayloadHelper {
         String filePath = "payloads/graphql/getHandlePositionQuery.json";
         return updateJsons.updatePayloadFromMap(filePath, updateData);
     }
+
+    public String getServicesPayload(String roomType) {
+        // Prepare variables map
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("roomType", roomType);
+        variables.put("priceVersion", hdsPriceVersion);
+        variables.put("catalogProfileType", orderProfileType);
+        variables.put("cancelledSuborder", false);
+
+        // Prepare the map to update the payload
+        Map<String, Object> updateData = new HashMap<>();
+        updateData.put("variables", variables);
+
+        // Path to the JSON file containing the GraphQL query
+        String filePath = "payloads/graphql/getServicesQuery.json";
+
+        // Use your helper to update the payload JSON with variables
+        return updateJsons.updatePayloadFromMap(filePath, updateData);
+    }
+
+    public String getSubCategoryPayload(String categoryId, String subCategoryId, String priceVersion) {
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("categoryId", categoryId);
+        variables.put("subCategoryId", subCategoryId);
+        variables.put("priceVersion", priceVersion);
+        variables.put("source", "SCPRO");
+
+        Map<String, Object> updateData = new HashMap<>();
+        updateData.put("variables", variables);
+        String filePath = "payloads/graphql/getSubCategoryQuery.json";
+        return updateJsons.updatePayloadFromMap(filePath, updateData);
+    }
+
+    public String getHdsElementsPayload(int length, String hdsId, int breadth, Integer height, int quantity) {
+        // Prepare hdsElements object
+        Map<String, Object> hdsElement = new HashMap<>();
+        hdsElement.put("length", length);
+        hdsElement.put("hdsId", hdsId);
+        hdsElement.put("breadth", breadth);
+        hdsElement.put("height", height);
+        hdsElement.put("quantity", quantity);
+
+        // Wrap into list
+        List<Map<String, Object>> hdsElements = new ArrayList<>();
+        hdsElements.add(hdsElement);
+
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("hdsElements", hdsElements);
+        String filePath = "payloads/graphql/hdsElementsTemplate.json";
+
+        return updateJsons.updatePayloadFromMap(filePath, payload);
+    }
+
+    public String getFurniturePayload(String roomType, String productType) {
+        // Prepare variables object
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("roomType", roomType);
+        variables.put("productType", productType);
+        variables.put("catalogProfileType", orderProfileType);
+        variables.put("city", catalogCity);
+        variables.put("cancelledSuborder", false);
+
+
+        // Prepare payload
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("variables", variables);
+
+        String filePath = "payloads/graphql/getFurnitureQuery.json";
+        return updateJsons.updatePayloadFromMap(filePath, payload);
+    }
+
+    public String getProductPayload(String subCategoryId, String city, String productType) {
+
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("productId", null);
+        variables.put("subCategoryId", subCategoryId);
+        variables.put("city", city);
+        variables.put("selectedFields", new ArrayList<>());
+        variables.put("productType", productType);
+        variables.put("catalogProfileType", orderProfileType);
+        variables.put("cancelledSuborder", false);
+
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("variables", variables);
+
+        String filePath = "payloads/graphql/getProductQuery.json";
+        return updateJsons.updatePayloadFromMap(filePath, payload);
+    }
+
+
 
 
 }

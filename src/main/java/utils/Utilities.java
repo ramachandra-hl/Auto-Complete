@@ -516,6 +516,32 @@ public class Utilities {
         }
     }
 
+    public static Map<String, String> extractRoomTypeIdMap(Response response) {
+        Map<String, String> roomTypeIdMap = new HashMap<>();
+
+        // Get floors list from JSON path
+        List<Map<String, Object>> floors = response.jsonPath().getList("floors");
+
+        if (floors == null || floors.isEmpty()) {
+            return roomTypeIdMap;
+        }
+
+        for (Map<String, Object> floor : floors) {
+            // Get rooms list for each floor
+            List<Map<String, Object>> rooms = (List<Map<String, Object>>) floor.get("rooms");
+            if (rooms == null) continue;
+
+            for (Map<String, Object> room : rooms) {
+                String roomType = room.get("roomType").toString();
+                String roomId = room.get("id").toString();
+                roomTypeIdMap.put(roomType, roomId);
+            }
+        }
+
+        return roomTypeIdMap;
+    }
+
+
     public void appendTestResults(String[] testResults, String filepath) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filepath, true))) {
 
