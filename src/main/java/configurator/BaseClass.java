@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Properties;
 
 import static utils.PropertiesReader.*;
-import static utils.Utilities.csvToProperties;
+import static utils.Utilities.*;
 
 public class BaseClass extends ApiService {
 
@@ -65,7 +65,7 @@ public class BaseClass extends ApiService {
             } else {
                 log.warn("No configFile path provided.");
 
-                String defaultFile = "Configurations/userConfigurations.properties";
+                String defaultFile = "userConfigurations.properties";
                 addToTestDataFromProperties(defaultFile, testData);
             }
         } catch (Exception e) {
@@ -187,34 +187,34 @@ public class BaseClass extends ApiService {
     }
 
 
-    public static void addToTestDataFromProperties(String fileName, Map<String, Object> testData) {
-        Properties prop = new Properties();
-        try {
-            FileReader reader = new FileReader(fileName);
-            if (reader.ready()) {
-                prop.load(reader);
-                for (String name : prop.stringPropertyNames()) {
-                    testData.put(name, prop.getProperty(name));
-                }
-            } else {
-                log.warn("Test Data File not present: {}", fileName);
-            }
-        } catch (IOException e) {
-            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
-        }
-    }
+//    public static void addToTestDataFromProperties(String fileName, Map<String, Object> testData) {
+//        Properties prop = new Properties();
+//        try {
+//            FileReader reader = new FileReader(fileName);
+//            if (reader.ready()) {
+//                prop.load(reader);
+//                for (String name : prop.stringPropertyNames()) {
+//                    testData.put(name, prop.getProperty(name));
+//                }
+//            } else {
+//                log.warn("Test Data File not present: {}", fileName);
+//            }
+//        } catch (IOException e) {
+//            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
+//        }
+//    }
 
-    public static void addToTestDataFromYml(String fileName, Map<String, Object> testData) {
-        Yaml yaml = new Yaml();
-        try (FileInputStream inputStream = new FileInputStream(fileName)) {
-            Map<String, Object> yamlData = yaml.load(inputStream);
-            if (yamlData != null) {
-                testData.putAll(yamlData);
-            }
-        } catch (IOException e) {
-            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
-        }
-    }
+//    public static void addToTestDataFromYml(String fileName, Map<String, Object> testData) {
+//        Yaml yaml = new Yaml();
+//        try (FileInputStream inputStream = new FileInputStream(fileName)) {
+//            Map<String, Object> yamlData = yaml.load(inputStream);
+//            if (yamlData != null) {
+//                testData.putAll(yamlData);
+//            }
+//        } catch (IOException e) {
+//            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
+//        }
+//    }
 
 
     public void ReporterCommon(String message, Status status) {

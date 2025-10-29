@@ -13,6 +13,7 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.yaml.snakeyaml.Yaml;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -803,4 +804,73 @@ public class Utilities {
 
         return input.equalsIgnoreCase(designStr);
     }
+
+
+    public static InputStream getResourceAsStream(String path) {
+        // Try classpath resource first (for Spring Boot / JAR)
+        InputStream resource = Utilities.class.getClassLoader().getResourceAsStream(path);
+        if (resource != null) {
+            return resource;
+        }
+
+        // Fallback for local IntelliJ run
+        try {
+            if (Files.exists(Paths.get(path))) {
+                return new FileInputStream(path);
+            }
+        } catch (Exception e) {
+            System.out.println("⚠️ Unable to load resource: " + path);
+        }
+
+        return null;
+    }
+
+    public static File getResourceAsFile(String path) throws IOException {
+        InputStream is = getResourceAsStream(path);
+        if (is == null) {
+            throw new FileNotFoundException("Resource not found: " + path);
+        }
+
+        File tempFile = File.createTempFile("config-", ".tmp");
+        tempFile.deleteOnExit();
+
+        try (OutputStream out = new FileOutputStream(tempFile)) {
+            is.transferTo(out);
+        }
+        return tempFile;
+    }
+
+    public static void addToTestDataFromProperties(String fileName, Map<String, Object> testData) {
+        Properties prop = new Properties();
+        try (InputStream inputStream = Utilities.getResourceAsStream(fileName)) {
+            if (inputStream != null) {
+                prop.load(inputStream);
+                for (String name : prop.stringPropertyNames()) {
+                    testData.put(name, prop.getProperty(name));
+                }
+            } else {
+                log.warn("⚠️ File not found in classpath or local: {}", fileName);
+            }
+        } catch (IOException e) {
+            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
+        }
+    }
+
+    public static void addToTestDataFromYml(String fileName, Map<String, Object> testData) {
+        Yaml yaml = new Yaml();
+        try (InputStream inputStream = Utilities.getResourceAsStream(fileName)) {
+            if (inputStream != null) {
+                Map<String, Object> yamlData = yaml.load(inputStream);
+                if (yamlData != null) {
+                    testData.putAll(yamlData);
+                }
+            } else {
+                log.warn("⚠️ YAML not found: {}", fileName);
+            }
+        } catch (IOException e) {
+            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
+        }
+    }
+
+
 }
