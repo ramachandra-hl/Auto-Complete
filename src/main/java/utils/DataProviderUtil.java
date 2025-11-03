@@ -3,20 +3,36 @@ package utils;
 import org.testng.annotations.DataProvider;
 import java.io.IOException;
 import java.util.*;
-
 import static utils.PropertiesReader.testType;
 
 public class DataProviderUtil {
-    public static String isUserCsvPassed = System.getProperty("userCsvPassed", "false");
-    @DataProvider(name = "KitchenModuleDataProvider")
-    public Object[][] kitchenModuleInputData() throws IOException {
-        String csvPath = "CSVinputs/kitchenInputData.csv";
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
 
+    public static String isUserCsvPassed = System.getProperty("userCsvPassed", "false");
+
+    private Object[][] convertToObjectArray(List<Map<String, String>> details) {
         return details.stream()
                 .map(map -> new Object[]{map})
                 .toArray(Object[][]::new);
+    }
+
+    // ***** COMMON METHOD: Get runtime data first, else CSV *****
+    private Object[][] fetchDataWithRuntimeSupport(String defaultCsvPath) throws IOException {
+        List<Map<String, String>> runtimeData = RuntimeDataUtil.getRuntimeDataIfAvailable();
+
+        if (runtimeData != null) {
+            System.out.println("✅ Using Runtime Test Data instead of CSV");
+            return convertToObjectArray(runtimeData);
+        }
+
+        System.out.println("📁 Loading Test Data from File: " + defaultCsvPath);
+        ReadDataFromCSV csvReader = new ReadDataFromCSV(defaultCsvPath);
+        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
+        return convertToObjectArray(details);
+    }
+
+    @DataProvider(name = "KitchenModuleDataProvider")
+    public Object[][] kitchenModuleInputData() throws IOException {
+        return fetchDataWithRuntimeSupport("CSVinputs/kitchenInputData.csv");
     }
 
     @DataProvider(name = "MiscModuleDataProvider")
@@ -24,18 +40,11 @@ public class DataProviderUtil {
         String filePath = System.getProperty("inputFilePath");
 
         if (!Boolean.parseBoolean(isUserCsvPassed)) {
-            if (testType.equalsIgnoreCase("sanityTest")) {
-                filePath = "CSVinputs/sanityInputs/skuInput.csv";
-        } else {
-            filePath = "CSVinputs/testData.csv";
+            filePath = testType.equalsIgnoreCase("sanityTest")
+                    ? "CSVinputs/sanityInputs/skuInput.csv"
+                    : "CSVinputs/testData.csv";
         }
-       }
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(filePath);
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-
-        return details.stream()
-                .map(map -> new Object[]{map})
-                .toArray(Object[][]::new);
+        return fetchDataWithRuntimeSupport(filePath);
     }
 
     @DataProvider(name = "HdsAndTdsDataProvider")
@@ -43,42 +52,23 @@ public class DataProviderUtil {
         String filePath = System.getProperty("inputFilePath");
 
         if (!Boolean.parseBoolean(isUserCsvPassed)) {
-            if (testType.equalsIgnoreCase("sanityTest")) {
-                filePath = "CSVinputs/sanityInputs/hdsInput.csv";
-            } else {
-                filePath = "CSVinputs/sanityData - HDSInputData.csv";
-            }
+            filePath = testType.equalsIgnoreCase("sanityTest")
+                    ? "CSVinputs/sanityInputs/hdsInput.csv"
+                    : "CSVinputs/sanityData - HDSInputData.csv";
         }
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(filePath);
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-
-        return details.stream()
-                .map(map -> new Object[]{map})
-                .toArray(Object[][]::new);
+        return fetchDataWithRuntimeSupport(filePath);
     }
 
-
-    @DataProvider(name = "LeadDataProvider",parallel = false)
-    public static Object[][] getMiscModuleData() throws IOException {
+    @DataProvider(name = "LeadDataProvider")
+    public Object[][] getLeadData() throws IOException {
         if ("false".equalsIgnoreCase(PropertiesReader.isSingleInputMode)) {
             return new Object[0][];
         }
-        String csvPath = "CSVinputs/LeadInputData.csv";
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-
-        return details.stream()
-                .map(map -> new Object[]{map})
-                .toArray(Object[][]::new);
+        return fetchDataWithRuntimeSupport("CSVinputs/LeadInputData.csv");
     }
 
     @DataProvider(name = "customerIdProvider")
-    public static Object[][] getCustomerData() throws IOException {
-        String csvPath = "CSVinputs/customerIdData.csv";
-        ReadDataFromCSV csvReader = new ReadDataFromCSV(csvPath);
-        List<Map<String, String>> details = csvReader.readCSVAsListOfMaps();
-        return details.stream()
-                .map(map -> new Object[]{map})
-                .toArray(Object[][]::new);
+    public Object[][] getCustomerData() throws IOException {
+        return fetchDataWithRuntimeSupport("CSVinputs/customerIdData.csv");
     }
 }

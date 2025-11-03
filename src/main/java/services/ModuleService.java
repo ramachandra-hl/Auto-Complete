@@ -88,7 +88,7 @@ public class ModuleService {
 
     public Response applyCarcass(String projectId, String floorId, String roomId, String zoneId, String roomType, String categoryId, String subCategoryId, String moduleId, String dimension, String carcassCode, String moduleObjectId, String carcassColourId, Map<String, String> token) {
         Response getZoneDataRes = synapseService.getZoneData(roomType, zoneId, categoryId, subCategoryId, dimension, moduleId);
-        List<Map<String, String>> carcassData = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlCarcasses").getFirst();
+        List<Map<String, String>> carcassData = (List<Map<String, String>>) getZoneDataRes.jsonPath().getList("data.getZoneData.graphqlModules.graphqlCarcasses").get(0);
         String carcassName = "";
         for (Map<String, String> carcass : carcassData) {
             if (carcass.get("carcassCode").equalsIgnoreCase(carcassCode)) {
@@ -200,7 +200,7 @@ if (carcassName == null && carcassName.isEmpty()) {
         Map<String, Object> zoneData = zoneDataRes.jsonPath().getMap("data.getZoneData");
         List<Map<String, Object>> graphqlModules = (List<Map<String, Object>>) zoneData.get("graphqlModules");
         if (graphqlModules != null && !graphqlModules.isEmpty()) {
-            Map<String, Object> module = graphqlModules.getFirst();
+            Map<String, Object> module = graphqlModules.get(0);
             List<Map<String, Object>> finishCategories = (List<Map<String, Object>>) module.get("finishCategories");
             if (finishCategories != null) {
                 for (Map<String, Object> fc : finishCategories) {

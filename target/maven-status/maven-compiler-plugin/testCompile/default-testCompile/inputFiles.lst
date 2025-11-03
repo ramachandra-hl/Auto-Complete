@@ -2,7 +2,6 @@ C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\Fe
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\RoomConfigurationWithModuleAdditionTest.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\EnvironmentalFileDownloadTest.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\FetchPricePayloadDetailsReportTest.java
-C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\AddModuleWithInternalViaModuleID.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\GetCategoryAndSubCategoryBasedOnCityTest.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\CreateMultipleLeadsFromTheRosterTest.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\ApplyingCarcassBasedOnFamilyTest.java
@@ -16,6 +15,7 @@ C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\UI
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\ApplyInternalsTest.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\ConvertRoomsProfileType.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\DeleteAllRoomsInFloorTest.java
+C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\HdsAndTdsTest.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\ApplyInternalsToModuleBasedOnInternalIdTest.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\ApplyShutterBasedOnFamilyTest.java
 C:\Users\ramachandra.hlc_home\IdeaProjects\AutoQA-Complete\src\test\java\test\ConvertRoomsProfileTypeTest.java

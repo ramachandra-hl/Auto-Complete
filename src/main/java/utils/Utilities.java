@@ -242,7 +242,7 @@ public class Utilities {
         try {
             FileReader wallFileReader = new FileReader(wallFilePath);
             JSONArray wallDataArray = (JSONArray) jsonParser.parse(wallFileReader);
-            JSONObject firstWallObject = (JSONObject) wallDataArray.getFirst();
+            JSONObject firstWallObject = (JSONObject) wallDataArray.get(0);
             double startPointY = ((Number) ((JSONObject) firstWallObject.get("startPoint")).get("y")).doubleValue();
             double endPointX = ((Number) ((JSONObject) firstWallObject.get("endPoint")).get("x")).doubleValue();
             double startPointX = ((Number) ((JSONObject) firstWallObject.get("startPoint")).get("x")).doubleValue();
@@ -561,7 +561,7 @@ public class Utilities {
             boolean fileExists = Files.exists(path);
 
             List<String> lines = fileExists ? Files.readAllLines(path) : new ArrayList<>();
-            List<String> existingHeaders = lines.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(lines.getFirst().split(",")));
+            List<String> existingHeaders = lines.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(lines.get(0).split(",")));
 
             if (!fileExists) {
                 Files.createFile(path);
@@ -630,7 +630,7 @@ public class Utilities {
     }
 
     public static List<Map<String, String>> getCommonShutterMaterial(Response zoneResponse) {
-        List<Map<String, String>> shuttersWithAccessories = (List<Map<String, String>>) zoneResponse.jsonPath().getList("data.getZoneData.graphqlModules.shuttersWithAccessories").getFirst();
+        List<Map<String, String>> shuttersWithAccessories = (List<Map<String, String>>) zoneResponse.jsonPath().getList("data.getZoneData.graphqlModules.shuttersWithAccessories").get(0);
         List<Map<String, String>> graphqlShutters = zoneResponse.jsonPath().getList("data.getZoneData.graphqlModules.graphqlShutters");
 
         for (Map<String, String> shuttersWithAccessory : shuttersWithAccessories) {

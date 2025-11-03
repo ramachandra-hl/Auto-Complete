@@ -191,7 +191,7 @@ public class DesignerPage extends UIBaseClass {
             }
         } else {
             if (!modulesListLocator.isEmpty()) {
-                WebElement firstModule = modulesListLocator.getFirst();
+                WebElement firstModule = modulesListLocator.get(0);
                 WebElement checkbox = firstModule.findElement(checkBoxByLocator);
                 if (!checkbox.isSelected()) {
                     WebElement checkboxLabel = firstModule.findElement(checkBoxLabelByLocator);
@@ -270,7 +270,7 @@ public class DesignerPage extends UIBaseClass {
             }
         } else {
             if (!moduleUnitsListLocator.isEmpty()) {
-                moduleUnitsListLocator.getFirst().click();
+                moduleUnitsListLocator.get(0).click();
             } else {
                 System.out.println("No modules available.");
             }

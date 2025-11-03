@@ -68,7 +68,7 @@ public class RoomService {
     public Boolean deleteAllRoomsAndWalls(String projectId, String floorId, Map<String, String> headers) {
         boolean isAllRoomsWithWallDeleted =false;
         Response projectDetails = getProjectDetails(projectId, headers);
-        List<String> roomIds = (List<String>) projectDetails.jsonPath().getList("floors.rooms.id").getFirst();
+        List<String> roomIds = (List<String>) projectDetails.jsonPath().getList("floors.rooms.id").get(0);
         Set<Object> wallIds = projectDetails.jsonPath().getMap("floors.floorWalls[0]").keySet();
         log.info("🗑️ Deleting all rooms and walls for project ID: {} and floor ID: {}", projectId, floorId);
 
@@ -105,7 +105,7 @@ public class RoomService {
 
         // Check if there are remaining rooms or walls
         projectDetails = getProjectDetails(projectId, headers);
-        roomIds = (List<String>) projectDetails.jsonPath().getList("floors.rooms.id").getFirst();
+        roomIds = (List<String>) projectDetails.jsonPath().getList("floors.rooms.id").get(0);
         wallIds = projectDetails.jsonPath().getMap("floors.floorWalls[0]").keySet();
 
         // Log remaining rooms

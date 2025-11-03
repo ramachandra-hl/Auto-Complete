@@ -130,27 +130,26 @@ public class ApiService {
     }
 
 
-    public static Response invokePostRequestWithMultiPart(String url, Map<String, Object> formData, Map<String, String> headers,Map<String, String> cookieData) {
-        var request = RestAssured.given().headers(headers).cookies(cookieData).contentType(ContentType.MULTIPART);
+    public static Response invokePostRequestWithMultiPart(String url,
+                                                          Map<String, Object> formData,
+                                                          Map<String, String> headers,
+                                                          Map<String, String> cookieData) {
 
-        for (Map.Entry<String, Object> entry : formData.entrySet()) {
-            String key = entry.getKey();
-            Object value = entry.getValue();
+        var request = RestAssured.given()
+                .headers(headers)
+                .cookies(cookieData)
+                .contentType(ContentType.MULTIPART);
 
-
-            switch (value) {
-                case File file -> request.multiPart(key, file);
-                case String s ->
-                        request.multiPart(key, s);
-                case Integer ignored ->
-                        request.multiPart(key, value.toString());
-                case null, default ->
-                {
-                    assert value != null;
-                    request.multiPart(key, value.toString());
-                }
+        formData.forEach((key, value) -> {
+            if (value instanceof File file) {
+                request.multiPart(key, file);
+            } else if (value instanceof String s) {
+                request.multiPart(key, s);
+            } else if (value != null) {
+                request.multiPart(key, value.toString());
             }
-        }
+        });
+
         return request.post(url);
     }
     public static Response invokePostRequest(String url, String payload) {

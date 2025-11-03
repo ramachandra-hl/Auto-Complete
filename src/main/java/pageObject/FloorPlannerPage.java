@@ -156,7 +156,7 @@ public FloorPlannerPage(){};
 
     public void selectFirstBedUnitAndAddToCart() {
         List<WebElement> productList = driver.findElements(bedProductWrapperClassByLocator);
-        WebElement product = productList.getFirst();
+        WebElement product = productList.get(0);
         actions.moveToElement(product).perform();
         WebElement titleElement = product.findElement(bedTitleClassByLocator);
         String title = titleElement.getText();
@@ -229,7 +229,7 @@ public FloorPlannerPage(){};
             System.out.println("No service items found.");
             return;
         }
-        WebElement firstServiceItem = servicesItemListsLocator.getFirst();
+        WebElement firstServiceItem = servicesItemListsLocator.get(0);
         WebElement serviceNameElement = firstServiceItem.findElement(serviceNameByLocator);
         String serviceName = serviceNameElement.getText();
         System.out.println("Service item name: " + serviceName);

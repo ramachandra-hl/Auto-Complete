@@ -171,10 +171,10 @@ public class ModuleServicePayloadHelper {
                 Map<String, String> result = new HashMap<>();
                 List<Map<String, Object>> subDesignData = getSubDesignList(shutterFamily);
                 if (subDesignData != null && !subDesignData.isEmpty()) {
-                    result.put("designName", (String) subDesignData.getFirst().get("designName"));
-                    result.put("designID", String.valueOf(subDesignData.getFirst().get("designID")));
-                    Map<String, Object> designEntry = subDesignData.getFirst();
-                    Map<String, Object> onlySubDesign = ((List<Map<String, Object>>) designEntry.get("subDesigns")).getFirst();
+                    result.put("designName", (String) subDesignData.get(0).get("designName"));
+                    result.put("designID", String.valueOf(subDesignData.get(0).get("designID")));
+                    Map<String, Object> designEntry = subDesignData.get(0);
+                    Map<String, Object> onlySubDesign = ((List<Map<String, Object>>) designEntry.get("subDesigns")).get(0);
 
                     result.put("subDesignId", String.valueOf(onlySubDesign.get("designID")));
                     result.put("subDesignName", String.valueOf(onlySubDesign.get("designName")));
