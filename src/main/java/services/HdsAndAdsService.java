@@ -5,25 +5,26 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import payloadHelper.HdsAndAdsPayloadHelper;
+import utils.PropertiesReader;
 
 import java.util.*;
 
 import static configurator.ApiService.*;
-import static configurator.BaseClass.hdsPriceVersion;
-import static utils.PropertiesReader.baseURl;
+import static configurator.BaseClass.*;
+
 
 public class HdsAndAdsService {
-    private static final Logger logger = LoggerFactory.getLogger(HdsAndAdsService.class);
-
+    PropertiesReader propertiesReader = new PropertiesReader(testData);
+    String baseURl = propertiesReader.getBaseURl();
     SynapseService synapseService = new SynapseService();
     HdsAndAdsPayloadHelper hdsAndAdsPayloadHelper = new HdsAndAdsPayloadHelper();
 
     public void applyHdsService(String projectId, String floorId, String roomId, String hdsSubCategoryId, String roomType, String HDSType, String skuId, Map<String, String> token) {
         Map<String, String> serviceDetails = synapseService.getServiceDetails(roomType, hdsSubCategoryId);
-        logger.info("Service Details: {}", serviceDetails);
+        logAndReport("Service Details: {}", serviceDetails);
 
         Map<String, Object> hdsPayload = synapseService.getSKUDetails(serviceDetails.get("categoryId"), serviceDetails.get("subCategoryId"), hdsPriceVersion, skuId);
-        logger.info("HDS Payload: {}", hdsPayload);
+        logAndReport("HDS Payload: {}", hdsPayload);
 
         Map<String, Object> quoteData = new HashMap<>();
         quoteData.put("hdsId", hdsPayload.get("id"));
@@ -51,14 +52,14 @@ public class HdsAndAdsService {
         quoteData.put("haveTx", hasTx);
 
         String finalPayload = hdsAndAdsPayloadHelper.servicePayload(quoteData, projectId, floorId, roomId);
-        logger.info("Final Service Payload => {}", finalPayload);
+        logAndReport("Final Service Payload => {}", finalPayload);
 
         String url = baseURl + "/api/v1.0/project/" + projectId + "/categoryId/" + serviceDetails.get("categoryId") + "/service";
-        logger.info("POST URL: {}", url);
+        logAndReport("POST URL: {}", url);
 
         Response response = invokePostRequest(url, finalPayload, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
-        logger.info("Service Applied Successfully: {}", response.asPrettyString());
+        logAndReport("Service Applied Successfully: {}", response.asPrettyString());
     }
 
     public void applyLooseFurniture(String projectId, String floorId, String roomId, String hdsSubCategoryId, String roomType, String HDSType, String skuId, Map<String, String> token) {
@@ -66,11 +67,11 @@ public class HdsAndAdsService {
 
         if (furnitureDetails != null && furnitureDetails.get("categoryName").equalsIgnoreCase("wall Cladding")) {
             furnitureDetails = synapseService.getWallCladdingCategory(hdsSubCategoryId);
-            logger.info("Wall Cladding Furniture Details: {}", furnitureDetails);
+            logAndReport("Wall Cladding Furniture Details: {}", furnitureDetails);
         }
 
         Map<String, Object> hdsData = synapseService.getProductDetails(furnitureDetails.get("subCategoryId"), "", skuId);
-        logger.info("HDS Furniture Data: {}", hdsData);
+        logAndReport("HDS Furniture Data: {}", hdsData);
 
         Map<String, Object> quoteData = new HashMap<>();
         quoteData.put("productId", hdsData.get("productId"));
@@ -101,12 +102,12 @@ public class HdsAndAdsService {
         }
 
         String finalPayload = hdsAndAdsPayloadHelper.furnitureHdsPayload(quoteData, projectId, floorId, roomId, skuData);
-        logger.info("Final Furniture Payload => {}", finalPayload);
+        logAndReport("Final Furniture Payload => {}", finalPayload);
 
         String url = baseURl + "/api/v1.0/project/" + projectId + "/categoryId/" + HDSType + "/service";
 
         Response response = invokePostRequest(url, finalPayload, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
-        logger.info("Furniture Service Applied Successfully");
+        logAndReport("Furniture Service Applied Successfully");
     }
 }

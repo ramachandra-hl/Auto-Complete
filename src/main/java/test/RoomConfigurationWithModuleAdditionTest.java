@@ -10,7 +10,7 @@ import java.util.*;
 
 public class RoomConfigurationWithModuleAdditionTest extends RoomModuleHandler {
     @Test(dataProvider = "MiscModuleDataProvider", dataProviderClass = DataProviderUtil.class)
-    void processMultipleRoomTypes(Map<String, String> roomDetailsMap) {
+    void configureRoomWithModulesAndMaterials(Map<String, String> roomDetailsMap) {
         ModuleInputData moduleInputData = new ModuleInputData(roomDetailsMap);
         String roomTypeFromInput = moduleInputData.getRoomType();
         String roomType = (roomTypeFromInput != null)

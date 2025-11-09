@@ -1,1070 +1,331 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="10" passed="2" failed="8" skipped="0">
+<testng-results ignored="0" total="10" passed="10" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-11-03T21:37:48 IST" name="Sample Test Suite" finished-at="2025-11-03T21:37:51 IST" duration-ms="3424">
+  <suite started-at="2025-11-09T15:19:16 IST" name="Sample Test Suite" finished-at="2025-11-09T15:20:18 IST" duration-ms="62180">
     <groups>
     </groups>
-    <test started-at="2025-11-03T21:37:48 IST" name="Modules addition and materials/Accessory Tagging " finished-at="2025-11-03T21:37:51 IST" duration-ms="3424">
+    <test started-at="2025-11-09T15:19:16 IST" name="Modules addition and Fetching Price And Error Report" finished-at="2025-11-09T15:20:18 IST" duration-ms="62180">
+      <class name="test.DefaultModulePriceAndErrorReportTest">
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4]" started-at="2025-11-09T15:19:31 IST" name="beforeMethod" finished-at="2025-11-09T15:19:31 IST" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[public void test.DefaultModulePriceAndErrorReportTest.computeLatestAndUpdateToLatestProjectPriceTest() throws java.lang.InterruptedException]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beforeMethod -->
+        <test-method signature="computeLatestAndUpdateToLatestProjectPriceTest()[pri:0, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4]" started-at="2025-11-09T15:19:31 IST" name="computeLatestAndUpdateToLatestProjectPriceTest" finished-at="2025-11-09T15:20:14 IST" duration-ms="43281" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- computeLatestAndUpdateToLatestProjectPriceTest -->
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4]" started-at="2025-11-09T15:20:14 IST" name="afterMethod" finished-at="2025-11-09T15:20:14 IST" duration-ms="12" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=computeLatestAndUpdateToLatestProjectPriceTest status=SUCCESS method=DefaultModulePriceAndErrorReportTest.computeLatestAndUpdateToLatestProjectPriceTest()[pri:0, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4] output={null}]]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[public void test.DefaultModulePriceAndErrorReportTest.computeLatestAndUpdateToLatestProjectPriceTest() throws java.lang.InterruptedException]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- afterMethod -->
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4]" started-at="2025-11-09T15:20:14 IST" name="beforeMethod" finished-at="2025-11-09T15:20:14 IST" duration-ms="2" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[public void test.DefaultModulePriceAndErrorReportTest.extractAllModulePriceFromProject() throws java.lang.Exception]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beforeMethod -->
+        <test-method signature="extractAllModulePriceFromProject()[pri:1, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4]" started-at="2025-11-09T15:20:14 IST" name="extractAllModulePriceFromProject" finished-at="2025-11-09T15:20:16 IST" duration-ms="2304" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- extractAllModulePriceFromProject -->
+        <test-method signature="extractAllPricingErrorsFromProject()[pri:2, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4]" started-at="2025-11-09T15:20:16 IST" name="extractAllPricingErrorsFromProject" finished-at="2025-11-09T15:20:18 IST" duration-ms="1491" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- extractAllPricingErrorsFromProject -->
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4]" started-at="2025-11-09T15:20:16 IST" name="beforeMethod" finished-at="2025-11-09T15:20:16 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[public void test.DefaultModulePriceAndErrorReportTest.extractAllPricingErrorsFromProject() throws java.lang.Exception]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beforeMethod -->
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4]" started-at="2025-11-09T15:20:16 IST" name="afterMethod" finished-at="2025-11-09T15:20:16 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=extractAllModulePriceFromProject status=SUCCESS method=DefaultModulePriceAndErrorReportTest.extractAllModulePriceFromProject()[pri:1, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4] output={null}]]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[public void test.DefaultModulePriceAndErrorReportTest.extractAllModulePriceFromProject() throws java.lang.Exception]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- afterMethod -->
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4]" started-at="2025-11-09T15:20:18 IST" name="afterMethod" finished-at="2025-11-09T15:20:18 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=extractAllPricingErrorsFromProject status=SUCCESS method=DefaultModulePriceAndErrorReportTest.extractAllPricingErrorsFromProject()[pri:2, instance:test.DefaultModulePriceAndErrorReportTest@7039f6e4] output={null}]]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[public void test.DefaultModulePriceAndErrorReportTest.extractAllPricingErrorsFromProject() throws java.lang.Exception]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- afterMethod -->
+      </class> <!-- test.DefaultModulePriceAndErrorReportTest -->
       <class name="test.RoomConfigurationWithModuleAdditionTest">
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:50 IST" name="beforeMethod" finished-at="2025-11-03T21:37:50 IST" duration-ms="2" status="PASS">
+        <test-method signature="configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:17 IST" name="configureRoomWithModulesAndMaterials" data-provider="MiscModuleDataProvider" finished-at="2025-11-09T15:19:20 IST" duration-ms="3171" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
+                <![CDATA[{s.no=1, internalName=HW2FS4RS1HR-1S-DC, internalId=15481, width=600, depth=580, height=2400, moduleName=HW-1S-S-DC, moduleId=13732, =}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- configureRoomWithModulesAndMaterials -->
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:17 IST" name="beforeMethod" finished-at="2025-11-09T15:19:17 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:50 IST" name="processMultipleRoomTypes" data-provider="MiscModuleDataProvider" finished-at="2025-11-03T21:37:50 IST" duration-ms="159" status="FAIL">
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:20 IST" name="afterMethod" finished-at="2025-11-09T15:19:20 IST" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{s.no=1, moduleName=B1DR1O-430D-S-v1, moduleId=14320}]]>
-              </value>
-            </param>
-          </params>
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[expected [200] but found [400]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: expected [200] but found [400]
-at org.testng.Assert.fail(Assert.java:111)
-at org.testng.Assert.failNotEquals(Assert.java:1578)
-at org.testng.Assert.assertEqualsImpl(Assert.java:150)
-at org.testng.Assert.assertEquals(Assert.java:132)
-at org.testng.Assert.assertEquals(Assert.java:1419)
-at org.testng.Assert.assertEquals(Assert.java:1383)
-at org.testng.Assert.assertEquals(Assert.java:1429)
-at services.SynapseService.getCategoryDetails(SynapseService.java:144)
-at test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(RoomConfigurationWithModuleAdditionTest.java:23)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at autoqa.controller.TestController.runTestSuite(TestController.java:136)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
-at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
-at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
-at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
-at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
-at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
-at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
-at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
-at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-at java.base/java.lang.Thread.run(Thread.java:1575)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:50 IST" name="afterMethod" finished-at="2025-11-03T21:37:50 IST" duration-ms="11" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=FAILURE method=RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d] output={null}]]]>
+                <![CDATA[[TestResult name=configureRoomWithModulesAndMaterials status=SUCCESS method=RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424] output={null}]]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:50 IST" name="beforeMethod" finished-at="2025-11-03T21:37:50 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:20 IST" name="beforeMethod" finished-at="2025-11-09T15:19:20 IST" duration-ms="16" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:50 IST" name="processMultipleRoomTypes" data-provider="MiscModuleDataProvider" finished-at="2025-11-03T21:37:51 IST" duration-ms="132" status="FAIL">
+        <test-method signature="configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:20 IST" name="configureRoomWithModulesAndMaterials" data-provider="MiscModuleDataProvider" finished-at="2025-11-09T15:19:23 IST" duration-ms="2632" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{s.no=2, moduleName=B1DR1O-560D-S - v1, moduleId=14321}]]>
+                <![CDATA[{s.no=2, internalName=HW1ID2FS3RS-1S-DC, internalId=15490, width=600, depth=580, height=2400, moduleName=HW-1S-S-DC, moduleId=13732, =}]]>
               </value>
             </param>
           </params>
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[expected [200] but found [400]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: expected [200] but found [400]
-at org.testng.Assert.fail(Assert.java:111)
-at org.testng.Assert.failNotEquals(Assert.java:1578)
-at org.testng.Assert.assertEqualsImpl(Assert.java:150)
-at org.testng.Assert.assertEquals(Assert.java:132)
-at org.testng.Assert.assertEquals(Assert.java:1419)
-at org.testng.Assert.assertEquals(Assert.java:1383)
-at org.testng.Assert.assertEquals(Assert.java:1429)
-at services.SynapseService.getCategoryDetails(SynapseService.java:144)
-at test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(RoomConfigurationWithModuleAdditionTest.java:23)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at autoqa.controller.TestController.runTestSuite(TestController.java:136)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
-at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
-at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
-at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
-at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
-at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
-at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
-at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
-at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-at java.base/java.lang.Thread.run(Thread.java:1575)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="afterMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="4" status="PASS">
+        </test-method> <!-- configureRoomWithModulesAndMaterials -->
+        <test-method signature="configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:23 IST" name="configureRoomWithModulesAndMaterials" data-provider="MiscModuleDataProvider" finished-at="2025-11-09T15:19:25 IST" duration-ms="2648" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=FAILURE method=RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d] output={null}]]]>
+                <![CDATA[{s.no=3, internalName=HW1ID2FS3RS-1S-400D-DC, internalId=15491, width=600, depth=570, height=2400, moduleName=HW-1S-S-DC, moduleId=13732, =}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- configureRoomWithModulesAndMaterials -->
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:23 IST" name="afterMethod" finished-at="2025-11-09T15:19:23 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=configureRoomWithModulesAndMaterials status=SUCCESS method=RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424] output={null}]]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="beforeMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:23 IST" name="beforeMethod" finished-at="2025-11-09T15:19:23 IST" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="processMultipleRoomTypes" data-provider="MiscModuleDataProvider" finished-at="2025-11-03T21:37:51 IST" duration-ms="163" status="FAIL">
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:25 IST" name="beforeMethod" finished-at="2025-11-09T15:19:25 IST" duration-ms="13" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{s.no=3, moduleName=B2DR1O-430D-S - v1, moduleId=14322}]]>
-              </value>
-            </param>
-          </params>
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[expected [200] but found [400]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: expected [200] but found [400]
-at org.testng.Assert.fail(Assert.java:111)
-at org.testng.Assert.failNotEquals(Assert.java:1578)
-at org.testng.Assert.assertEqualsImpl(Assert.java:150)
-at org.testng.Assert.assertEquals(Assert.java:132)
-at org.testng.Assert.assertEquals(Assert.java:1419)
-at org.testng.Assert.assertEquals(Assert.java:1383)
-at org.testng.Assert.assertEquals(Assert.java:1429)
-at services.SynapseService.getCategoryDetails(SynapseService.java:144)
-at test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(RoomConfigurationWithModuleAdditionTest.java:23)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at autoqa.controller.TestController.runTestSuite(TestController.java:136)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
-at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
-at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
-at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
-at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
-at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
-at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
-at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
-at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-at java.base/java.lang.Thread.run(Thread.java:1575)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="afterMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="2" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=FAILURE method=RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d] output={null}]]]>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- beforeMethod -->
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:25 IST" name="afterMethod" finished-at="2025-11-09T15:19:25 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=configureRoomWithModulesAndMaterials status=SUCCESS method=RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424] output={null}]]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="beforeMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="1" status="PASS">
+        <test-method signature="configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:25 IST" name="configureRoomWithModulesAndMaterials" data-provider="MiscModuleDataProvider" finished-at="2025-11-09T15:19:28 IST" duration-ms="2460" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[{s.no=4, internalName=HW1ID2FS3RS-1S-350D-DC, internalId=15492, width=600, depth=520, height=2400, moduleName=HW-1S-S-DC, moduleId=13732, =}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="processMultipleRoomTypes" data-provider="MiscModuleDataProvider" finished-at="2025-11-03T21:37:51 IST" duration-ms="132" status="FAIL">
+        </test-method> <!-- configureRoomWithModulesAndMaterials -->
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:28 IST" name="afterMethod" finished-at="2025-11-09T15:19:28 IST" duration-ms="17" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{s.no=4, moduleName=B2DR1O-560D-S- v1, moduleId=14323}]]>
-              </value>
-            </param>
-          </params>
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[expected [200] but found [400]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: expected [200] but found [400]
-at org.testng.Assert.fail(Assert.java:111)
-at org.testng.Assert.failNotEquals(Assert.java:1578)
-at org.testng.Assert.assertEqualsImpl(Assert.java:150)
-at org.testng.Assert.assertEquals(Assert.java:132)
-at org.testng.Assert.assertEquals(Assert.java:1419)
-at org.testng.Assert.assertEquals(Assert.java:1383)
-at org.testng.Assert.assertEquals(Assert.java:1429)
-at services.SynapseService.getCategoryDetails(SynapseService.java:144)
-at test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(RoomConfigurationWithModuleAdditionTest.java:23)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at autoqa.controller.TestController.runTestSuite(TestController.java:136)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
-at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
-at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
-at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
-at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
-at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
-at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
-at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
-at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-at java.base/java.lang.Thread.run(Thread.java:1575)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="afterMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="1" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=FAILURE method=RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d] output={null}]]]>
+                <![CDATA[[TestResult name=configureRoomWithModulesAndMaterials status=SUCCESS method=RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424] output={null}]]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="beforeMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="1" status="PASS">
+        <test-method signature="configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:28 IST" name="configureRoomWithModulesAndMaterials" data-provider="MiscModuleDataProvider" finished-at="2025-11-09T15:19:31 IST" duration-ms="2967" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
+                <![CDATA[{s.no=5, internalName=HW1ID2FS3RS-1S-300D-DC, internalId=15493, width=600, depth=470, height=2400, moduleName=HW-1S-S-DC, moduleId=13732, =}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- configureRoomWithModulesAndMaterials -->
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:28 IST" name="beforeMethod" finished-at="2025-11-09T15:19:28 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="processMultipleRoomTypes" data-provider="MiscModuleDataProvider" finished-at="2025-11-03T21:37:51 IST" duration-ms="157" status="FAIL">
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424]" started-at="2025-11-09T15:19:31 IST" name="afterMethod" finished-at="2025-11-09T15:19:31 IST" duration-ms="1" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{s.no=5, moduleName=B2DRPO1O-430D-S- v1, moduleId=14324}]]>
-              </value>
-            </param>
-          </params>
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[expected [200] but found [400]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: expected [200] but found [400]
-at org.testng.Assert.fail(Assert.java:111)
-at org.testng.Assert.failNotEquals(Assert.java:1578)
-at org.testng.Assert.assertEqualsImpl(Assert.java:150)
-at org.testng.Assert.assertEquals(Assert.java:132)
-at org.testng.Assert.assertEquals(Assert.java:1419)
-at org.testng.Assert.assertEquals(Assert.java:1383)
-at org.testng.Assert.assertEquals(Assert.java:1429)
-at services.SynapseService.getCategoryDetails(SynapseService.java:144)
-at test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(RoomConfigurationWithModuleAdditionTest.java:23)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at autoqa.controller.TestController.runTestSuite(TestController.java:136)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
-at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
-at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
-at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
-at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
-at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
-at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
-at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
-at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-at java.base/java.lang.Thread.run(Thread.java:1575)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="afterMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="2" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=FAILURE method=RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d] output={null}]]]>
+                <![CDATA[[TestResult name=configureRoomWithModulesAndMaterials status=SUCCESS method=RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@49d0e424] output={null}]]]>
               </value>
             </param>
             <param index="1">
               <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="beforeMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="1" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="processMultipleRoomTypes" data-provider="MiscModuleDataProvider" finished-at="2025-11-03T21:37:51 IST" duration-ms="129" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{s.no=6, moduleName=B2DRPO1O-560D-S- v1, moduleId=14325}]]>
-              </value>
-            </param>
-          </params>
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[expected [200] but found [400]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: expected [200] but found [400]
-at org.testng.Assert.fail(Assert.java:111)
-at org.testng.Assert.failNotEquals(Assert.java:1578)
-at org.testng.Assert.assertEqualsImpl(Assert.java:150)
-at org.testng.Assert.assertEquals(Assert.java:132)
-at org.testng.Assert.assertEquals(Assert.java:1419)
-at org.testng.Assert.assertEquals(Assert.java:1383)
-at org.testng.Assert.assertEquals(Assert.java:1429)
-at services.SynapseService.getCategoryDetails(SynapseService.java:144)
-at test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(RoomConfigurationWithModuleAdditionTest.java:23)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at autoqa.controller.TestController.runTestSuite(TestController.java:136)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
-at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
-at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
-at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
-at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
-at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
-at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
-at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
-at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-at java.base/java.lang.Thread.run(Thread.java:1575)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="afterMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="1" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=FAILURE method=RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="processMultipleRoomTypes" data-provider="MiscModuleDataProvider" finished-at="2025-11-03T21:37:51 IST" duration-ms="156" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{s.no=7, moduleName=B1DR1OPO-430D-S - v2, moduleId=14326}]]>
-              </value>
-            </param>
-          </params>
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[expected [200] but found [400]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: expected [200] but found [400]
-at org.testng.Assert.fail(Assert.java:111)
-at org.testng.Assert.failNotEquals(Assert.java:1578)
-at org.testng.Assert.assertEqualsImpl(Assert.java:150)
-at org.testng.Assert.assertEquals(Assert.java:132)
-at org.testng.Assert.assertEquals(Assert.java:1419)
-at org.testng.Assert.assertEquals(Assert.java:1383)
-at org.testng.Assert.assertEquals(Assert.java:1429)
-at services.SynapseService.getCategoryDetails(SynapseService.java:144)
-at test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(RoomConfigurationWithModuleAdditionTest.java:23)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at autoqa.controller.TestController.runTestSuite(TestController.java:136)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
-at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
-at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
-at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
-at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
-at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
-at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
-at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
-at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-at java.base/java.lang.Thread.run(Thread.java:1575)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="beforeMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="0" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="afterMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="3" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=FAILURE method=RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="beforeMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="1" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- beforeMethod -->
-        <test-method signature="processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="processMultipleRoomTypes" data-provider="MiscModuleDataProvider" finished-at="2025-11-03T21:37:51 IST" duration-ms="153" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{s.no=8, moduleName=B1DRPO1O-560D-S - v2, moduleId=14327}]]>
-              </value>
-            </param>
-          </params>
-          <exception class="java.lang.AssertionError">
-            <message>
-              <![CDATA[expected [200] but found [400]]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[java.lang.AssertionError: expected [200] but found [400]
-at org.testng.Assert.fail(Assert.java:111)
-at org.testng.Assert.failNotEquals(Assert.java:1578)
-at org.testng.Assert.assertEqualsImpl(Assert.java:150)
-at org.testng.Assert.assertEquals(Assert.java:132)
-at org.testng.Assert.assertEquals(Assert.java:1419)
-at org.testng.Assert.assertEquals(Assert.java:1383)
-at org.testng.Assert.assertEquals(Assert.java:1429)
-at services.SynapseService.getCategoryDetails(SynapseService.java:144)
-at test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(RoomConfigurationWithModuleAdditionTest.java:23)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
-at org.testng.TestRunner.privateRun(TestRunner.java:739)
-at org.testng.TestRunner.run(TestRunner.java:614)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-at org.testng.TestNG.runSuites(TestNG.java:1112)
-at org.testng.TestNG.run(TestNG.java:1079)
-at autoqa.controller.TestController.runTestSuite(TestController.java:136)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
-at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
-at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
-at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
-at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
-at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
-at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
-at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
-at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
-at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
-at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
-at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
-at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
-at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
-at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
-at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
-at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
-at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
-at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
-at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
-at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
-at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389)
-at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
-at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
-at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-at java.base/java.lang.Thread.run(Thread.java:1575)
-]]>
-            </full-stacktrace>
-          </exception> <!-- java.lang.AssertionError -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- processMultipleRoomTypes -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d]" started-at="2025-11-03T21:37:51 IST" name="afterMethod" finished-at="2025-11-03T21:37:51 IST" duration-ms="1" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[TestResult name=processMultipleRoomTypes status=FAILURE method=RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)[pri:0, instance:test.RoomConfigurationWithModuleAdditionTest@13d862d] output={null}]]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.processMultipleRoomTypes(java.util.Map)]]>
+                <![CDATA[void test.RoomConfigurationWithModuleAdditionTest.configureRoomWithModulesAndMaterials(java.util.Map)]]>
               </value>
             </param>
           </params>
@@ -1073,15 +334,15 @@ at java.base/java.lang.Thread.run(Thread.java:1575)
         </test-method> <!-- afterMethod -->
       </class> <!-- test.RoomConfigurationWithModuleAdditionTest -->
       <class name="test.DeleteAllRoomsInFloorTest">
-        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:test.DeleteAllRoomsInFloorTest@3b5c2271]" started-at="2025-11-03T21:37:48 IST" name="beforeSuite" finished-at="2025-11-03T21:37:48 IST" duration-ms="443" status="PASS">
+        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:test.DeleteAllRoomsInFloorTest@4cf410a]" started-at="2025-11-09T15:19:15 IST" name="beforeSuite" finished-at="2025-11-09T15:19:16 IST" duration-ms="274" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeSuite -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloorTest@3b5c2271]" started-at="2025-11-03T21:37:48 IST" name="beforeMethod" finished-at="2025-11-03T21:37:48 IST" duration-ms="21" status="PASS">
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloorTest@4cf410a]" started-at="2025-11-09T15:19:16 IST" name="beforeMethod" finished-at="2025-11-09T15:19:16 IST" duration-ms="17" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
               </value>
             </param>
             <param index="1">
@@ -1093,15 +354,15 @@ at java.base/java.lang.Thread.run(Thread.java:1575)
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="resetFloorPlan()[pri:0, instance:test.DeleteAllRoomsInFloorTest@3b5c2271]" started-at="2025-11-03T21:37:48 IST" name="resetFloorPlan" finished-at="2025-11-03T21:37:49 IST" duration-ms="943" status="PASS">
+        <test-method signature="resetFloorPlan()[pri:0, instance:test.DeleteAllRoomsInFloorTest@4cf410a]" started-at="2025-11-09T15:19:16 IST" name="resetFloorPlan" finished-at="2025-11-09T15:19:16 IST" duration-ms="596" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- resetFloorPlan -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloorTest@3b5c2271]" started-at="2025-11-03T21:37:49 IST" name="afterMethod" finished-at="2025-11-03T21:37:49 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloorTest@4cf410a]" started-at="2025-11-09T15:19:16 IST" name="afterMethod" finished-at="2025-11-09T15:19:16 IST" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[TestResult name=resetFloorPlan status=SUCCESS method=DeleteAllRoomsInFloorTest.resetFloorPlan()[pri:0, instance:test.DeleteAllRoomsInFloorTest@3b5c2271] output={null}]]]>
+                <![CDATA[[TestResult name=resetFloorPlan status=SUCCESS method=DeleteAllRoomsInFloorTest.resetFloorPlan()[pri:0, instance:test.DeleteAllRoomsInFloorTest@4cf410a] output={null}]]]>
               </value>
             </param>
             <param index="1">
@@ -1113,11 +374,11 @@ at java.base/java.lang.Thread.run(Thread.java:1575)
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloorTest@3b5c2271]" started-at="2025-11-03T21:37:49 IST" name="beforeMethod" finished-at="2025-11-03T21:37:49 IST" duration-ms="2" status="PASS">
+        <test-method is-config="true" signature="beforeMethod(org.testng.ITestContext,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloorTest@4cf410a]" started-at="2025-11-09T15:19:16 IST" name="beforeMethod" finished-at="2025-11-09T15:19:16 IST" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@3e3b1c8a]]>
+                <![CDATA[org.testng.TestRunner@5d9cedeb]]>
               </value>
             </param>
             <param index="1">
@@ -1129,15 +390,15 @@ at java.base/java.lang.Thread.run(Thread.java:1575)
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeMethod -->
-        <test-method signature="deleteRooms()[pri:1, instance:test.DeleteAllRoomsInFloorTest@3b5c2271]" started-at="2025-11-03T21:37:49 IST" name="deleteRooms" finished-at="2025-11-03T21:37:50 IST" duration-ms="1113" status="PASS">
+        <test-method signature="deleteRooms()[pri:1, instance:test.DeleteAllRoomsInFloorTest@4cf410a]" started-at="2025-11-09T15:19:16 IST" name="deleteRooms" finished-at="2025-11-09T15:19:17 IST" duration-ms="468" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- deleteRooms -->
-        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloorTest@3b5c2271]" started-at="2025-11-03T21:37:50 IST" name="afterMethod" finished-at="2025-11-03T21:37:50 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="afterMethod(org.testng.ITestResult,java.lang.reflect.Method)[pri:0, instance:test.DeleteAllRoomsInFloorTest@4cf410a]" started-at="2025-11-09T15:19:17 IST" name="afterMethod" finished-at="2025-11-09T15:19:17 IST" duration-ms="0" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[TestResult name=deleteRooms status=SUCCESS method=DeleteAllRoomsInFloorTest.deleteRooms()[pri:1, instance:test.DeleteAllRoomsInFloorTest@3b5c2271] output={null}]]]>
+                <![CDATA[[TestResult name=deleteRooms status=SUCCESS method=DeleteAllRoomsInFloorTest.deleteRooms()[pri:1, instance:test.DeleteAllRoomsInFloorTest@4cf410a] output={null}]]]>
               </value>
             </param>
             <param index="1">
@@ -1149,11 +410,11 @@ at java.base/java.lang.Thread.run(Thread.java:1575)
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterMethod -->
-        <test-method is-config="true" signature="afterSuite()[pri:0, instance:test.DeleteAllRoomsInFloorTest@3b5c2271]" started-at="2025-11-03T21:37:52 IST" name="afterSuite" finished-at="2025-11-03T21:37:52 IST" duration-ms="690" status="PASS">
+        <test-method is-config="true" signature="afterSuite()[pri:0, instance:test.DeleteAllRoomsInFloorTest@4cf410a]" started-at="2025-11-09T15:20:18 IST" name="afterSuite" finished-at="2025-11-09T15:20:18 IST" duration-ms="661" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterSuite -->
       </class> <!-- test.DeleteAllRoomsInFloorTest -->
-    </test> <!-- Modules addition and materials/Accessory Tagging  -->
+    </test> <!-- Modules addition and Fetching Price And Error Report -->
   </suite> <!-- Sample Test Suite -->
 </testng-results>

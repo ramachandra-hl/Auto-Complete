@@ -1,5 +1,6 @@
 package test;
 
+import configurator.ApiService.*;
 import configurator.TestConfig;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;

@@ -1,18 +1,21 @@
 package services;
 
+import com.aventstack.extentreports.Status;
+import configurator.BaseClass;
 import io.restassured.response.Response;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import utils.PropertiesReader;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import static configurator.ApiService.invokePostRequestWithCookies;
 import static utils.PropertiesReader.*;
-import static utils.PropertiesReader.projectID;
+
 
 public class UrlService {
-    protected final static Logger logger = LoggerFactory.getLogger(UrlService.class);
-
+    PropertiesReader propertiesReader = new PropertiesReader(BaseClass.testData);
+    String baseURl = propertiesReader.getBaseURl();
+    String projectID = propertiesReader.getProjectID();
     public String getUrlSpaceCraft() {
         String url = baseURl + "/security/testUrl";
 
@@ -22,7 +25,7 @@ public class UrlService {
 
         Response response = invokePostRequestWithCookies(url, payload, cookiesMap);
         if (response.statusCode() != 200) {
-            logger.error("Failed to initialize: {}", response.asString());
+            logAndReport(String.valueOf(Status.FAIL),"Failed to initialize: {}", response.asString());
             throw new RuntimeException("Failed to initialize: " + response.asString());
         }
 

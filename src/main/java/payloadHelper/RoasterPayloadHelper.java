@@ -1,4 +1,5 @@
 package payloadHelper;
+import utils.PropertiesReader;
 import utils.UpdateJsons;
 import utils.Utilities;
 
@@ -8,27 +9,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static utils.PropertiesReader.*;
-import static utils.Utilities.convert;
-import static utils.Utilities.convertDateToStringFormat;
+import static configurator.BaseClass.testData;
+import static utils.Utilities.*;
 
 public class RoasterPayloadHelper {
     UpdateJsons updateJsons = new UpdateJsons();
+    PropertiesReader propertiesReader = new PropertiesReader(testData);
     Map<String, Object> updateData = new HashMap<>();
     String filePath;
-    String customerType = (String) testData.get("customerType");
-
+    String customerType = propertiesReader.getCustomerType();
+    String environment = propertiesReader.getEnvironment();
+    String appointment_venue = propertiesReader.getAppointmentVenue();
 //    public static String projectName=PropertiesReader.projectName != null ? PropertiesReader.projectName : "";
 
 
     public Map<String, Object> getCustomerAndPropertyDetailsPayload(String mobileNumber,String email, int count, Map<String, Object> testData) {
         Map<String, Object> body = new HashMap<>();
         body.put("from_name", "customer-details-form");
-        if(projectName!= null && !projectName.isEmpty() && !projectName.equalsIgnoreCase("null")) {
-            body.put("name", projectName);
-        } else {
-            body.put("name", customerGmailStartingPrefix+convertDateToStringFormat() +convert(count));
-        }
+//        if(projectName!= null && !projectName.isEmpty() && !projectName.equalsIgnoreCase("null")) {
+//            body.put("name", projectName);
+//        } else {
+//            body.put("name", customerGmailStartingPrefix+convertDateToStringFormat() +convert(count));
+//        }
+        body.put("name", customerNameFormatter(propertiesReader.getCustomerName(), count,environment,customerType));
         body.put("email", email);
         body.put("country_code","91");
         body.put("mobile", mobileNumber);
@@ -102,7 +105,7 @@ public class RoasterPayloadHelper {
     public  Map<String, Object> getUpdateAddressPayload(String userId, Map<String, Object> testData) {
         Map<String, Object> dataMap = new HashMap<>();
         dataMap.put("userID", userId);
-        dataMap.put("logged_in_user_id", logged_in_user_id);
+        dataMap.put("logged_in_user_id", propertiesReader.getLoggedInUserId());
         dataMap.put("customer_address", testData.get("customer_address"));
         dataMap.put("google_address", testData.get("customer_address"));
         dataMap.put("lattitude", testData.get("latitude"));
@@ -135,7 +138,7 @@ public class RoasterPayloadHelper {
 
         updateData.put("user_id", userId);
         updateData.put("email", email);
-        updateData.put("dp_email", dp_email);
+        updateData.put("dp_email", propertiesReader.getDpEmail());
         updateData.put("city", testData.get("installation_city"));
         updateData.put("address",testData.get("customer_address"));
         filePath = "payloads/lunchScpro/updateCustomerDetails.json";
@@ -191,7 +194,7 @@ public class RoasterPayloadHelper {
         formData.put("deposit_date", Utilities.getTodayDate());
         formData.put("ref_number", "123456789");
         formData.put("service_type", "1");
-        File file = new File("Configurations/PaymentSlips/HomeLane_Luxe_Ack_Slip_773_isLuxe=1.pdf");
+        File file = new File("Configuration/PaymentSlips/HomeLane_Luxe_Ack_Slip_773_isLuxe=1.pdf");
         formData.put("file_upload", file);
         return formData;
     }
@@ -212,7 +215,7 @@ public class RoasterPayloadHelper {
         checkInData.put("user_id", userId);
         checkInData.put("type", "auto");
         checkInData.put("meeting_type", "showroom");
-        checkInData.put("logged_in_id", logged_in_user_id);
+        checkInData.put("logged_in_id", propertiesReader.getLoggedInUserId());
 
         String filePath = "payloads/lunchScpro/updateCheckinStatus.json";
         return updateJsons.updatePayloadFromMap(filePath, checkInData);
@@ -258,6 +261,12 @@ public class RoasterPayloadHelper {
         updateData.put("reason", "Updated by testopsprod@homelane.com");
 
         filePath = "payloads/lunchScpro/changeCustomerScType.json";
+        return  updateJsons.updatePayloadFromMap(filePath, updateData);
+    }
+
+    public String updateSearchCustomerPayload(String mobileNumber) {
+        updateData.put("customer_name", mobileNumber);
+        filePath = "payloads/lunchScpro/searchCustomer.json";
         return  updateJsons.updatePayloadFromMap(filePath, updateData);
     }
 }

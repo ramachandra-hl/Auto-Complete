@@ -11,26 +11,37 @@ import org.testng.annotations.*;
 import org.testng.asserts.SoftAssert;
 import services.RoasterService;
 import utils.DataProviderUtil;
+import utils.PropertiesReader;
 import utils.Utilities;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import static utils.PropertiesReader.*;
-import static utils.PropertiesReader.environment;
+import static configurator.ApiService.refreshTestData;
 import static utils.Utilities.*;
 import static utils.Utilities.updateProperties;
 
 public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     private static final Logger logger = LogManager.getLogger(CreateMultipleLeadsFromTheRosterTest.class);
-    RoasterService roasterService = new RoasterService();
+    RoasterService roasterService ;
+    PropertiesReader propertiesReader;
     ModuleInputData inputData;
     Utilities utilities = new Utilities();
     String filepath;
     int currentIndex;
+    String environment;
+    String roasterBaseUrl;
+    int leadCount;
+    String customerId;
 
-    @BeforeClass
+    @BeforeMethod
     public void checkingValidInput() {
+        refreshTestData();
+        propertiesReader = new PropertiesReader(testData);
+        environment = propertiesReader.getEnvironment();
+        roasterBaseUrl = propertiesReader.getRoasterBaseUrl();
+         roasterService = new RoasterService();
+         leadCount = propertiesReader.getLeadCount();
         if (!leadInputValidation()) {
             throw new RuntimeException("Lead input validation failed. Aborting test execution.");
         }
@@ -50,7 +61,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
     @Test(enabled = true)
     public void testCreateBulkLeads() {
-        if (isSingleInputMode.equalsIgnoreCase("true")) {
+        if (propertiesReader.getIsSingleInputMode().equalsIgnoreCase("true")) {
             throw new SkipException("Skipping bulk lead creation because isSingleInputMode is true.");
         }
         runLeadCreation(leadCount, customerType, environment, currentIndex);
@@ -229,7 +240,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
             workingIndex++;
             currentIndex = workingIndex;
 
-            if ("true".equalsIgnoreCase(isSingleInputMode)) break;
+            if ("true".equalsIgnoreCase(propertiesReader.getIsSingleInputMode())) break;
         }
 
         softAssert.assertAll();
@@ -238,7 +249,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
     public String generateLeadCreationCSV(String environment, String customerType) {
         String[] headers = {"S.no", "customer_Id", "projectID", "designerEmail", "designerId"};
         String subFolder = "reports/LeadCreationReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
-        String fileName = customerType + "-Leads_LastAt_" + lastProcessedLeadIndex + ".csv";
+        String fileName = customerType + "-Leads_LastAt_" + propertiesReader.getLastProcessedLeadIndex() + ".csv";
         String filePath = subFolder + "/" + fileName;
         utilities.createCSVReport(headers, filePath);
         return filePath;
@@ -247,9 +258,10 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
 
     private boolean leadInputValidation() {
         boolean isValid = true;
+        int lastProcessedLeadIndex = propertiesReader.getLastProcessedLeadIndex();
 
-        if (filedDate == null || isBeforeToday(filedDate)) {
-            lastProcessedLeadIndex = 0;
+        if ( isBeforeToday(propertiesReader.getFiledDate())) {
+            lastProcessedLeadIndex = 1;
         }
         if ((leadCount + lastProcessedLeadIndex) >= 100) {
             logger.error("❌ TotalLeadsToCreate should be less than 100. Please provide different mobileStarting prefix and lastProcessedLeadIndex reset to 0 Found: {}", leadCount + lastProcessedLeadIndex);
@@ -257,13 +269,13 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
         }
 
         try {
-            int prefix = Integer.parseInt(mobileNoStarting2digitPrefix);
+            int prefix = Integer.parseInt(propertiesReader.getMobilePrefix());
             if (prefix < 59 || prefix > 99) {
-                logger.error("❌ Invalid mobile number prefix. It must between 60-99. Found: {}", mobileNoStarting2digitPrefix);
+                logger.error("❌ Invalid mobile number prefix. It must between 60-99. Found: {}", propertiesReader.getMobilePrefix());
                 isValid = false;
             }
         } catch (NumberFormatException e) {
-            logger.error("❌ Mobile number prefix is not a valid number: {}", mobileNoStarting2digitPrefix);
+            logger.error("❌ Mobile number prefix is not a valid number: {}", propertiesReader.getMobilePrefix());
             isValid = false;
         }
         currentIndex = lastProcessedLeadIndex + 1;
@@ -281,7 +293,7 @@ public class CreateMultipleLeadsFromTheRosterTest extends BaseClass {
                 && "True".equalsIgnoreCase(isUserConfigPassed)) {
             updateProperties(userConfigPath, updateUserProperty);
         }
-        updateProperties("Configurations/userConfigurations.properties", updateUserProperty);
+        updateProperties("Configuration/userConfigurations.properties", updateUserProperty);
 
         String finalFileName = leadCount + "_" + customerType + "-Leads_LastAt_" + currentIndex + formatCurrentDate(" ⏰ hh.mm.a") + ".csv";
         utilities.renamingLeadReportFile(filepath, finalFileName);

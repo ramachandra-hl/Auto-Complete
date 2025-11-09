@@ -5,13 +5,14 @@ import configurator.TestConfig;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
 import services.ScBackendService;
+import utils.ReportPathUtils; // ✅ import the new utility
 
 import java.io.*;
+import java.nio.file.Path;
+import java.text.SimpleDateFormat;
 import java.util.*;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 
 public class FetchPricesForModulesTest extends TestConfig {
     private static final Logger logger = LoggerFactory.getLogger(FetchPricesForModulesTest.class);
@@ -28,17 +29,18 @@ public class FetchPricesForModulesTest extends TestConfig {
         if (token == null || token.isEmpty()) {
             throw new IllegalArgumentException("token must not be null or empty");
         }
+
         logger.info("🔍 Generating comprehensive pricing report for Project ID: {}", projectId);
-        Response response = new ScBackendService().getDetailPriceData(
-                projectId,
-                token
-        );
+        Response response = new ScBackendService().getDetailPriceData(projectId, token);
+
         ObjectMapper mapper = new ObjectMapper();
         List<Map<String, Object>> items = mapper.readValue(response.getBody().asInputStream(), List.class);
         if (items == null || items.isEmpty()) {
+            logger.warn("⚠️ No items found for project {}", projectId);
             return;
         }
-        logger.info("Simple grouping - consecutive strictly increasing subID is one group");
+
+        // --- Grouping logic (unchanged) ---
         List<List<Map<String, Object>>> groupedItems = new ArrayList<>();
         List<Map<String, Object>> currentGroup = new ArrayList<>();
         Integer lastSubId = null;
@@ -62,43 +64,39 @@ public class FetchPricesForModulesTest extends TestConfig {
                     currentGroup.add(item);
                 }
             }
-
             lastSubId = subId;
         }
-
 
         if (!currentGroup.isEmpty()) {
             groupedItems.add(new ArrayList<>(currentGroup));
         }
-        logger.info("Finding the max number of internals in any group for dynamic columns");
+
+        // --- Determine dynamic columns ---
         int maxInternals = 0;
         for (List<Map<String, Object>> group : groupedItems) {
             Set<String> internalIds = new LinkedHashSet<>();
             for (Map<String, Object> item : group) {
                 String internalId = (String) item.get("Internal_ID");
-                Object subIdObj = item.get("subID");
-                Integer subId = null;
-                if (subIdObj != null && !String.valueOf(subIdObj).isEmpty()) {
-                    try {
-                        subId = Integer.valueOf(subIdObj.toString());
-                    } catch (Exception e) {
-                        subId = null;
-                    }
-                }
+                Integer subId = extractSubId(item.get("subID"));
                 if (internalId != null && !internalId.isEmpty() && subId == null) {
                     internalIds.add(internalId);
                 }
             }
             if (internalIds.size() > maxInternals) maxInternals = internalIds.size();
         }
-        String dateFolder = new java.text.SimpleDateFormat("\uD83D\uDCC5dd-MM-yyyy↘️").format(new java.util.Date());
-        String baseDir = "reports/AllPriceBreakReport/" + dateFolder;
-        File dir = new File(baseDir);
-        if (!dir.exists()) dir.mkdirs();
-        String timestamp = new java.text.SimpleDateFormat(" ⏰ hh.mm.a").format(new java.util.Date());
-        String outputPath = baseDir + "/Project_" + customerId + " " + timestamp + ".csv";
-        try (FileWriter writer = new FileWriter(outputPath)) {
-            logger.info("Writing header to CSV");
+
+        // ✅ Use utility to create report file path
+        String environment = Optional.ofNullable(System.getProperty("environment")).orElse("preProd");
+        Path reportFile = ReportPathUtils.getTimestampedReportFile(
+                "AllPriceBreakReport", environment, projectId, ".csv"
+        );
+
+        logger.info("📁 Report will be written to: {}", reportFile.toAbsolutePath());
+
+        // --- Write CSV Report ---
+        try (FileWriter writer = new FileWriter(reportFile.toFile())) {
+            logger.info("✏️ Writing header to CSV");
+
             StringBuilder header = new StringBuilder("Module_Id,Module_Name,TotalPrice,CabinetPrice,TotalInternalPrice,HardwarePrice");
             for (int i = 1; i <= maxInternals; i++) {
                 header.append(",Internal_ID").append(i).append(",Internal_Name").append(i).append(",Internal Price").append(i);
@@ -160,10 +158,6 @@ public class FetchPricesForModulesTest extends TestConfig {
                 }
                 double totalPrice = cabinetPrice + totalInternalPrice + hardwarePrice;
 
-                logger.info("Price Calculated summary: Module_ID={}, Module_Name={}, TotalPrice={}, CabinetPrice={}, TotalInternalPrice={}, HardwarePrice={}",
-                        moduleId, moduleName, totalPrice, cabinetPrice, totalInternalPrice, hardwarePrice);
-
-                logger.info("Adding row to CSV for moduleId: " + moduleId);
                 StringBuilder row = new StringBuilder();
                 row.append(moduleId).append(",").append(moduleName).append(",");
                 row.append(totalPrice).append(",").append(cabinetPrice).append(",").append(totalInternalPrice).append(",").append(hardwarePrice);
@@ -176,23 +170,22 @@ public class FetchPricesForModulesTest extends TestConfig {
                     internalIdx++;
                 }
                 for (; internalIdx <= maxInternals; internalIdx++) {
-                    row.append(",,,");
+                    row.append(",,," );
                 }
                 row.append("\n");
                 writer.write(row.toString());
-                logger.info("Added to report: Module_ID={}, Module_Name={}, TotalPrice={}, CabinetPrice={}, TotalInternalPrice={}, HardwarePrice={} Along with All Internals",
-                        moduleId, moduleName, totalPrice, cabinetPrice, totalInternalPrice, hardwarePrice);
-                logger.info("✅ Successfully completed price aggregation for Module_ID: {} — all internals and hardware details recorded.", moduleId);
             }
+
+            logger.info("✅ Pricing report generated at: {}", reportFile.toAbsolutePath());
+
+        } catch (IOException e) {
+            logger.error("❌ Failed to write pricing report: {}", e.getMessage(), e);
         }
-        logger.info(" FetchPricesForModulesTest report generated at: " + outputPath);
     }
 
     private static void flushCurrentGroup(List<List<Map<String, Object>>> groupedItems, List<Map<String, Object>> currentGroup) {
         if (!currentGroup.isEmpty()) {
-            if (currentGroup.size() != 1) { // for skirting not adding to report.
-                groupedItems.add(new ArrayList<>(currentGroup));
-            }
+            if (currentGroup.size() != 1) groupedItems.add(new ArrayList<>(currentGroup)); // skip skirting
             currentGroup.clear();
         }
     }

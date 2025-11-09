@@ -2,12 +2,12 @@ package configurator;
 
 import io.restassured.response.Response;
 import org.json.simple.JSONObject;
+import utils.PropertiesReader;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static utils.PropertiesReader.modulesInRoom;
 import static utils.Utilities.updatePositionInModule;
 
 public class RoomModuleHandler extends TestConfig {
@@ -34,6 +34,7 @@ public class RoomModuleHandler extends TestConfig {
     public List<String> shutterWithAccessoryObjectIds = null;
     public List<Map<String,String>> miqModulesShutterWithAccessory = null;
     public List<Map<String, String>> miqModulesGroupsPanels = null;
+    int modulesInRoom = (new PropertiesReader(testData)).getModulesInRoom();
 
     public void handleRoomAndModule(String roomType, Map<String, String> zoneDetails, String moduleId,
                                     String moduleWidth, String moduleDepth, String moduleHeight) {

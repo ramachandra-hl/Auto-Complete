@@ -18,13 +18,14 @@ import java.util.*;
 
 import static configurator.ApiService.invokeGetRequestWithHeaders;
 import static configurator.ApiService.invokePostRequest;
-import static utils.PropertiesReader.baseURl;
+
 
 public class EnvironmentalService {
 
     private static final Logger logger = LogManager.getLogger(EnvironmentalService.class);
     static String folderName;
-
+    static  PropertiesReader propertiesReader =  new PropertiesReader();
+   String baseURl = propertiesReader.getBaseURl();
     public EnvironmentalService() {
         deleteCreatedFolder();
         createFolder();
@@ -151,7 +152,7 @@ public class EnvironmentalService {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd-MM-yyyy HH-mm-ss");
         Date date = new Date();
         String todayTime = simpleDateFormat.format(date);
-        folderName = "environmentalFiles/" + PropertiesReader.projectID + todayTime;
+        folderName = "environmentalFiles/" + propertiesReader.getProjectID() + todayTime;
         File folder = new File(folderName);
 
         // Create the folder if it doesn't exist

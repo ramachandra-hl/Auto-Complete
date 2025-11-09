@@ -16,6 +16,10 @@ import static io.restassured.RestAssured.given;
 
 public class ApiService {
 
+    public static void refreshTestData(){
+        BaseClass.initializeTestData();
+    }
+
     public static Response invokePostRequestWithFile(String url, String filePath, Map<String, String> headers) {
         File payload = new File(filePath);
 
@@ -41,6 +45,19 @@ public class ApiService {
                 .extract()
                 .response();
     }
+
+    public static Response invokePostRequest(String url, JSONObject data, String headers) {
+
+        return given()
+                .contentType("application/json")
+                .body(data)
+                .when()
+                .post(url)
+                .then()
+                .extract()
+                .response();
+    }
+
     public static Response invokePostRequest(String url, JSONObject data) {
 
         return given()
@@ -297,7 +314,7 @@ public class ApiService {
                 .response();
     }
 
-    protected Map<String, String> buildAuthorizationHeader(String token) {
+    public static Map<String, String> buildAuthorizationHeader(String token) {
         HashMap<String, String> headerData1 = new HashMap<>();
         headerData1.put("Authorization", token);
         return headerData1;

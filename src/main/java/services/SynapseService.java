@@ -1,10 +1,12 @@
 package services;
 
+import configurator.BaseClass;
 import io.restassured.response.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import payloadHelper.SynapsePayloadHelper;
+import utils.PropertiesReader;
 
 import java.io.*;
 import java.util.*;
@@ -14,31 +16,33 @@ import static utils.PropertiesReader.*;
 
 public class SynapseService {
     private static final Logger log = LoggerFactory.getLogger(SynapseService.class);
+    PropertiesReader propertiesReader = new PropertiesReader();
+    String synapseUrl = propertiesReader.getSynapseUrl();
+    String hdsSynapseUrl = propertiesReader.getHdsSynapseUrl();
     SynapsePayloadHelper synapsePayloadHelper = new SynapsePayloadHelper();
 
+
     public Response getMaterialColor(String materialType, String materialId) {
-        log.info("Fetching material color for materialType: {}, materialId: {}", materialType, materialId);
+        logAndReport("Fetching material color for materialType: " + materialType + ", materialId: " + materialId);
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getMaterialColorPayload(materialType, materialId));
         if (response.getStatusCode() != 200) {
-            log.info("Received response for material color: Status code {}", response.getStatusCode());
+            logAndReport("Received response for material color: Status code {}", response.getStatusCode());
         }
         Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
 
     public Response getInternalsQuery(String moduleId, String dimension, String applicableSection, String categoryId, String subcategoryId) {
-        log.info("Fetching internals query for moduleId: {}, dimension: {}, applicableSection: {}, categoryId: {}, subcategoryId: {}",
-                moduleId, dimension, applicableSection, categoryId, subcategoryId);
-
+        logAndReport("Fetching internals query for moduleId: " + moduleId + ", dimension: " + dimension + ", applicableSection: " + applicableSection + ", categoryId: " + categoryId + ", subcategoryId: " + subcategoryId);
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getInternalsQueryPayload(moduleId, dimension, applicableSection, categoryId, subcategoryId));
-        log.info("Received response for internals query: Status code {}", response.getStatusCode());
+        logAndReport("Received response for internals query: Status code " + response.getStatusCode());
         Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
 
 
     public Response getAccDetails(String internalId, String categoryId, String subcategoryId, String width, String depth, String height) {
-        log.info("Fetching accessory details for internalId: {}, categoryId: {}, subcategoryId: {}, dimensions: {}/{}/{}",
+       logAndReport("Fetching accessory details for internalId: {}, categoryId: {}, subcategoryId: {}, dimensions: {}/{}/{}",
                 internalId, categoryId, subcategoryId, width, depth, height);
 
         String url = synapseUrl + "/wardrobe/internal/" + internalId +
@@ -50,13 +54,13 @@ public class SynapseService {
                 "?orderProfileType=" + orderProfileType;
 
         Response response = invokeGetRequest(url);
-        log.info("Received response for accessory details: Status code {}", response.getStatusCode());
+       logAndReport("Received response for accessory details: Status code "+ response.getStatusCode());
         Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
 
     public boolean checkModuleDimension(String moduleId, String width, String depth, String height) {
-        log.info("Checking module dimensions for moduleId: {}", moduleId);
+       logAndReport("Checking module dimensions for moduleId: "+ moduleId);
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId + "/dimensions");
         List<Map<String, Object>> dimensions = res.jsonPath().getList("data");
 
@@ -86,7 +90,7 @@ public class SynapseService {
     }
 
     public Map<String, String> getModuleDimension(String moduleId) {
-        log.info("Fetching module dimensions From Synapse for moduleId: {}", moduleId);
+       logAndReport("Fetching module dimensions From Synapse for moduleId: {}", moduleId);
         Response res = invokeGetRequest(synapseUrl + "/modules/" + moduleId);
         String midWidth;
         int minWidth = Integer.parseInt(res.jsonPath().getString("minWidth"));
@@ -109,14 +113,14 @@ public class SynapseService {
         dimension.put("width", String.valueOf(maxWidth));
         dimension.put("depth", maxDepth);
         dimension.put("height", maxHeight);
-        log.info("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, midWidth, maxDepth, maxHeight);
+       logAndReport("Retrieved dimensions for moduleId {}: {}/{}/{}", moduleId, midWidth, maxDepth, maxHeight);
         return dimension;
     }
 
     public Response getZoneData(String roomType, String currentZoneId, String categoryId, String subCategoryId, String dimension, String moduleIdFromInput) {
-        log.info("Fetching zone data for roomType: {}, currentZoneId: {}, categoryId: {}, subCategoryId: {}", roomType, currentZoneId, categoryId, subCategoryId);
+       logAndReport("Fetching zone data for roomType: {}, currentZoneId: {}, categoryId: {}, subCategoryId: {}", roomType, currentZoneId, categoryId, subCategoryId);
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getZoneDataPayload(roomType, currentZoneId, categoryId, subCategoryId, dimension, moduleIdFromInput));
-        log.info("Received response for zone data: Status code {}", response.getStatusCode());
+       logAndReport("Received response for zone data: Status code {}", response.getStatusCode());
         Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
@@ -124,7 +128,7 @@ public class SynapseService {
     public Response getWardrobeMaterialData(String moduleId, String categoryId, String subCategoryId) {
 
         Response response = invokePostRequest(synapseUrl + "/graphql", synapsePayloadHelper.getWardrobeMaterialPayload(moduleId, categoryId, subCategoryId));
-        log.info("Received response for wardrobeMaterial data: Status code {}", response.getStatusCode());
+       logAndReport("Received response for wardrobeMaterial data: Status code {}", response.getStatusCode());
         Assert.assertEquals(response.getStatusCode(), 200);
         return response;
     }
@@ -141,68 +145,78 @@ public class SynapseService {
     public Map<String, String> getCategoryDetails(String moduleId) {
         Response response = invokeGetRequest(synapseUrl + "/category/module/" + moduleId);
         Map<String, String> categoryDetails = new HashMap<>();
-        Assert.assertEquals(response.getStatusCode(), 200);
+        Assert.assertEquals(response.getStatusCode(), 200, "Failed to fetch category details for module: " + moduleId);
 
-        List<Map<String, Object>> categories = response.jsonPath().getList("");
+        // 🔹 Handle both list and single-object JSON responses safely
+        Object json = response.jsonPath().get("");
+        List<Map<String, Object>> categories = new ArrayList<>();
+        if (json instanceof List) {
+            categories = (List<Map<String, Object>>) json;
+        } else if (json instanceof Map) {
+            categories.add((Map<String, Object>) json);
+        }
+
+        if (categories.isEmpty()) {
+            throw new RuntimeException("No categories found for moduleId: " + moduleId);
+        }
+
+        // 🔹 Cache QP flag once to avoid repeated getter calls
+        boolean isQPEnabled = Boolean.parseBoolean(propertiesReader.getIsQPModules());
+
         Map<String, Object> selectedCategory = null;
         for (Map<String, Object> cat : categories) {
             String catName = String.valueOf(cat.get("categoryName"));
-            if (isQPModules.equalsIgnoreCase("false")) {
-                if (catName != null && !catName.contains("-QP")) {
-                    selectedCategory = cat;
-                    break;
-                }
-            }else{
-                if (catName != null || catName.contains("-QP")) {
-                    selectedCategory = cat;
-                    break;
-                }
+            String subCategoryName = String.valueOf(cat.get("subCategoryName"));
+
+            // 1️⃣ Skip Decko subcategories
+            if (subCategoryName != null && subCategoryName.trim().toLowerCase().startsWith("decko")) {
+                continue;
             }
 
+            // 2️⃣ Apply QP filter logic once
+            if (!isQPEnabled && catName != null && catName.contains("-QP")) {
+                continue;
+            }
+            if (isQPEnabled && (catName == null || !catName.contains("-QP"))) {
+                continue;
+            }
+
+            // 3️⃣ Skip ELEMENTAL room types
+            List<String> roomTypes = (List<String>) cat.get("roomTypes");
+            if (roomTypes != null && roomTypes.stream().anyMatch(rt -> rt != null && rt.contains("ELEMENTAL"))) {
+                continue;
+            }
+
+            // ✅ Found valid category
+            selectedCategory = cat;
+            break;
         }
 
-        if (selectedCategory == null) {
-            throw new RuntimeException("No valid category found (all had -QP in categoryName)");
+        if (selectedCategory == null && !categories.isEmpty()) {
+            selectedCategory = categories.get(0);
         }
-        String categoryId = String.valueOf(selectedCategory.get("categoryId"));
-//        if ("10016".equals(categoryId)) {
-//            writeCategoryToCSV(moduleId);
-//            return categoryDetails;
-//        }
-        String categoryName = String.valueOf(selectedCategory.get("categoryName"));
-        String subCategoryId = String.valueOf(selectedCategory.get("subCategoryId"));
-        String subCategoryName = String.valueOf(selectedCategory.get("subCategoryName"));
 
-        categoryDetails.put("categoryId", categoryId);
-        categoryDetails.put("categoryName", categoryName);
-        categoryDetails.put("subCategoryId", subCategoryId);
-        categoryDetails.put("subCategoryName", subCategoryName);
+        // 🔹 Extract details
+        categoryDetails.put("categoryId", String.valueOf(selectedCategory.get("categoryId")));
+        categoryDetails.put("categoryName", String.valueOf(selectedCategory.get("categoryName")));
+        categoryDetails.put("subCategoryId", String.valueOf(selectedCategory.get("subCategoryId")));
+        categoryDetails.put("subCategoryName", String.valueOf(selectedCategory.get("subCategoryName")));
 
+        // 🔹 Pick best roomType
         List<String> roomTypes = (List<String>) selectedCategory.get("roomTypes");
-        String selectedRoom = null;
-
-        if (roomTypes != null && roomTypes.size() == 2 && roomTypes.contains("KITCHEN") && roomTypes.contains("KITCHEN_ELEMENTAL")) {
-            selectedRoom = "KITCHEN_ELEMENTAL";
-        } else if (roomTypes != null) {
-            List<String> filteredRoomTypes = new ArrayList<>(roomTypes);
-            List<String> roomPriority = Arrays.asList("KITCHEN", "BEDROOM", "BATHROOM", "LIVINGROOM");
-            for (String baseRoom : roomPriority) {
-                String elemental = baseRoom + "_ELEMENTAL";
-                if (filteredRoomTypes.contains(elemental)) {
-                    selectedRoom = elemental;
-                    break;
-                } else if (filteredRoomTypes.contains(baseRoom)) {
-                    selectedRoom = baseRoom;
+        if (roomTypes != null) {
+            List<String> priority = Arrays.asList("KITCHEN", "BEDROOM", "BATHROOM", "LIVINGROOM");
+            for (String preferred : priority) {
+                if (roomTypes.contains(preferred)) {
+                    categoryDetails.put("roomType", ROOM_TYPE_MAPPING.get(preferred));
                     break;
                 }
             }
-        }
-        if (selectedRoom != null) {
-            categoryDetails.put("roomType", ROOM_TYPE_MAPPING.get(selectedRoom));
         }
 
         return categoryDetails;
     }
+
 
     // Add this method to SynapseService.java
     private void writeCategoryToCSV(String moduleId) {

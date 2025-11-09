@@ -8,6 +8,10 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.Map;
 
 public class UpdateJsons {
@@ -41,7 +45,8 @@ public class UpdateJsons {
     public String updatePayloadFromMap(String filePath, Map<String, Object> updatedData) {
         JsonNode rootNode;
         try {
-            rootNode = objectMapper.readTree(new File(filePath));
+            File jsonFile = resolveResourceFile(filePath);
+            rootNode = objectMapper.readTree(jsonFile);
 
             if (rootNode.isObject()) {
                 updateNode((ObjectNode) rootNode, updatedData);
@@ -89,5 +94,25 @@ public class UpdateJsons {
             }
         }
     }
+
+    private File resolveResourceFile(String filePath) throws IOException {
+        // 1️⃣ Try local file (useful during development)
+        Path localPath = Paths.get("src/main/resources", filePath);
+        if (Files.exists(localPath)) {
+            return localPath.toFile();
+        }
+
+        // 2️⃣ Try classpath resource (inside JAR)
+        InputStream resourceStream = getClass().getClassLoader().getResourceAsStream(filePath);
+        if (resourceStream != null) {
+            // Copy to a temp file so we can modify
+            File tempFile = File.createTempFile("payload-", ".json");
+            Files.copy(resourceStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            return tempFile;
+        }
+
+        throw new FileNotFoundException("❌ Resource not found: " + filePath);
+    }
+
 
 }

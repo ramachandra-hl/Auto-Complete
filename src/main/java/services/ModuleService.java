@@ -8,13 +8,12 @@ import org.apache.logging.log4j.Logger;
 import org.json.simple.JSONObject;
 import org.testng.Assert;
 import payloadHelper.ModuleServicePayloadHelper;
+import utils.PropertiesReader;
 import utils.UpdateJsons;
 import java.util.*;
 
 import static configurator.ApiService.*;
 import static configurator.BaseClass.orderProfileType;
-import static utils.PropertiesReader.baseURl;
-import static utils.PropertiesReader.isHandleRequired;
 import static utils.Utilities.*;
 
 public class ModuleService {
@@ -23,6 +22,9 @@ public class ModuleService {
     private static final String MATERIAL_TYPE_GLASS = "glass";
     private static final String MATERIAL_TYPE_MIRROR = "mirror";
 
+    PropertiesReader propertiesReader = new PropertiesReader();
+    String isHandle = propertiesReader.getIsHandleRequired();
+    String baseURl = propertiesReader.getBaseURl();
 
     UpdateJsons updateJsons = new UpdateJsons();
     ModuleServicePayloadHelper moduleServicePayloadHelper = new ModuleServicePayloadHelper();
@@ -38,14 +40,14 @@ public class ModuleService {
     }
 
     public Response addModule(String projectId, String floorId, String roomId, String zoneID, String moduleID, String width, String depth, String height, Map<String, String> token) {
-        Map<String, String> moduleData = new HashMap<>();
+        Map<String, Object> moduleData = new HashMap<>();
         moduleData.put("width", width);
         moduleData.put("depth", depth);
         moduleData.put("height", height);
         String modulePayloadPath = "payloads/addModule.json";
-        updateJsons.updatePayloadFromMap(moduleData, modulePayloadPath);
+       String payload =  updateJsons.updatePayloadFromMap(modulePayloadPath,moduleData);
 
-        response = invokePostRequestWithFile(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, modulePayloadPath, token);
+        response = invokePostRequest(baseURl + "/api/v1.0/project/" + projectId + "/floor/" + floorId + "/room/" + roomId + "/zone/" + zoneID + "/module/" + moduleID, payload, token);
         Assert.assertEquals(response.statusCode(), 200, response.asPrettyString());
         logger.info("Module with dimensions is successfully added");
         return response;
@@ -1165,7 +1167,7 @@ if (carcassName == null && carcassName.isEmpty()) {
     }
 
     public void addHandlesToModule(String projectID, String floorID, String currentRoomId, String currentZoneId, String categoryId, String subCategoryId, String handleId, Map<String, String> token) {
-        if (isHandleRequired.equalsIgnoreCase("TRUE") && handleId != null) {
+        if (isHandle.equalsIgnoreCase("TRUE") && handleId != null) {
             Response handleResponse = synapseService.getHandles(categoryId, subCategoryId);
             List<Map<String, Object>> handlesList = handleResponse.jsonPath().get("data.getHandles");
             Map<String, Object> matchingHandle = getHandleById(handleId, handlesList);

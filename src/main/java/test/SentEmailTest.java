@@ -17,18 +17,19 @@ public class SentEmailTest extends TestConfig {
    EmailUtilities emailUtilities = new EmailUtilities();
     @Test
     public void sendEmailWithAttachedFiles() {
+        PropertiesReader propertiesReader = new PropertiesReader(testData);
         logger.info("Starting email sending test...");
 
-        List<String> toEmails = getEmailsFromProperty("toEmails", getEmail(PropertiesReader.toEmails));
-        List<String> ccEmails = getEmailsFromProperty("ccEmails", getEmail(PropertiesReader.ccEmails));
+        List<String> toEmails = getEmailsFromProperty("toEmails", getEmail(propertiesReader.getToEmails()));
+        List<String> ccEmails = getEmailsFromProperty("ccEmails", getEmail(propertiesReader.getCcEmails()));
 
-        String subject = emailSubject;
+        String subject = propertiesReader.getEmailSubject();
 
         List<File> attachments =emailUtilities.listFilesInFolder(String.valueOf(emailUtilities.getLatestFolder("environmentalFiles")));
-      if (TwoddRequired.equalsIgnoreCase("TRUE")) {
-          attachments.add(new File("2DImageLinks.txt"));
-      }
-        String msgBody = emailContent;
+//      if (propertiesReader.equalsIgnoreCase("TRUE")) {
+//          attachments.add(new File("2DImageLinks.txt"));
+//      }
+        String msgBody = propertiesReader.getEmailContent();
         if ( msgBody.startsWith("\"") && msgBody.endsWith("\"")) {
             msgBody = msgBody.substring(1, msgBody.length() - 1);
         }

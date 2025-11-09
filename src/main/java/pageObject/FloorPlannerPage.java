@@ -19,7 +19,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static utils.PropertiesReader.projectID;
+import static configurator.ApiService.buildAuthorizationHeader;
+import static configurator.TestConfig.projectID;
+
 
 public class FloorPlannerPage extends UIBaseClass {
     public WebDriver driver;

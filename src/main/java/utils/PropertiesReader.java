@@ -1,108 +1,216 @@
 package utils;
 
 import configurator.BaseClass;
+import java.util.HashMap;
 import java.util.Map;
 
 public class PropertiesReader extends BaseClass {
-    public static String baseURl = null;
-    public static String ScProUrl = null;
-    public static String synapseUrl = null;
-    public static String hdsSynapseUrl = null;
-    public static String roasterBaseUrl = null;
-    public static String logged_in_user_id = null;
-    public static String appointment_venue = null;
-    public static String rosterCookies = null;
-    public static String dp_email = null;
-    public static String dp_password = null;
-    public static String finance_dp = null;
-    public static String finance_Password = null;
-    public static String isCarcass=null;
-    public static String isShutter=null;
-    public static String isInternals=null;
-    public static String isHandleRequired=null;
-    public static String isAccessories=null;
 
-    // Test Data Variables
-    public static int leadCount = Integer.parseInt((String) testData.getOrDefault("totalLeadsToCreate", "1"));
-    public static String customerId = (String) testData.getOrDefault("customerId", "");
-    public static String projectID = (String) testData.getOrDefault("projectID", "");
-    public static String floorID = (String) testData.getOrDefault("floorID", "");
-    public static String token = (String) testData.getOrDefault("token", "");
-    public static String browser = (String) testData.getOrDefault("browser", "");
-    public static String TwoddRequired = (String) testData.getOrDefault("2DDRequired", "");
-    public static int modulesInRoom = Integer.parseInt((String) testData.getOrDefault("modulesInRoom", "0"));
-    public static String emailSubject = (String) testData.getOrDefault("emailSubject", "");
-    public static String emailContent = (String) testData.getOrDefault("emailContent", "");
-    public static String toEmails = (String) testData.getOrDefault("toEmails", "");
-    public static String ccEmails = (String) testData.getOrDefault("ccEmails", "");
-    public static String senderEmail = (String) testData.getOrDefault("senderEmail", "");
-    public static String gmailPassword = (String) testData.getOrDefault("gmail.app.password", "");
-    public static String environment = (String) testData.getOrDefault("environment", "");
-    public static String mobileNoStarting2digitPrefix = (String) testData.getOrDefault("mobileNoStarting2digitPrefix", "");
-    public static String projectName = (String) testData.getOrDefault("projectName", "");
-    public static String customerGmailStartingPrefix = (String) testData.getOrDefault("customerGmailStartingPrefix", "");
-    public static String gmailDomain = (String) testData.getOrDefault("gmailDomain", "");
-    public static int lastProcessedLeadIndex = Integer.parseInt((String) testData.getOrDefault("lastProcessedLeadIndex", ""));
-    public static String isSingleInputMode= (String) testData.get("isSingleInputMode");
-    public static String filedDate =(String) testData.getOrDefault("leadScriptRunDate", "");
-    public static String isInFillDataRequired = (String) testData.getOrDefault("isInFillDataRequired", "");
-    public static String isQPModules =(String) testData.getOrDefault("isQPModules","");
-    public static String testType = (String) testData.getOrDefault("testType", "");// Environment Data Maps
-    public static Map<String, Object> environments = (Map<String, Object>) testData.get("projectEnvironments");
-    public static Map<String, Object> login_Credential = (Map<String, Object>) testData.get("login_Credential");
-    public static Map<String, String> preprod = getSubMap(environments, "Preprod");
+    // Core data maps
+    private Map<String, Object> testData;
+    private Map<String, Object> environments;
+    private Map<String, Object> login_Credential;
 
+    // Environment + Config fields
+    private String environment;
+    private String testType;
+    private String customerType;
+    private String customerName;
 
-    private static void initializeEnvironment(String env) {
+    private String baseURl;
+    private String ScProUrl;
+    private String synapseUrl;
+    private String hdsSynapseUrl;
+    private String roasterBaseUrl;
+    private String rosterCookies;
+
+    private String logged_in_user_id;
+    private String appointment_venue;
+    private String dp_email;
+    private String dp_password;
+    private String finance_dp;
+    private String finance_Password;
+    private String sf_url;
+    private String sf_login_email;
+    private String sf_login_password;
+    private String design_User;
+
+    // Requirement toggles
+    private String isCarcass;
+    private String isShutter;
+    private String isInternals;
+    private String isHandleRequired;
+    private String isAccessories;
+    private String isQPModules;
+
+    // Test data fields
+    private int leadCount;
+    private String customerId;
+    private String projectID;
+    private String floorID;
+    private String token;
+    private String browser;
+    private String TwoddRequired;
+    private int modulesInRoom;
+    private String emailSubject;
+    private String emailContent;
+    private String toEmails;
+    private String ccEmails;
+    private String senderEmail;
+    private String gmailPassword;
+    private String mobileNoStarting2digitPrefix;
+    private String projectName;
+    private String customerGmailStartingPrefix;
+    private String gmailDomain;
+    private int lastProcessedLeadIndex;
+    private String isSingleInputMode;
+    private String filedDate;
+    private String isInFillDataRequired;
+
+    private boolean initialized = false; // ✅ Lazy load flag
+
+    // ================================
+    // 🔹 Constructors
+    // ================================
+    public PropertiesReader(Map<String, Object> testData) {
+        this.testData = testData;
+    }
+
+    public PropertiesReader() {
+        // ✅ Auto-load from BaseClass if available
+        if (BaseClass.testData != null && !BaseClass.testData.isEmpty()) {
+            this.testData = BaseClass.testData;
+        } else {
+            System.err.println("⚠️ Warning: BaseClass.testData is empty — call refreshTestData() before using PropertiesReader.");
+            this.testData = new HashMap<>();
+        }
+    }
+
+    // ================================
+    // 🔹 Lazy Loader
+    // ================================
+    private synchronized void ensureLoaded() {
+        if (!initialized) {
+            if (testData == null || testData.isEmpty()) {
+                throw new IllegalStateException("❌ testData is empty — did you forget to call refreshTestData()?");
+            }
+            load();
+            initialized = true;
+        }
+    }
+
+    // ================================
+    // 🔹 Load All Properties (One Time)
+    // ================================
+    private void load() {
+        // Environment setup
+        this.environment = (String) testData.getOrDefault("environment", "");
+        this.testType = (String) testData.getOrDefault("testType", "");
+        this.customerType = (String) testData.getOrDefault("customerType", "");
+        this.customerName = (String) testData.getOrDefault("customerName", "");
+
+        // Test data
+        this.leadCount = Integer.parseInt((String) testData.getOrDefault("totalLeadsToCreate", "1"));
+        this.customerId = (String) testData.getOrDefault("customerId", "");
+        this.projectID = (String) testData.getOrDefault("projectID", "");
+        this.floorID = (String) testData.getOrDefault("floorID", "");
+        this.token = (String) testData.getOrDefault("token", "");
+        this.browser = (String) testData.getOrDefault("browser", "");
+        this.TwoddRequired = (String) testData.getOrDefault("2DDRequired", "");
+        this.modulesInRoom = Integer.parseInt((String) testData.getOrDefault("modulesInRoom", "0"));
+        this.emailSubject = (String) testData.getOrDefault("emailSubject", "");
+        this.emailContent = (String) testData.getOrDefault("emailContent", "");
+        this.toEmails = (String) testData.getOrDefault("toEmails", "");
+        this.ccEmails = (String) testData.getOrDefault("ccEmails", "");
+        this.senderEmail = (String) testData.getOrDefault("senderEmail", "");
+        this.gmailPassword = (String) testData.getOrDefault("gmail.app.password", "");
+        this.mobileNoStarting2digitPrefix = (String) testData.getOrDefault("mobileNoStarting2digitPrefix", "");
+        this.projectName = (String) testData.getOrDefault("projectName", "");
+        this.customerGmailStartingPrefix = (String) testData.getOrDefault("customerGmailStartingPrefix", "");
+        this.gmailDomain = (String) testData.getOrDefault("gmailDomain", "");
+        this.lastProcessedLeadIndex = Integer.parseInt((String) testData.getOrDefault("lastProcessedLeadIndex", "0"));
+        this.isSingleInputMode = (String) testData.getOrDefault("isSingleInputMode", "");
+        this.filedDate = (String) testData.getOrDefault("leadScriptRunDate", "");
+        this.isInFillDataRequired = (String) testData.getOrDefault("isInFillDataRequired", "");
+        this.isQPModules = (String) testData.getOrDefault("isQPModules", "");
+
+        // Submaps
+        this.environments = (Map<String, Object>) testData.get("projectEnvironments");
+        this.login_Credential = (Map<String, Object>) testData.get("login_Credential");
+
+        initializeEnvironment(environment);
+        initializeRequirements(testType);
+    }
+
+    // ================================
+    // 🔹 Environment Initializer
+    // ================================
+    private void initializeEnvironment(String env) {
         Map<String, String> envData = getSubMap(environments, env);
         Map<String, String> loginData = getSubMap(login_Credential, env);
 
         if (envData == null || loginData == null) {
             throw new IllegalStateException("Environment or login credentials not found for: " + env);
         }
-        ScProUrl=envData.getOrDefault("ScProUrl","");
+
+        ScProUrl = envData.getOrDefault("ScProUrl", "");
         baseURl = envData.getOrDefault("BaseURL", "");
         synapseUrl = envData.getOrDefault("SynapseUrl", "");
         hdsSynapseUrl = envData.getOrDefault("HdsSynapseUrl", "");
         roasterBaseUrl = envData.getOrDefault("RoasterBaseUrl", "");
         rosterCookies = envData.getOrDefault("cookies", "");
-        finance_dp=loginData.getOrDefault("finance_email", "");
+
+        finance_dp = loginData.getOrDefault("finance_email", "");
         finance_Password = loginData.getOrDefault("finance_password", "");
         logged_in_user_id = loginData.getOrDefault("logged_in_user_id", "");
         dp_email = loginData.getOrDefault("dp_email", "");
         dp_password = loginData.getOrDefault("dp_password", "");
-        appointment_venue = String.valueOf(testData.getOrDefault(env + "Appointment_venue", ""));
+
+        if (customerType.equalsIgnoreCase("HL")) {
+            appointment_venue = String.valueOf(
+                    testData.get("showroomId") != null
+                            ? testData.get("showroomId")
+                            : testData.getOrDefault(env + "Appointment_venue", "")
+            );
+        } else if (customerType.equalsIgnoreCase("DC")) {
+            sf_url = loginData.getOrDefault("SFurl", "");
+            sf_login_email = loginData.getOrDefault("SFUserName", "");
+            sf_login_password = loginData.getOrDefault("SFPassword", "");
+            design_User = loginData.getOrDefault("design_User", "");
+            appointment_venue = loginData.getOrDefault("DCAppointment_venue", "");
+        } else {
+            appointment_venue = String.valueOf(
+                    testData.get("showroomId") != null
+                            ? testData.get("showroomId")
+                            : testData.getOrDefault(env + "Hfn_showroom", "")
+            );
+        }
     }
 
-    private static void initializeRequirements(String testType){
-        if (testType.equalsIgnoreCase("sanityTest")){
+    // ================================
+    // 🔹 Requirements Initializer
+    // ================================
+    private void initializeRequirements(String testType) {
+        if (testType.equalsIgnoreCase("sanityTest")) {
             isCarcass = "true";
             isShutter = "true";
             isAccessories = "true";
-            isHandleRequired ="true";
-            isInternals="true";
-        }else{
-              isCarcass = (String) testData.getOrDefault("isCarcassRequired", "");
-              isShutter = (String) testData.getOrDefault("isShutterRequired", "");
-              isInternals = (String) testData.getOrDefault("isInternalRequired", "");
-              isHandleRequired = (String) testData.getOrDefault("isHandleRequired", "");
-              isAccessories = (String) testData.getOrDefault("isAccessoriesRequired", "");
-        }
-
-    }
-
-    static {
-
-        if (environment != null && !environment.isEmpty()) {
-            initializeEnvironment(environment);
-            initializeRequirements(testType);
+            isHandleRequired = "true";
+            isInternals = "true";
         } else {
-            throw new IllegalStateException("Environment variable is not set.");
+            isCarcass = (String) testData.getOrDefault("isCarcassRequired", "");
+            isShutter = (String) testData.getOrDefault("isShutterRequired", "");
+            isInternals = (String) testData.getOrDefault("isInternalRequired", "");
+            isHandleRequired = (String) testData.getOrDefault("isHandleRequired", "");
+            isAccessories = (String) testData.getOrDefault("isAccessoriesRequired", "");
         }
     }
 
-    private static Map<String, String> getSubMap(Map<String, Object> parentMap, String key) {
-        if (parentMap == null || key == null) return null;
+    // ================================
+    // 🔹 Helper
+    // ================================
+    private Map<String, String> getSubMap(Map<String, Object> parentMap, String key) {
+        if (parentMap == null || key == null) return new HashMap<>();
         for (String mapKey : parentMap.keySet()) {
             if (mapKey.equalsIgnoreCase(key)) {
                 Object value = parentMap.get(mapKey);
@@ -111,6 +219,60 @@ public class PropertiesReader extends BaseClass {
                 }
             }
         }
-        return null;
+        return new HashMap<>();
     }
+
+    // ================================
+    // 🔹 Getters (Lazy)
+    // ================================
+    public String getEnvironment() { ensureLoaded(); return environment; }
+    public String getCustomerType() { ensureLoaded(); return customerType; }
+    public String getCustomerName() { ensureLoaded(); return customerName; }
+    public String getBaseURl() { ensureLoaded(); return baseURl; }
+    public String getScProUrl() { ensureLoaded(); return ScProUrl; }
+    public String getSynapseUrl() { ensureLoaded(); return synapseUrl; }
+    public String getHdsSynapseUrl() { ensureLoaded(); return hdsSynapseUrl; }
+    public String getRoasterBaseUrl() { ensureLoaded(); return roasterBaseUrl; }
+    public String getRosterCookies() { ensureLoaded(); return rosterCookies; }
+
+    public String getLoggedInUserId() { ensureLoaded(); return logged_in_user_id; }
+    public String getAppointmentVenue() { ensureLoaded(); return appointment_venue; }
+    public String getDpEmail() { ensureLoaded(); return dp_email; }
+    public String getDpPassword() { ensureLoaded(); return dp_password; }
+    public String getFinanceDp() { ensureLoaded(); return finance_dp; }
+    public String getFinancePassword() { ensureLoaded(); return finance_Password; }
+    public String getSfUrl() { ensureLoaded(); return sf_url; }
+    public String getSfLoginEmail() { ensureLoaded(); return sf_login_email; }
+    public String getSfLoginPassword() { ensureLoaded(); return sf_login_password; }
+    public String getDesignUser() { ensureLoaded(); return design_User; }
+
+    public String getIsCarcass() { ensureLoaded(); return isCarcass; }
+    public String getIsShutter() { ensureLoaded(); return isShutter; }
+    public String getIsInternals() { ensureLoaded(); return isInternals; }
+    public String getIsHandleRequired() { ensureLoaded(); return isHandleRequired; }
+    public String getIsAccessories() { ensureLoaded(); return isAccessories; }
+    public String getIsQPModules() { ensureLoaded(); return isQPModules; }
+
+    public int getLeadCount() { ensureLoaded(); return leadCount; }
+    public String getCustomerId() { ensureLoaded(); return customerId; }
+    public String getProjectID() { ensureLoaded(); return projectID; }
+    public String getFloorID() { ensureLoaded(); return floorID; }
+    public String getToken() { ensureLoaded(); return token; }
+    public String getBrowser() { ensureLoaded(); return browser; }
+    public String getTwoddRequired() { ensureLoaded(); return TwoddRequired; }
+    public int getModulesInRoom() { ensureLoaded(); return modulesInRoom; }
+    public String getEmailSubject() { ensureLoaded(); return emailSubject; }
+    public String getEmailContent() { ensureLoaded(); return emailContent; }
+    public String getToEmails() { ensureLoaded(); return toEmails; }
+    public String getCcEmails() { ensureLoaded(); return ccEmails; }
+    public String getSenderEmail() { ensureLoaded(); return senderEmail; }
+    public String getGmailPassword() { ensureLoaded(); return gmailPassword; }
+    public String getMobilePrefix() { ensureLoaded(); return mobileNoStarting2digitPrefix; }
+    public String getProjectName() { ensureLoaded(); return projectName; }
+    public String getCustomerGmailStartingPrefix() { ensureLoaded(); return customerGmailStartingPrefix; }
+    public String getGmailDomain() { ensureLoaded(); return gmailDomain; }
+    public int getLastProcessedLeadIndex() { ensureLoaded(); return lastProcessedLeadIndex; }
+    public String getIsSingleInputMode() { ensureLoaded(); return isSingleInputMode; }
+    public String getFiledDate() { ensureLoaded(); return filedDate; }
+    public String getIsInFillDataRequired() { ensureLoaded(); return isInFillDataRequired; }
 }

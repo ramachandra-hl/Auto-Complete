@@ -5,21 +5,21 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 import payloadHelper.ModuleServicePayloadHelper;
+import utils.PropertiesReader;
 
 import java.util.Map;
 
 import static configurator.ApiService.*;
-import static configurator.BaseClass.log;
-import static utils.PropertiesReader.baseURl;
+import static configurator.BaseClass.*;
 
 public class ScBackendService {
-    private static final Logger logger = LogManager.getLogger(ScBackendService.class);
-
+PropertiesReader propertiesReader = new PropertiesReader();
+String baseURl = propertiesReader.getBaseURl();
 
     public void endMeeting(String projectId, Map<String,String> token){
         Response response =  invokePostRequest(baseURl+"/api/v1.0/project/" + projectId +"/meeting",token);
         Assert.assertEquals(200, response.getStatusCode(), response.asPrettyString());
-        logger.info("Meeting Ended Successfully");
+        logAndReport("Meeting Ended Successfully");
     }
 
     public void getPrice(String projectId){
@@ -66,7 +66,7 @@ public class ScBackendService {
         String url = baseURl + "/d2m/validation/detailed-price/" + projectId;
         Response response = invokeGetRequest(url, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
-        logger.info("Fetched getDetailPriceData Response for project:{} Successfully." , projectId);
+        logAndReport("Fetched getDetailPriceData Response for project:{} Successfully." , projectId);
         return response;
     }
 
@@ -77,7 +77,7 @@ public class ScBackendService {
 
         Response response = invokePutRequest(url, payload, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
-        logger.info("Shutter type updated successfully for module object ID: {}", moduleObjectId);
+        logAndReport("Shutter type updated successfully for module object ID: {}", moduleObjectId);
         return response;
     }
 
@@ -85,7 +85,7 @@ public class ScBackendService {
         String url = baseURl+"/price/computeLatest/project/" + projectId;
         Response response = invokePostRequest(url, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
-        logger.info("computeLatestProjectPrice called successfully");
+        logAndReport("computeLatestProjectPrice called successfully");
         return response;
     }
 
@@ -93,7 +93,7 @@ public class ScBackendService {
         String url = baseURl+"/price/updateToLatest/project/" + projectId;
         Response response = invokePostRequest(url, token);
         Assert.assertEquals(response.getStatusCode(), 200, response.asPrettyString());
-        logger.info("updateToLatestProjectPrice called successfully");
+        logAndReport("updateToLatestProjectPrice called successfully");
         return response;
     }
 }

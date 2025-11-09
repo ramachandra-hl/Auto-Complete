@@ -7,6 +7,7 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import utils.DataProviderUtil;
+import utils.PropertiesReader;
 import utils.Utilities;
 
 import java.util.ArrayList;
@@ -14,16 +15,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static utils.PropertiesReader.environment;
+
+
 import static utils.Utilities.formatCurrentDate;
 
 public class ApplyShutterBasedOnFamilyTest extends RoomModuleHandler {
+    PropertiesReader propertiesReader = new PropertiesReader(testData);
     String filePath = "";
     String[] headers = {"S.no", "ModuleName", "ModuleId", "ShutterCoreCode", "shutterCoreName", "ShutterFinishCategory", "shutterDesignType", "ShutterFinishCode", "shutterFinishName", "ColorId", "ColorName", "Status"};
 
     @BeforeClass
     public void setupCSVReport() {
-        String subFolder = "reports/ShutterReports/" + environment + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
+        String subFolder = "reports/ShutterReports/" + propertiesReader.getEnvironment() + "/" + formatCurrentDate("📅dd-MM-yyyy↘️");
         String fileName = projectID + "_" + formatCurrentDate(" ⏰ hh.mm.a ") + customerType + ".csv";
         String filePath = subFolder + "/" + fileName;
         utilities.createCSVReport(headers, filePath);

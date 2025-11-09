@@ -8,16 +8,21 @@ import models.ModuleInputData;
 
 import org.testng.annotations.Test;
 import utils.DataProviderUtil;
+import utils.PropertiesReader;
 
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static utils.PropertiesReader.environment;
-import static utils.PropertiesReader.isInFillDataRequired;
+
 import static utils.Utilities.formatCurrentDate;
 
 public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
+    PropertiesReader propertiesReader = new PropertiesReader(testData);
+    String isInFillDataRequired = propertiesReader.getIsInFillDataRequired();
     String reportFilePath = "";
     int noOfModule = 1;
 
@@ -95,7 +100,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
 
     @Test(priority = 0)
     public void computeLatestAndUpdateToLatestProjectPriceTest() throws InterruptedException {
-        Thread.sleep(4000);
+        Thread.sleep(30000);
         Response computeResponse = scBackendService.computeLatestProjectPrice(projectID, token);
         System.out.println("computeLatestProjectPrice response: " + computeResponse.asPrettyString());
         Response updateResponse = scBackendService.updateToLatestProjectPrice(projectID, token);
@@ -300,7 +305,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                             }
                         }
 
-                        String rootFolder = "reports/PriceReports/";
+                        String rootFolder = "PriceReports/";
                         setupCSVReport(rootFolder, reportHeaders.toArray(new String[0]));
 
 
@@ -360,7 +365,7 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
         List<Map<String, Object>> rooms = (List<Map<String, Object>>) data.get("rooms");
         if (rooms == null) return;
         String[] reportHeaders = {"s.no","moduleId", "moduleName", "errorMessage"};
-        String rootFolder = "reports/ErrorReports/";
+        String rootFolder = "ErrorReports/";
         setupCSVReport(rootFolder, reportHeaders);
 
         for (Map<String, Object> room : rooms) {
@@ -443,16 +448,31 @@ public class DefaultModulePriceAndErrorReportTest extends RoomModuleHandler {
                 .collect(Collectors.joining(", "));
     }
 
-    public void setupCSVReport(String rootFolder, String[] headers) {
-        String dateFolder = formatCurrentDate("📅dd-MM-yyyy↘️");
-        String timeStamp = formatCurrentDate(" ⏰ hh.mm.a ");
-        String subFolder = rootFolder + environment + "/" + dateFolder;
-        String fileName = customerId + "_" + timeStamp + customerType + ".csv";
+    public void setupCSVReport(String reportType, String[] headers) {
+        try {
+            String environment = Optional.ofNullable(propertiesReader.getEnvironment()).orElse("preProd");
+            String projectId = Optional.ofNullable(propertiesReader.getProjectID()).orElse("unknown");
+            String customerType = Optional.ofNullable(propertiesReader.getCustomerType()).orElse("NA");
 
-        reportFilePath = subFolder + "/" + fileName;
+            // ✅ Use utility to generate the proper report file path
+            Path reportPath = utils.ReportPathUtils.getTimestampedReportFile(
+                    reportType, environment, projectId + "_" + customerType, ".csv"
+            );
 
-        utilities.createCSVReport(headers, reportFilePath);
+            // ✅ Save for later appending
+            reportFilePath = reportPath.toString();
+
+            // ✅ Initialize CSV with headers
+            utilities.createCSVReport(headers, reportFilePath);
+
+            System.out.println("✅ CSV report initialized: " + reportFilePath);
+
+        } catch (Exception e) {
+            System.err.println("❌ Failed to setup CSV report: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
+
 
 
 }

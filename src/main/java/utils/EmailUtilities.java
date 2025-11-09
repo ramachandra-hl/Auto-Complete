@@ -1,5 +1,6 @@
 package utils;
 
+import configurator.BaseClass;
 import org.apache.commons.mail.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,7 +13,7 @@ public class EmailUtilities {
 
     private static final Logger logger = LoggerFactory.getLogger(EmailUtilities.class);
     private static final Properties prop = new Properties();
-
+    PropertiesReader propertiesReader = new PropertiesReader(BaseClass.testData);
     static {
         try {
             FileInputStream files = new FileInputStream("configurations/userConfigurations.properties");
@@ -32,9 +33,9 @@ public class EmailUtilities {
             MultiPartEmail email = new MultiPartEmail();
             email.setHostName("smtp.gmail.com");
             email.setSmtpPort(465);
-            email.setAuthentication(senderEmail, gmailPassword);
+            email.setAuthentication(propertiesReader.getToEmails(), propertiesReader.getCcEmails());
             email.setSSLOnConnect(true);
-            email.setFrom(senderEmail);
+            email.setFrom(propertiesReader.getSenderEmail());
 
             for (String toEmail : toEmails) {
                 email.addTo(toEmail);

@@ -3,9 +3,9 @@ package utils;
 import org.testng.annotations.DataProvider;
 import java.io.IOException;
 import java.util.*;
-import static utils.PropertiesReader.testType;
 
 public class DataProviderUtil {
+    PropertiesReader propertiesReader = new PropertiesReader();
 
     public static String isUserCsvPassed = System.getProperty("userCsvPassed", "false");
 
@@ -39,11 +39,11 @@ public class DataProviderUtil {
     public Object[][] miscModuleInputData() throws IOException {
         String filePath = System.getProperty("inputFilePath");
 
-        if (!Boolean.parseBoolean(isUserCsvPassed)) {
-            filePath = testType.equalsIgnoreCase("sanityTest")
-                    ? "CSVinputs/sanityInputs/skuInput.csv"
-                    : "CSVinputs/testData.csv";
-        }
+//        if (!Boolean.parseBoolean(isUserCsvPassed)) {
+//            filePath = propertiesReader.get.equalsIgnoreCase("sanityTest")
+//                    ? "CSVinputs/sanityInputs/skuInput.csv"
+//                    : "CSVinputs/testData.csv";
+//        }
         return fetchDataWithRuntimeSupport(filePath);
     }
 
@@ -52,7 +52,7 @@ public class DataProviderUtil {
         String filePath = System.getProperty("inputFilePath");
 
         if (!Boolean.parseBoolean(isUserCsvPassed)) {
-            filePath = testType.equalsIgnoreCase("sanityTest")
+            filePath = propertiesReader.getIsSingleInputMode().equalsIgnoreCase("sanityTest")
                     ? "CSVinputs/sanityInputs/hdsInput.csv"
                     : "CSVinputs/sanityData - HDSInputData.csv";
         }
@@ -61,7 +61,7 @@ public class DataProviderUtil {
 
     @DataProvider(name = "LeadDataProvider")
     public Object[][] getLeadData() throws IOException {
-        if ("false".equalsIgnoreCase(PropertiesReader.isSingleInputMode)) {
+        if ("false".equalsIgnoreCase(propertiesReader.getIsSingleInputMode())) {
             return new Object[0][];
         }
         return fetchDataWithRuntimeSupport("CSVinputs/LeadInputData.csv");

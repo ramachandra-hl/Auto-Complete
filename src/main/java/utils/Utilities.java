@@ -16,27 +16,53 @@ import org.json.simple.parser.ParseException;
 import org.yaml.snakeyaml.Yaml;
 
 import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
+import java.nio.file.*;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.regex.Pattern;
+
 
 import static io.restassured.RestAssured.given;
 
 public class Utilities {
     private static final Logger log = LogManager.getLogger(Utilities.class);
     private static final Random random = new Random();
+    private static final String DEFAULTS_FILE = "src/main/resources/Configuration/defaultConfigurations.properties";
 
     public static String getRandomNumber() {
         int number = random.nextInt(9999999);
         return "387" + String.format("%06d", number);
+    }
+
+    private static final String LOCAL_CONFIG_FOLDER = System.getProperty("user.home") + "/Documents/AutoQA-Complete"; // ✅ include /input
+    private static final String CLOUD_CONFIG_FOLDER = System.getProperty("user.home") + "/AutoQA-Complete/input"; // ✅ include /input
+
+    /**
+     * Dynamically determines config folder depending on environment.
+     */
+    private static Path getConfigDir() {
+
+        Path localPath = Paths.get(LOCAL_CONFIG_FOLDER);
+        if (Files.exists(localPath)) {
+            System.out.println("💻 Using local config directory: " + localPath.toAbsolutePath());
+            return localPath;
+        }
+
+        Path cloudPath = Paths.get(CLOUD_CONFIG_FOLDER);
+        try {
+            if (!Files.exists(cloudPath)) {
+                Files.createDirectories(cloudPath);
+                System.out.println("☁️ Created fallback cloud config directory: " + cloudPath.toAbsolutePath());
+            } else {
+                System.out.println("☁️ Using existing fallback cloud config directory: " + cloudPath.toAbsolutePath());
+            }
+        } catch (IOException e) {
+            System.err.println("❌ Failed to create cloud config directory: " + e.getMessage());
+        }
+        return cloudPath;
     }
 
     public static String formatCurrentDate(String pattern) {
@@ -99,7 +125,7 @@ public class Utilities {
     public static JSONObject updateRoomDetails(String roomName, JSONArray walls, String roomType) {
         JSONParser jsonParser = new JSONParser();
         String uniqueKey = generateUniqueKeyAndID();
-        String filePath = getRoomPathBasedOnRoomType(roomType);
+        String filePath = getResourceFile(getRoomPathBasedOnRoomType(roomType));
         JSONObject updatedRoomData = null;
 
         try (FileReader readerRoom = new FileReader(filePath)) {
@@ -236,7 +262,7 @@ public class Utilities {
 
 
     public static double[] getTargetValues(String roomCategory) {
-        String wallFilePath = getWallPathBasedOnRoomType(roomCategory);
+        String wallFilePath = getResourceFile(getWallPathBasedOnRoomType(roomCategory));
 
         JSONParser jsonParser = new JSONParser();
         try {
@@ -354,7 +380,7 @@ public class Utilities {
 
     public static JSONArray updateWallKey(String roomType) {
         JSONParser jsonParser = new JSONParser();
-        String filePath = getWallPathBasedOnRoomType(roomType);
+        String filePath = getResourceFile(getWallPathBasedOnRoomType(roomType));
         try {
             JSONArray newWallData = new JSONArray();
             FileReader readerWall = new FileReader(filePath);
@@ -372,10 +398,20 @@ public class Utilities {
         }
     }
 
+    public static String customerNameFormatter(String name, int count, String environment, String brand) {
+        String prefix = environment.equalsIgnoreCase("prod") ? "Test" : "";
+        String datePart = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
+
+        return String.format("%s%s",
+                prefix,
+                name.trim().replaceAll("\\s+", "")
+        );
+    }
+
 
     public static JSONArray updateWallDataInYAxis(int width, String roomType) {
         JSONParser jsonParser = new JSONParser();
-        String filePath = getWallPathBasedOnRoomType(roomType);
+        String filePath = getResourceFile(getWallPathBasedOnRoomType(roomType));
         try {
             JSONArray newWallData = new JSONArray();
             FileReader readerWall = new FileReader(filePath);
@@ -403,7 +439,7 @@ public class Utilities {
     }
 
     public static JSONObject updateZoneZValueBasedOnZoneType(JSONArray wallPayload, String roomType) {
-        String filePath = getCustomZoneFilePathBasedOnZoneType(roomType);
+        String filePath = getResourceFile(getCustomZoneFilePathBasedOnZoneType(roomType));
         JSONParser jsonParser = new JSONParser();
         JSONObject updatedCustomZone = new JSONObject();
 
@@ -641,83 +677,6 @@ public class Utilities {
         return graphqlShutters;
     }
 
-    public static void updateProperties(String filePath, Map<String, String> propertiesToUpdate) {
-        List<String> lines = new ArrayList<>();
-        Set<String> updatedKeys = new HashSet<>();
-        String defaultSeparator = "="; // fallback
-
-        try {
-            Path path = Paths.get(filePath);
-            List<String> allLines = Files.readAllLines(path);
-
-            // Detect separator from existing lines
-            for (String line : allLines) {
-                String trimmed = line.trim();
-                if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
-                if (trimmed.contains(",")) {
-                    defaultSeparator = ",";
-                    break;
-                }
-                if (trimmed.contains("=")) {
-                    defaultSeparator = "=";
-                    break;
-                }
-            }
-
-            // Update logic
-            for (String line : allLines) {
-                String trimmedLine = line.trim();
-
-                // Preserve comment or empty
-                if (trimmedLine.isEmpty() || trimmedLine.startsWith("#")) {
-                    lines.add(line);
-                    continue;
-                }
-
-                boolean updated = false;
-                for (Map.Entry<String, String> entry : propertiesToUpdate.entrySet()) {
-                    String key = entry.getKey();
-                    String value = entry.getValue();
-
-                    // Match key with = or ,
-                    if (trimmedLine.matches("^" + Pattern.quote(key) + "\\s*[=,].*")) {
-                        String sep = line.contains(",") ? "," : "=";
-
-                        // Preserve comment if exists
-                        String comment = "";
-                        int commentIndex = line.indexOf("#");
-                        if (commentIndex != -1) {
-                            comment = " " + line.substring(commentIndex).trim();
-                        }
-
-                        lines.add(key + sep + value + comment);
-                        updatedKeys.add(key);
-                        updated = true;
-                        break;
-                    }
-                }
-
-                if (!updated) {
-                    lines.add(line);
-                }
-            }
-
-            // Add missing keys
-            for (Map.Entry<String, String> entry : propertiesToUpdate.entrySet()) {
-                String key = entry.getKey();
-                if (!updatedKeys.contains(key)) {
-                    lines.add(key + defaultSeparator + entry.getValue());
-                }
-            }
-
-            Files.write(path, lines, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE);
-            log.info("✅ Properties updated: {}", propertiesToUpdate);
-
-        } catch (IOException e) {
-            log.error("❌ Failed to update properties: {}", e.getMessage());
-        }
-    }
-
 
     public void renamingLeadReportFile(String filePath, String finalFileName) {
         File oldFile = new File(filePath);
@@ -735,12 +694,22 @@ public class Utilities {
 
     public static boolean isBeforeToday(String filedDate) {
         try {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+            if (filedDate == null || filedDate.isBlank()) {
+                filedDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+            }
+
+            filedDate = filedDate.trim().replaceAll("[^0-9\\-]", "");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy", Locale.ENGLISH);
+
             LocalDate fileDateParsed = LocalDate.parse(filedDate, formatter);
             LocalDate today = LocalDate.now();
-            return fileDateParsed.isBefore(today) || fileDateParsed.isAfter(today);
+
+            // Only before today (your logic seems incorrect earlier)
+            return fileDateParsed.isBefore(today);
+
         } catch (DateTimeParseException e) {
-            System.err.println("Invalid date format: " + filedDate);
+            System.err.println("Invalid date format: [" + filedDate + "] → " + e.getMessage());
+            System.out.println("time check failed");
             return false;
         }
     }
@@ -840,37 +809,257 @@ public class Utilities {
         return tempFile;
     }
 
-    public static void addToTestDataFromProperties(String fileName, Map<String, Object> testData) {
+    public synchronized static Map<String, Object> addToTestDataFromProperties(String fileName, Map<String, Object> testData) {
         Properties prop = new Properties();
-        try (InputStream inputStream = Utilities.getResourceAsStream(fileName)) {
-            if (inputStream != null) {
-                prop.load(inputStream);
-                for (String name : prop.stringPropertyNames()) {
-                    testData.put(name, prop.getProperty(name));
-                }
-            } else {
-                log.warn("⚠️ File not found in classpath or local: {}", fileName);
+        Path filePath = null;
+
+        // 1️⃣ Try local folder
+        Path localFile = Paths.get( fileName);
+        if (Files.exists(localFile)) {
+            filePath = localFile;
+            log.info("📂 Using local properties: {}", filePath.toAbsolutePath());
+        } else {
+            // 2️⃣ Try cloud folder
+            Path cloudFile = Paths.get(CLOUD_CONFIG_FOLDER, fileName);
+            if (Files.exists(cloudFile)) {
+                filePath = cloudFile;
+                log.info("☁️ Using cloud properties: {}", filePath.toAbsolutePath());
             }
+        }
+
+        try (InputStream inputStream = filePath != null
+                ? Files.newInputStream(filePath)
+                : Utilities.class.getResourceAsStream("/" + fileName)) {
+
+            if (inputStream == null) {
+                log.error("❌ Properties file not found in local, cloud, or classpath: {}", fileName);
+                return testData; // ✅ return input map even if file not found
+            }
+
+            prop.load(inputStream);
+            for (String name : prop.stringPropertyNames()) {
+                testData.put(name, prop.getProperty(name));
+            }
+
+            log.info("✅ Properties loaded successfully from {}",
+                    filePath != null ? filePath.toAbsolutePath() : "classpath:/" + fileName);
+
         } catch (IOException e) {
-            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
+            log.error("❌ Failed to read properties {}: {}", fileName, e.getMessage(), e);
+        }
+
+        return testData; // ✅ return the updated map
+    }
+
+    public static Map<String, Object> addToTestDataFromYml(String fileName, Map<String, Object> testData) {
+        Yaml yaml = new Yaml();
+        try (InputStream inputStream = openClasspathStream(fileName)) { // try-with-resources
+            if (inputStream == null) {
+                log.warn("⚠️ YAML file {} not found in classpath", fileName);
+                return testData;
+            }
+
+            Map<String, Object> yamlData = yaml.load(inputStream);
+            if (yamlData != null) {
+                testData.putAll(yamlData);
+                log.info("✅ Loaded YAML test data from {}", fileName);
+            } else {
+                log.warn("⚠️ YAML file {} was empty or invalid", fileName);
+            }
+        } catch (Exception e) {
+            log.error("❌ Failed to read YAML {}: {}", fileName, e.getMessage(), e);
+        }
+        return testData;
+    }
+
+    public static Map<String, Object> loadStandardConfig(String customerType, Map<String, Object> testData) {
+        Map<String, Object> updatedTestData = new HashMap<>();
+        String configFile = switch (customerType) {
+            case "HL", "LUXE", "HFN" -> "configuration/HL_standardConfigurations.yml";
+            case "DC" -> "configuration/DC_standardConfigurations.yml";
+            default -> null;
+        };
+        if (configFile != null) {
+            updatedTestData =   addToTestDataFromYml(configFile, testData);
+        } else {
+            log.warn("Unknown customer type: {}", customerType);
+        }
+        return updatedTestData;
+    }
+
+    public static String getResourceFile(String resourcePath) {
+        try {
+            // 1️⃣ Check local file (for IntelliJ or Maven run)
+            Path localPath = Paths.get("src/main/resources/", resourcePath);
+            if (Files.exists(localPath)) {
+                return localPath.toAbsolutePath().toString();
+            }
+
+            // 2️⃣ Check inside JAR (classpath resource)
+            InputStream resourceStream = Thread.currentThread()
+                    .getContextClassLoader()
+                    .getResourceAsStream(resourcePath);
+
+            if (resourceStream != null) {
+                File tempFile = File.createTempFile("payload-", ".json");
+                Files.copy(resourceStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                return tempFile.getAbsolutePath();
+            }
+
+            // 3️⃣ File not found anywhere
+            System.err.println("⚠️ Resource not found: " + resourcePath);
+            return null;
+
+        } catch (IOException e) {
+            System.err.println("⚠️ Failed to resolve resource: " + resourcePath + " | Reason: " + e.getMessage());
+            return null;
         }
     }
 
-    public static void addToTestDataFromYml(String fileName, Map<String, Object> testData) {
-        Yaml yaml = new Yaml();
-        try (InputStream inputStream = Utilities.getResourceAsStream(fileName)) {
-            if (inputStream != null) {
-                Map<String, Object> yamlData = yaml.load(inputStream);
-                if (yamlData != null) {
-                    testData.putAll(yamlData);
+    public static Map<String, Object> loadCustomerConfig(String customerType, Map<String, Object> testData) {
+        Map<String, Object> updatedTestData = new HashMap<>();
+        String configFile = switch (customerType) {
+            case "HL", "LUXE" -> "configuration/HL_config.yml";
+            case "HFN" -> "configuration/HFN_config.yml";
+            case "DC" -> "configuration/DC_config.yml";
+            default -> null;
+        };
+        if (configFile != null) {
+            updatedTestData = addToTestDataFromYml(configFile, testData);
+        } else {
+            log.warn("Unknown customer type: {}", customerType);
+        }
+        return updatedTestData;
+    }
+
+    public static Map<String, Object> loadCityConfig(String citycode, Map<String, Object> testData) {
+        Map<String, Object> updatedTestData = new HashMap<>();
+        String cityFile = switch (citycode) {
+            case "1" -> "configuration/CitiesData/homelane/1-Bengaluru.properties";
+            case "2" -> "configuration/CitiesData/homelane/2-Chennai.properties";
+            case "3" -> "configuration/CitiesData/homelane/3-Mumbai.properties";
+            case "4" -> "configuration/CitiesData/homelane/4-Kolkata.properties";
+            case "5" -> "configuration/CitiesData/homelane/5-Kochi.properties";
+            case "6" -> "configuration/CitiesData/homelane/6-Visakhapatnam.properties";
+            case "7" -> "configuration/CitiesData/homelane/7-Delhi.properties";
+            case "8" -> "configuration/CitiesData/homelane/8-Hyderabad.properties";
+            case "9" -> "configuration/CitiesData/homelane/9-Gurgaon.properties";
+            case "10" -> "configuration/CitiesData/homelane/10-Pune.properties";
+            case "11" -> "configuration/CitiesData/homelane/11-Thane.properties";
+            case "12" -> "configuration/CitiesData/homelane/12-Lucknow.properties";
+            case "13" -> "configuration/CitiesData/homelane/13-Mangalore.properties";
+            case "14" -> "configuration/CitiesData/homelane/14-Mysore.properties";
+            case "15" -> "configuration/CitiesData/homelane/15-Patna.properties";
+            case "16" -> "configuration/CitiesData/franchise/16-Thirupathi.properties";
+            case "17" -> "configuration/CitiesData/franchise/17-Guwahati.properties";
+            case "18" -> "configuration/CitiesData/franchise/18-Vijayawada.properties";
+            case "19" -> "configuration/CitiesData/franchise/19-Nizamabad.properties";
+            case "20" -> "configuration/CitiesData/franchise/20-Shivamogga.properties";
+            case "21" -> "configuration/CitiesData/franchise/21-Siliguri.properties";
+            case "22" -> "configuration/CitiesData/franchise/22-Trivendrum.properties";
+            case "23" -> "configuration/CitiesData/franchise/23-Warangal.properties";
+            case "24" -> "configuration/CitiesData/franchise/24-Karimnagar.properties";
+            case "25" -> "configuration/CitiesData/franchise/25-Jamshedpur.properties";
+            case "26" -> "configuration/CitiesData/homelane/26-Noida.properties";
+            case "27" -> "configuration/CitiesData/homelane/27-Coimbatore.properties";
+            case "28" -> "configuration/CitiesData/homelane/28-Bhubaneswar.properties";
+            case "29" -> "configuration/CitiesData/homelane/29-Salem.properties";
+            case "30" -> "configuration/CitiesData/homelane/30-Nagpur.properties";
+            case "31" -> "configuration/CitiesData/homelane/31-Surat.properties";
+            case "32" -> "configuration/CitiesData/homelane/32-Ranchi.properties";
+            case "33" -> "configuration/CitiesData/homelane/33-Ghaziabad.properties";
+            case "34" -> "configuration/CitiesData/homelane/34-Nashik.properties";
+            case "35" -> "configuration/CitiesData/homelane/35-Madurai.properties";
+            case "36" -> "configuration/CitiesData/homelane/36-Tiruchirappalli.properties";
+            case "37" -> "configuration/CitiesData/homelane/37-Jaipur.properties";
+            case "38" -> "configuration/CitiesData/homelane/38-Ahmedabad.properties";
+            default -> null;
+        };
+        if (cityFile != null) {
+            updatedTestData = addToTestDataFromProperties(cityFile, testData);
+        } else {
+            log.warn("Unknown city code: {}", citycode);
+        }
+        return updatedTestData;
+    }
+
+
+    private static InputStream openClasspathStream(String fileName) {
+        String cpName = fileName.startsWith("/") ? fileName.substring(1) : fileName;
+        InputStream is = Utilities.class.getClassLoader().getResourceAsStream(cpName);
+        if (is == null) {
+            log.error("❌ Resource not found on classpath: {}", cpName);
+        } else {
+            System.out.println("📄 Loading from classpath: " + cpName);
+        }
+        return is;
+    }
+
+    /**
+     * Updates (or creates once) a .properties file with given key-value pairs.
+     * ✅ Never recreates file — only updates or adds keys.
+     */
+    public synchronized static boolean updateProperties(String fileName, Map<String, String> propertiesToUpdate) {
+        Properties props = new Properties();
+        Path configDir = getConfigDir();
+        Path filePath = configDir.resolve(fileName);
+
+        try {
+            // ✅ Ensure directory exists
+            if (!Files.exists(configDir)) {
+                Files.createDirectories(configDir);
+            }
+
+            // ✅ Load existing properties if file exists
+            if (Files.exists(filePath)) {
+                try (InputStream in = Files.newInputStream(filePath)) {
+                    props.load(in);
+                    System.out.println("📄 Loaded existing properties from: " + filePath.toAbsolutePath());
                 }
             } else {
-                log.warn("⚠️ YAML not found: {}", fileName);
+                // Create empty file only once
+                Files.createFile(filePath);
+                System.out.println("🆕 Created new properties file: " + filePath.toAbsolutePath());
+                propertiesToUpdate.put("lastProcessedLeadIndex", "1");
+                propertiesToUpdate.put("gmailDomain", "@yopmail.com");
+                String formattedDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+                propertiesToUpdate.put("leadScriptRunDate", formattedDate);
             }
+
+            // Print current values before update
+            if (!props.isEmpty()) {
+                System.out.println("🔹 Current properties before update:");
+                props.forEach((k, v) -> System.out.println(k + " = " + v));
+            } else {
+                System.out.println("⚪ No existing properties, starting fresh.");
+            }
+
+            // Apply updates (overwrites same keys, keeps old ones)
+            propertiesToUpdate.forEach(props::setProperty);
+
+            // Print values after update
+            System.out.println("🔹 Properties after update:");
+            props.forEach((k, v) -> System.out.println(k + " = " + v));
+
+
+            // ✅ Apply updates (overwrites same keys, keeps old ones)
+            propertiesToUpdate.forEach(props::setProperty);
+
+            // ✅ Save without deleting existing data
+            try (OutputStream out = Files.newOutputStream(filePath)) {
+                props.store(out, "Updated by ConfigUtils");
+            }
+
+            System.out.println("✅ Properties updated successfully: " + filePath.toAbsolutePath());
+            return true;
+
         } catch (IOException e) {
-            log.error("Failed to read {}: {}", fileName, e.getMessage(), e);
+            System.err.println("❌ Error updating properties file: " + e.getMessage());
+            return false;
         }
     }
+
+
 
 
 }
